@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINQPen bench</title>
+<style>
+  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand, pinned: the font measured is the font drawn (as WINQPad) */
+  :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  button, select { font: inherit; padding: 5px 12px; border-radius: 7px; border: 1px solid var(--line); background: #1d2330; color: inherit; cursor: pointer; }
+  button.on { border-color: var(--hot); color: var(--hot); }
+  input[type=range] { flex: 1; min-width: 160px; }
+  output { min-width: 9ch; font-variant-numeric: tabular-nums; color: var(--mute); }
+  .keys { color: var(--mute); font-size: 12px; width: 100%; }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; padding: 16px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; }
+  .tile:hover { border-color: var(--mute); }
+  .tile canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; }
+  .tile p { margin: 0; padding: 6px 10px 8px; }
+  .tile b { font-weight: 600; } .tile small, .meta { color: var(--mute); }
+  .tile.err { border-color: #c0392b; } .tile.err p { color: #ff8a7a; }
+  #focus { display: none; padding: 12px 16px; gap: 16px; grid-template-columns: minmax(0, 1fr) 340px; }
+  #focus.open { display: grid; }
+  #stage { position: relative; }
+  #stage canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; border-radius: 10px; }
+  #over { position: absolute; inset: 0; pointer-events: none; }
+  #said { min-height: 2.8em; font-size: 17px; margin: 10px 2px; }
+  #ticks { position: relative; height: 10px; margin: 0 2px; }
+  #ticks i { position: absolute; top: 0; width: 2px; height: 10px; background: var(--mute); }
+  aside h2 { font-size: 15px; margin: 0 0 4px; }
+  aside ol { padding-left: 20px; margin: 8px 0; }
+  aside li { cursor: pointer; padding: 3px 4px; border-radius: 5px; color: var(--mute); }
+  aside li.now { color: var(--fg); background: #1d2330; }
+  #hit { color: var(--hot); min-height: 1.4em; }
+  #gl { position: fixed; left: -99999px; }
+  .warn { color: #ff8a7a; } aside li .warn { font-size: 12px; }
+  @media (max-width: 760px) { #focus.open { grid-template-columns: minmax(0, 1fr); } header { padding: 8px; } }      /* a phone: the drawing on top, the lines under it */
+  body.paper { --bg: #f6f1e6; --card: #fbf8f1; --line: #d8d1c2; --fg: #222; --mute: #6b6a66; }
+  body.paper button, body.paper select { background: #fff; }
+  body.paper aside li.now { background: #ece5d6; }
+</style></head>
+<body>
+<header>
+  <h1>WINQPen bench</h1>
+  <button id="back" hidden>◀ All stories</button>
+  <button id="play">▶ Play</button>
+  <input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output>
+  <select id="speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select>
+  <button id="endBtn" title="every story finished">⇥ End</button>
+  <select id="theme"><option value="dark">dark inks</option><option value="paper">paper inks</option><option value="tv">TV contrast</option></select>
+  <button id="hitsBtn" title="outline what is clickable">Hits</button>
+  <button id="soundBtn" class="on" hidden title="the story's voice track (stories/&lt;id&gt;.m4a)">🔊 Sound</button>
+  <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> line · <kbd>,</kbd><kbd>.</kbd> ±0.1 s · <kbd>Home</kbd><kbd>End</kbd> · <kbd>[</kbd><kbd>]</kbd> story · <kbd>h</kbd> hits · <kbd>m</kbd> sound (one story only) · <kbd>Esc</kbd> all stories · the address keeps story and time, so a link shows what you saw</div>
+</header>
+<div id="grid"></div>
+<section id="focus">
+  <div>
+    <div id="stage"><canvas id="big" width="2680" height="1612"></canvas><canvas id="over" width="1340" height="806"></canvas></div>
+    <div id="ticks"></div>
+    <p id="said"></p>
+  </div>
+  <aside><h2 id="title"></h2><div id="why" class="meta"></div><p id="hit"></p><ol id="lines"></ol><div id="stats" class="meta"></div></aside>
+</section>
+<canvas id="gl" width="2680" height="1612"></canvas>
+<script src="winqpen.js"></script>
+<script>
+'use strict';
+// A visual test bench for the test stories (stories/index.json): every story on one clock in a grid, and one story up
+// close. One WebGL context draws everything into an offscreen canvas that is copied to each tile, so the number of
+// stories is not limited by the browser's context cap. The grid is silent; one story up close plays its voice track
+// (the story's "audio" file, on the same clock as its voice.lines), and while it plays the audio is the clock.
+const $ = (id) => document.getElementById(id);
+const W = 1340, H = 806, glc = $('gl'), gl = glc.getContext('webgl', { alpha: false, antialias: false });
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+const player = WINQPen.player(gl, { w: W, h: H });
+const font = (f) => f;      // Kalam only (fonts/): a fallback would measure one font and the bench would review another
+// a theme is a background and the seven ink slots (WINQPen.INKS order: ink, dim, meta, hot, cool, hi, rule)
+const THEMES = {
+  dark: { bg: [.09, .11, .145], inks: [[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]] },
+  paper: { bg: [.965, .945, .9], inks: [[.13, .13, .15], [.42, .42, .45], [.72, .36, .2], [.86, .33, .1], [.15, .4, .78], [1, .87, .45], [.86, .84, .78]] },
+  tv: { bg: [0, 0, 0], inks: [[1, 1, 1], [.75, .75, .75], [1, .7, .5], [1, .55, .25], [.5, .75, 1], [.45, .38, .05], [.2, .2, .2]] },
+};
+let stories = [], t = 0, playing = false, last = 0, focus = -1, showHits = false, theme = 'dark', sound = true;
+const audio = new Audio();
+const voiced = () => focus >= 0 && sound && !!stories[focus].audio;
+function syncAudio() {      // the voice follows the bench: playing, at t, at the chosen speed; it never plays in the grid
+  if (!(voiced() && playing && t < audio.duration)) { if (!audio.paused) audio.pause(); return; }
+  audio.playbackRate = +$('speed').value;
+  if (audio.paused || Math.abs(audio.currentTime - t) > .25) audio.currentTime = t;
+  if (audio.paused) audio.play().catch(() => {});
+}
+
+// the clock: in the grid every story shares it (each holds its last frame once done); up close it is that story's own
+const span = () => focus >= 0 ? stories[focus].r.dur : Math.max(1, ...stories.filter((s) => s.r).map((s) => s.r.dur));
+function setT(v) { t = Math.max(0, Math.min(span(), v)); dirty = true; }
+let dirty = true;
+function frame(now) {
+  syncAudio();      // first: a seek since the last frame moves the audio to t before the audio is read as the clock
+  if (playing) { t = voiced() && !audio.paused && !audio.ended ? audio.currentTime : t + (now - last) / 1000 * +$('speed').value; if (t >= span()) { t = span(); playing = false; } }
+  last = now;
+  if (dirty || playing) { draw(); dirty = false; }
+  requestAnimationFrame(frame);
+}
+function paint(s, ctx) {      // one story at t, through the shared GL canvas, onto a 2D canvas
+  const bg = THEMES[theme].bg; gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  player.draw(s.r, t, 0, 0, 1);
+  ctx.drawImage(glc, 0, 0, ctx.canvas.width, ctx.canvas.height);
+}
+function draw() {
+  $('play').textContent = playing ? '⏸ Pause' : '▶ Play';
+  $('seek').max = span(); $('seek').value = t; $('at').textContent = t.toFixed(1) + ' / ' + span().toFixed(0) + ' s';
+  if (focus < 0) { stories.forEach((s) => s.r && paint(s, s.ctx)); return; }
+  const s = stories[focus]; paint(s, $('big').getContext('2d'));
+  const n = s.voice.lines.filter((l) => l.start <= t).length - 1;
+  $('said').textContent = n >= 0 ? s.voice.lines[n].text : '';
+  [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === n));
+  const o = $('over').getContext('2d'); o.clearRect(0, 0, W, H);
+  if (showHits) s.r.hits.forEach((h) => { if (h.t > t) return; o.strokeStyle = h.box ? '#f08a55' : '#7fb0f0'; o.lineWidth = h.box ? 3 : 1; o.setLineDash(h.box ? [] : [4, 4]); o.strokeRect(h.x, h.y, h.w, h.h); });
+  if (!playing) history.replaceState(null, '', `#${s.id}@${t.toFixed(1)}`);
+}
+
+function fromHash() {      // #<id>@<seconds>: that story, at that time; otherwise the grid, every story finished
+  const m = /^#(.+)@([\d.]+)$/.exec(location.hash), i = m ? stories.findIndex((s) => s.id === m[1]) : -1;
+  playing = false; if (i >= 0) { if (focus !== i || Math.abs(t - m[2]) > .05) open(i, +m[2]); } else if (focus >= 0) closeFocus(); else setT(span());
+}
+// up close: one story, its lines to jump between, what it costs, and what a click lands on
+function open(i, at) {
+  focus = i; const s = stories[i]; if (!s.r) return;
+  $('grid').hidden = true; $('focus').classList.add('open'); $('back').hidden = false; $('soundBtn').hidden = !s.audio;
+  audio.pause(); audio.removeAttribute('src');
+  // fetched whole and played from memory: a plain static server (python -m http.server) has no byte ranges, and without
+  // them Chrome cannot seek in a track, so every seek would land at 0
+  if (s.audio) (s.blob = s.blob || fetch('stories/' + encodeURIComponent(s.audio)).then((r) => r.arrayBuffer()).then((a) => URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }))))
+    .then((url) => { if (stories[focus] === s) { audio.src = url; dirty = true; } });
+  $('title').textContent = s.id; $('why').textContent = s.why;
+  // a hold: the line's drawing is done this long before the line is (the pen rests). Make it a pen.pause on purpose, or draw more.
+  $('lines').innerHTML = s.voice.lines.map((l, k) => { const rest = l.end - s.r.beats[k].drawn; return `<li>${l.start.toFixed(1)} s · ${l.text}${rest > 1.5 ? ` <span class="warn">· pen rests ${rest.toFixed(1)} s</span>` : ''}</li>`; }).join('');
+  const long = s.r.hits.filter((h) => !h.box && h.s.split(/\s+/).length > 4);      // a label you read is a sentence you already heard
+  [...$('lines').children].forEach((li, k) => { li.onclick = () => setT(s.voice.lines[k].start); });
+  $('ticks').innerHTML = s.voice.lines.map((l) => `<i style="left:${l.start / s.r.dur * 100}%"></i>`).join('');
+  $('stats').innerHTML = `${s.r.dur.toFixed(1)} s · ${s.r.sn} stroke verts · ${s.r.tn / 6} words · ${s.r.hits.filter((h) => h.box).length} clickable boxes · compiled in ${s.ms.toFixed(0)} ms · voice ${s.voice.engine || 'none'}<br>${s.from || 'hand-written'}`
+    + (s.r.overflow.length ? `<p class="warn">Does not fit (${s.r.overflow.length}): ${s.r.overflow.map((o) => `“${o.s}” past its ${o.over} by ${o.by} px`).join(' · ')}</p>` : '')
+    + (long.length ? `<p class="warn">Sentence-length labels (${long.length}): ${long.map((h) => `“${h.s}”`).join(' · ')}</p>` : '');
+  $('hit').textContent = ''; setT(at === undefined ? 0 : at);
+}
+function closeFocus() { focus = -1; audio.pause(); $('soundBtn').hidden = true; $('grid').hidden = false; $('focus').classList.remove('open'); $('back').hidden = true; history.replaceState(null, '', '#'); setT(t); }
+$('big').onclick = (e) => {
+  const b = e.target.getBoundingClientRect(), h = WINQPen.hitAt(stories[focus].r, (e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height, t);
+  $('hit').textContent = h ? `clicked ${h.box ? 'box' : 'word'}: “${h.s}”` : 'clicked nothing (not drawn yet, or not a word or labelled box)';
+};
+
+$('play').onclick = () => {
+  if (t >= span()) t = 0; playing = !playing; dirty = true;
+  // start the voice here, inside the click or key press: Safari refuses play() from an animation frame
+  if (playing && voiced() && audio.readyState >= 1) { audio.playbackRate = +$('speed').value; audio.currentTime = t; audio.play().catch(() => {}); }
+};
+$('seek').oninput = () => { playing = false; setT(+$('seek').value); };
+$('endBtn').onclick = () => { playing = false; setT(span()); };
+$('back').onclick = closeFocus;
+$('theme').onchange = () => { theme = $('theme').value; player.setInks(THEMES[theme].inks); document.body.classList.toggle('paper', theme === 'paper'); dirty = true; };
+$('soundBtn').onclick = () => { sound = !sound; $('soundBtn').classList.toggle('on', sound); $('soundBtn').textContent = sound ? '🔊 Sound' : '🔇 Muted'; dirty = true; };
+$('speed').onchange = () => { dirty = true; };
+$('hitsBtn').onclick = () => { showHits = !showHits; $('hitsBtn').classList.toggle('on', showHits); dirty = true; };
+document.onkeydown = (e) => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' && e.key !== ' ') return;
+  const s = stories[focus], starts = s ? s.voice.lines.map((l) => l.start) : [];
+  const go = {
+    ' ': () => $('play').onclick(),
+    ArrowRight: () => s && setT(starts.find((v) => v > t + .05) ?? s.r.dur),
+    ArrowLeft: () => s && setT([...starts].reverse().find((v) => v < t - .3) ?? 0),
+    '.': () => setT(t + .1), ',': () => setT(t - .1), Home: () => setT(0), End: () => setT(span()),
+    ']': () => s && open((focus + 1) % stories.length, t), '[': () => s && open((focus + stories.length - 1) % stories.length, t),
+    h: () => $('hitsBtn').onclick(), m: () => $('soundBtn').onclick(), Escape: () => s && closeFocus(),
+  }[e.key];
+  if (go) { e.preventDefault(); if (e.key !== ' ' && e.key !== 'm') playing = false; go(); }
+};
+
+player.setInks(THEMES.dark.inks);
+fetch('stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`stories/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
+  .then((list) => document.fonts.load('400 36px Kalam').then(() => {
+    stories = list;
+    if (!document.fonts.check('400 36px Kalam')) document.querySelector('h1').insertAdjacentHTML('afterend', '<b class="warn">Kalam did not load (fonts/Kalam-Bold.ttf): text is measured in a fallback</b>');
+    stories.forEach((s, i) => {
+      const tile = document.createElement('div'); tile.className = 'tile';
+      const c = document.createElement('canvas'); c.width = 804; c.height = 484; s.ctx = c.getContext('2d');
+      tile.append(c); tile.onclick = () => open(i); $('grid').append(tile);
+      try {      // a story that fails to compile stays on the bench, red, with why
+        const page = WINQPen.newPage(2048, 2048), t0 = performance.now();
+        s.r = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice: s.voice, font }));
+        s.ms = performance.now() - t0; player.uploadPage(page);
+        tile.insertAdjacentHTML('beforeend', `<p><b>${s.id}</b> <small>${s.r.dur.toFixed(0)} s · ${s.voice.lines.length} lines</small>${s.r.overflow.length ? ` <small class="warn">· ${s.r.overflow.length} overflow</small>` : ''}<br><small>${s.why}</small></p>`);
+      } catch (err) { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${s.id}</b><br>${err.message}</p>`); }
+    });
+    fromHash(); requestAnimationFrame(frame);
+    addEventListener('hashchange', fromHash);      // a pasted link in an open bench changes only the hash
+  }));
+</script></body></html>

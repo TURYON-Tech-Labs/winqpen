@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "id": "how-tcp-survives-loss",
+ "kicker": "how it works · TCP",
+ "beats": [
+  {
+   "say": "TCP cuts your data into numbered packets and sends them across the network, one after another.",
+   "form": "multiples",
+   "h": 110,
+   "n": 6,
+   "id": "pkt",
+   "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "say": "Somewhere on the way, packet three is dropped by a busy router. Nobody is told.",
+   "form": "fail",
+   "at": "pkt3",
+   "label": "dropped"
+  },
+  {
+   "say": "The sender keeps a timer. When no acknowledgement for packet three comes back in time, it sends packet three again.",
+   "form": "timeline",
+   "h": 150,
+   "unit": "ms",
+   "events": [
+    {
+     "at": 0,
+     "label": "send 3",
+     "when": "0"
+    },
+    {
+     "at": 30,
+     "label": "ack 2",
+     "when": "30"
+    },
+    {
+     "at": 230,
+     "label": "timeout",
+     "when": "230",
+     "hot": true
+    },
+    {
+     "at": 240,
+     "label": "resend 3",
+     "when": "240"
+    }
+   ]
+  },
+  {
+   "say": "It also hunts for the right speed: send a little more while acks keep coming, and halve the rate when a packet is lost.",
+   "form": "loop",
+   "h": 270,
+   "steps": [
+    "send more",
+    "acks return",
+    {
+     "label": "a loss",
+     "hot": true
+    },
+    "halve the rate"
+   ],
+   "size": "full"
+  }
+ ],
+ "audio": "how-tcp-survives-loss.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.084,
+    "text": "TCP cuts your data into numbered packets and sends them across the network, one after another."
+   },
+   {
+    "start": 7.384,
+    "end": 12.675,
+    "text": "Somewhere on the way, packet three is dropped by a busy router. Nobody is told."
+   },
+   {
+    "start": 12.975,
+    "end": 20.719,
+    "text": "The sender keeps a timer. When no acknowledgement for packet three comes back in time, it sends packet three again."
+   },
+   {
+    "start": 21.019,
+    "end": 28.528,
+    "text": "It also hunts for the right speed: send a little more while acks keep coming, and halve the rate when a packet is lost."
+   }
+  ]
+ }
+}

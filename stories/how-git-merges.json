@@ -1,0 +1,120 @@
+{
+ "v": 1,
+ "id": "how-git-merges",
+ "kicker": "how it works · git",
+ "beats": [
+  {
+   "say": "A git history is a chain of snapshots, each one pointing back to the one before it.",
+   "form": "timeline",
+   "h": 110,
+   "events": [
+    {
+     "at": 1,
+     "label": "A",
+     "when": "Mon"
+    },
+    {
+     "at": 2,
+     "label": "B",
+     "when": "Tue"
+    },
+    {
+     "at": 3,
+     "label": "C",
+     "when": "Wed",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "You branch at C. Main gets a new commit, D. Your branch gets E and F. Same start, different changes.",
+   "form": "compare",
+   "h": 220,
+   "left": {
+    "label": "main",
+    "steps": [
+     "C",
+     {
+      "label": "D",
+      "hot": true
+     }
+    ]
+   },
+   "right": {
+    "label": "your branch",
+    "steps": [
+     "C",
+     {
+      "label": "E",
+      "hot": true
+     },
+     {
+      "label": "F",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "To merge, git compares both sides with their common ancestor, C, and combines the two sets of changes.",
+   "form": "change",
+   "h": 130,
+   "op": "three-way merge",
+   "before": {
+    "label": "three versions",
+    "items": [
+     "base C",
+     "ours",
+     "theirs"
+    ]
+   },
+   "after": {
+    "label": "one result",
+    "items": [
+     {
+      "label": "merged",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "When both sides changed the same line, git cannot choose, so it stops and asks you to resolve the conflict.",
+   "form": "fail",
+   "size": "full",
+   "h": 110,
+   "broken": 1,
+   "steps": [
+    "ours: line 12",
+    "theirs: line 12"
+   ],
+   "label": "conflict: you choose"
+  }
+ ],
+ "audio": "how-git-merges.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.911,
+    "text": "A git history is a chain of snapshots, each one pointing back to the one before it."
+   },
+   {
+    "start": 6.211,
+    "end": 13.741,
+    "text": "You branch at C. Main gets a new commit, D. Your branch gets E and F. Same start, different changes."
+   },
+   {
+    "start": 14.041,
+    "end": 21.508,
+    "text": "To merge, git compares both sides with their common ancestor, C, and combines the two sets of changes."
+   },
+   {
+    "start": 21.808,
+    "end": 29.317,
+    "text": "When both sides changed the same line, git cannot choose, so it stops and asks you to resolve the conflict."
+   }
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "v": 1,
+ "id": "why-caches-are-fast",
+ "kicker": "how it works · caching",
+ "beats": [
+  {
+   "say": "A computer keeps data in layers: tiny and fast next to the processor, huge and slow further away.",
+   "form": "stack",
+   "h": 300,
+   "top": "faster, smaller",
+   "bottom": "slower, bigger",
+   "layers": [
+    "registers",
+    {
+     "label": "L1 cache",
+     "hot": true
+    },
+    "L2 and L3",
+    "RAM",
+    "SSD",
+    "network"
+   ]
+  },
+  {
+   "say": "Fetching from L1 takes about a nanosecond, from RAM about a hundred, from an SSD about a hundred thousand, and across an ocean about a hundred and fifty million.",
+   "form": "quantity",
+   "label": "time to fetch one piece of data",
+   "items": [
+    {
+     "label": "L1",
+     "value": 1,
+     "show": "~1 ns"
+    },
+    {
+     "label": "RAM",
+     "value": 100,
+     "show": "~100 ns"
+    },
+    {
+     "label": "SSD",
+     "value": 100000,
+     "show": "~100 µs"
+    },
+    {
+     "label": "over an ocean",
+     "value": 150000000,
+     "show": "~150 ms",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "A cache remembers answers. The first request still pays a hundred milliseconds; the repeats pay one.",
+   "form": "change",
+   "size": "half",
+   "h": 170,
+   "op": "remember",
+   "before": {
+    "label": "no cache",
+    "items": [
+     {
+      "value": 100,
+      "label": "100 ms"
+     },
+     {
+      "value": 100,
+      "label": "100 ms"
+     },
+     {
+      "value": 100,
+      "label": "100 ms"
+     }
+    ]
+   },
+   "after": {
+    "label": "with a cache",
+    "items": [
+     {
+      "value": 100,
+      "label": "100 ms"
+     },
+     {
+      "value": 1,
+      "label": "1 ms",
+      "hot": true
+     },
+     {
+      "value": 1,
+      "label": "1 ms",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "With a ninety percent hit rate, nine of every ten requests never touch the slow layer.",
+   "form": "multiples",
+   "size": "half",
+   "h": 170,
+   "n": 10,
+   "odd": [
+    3
+   ],
+   "oddLabel": "miss",
+   "label": "90% hits"
+  },
+  {
+   "say": "The hard part is staleness: when the data changes, the cached copy is wrong until someone throws it away.",
+   "form": "fail",
+   "size": "full",
+   "h": 130,
+   "broken": 2,
+   "steps": [
+    "database: v2",
+    "cache: v1",
+    "reader"
+   ],
+   "label": "stale answer"
+  }
+ ],
+ "audio": "why-caches-are-fast.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.596,
+    "text": "A computer keeps data in layers: tiny and fast next to the processor, huge and slow further away."
+   },
+   {
+    "start": 7.896,
+    "end": 20.099,
+    "text": "Fetching from L1 takes about a nanosecond, from RAM about a hundred, from an SSD about a hundred thousand, and across an ocean about a hundred and fifty million."
+   },
+   {
+    "start": 20.399,
+    "end": 27.524,
+    "text": "A cache remembers answers. The first request still pays a hundred milliseconds; the repeats pay one."
+   },
+   {
+    "start": 27.824,
+    "end": 33.435,
+    "text": "With a ninety percent hit rate, nine of every ten requests never touch the slow layer."
+   },
+   {
+    "start": 33.735,
+    "end": 40.753,
+    "text": "The hard part is staleness: when the data changes, the cached copy is wrong until someone throws it away."
+   }
+  ]
+ }
+}

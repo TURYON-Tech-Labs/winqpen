@@ -3,12 +3,14 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 
 const here = new URL('.', import.meta.url).pathname
 const ctx = vm.createContext({})
-vm.runInContext(fs.readFileSync(here + 'renderer.js', 'utf8'), ctx)
+vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
 const { WINQPen } = ctx
-const page = () => ({ w: 2048, h: 2048, px: 2, py: 2, row: 0, x: { font: '', measureText: (s) => ({ width: s.length * 17 }), fillText() {} } })
+// ponytail: no font in Node; a Kalam letter is about half an em wide, close enough to see a word run off the page
+const page = () => ({ w: 2048, h: 2048, px: 2, py: 2, row: 0, x: { font: '', measureText(s) { return { width: s.length * .5 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
 const hello = JSON.parse(fs.readFileSync(here + 'stories/hello.json', 'utf8'))
 const run = (o) => WINQPen.compile(WINQPen.fromJSON(hello, 'hello'), { page: page(), ...o })
 const hash = (r) => crypto.createHash('sha1').update(Buffer.from(r.strokes.buffer)).update(Buffer.from(r.texts.buffer)).update(JSON.stringify([r.tracks, r.hits, r.dur])).digest('hex')
@@ -29,6 +31,41 @@ const box = r.hits.find((h) => h.box && h.s === 'renderer')
 assert.ok(box, 'the renderer box has no label')
 assert.equal(WINQPen.hitAt(r, box.x + 5, box.y + 5, 1e3), box)
 assert.equal(WINQPen.hitAt(r, box.x + 5, box.y + 5, 0), null, 'a box is clickable before it is drawn')
+const label = r.hits.filter((h) => !h.box && h.s === 'renderer')
+assert.ok(label.length && label.every((w) => box.t >= w.t), 'a box is clickable before its label is finished')
 // 6. the pen tip is on the page while it draws and lifted after
 assert.ok(WINQPen.tip(r, r.tracks[1].t0 + .01), 'no pen tip while drawing')
 assert.equal(WINQPen.tip(r, r.dur + 5), null)
+
+// 7. every test story in stories/index.json compiles with its voice, fits its sentences, and draws what it drew last
+// time (stories/hashes.json). A change to the pen that is meant to change the drawing: node check.mjs --update
+const big = () => ({ ...page(), w: 4096, h: 4096 })
+const index = JSON.parse(fs.readFileSync(here + 'stories/index.json', 'utf8'))
+const hashes = fs.existsSync(here + 'stories/hashes.json') ? JSON.parse(fs.readFileSync(here + 'stories/hashes.json', 'utf8')) : {}
+const now = {}, moved = []
+for (const { id } of index) {
+  const s = JSON.parse(fs.readFileSync(here + `stories/${id}.json`, 'utf8')), r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: big(), voice: s.voice })
+  assert.ok(r.dur >= s.voice.lines.at(-1).end, `${id}: the drawing ends before its voice`)
+  assert.ok(r.hits.some((h) => h.box), `${id}: no clickable box`)
+  for (const b of r.hits.filter((h) => h.box)) for (const w of r.hits.filter((h) => !h.box && h.x + h.w / 2 > b.x && h.x + h.w / 2 < b.x + b.w && h.y + h.h / 2 > b.y && h.y + h.h / 2 < b.y + b.h))
+    assert.ok(b.t >= w.t, `${id}: box "${b.s}" is clickable before "${w.s}" is drawn`)
+  assert.ok(r.tracks.every((k) => k.pts.every(([x, y]) => x > -50 && x < 1390 && y > -50 && y < 856)), `${id}: the pen leaves the 1340 x 806 field`)
+  now[id] = hash(r); if (hashes[id] && hashes[id] !== now[id]) moved.push(id)
+}
+if (process.argv.includes('--update') || !fs.existsSync(here + 'stories/hashes.json')) fs.writeFileSync(here + 'stories/hashes.json', JSON.stringify(now, null, 1) + '\n')
+else assert.deepEqual(moved, [], `these stories draw differently now: ${moved.join(', ')} (meant to? node check.mjs --update)`)
+
+// 9. beats: laid out the same way every time, and refused when they cannot be drawn
+const caches = JSON.parse(fs.readFileSync(here + 'stories/why-caches-are-fast.json', 'utf8'))
+assert.deepEqual(WINQPen.layout(caches), WINQPen.layout(caches), 'one beat story laid out twice differs')
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'pie' }] }), /form must be one of/)
+assert.throws(() => WINQPen.layout({ beats: Array(5).fill({ say: 'x', form: 'zoom', whole: { parts: ['a'] } }) }), /does not fit one screen/)
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'fail', at: 'nowhere' }] }), /nothing drawn yet is called "nowhere"/)
+
+// 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
+// a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to CHANGELOG.md; tag it when it is released.
+const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+assert.match(fs.readFileSync(here + 'CHANGELOG.md', 'utf8'), new RegExp(`^## ${WINQPen.VERSION.replace(/\./g, '\\.')} `, 'm'), `CHANGELOG.md has no entry for ${WINQPen.VERSION}`)
+let tagged = true; try { git('rev-parse', '--verify', '--quiet', tag + '^{commit}') } catch { tagged = false }
+if (tagged) for (const f of ['winqpen.js'].filter((f) => { try { git('cat-file', '-e', `${tag}:${f}`); return true } catch { return false } }))
+  assert.equal(git('show', `${tag}:${f}`), fs.readFileSync(here + f, 'utf8'), `${f} differs from ${tag}: bump WINQPen.VERSION in winqpen.js and add it to CHANGELOG.md`)

@@ -1,0 +1,120 @@
+{
+ "v": 1,
+ "id": "containers-vs-vms",
+ "kicker": "how it works · containers",
+ "beats": [
+  {
+   "say": "A virtual machine carries a whole guest operating system. A container carries only the app and its libraries, and shares the host's kernel.",
+   "form": "compare",
+   "h": 250,
+   "join": "stack",
+   "left": {
+    "label": "virtual machine",
+    "steps": [
+     "app",
+     "libraries",
+     {
+      "label": "guest OS",
+      "hot": true
+     },
+     "hypervisor",
+     "hardware"
+    ]
+   },
+   "right": {
+    "label": "container",
+    "steps": [
+     "app",
+     "libraries",
+     {
+      "label": "host kernel",
+      "hot": true
+     },
+     "hardware"
+    ]
+   }
+  },
+  {
+   "say": "That is why a container starts in about a second, where a VM often takes tens of seconds to boot.",
+   "form": "quantity",
+   "label": "time to start",
+   "items": [
+    {
+     "label": "VM",
+     "value": 30,
+     "show": "~30 s"
+    },
+    {
+     "label": "container",
+     "value": 1,
+     "show": "~1 s",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "Because they are light, one machine can pack in dozens of containers.",
+   "form": "multiples",
+   "size": "half",
+   "h": 146,
+   "n": 12,
+   "label": "one host, many containers"
+  },
+  {
+   "say": "The trade-off: containers share one kernel, so a kernel bug can let one break into another. A VM keeps a harder wall.",
+   "form": "territory",
+   "h": 180,
+   "regions": [
+    {
+     "label": "container A",
+     "items": [
+      {
+       "id": "a",
+       "label": "app A"
+      }
+     ]
+    },
+    {
+     "label": "container B",
+     "items": [
+      {
+       "id": "b",
+       "label": "app B"
+      }
+     ]
+    }
+   ],
+   "cross": {
+    "from": "a",
+    "to": "b",
+    "label": "one kernel bug"
+   }
+  }
+ ],
+ "audio": "containers-vs-vms.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.751,
+    "text": "A virtual machine carries a whole guest operating system. A container carries only the app and its libraries, and shares the host's kernel."
+   },
+   {
+    "start": 10.051,
+    "end": 16.6,
+    "text": "That is why a container starts in about a second, where a VM often takes tens of seconds to boot."
+   },
+   {
+    "start": 16.9,
+    "end": 21.316,
+    "text": "Because they are light, one machine can pack in dozens of containers."
+   },
+   {
+    "start": 21.616,
+    "end": 30.064,
+    "text": "The trade-off: containers share one kernel, so a kernel bug can let one break into another. A VM keeps a harder wall."
+   }
+  ]
+ }
+}

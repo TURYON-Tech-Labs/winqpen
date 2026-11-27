@@ -1,0 +1,617 @@
+{
+ "v": 1,
+ "id": "black-hole-bound",
+ "from": "curiosity-studio signals/lab/doodle/stories/2026-11-20/black-hole-bound.js",
+ "audio": "black-hole-bound.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.793,
+    "text": "This is a research report from Anthropic: Claude agents spent weeks on twenty two unsolved physics problems, and report two answers."
+   },
+   {
+    "start": 10.093,
+    "end": 24.813,
+    "text": "In theoretical physics there is a proven ceiling on how heavy the lightest black hole can be, written c over a number, and a bigger number is tighter. It stood at eight and a half. The agents report about nine point one."
+   },
+   {
+    "start": 25.113,
+    "end": 37.38,
+    "text": "The obvious way is to let one agent draft the answer and trust it. But a single draft has nothing to be checked against, and an earlier attempt failed in sixty one parallel tries."
+   },
+   {
+    "start": 37.68,
+    "end": 45.552,
+    "text": "So here, a planning agent splits each problem into pieces, and copies of Claude compute nearly every piece twice."
+   },
+   {
+    "start": 45.852,
+    "end": 56.945,
+    "text": "Then the answers are checked against known results, two other agents reach the same answer, a physicist checks, and Lean, a proof checker, checks each step mechanically."
+   },
+   {
+    "start": 57.245,
+    "end": 69.064,
+    "text": "But this is Anthropic's own report. Nobody outside has checked it yet, the compute spent is not given, and neither result describes our universe or has practical use."
+   },
+   {
+    "start": 69.364,
+    "end": 79.668,
+    "text": "So the method is the checking, not the drafting. Run important agent work twice and compare before you trust it, and budget the checks as their own line."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "This is a research report from Anthropic: Claude agents spent weeks on twenty two unsolved physics problems, and report two answers."
+  ],
+  [
+   "text",
+   70,
+   195,
+   "research report · Anthropic's own · no outside check yet",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "curve",
+   [
+    110,
+    300
+   ],
+   [
+    110,
+    230
+   ],
+   [
+    180,
+    230
+   ],
+   {}
+  ],
+  [
+   "curve",
+   [
+    180,
+    230
+   ],
+   [
+    250,
+    230
+   ],
+   [
+    250,
+    300
+   ],
+   {}
+  ],
+  [
+   "curve",
+   [
+    250,
+    300
+   ],
+   [
+    250,
+    370
+   ],
+   [
+    180,
+    370
+   ],
+   {}
+  ],
+  [
+   "curve",
+   [
+    180,
+    370
+   ],
+   [
+    110,
+    370
+   ],
+   [
+    110,
+    300
+   ],
+   {}
+  ],
+  [
+   "text",
+   280,
+   290,
+   "22 open problems",
+   {
+    "size": 38
+   }
+  ],
+  [
+   "text",
+   280,
+   335,
+   "about six weeks each",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "In theoretical physics there is a proven ceiling on how heavy the lightest black hole can be, written c over a number, and a bigger number is tighter. It stood at eight and a half. The agents report about nine point one."
+  ],
+  [
+   "text",
+   780,
+   230,
+   "mass ceiling, lightest black hole",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     780,
+     262
+    ],
+    [
+     1000,
+     262
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "text",
+   1020,
+   272,
+   "c/6  (2009)",
+   {
+    "size": 30,
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     780,
+     312
+    ],
+    [
+     1000,
+     312
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "text",
+   1020,
+   322,
+   "c/8.5",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "marker",
+   1015,
+   360,
+   1180,
+   46
+  ],
+  [
+   "line",
+   [
+    [
+     780,
+     362
+    ],
+    [
+     1000,
+     362
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   1020,
+   375,
+   "c/9.1266",
+   {
+    "size": 38,
+    "c": "hot"
+   }
+  ],
+  [
+   "arrow",
+   [
+    760,
+    262
+   ],
+   [
+    760,
+    362
+   ],
+   {
+    "c": "dim",
+    "bow": 0
+   }
+  ],
+  [
+   "say",
+   "The obvious way is to let one agent draft the answer and trust it. But a single draft has nothing to be checked against, and an earlier attempt failed in sixty one parallel tries."
+  ],
+  [
+   "box",
+   70,
+   420,
+   230,
+   70,
+   {}
+  ],
+  [
+   "text",
+   95,
+   467,
+   "one draft",
+   {
+    "size": 34
+   }
+  ],
+  [
+   "arrow",
+   [
+    315,
+    455
+   ],
+   [
+    390,
+    455
+   ],
+   {
+    "c": "dim",
+    "bow": 0
+   }
+  ],
+  [
+   "text",
+   405,
+   467,
+   "trust it?",
+   {
+    "size": 34
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     400,
+     456
+    ],
+    [
+     560,
+     456
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   620,
+   467,
+   "earlier attempt: 61 parallel tries failed",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "So here, a planning agent splits each problem into pieces, and copies of Claude compute nearly every piece twice."
+  ],
+  [
+   "box",
+   70,
+   545,
+   230,
+   80,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   90,
+   580,
+   "planning",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   90,
+   612,
+   "agent",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "arrow",
+   [
+    310,
+    570
+   ],
+   [
+    360,
+    560
+   ],
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "arrow",
+   [
+    310,
+    600
+   ],
+   [
+    360,
+    612
+   ],
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   370,
+   535,
+   150,
+   50,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   390,
+   570,
+   "copy 1",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   370,
+   592,
+   150,
+   50,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   390,
+   627,
+   "copy 2",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   545,
+   600,
+   "=",
+   {
+    "size": 48,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "Then the answers are checked against known results, two other agents reach the same answer, a physicist checks, and Lean, a proof checker, checks each step mechanically."
+  ],
+  [
+   "box",
+   620,
+   555,
+   145,
+   60,
+   {}
+  ],
+  [
+   "text",
+   640,
+   595,
+   "known",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "arrow",
+   [
+    768,
+    585
+   ],
+   [
+    782,
+    585
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   785,
+   555,
+   145,
+   60,
+   {}
+  ],
+  [
+   "text",
+   800,
+   595,
+   "2 agents",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "arrow",
+   [
+    933,
+    585
+   ],
+   [
+    947,
+    585
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   950,
+   555,
+   145,
+   60,
+   {}
+  ],
+  [
+   "text",
+   962,
+   595,
+   "physicist",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    1098,
+    585
+   ],
+   [
+    1112,
+    585
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   1115,
+   555,
+   145,
+   60,
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   1150,
+   595,
+   "Lean",
+   {
+    "size": 32,
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   850,
+   652,
+   "Lean: a proof checker, step by step",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "But this is Anthropic's own report. Nobody outside has checked it yet, the compute spent is not given, and neither result describes our universe or has practical use."
+  ],
+  [
+   "text",
+   70,
+   698,
+   "Anthropic's own report. no outside check yet.",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "text",
+   800,
+   698,
+   "not our universe · no practical use",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "So the method is the checking, not the drafting. Run important agent work twice and compare before you trust it, and budget the checks as their own line."
+  ],
+  [
+   "marker",
+   74,
+   738,
+   1000,
+   44
+  ],
+  [
+   "text",
+   70,
+   752,
+   "draft cheap, check expensive: run it twice, compare",
+   {
+    "size": 38,
+    "c": "hot"
+   }
+  ]
+ ]
+}

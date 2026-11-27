@@ -1,0 +1,466 @@
+{
+ "v": 1,
+ "id": "a-copy-of-the-internet",
+ "from": "curiosity-studio signals/lab/doodle/stories/2026-11-25/a-copy-of-the-internet.js",
+ "audio": "a-copy-of-the-internet.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.727,
+    "text": "This is a research write-up on training a small AI model to forecast real events, like will this happen by that date."
+   },
+   {
+    "start": 9.027,
+    "end": 23.875,
+    "text": "The Mantic team, with Thinking Machines, post-trained a small model called Inkling 2 Small to do this. They say it is about as accurate as Fable 5.2, at about fifteen times lower cost per forecast."
+   },
+   {
+    "start": 24.175,
+    "end": 41.028,
+    "text": "Training needs questions whose answers are already known. They started with about eight hundred and fifty thousand. After removing duplicates, about thirty nine hundred were left. So an AI pipeline wrote forty five thousand more from the news."
+   },
+   {
+    "start": 41.328,
+    "end": 60.805,
+    "text": "To research a question, the model needs the world as it was on that date. Asking the live services at their rate limits would have taken about nine years. So they loaded dated copies into their own databases, including Wikipedia's revision history, about one point three terabytes."
+   },
+   {
+    "start": 61.105,
+    "end": 77.489,
+    "text": "In training, the model researches in that copy and makes one prediction per try. Its reward is its real score, blended with the score a group of frontier models expected, which the authors say works as a penalty for drifting from them."
+   },
+   {
+    "start": 77.789,
+    "end": 96.968,
+    "text": "It was measured on two hundred held-out questions asked after September fifteenth. This is the same rule as the Kotlin Benchmark story you understood: the test must be one the model cannot have seen. The difference: there it was a held-back set of questions, and here it is time."
+   },
+   {
+    "start": 97.268,
+    "end": 113.417,
+    "text": "What is not known: the fifteen times and the accuracy match are the authors' own numbers, checked by no one else. The blend pulls the model toward the frontier models' mistakes, which the authors say themselves, and the weight is not stated."
+   },
+   {
+    "start": 113.717,
+    "end": 120.48,
+    "text": "For an engineer: when the world your model learns in is too slow to query, build a fast copy of it."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "This is a research write-up on training a small AI model to forecast real events, like will this happen by that date."
+  ],
+  [
+   "text",
+   70,
+   195,
+   "research write-up · the vendor's own evaluation",
+   {
+    "size": 30,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   70,
+   230,
+   380,
+   100,
+   {}
+  ],
+  [
+   "text",
+   95,
+   275,
+   "will it happen",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "text",
+   95,
+   312,
+   "by that date?",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "arrow",
+   [
+    465,
+    280
+   ],
+   [
+    540,
+    280
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   550,
+   230,
+   310,
+   100,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   575,
+   275,
+   "small model",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "arrow",
+   [
+    875,
+    280
+   ],
+   [
+    945,
+    280
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   955,
+   230,
+   300,
+   100,
+   {}
+  ],
+  [
+   "text",
+   980,
+   290,
+   "a forecast",
+   {
+    "size": 34
+   }
+  ],
+  [
+   "say",
+   "The Mantic team, with Thinking Machines, post-trained a small model called Inkling 2 Small to do this. They say it is about as accurate as Fable 5.2, at about fifteen times lower cost per forecast."
+  ],
+  [
+   "text",
+   575,
+   312,
+   "Inkling 2 Small",
+   {
+    "size": 26,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   70,
+   380,
+   "≈ Fable 5.2 (medium) accuracy, ~15x cheaper per forecast",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "text",
+   860,
+   380,
+   "self-reported",
+   {
+    "size": 26,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "Training needs questions whose answers are already known. They started with about eight hundred and fifty thousand. After removing duplicates, about thirty nine hundred were left. So an AI pipeline wrote forty five thousand more from the news."
+  ],
+  [
+   "text",
+   70,
+   470,
+   "~848k resolved",
+   {
+    "size": 32,
+    "c": "dim"
+   }
+  ],
+  [
+   "arrow",
+   [
+    300,
+    460
+   ],
+   [
+    350,
+    460
+   ],
+   {
+    "c": "dim",
+    "bow": 0
+   }
+  ],
+  [
+   "text",
+   365,
+   470,
+   "~3.9k after dedup",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "arrow",
+   [
+    625,
+    460
+   ],
+   [
+    675,
+    460
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "marker",
+   688,
+   470,
+   1040,
+   40,
+   {
+    "c": "hi"
+   }
+  ],
+  [
+   "text",
+   690,
+   470,
+   "+45,000 synthetic, from news",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "say",
+   "To research a question, the model needs the world as it was on that date. Asking the live services at their rate limits would have taken about nine years. So they loaded dated copies into their own databases, including Wikipedia's revision history, about one point three terabytes."
+  ],
+  [
+   "box",
+   70,
+   505,
+   330,
+   90,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   95,
+   545,
+   "live APIs",
+   {
+    "size": 32,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   95,
+   580,
+   "~9 years at rate limits",
+   {
+    "size": 26,
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     80,
+     590
+    ],
+    [
+     390,
+     510
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "arrow",
+   [
+    415,
+    550
+   ],
+   [
+    520,
+    550
+   ],
+   {
+    "c": "hot",
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   530,
+   505,
+   420,
+   90,
+   {
+    "c": "cool",
+    "w": 6
+   }
+  ],
+  [
+   "text",
+   555,
+   545,
+   "a dated copy, in house",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   555,
+   580,
+   "Wikipedia history, 1.32 TB",
+   {
+    "size": 26
+   }
+  ],
+  [
+   "say",
+   "In training, the model researches in that copy and makes one prediction per try. Its reward is its real score, blended with the score a group of frontier models expected, which the authors say works as a penalty for drifting from them."
+  ],
+  [
+   "arrow",
+   [
+    960,
+    550
+   ],
+   [
+    990,
+    550
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   1000,
+   505,
+   280,
+   90,
+   {}
+  ],
+  [
+   "text",
+   1020,
+   545,
+   "offline training",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   1020,
+   580,
+   "asynchronous RL",
+   {
+    "size": 26,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   70,
+   640,
+   "reward = real log score, blended with the ensemble's expected score",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "say",
+   "It was measured on two hundred held-out questions asked after September fifteenth. This is the same rule as the Kotlin Benchmark story you understood: the test must be one the model cannot have seen. The difference: there it was a held-back set of questions, and here it is time."
+  ],
+  [
+   "marker",
+   68,
+   413,
+   960,
+   34,
+   {
+    "c": "hi"
+   }
+  ],
+  [
+   "text",
+   70,
+   418,
+   "their test: 200 held-out questions, asked after Sep 15, 2026",
+   {
+    "size": 26,
+    "c": "meta"
+   }
+  ],
+  [
+   "say",
+   "What is not known: the fifteen times and the accuracy match are the authors' own numbers, checked by no one else. The blend pulls the model toward the frontier models' mistakes, which the authors say themselves, and the weight is not stated."
+  ],
+  [
+   "text",
+   70,
+   690,
+   "15x and parity: unverified · leans to the ensemble's errors · weight unstated",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "For an engineer: when the world your model learns in is too slow to query, build a fast copy of it."
+  ],
+  [
+   "text",
+   70,
+   745,
+   "slow environment? build a fast copy of it",
+   {
+    "size": 42,
+    "c": "hot"
+   }
+  ]
+ ]
+}

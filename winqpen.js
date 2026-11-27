@@ -1,0 +1,568 @@
+// winqpen.js: the whole library in one classic script. Three parts, in load order: the WINQ Renderer (a script ->
+// one frozen drawing), WINQ Strategy (beats -> pen commands) and the WINQ Player (draws the frozen drawing on WebGL 1).
+// Loads as window.WINQPen in a browser, globalThis.WINQPen in Node. No build step: this file is the source.
+
+// WINQ Renderer: a story script -> one frozen drawing. A script draws through `pen` (say, line, curve, box, arrow,
+// marker, text, pause, pace). The renderer meshes it once: every stroke and every word carries the time it is drawn, so a
+// player only moves one number (time) per frame. With a voice (lines with start/end seconds), each `pen.say()` starts the
+// next spoken line, and a dry pass first prices each line's drawing so the real pass can stretch it to fit its sentence.
+// Seeded, so the same script draws the same way every time. No GL, no network: the output is plain arrays.
+// Loads as a classic script (window.WINQPen), so it runs on old TV browsers (Chromium 69) and in Node (globalThis.WINQPen).
+(function (root) {
+'use strict';
+const WINQPen = root.WINQPen = root.WINQPen || {};
+// The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
+const VERSION = '0.3.0';
+// the seven ink slots a script may name; a host maps each slot to a colour (the player's setInks)
+const INKS = { ink: 0, dim: 1, meta: 2, hot: 3, cool: 4, hi: 5, rule: 6 };
+const PLAIN = { width: 1, jitter: 1 };      // a pen style: stroke width and how much the hand shakes
+
+// THE TEXT ATLAS: a page is a 2D canvas plus a cursor; words are packed into it row by row and never redrawn.
+function newPage(w, h, read) {      // read: the host reads the page back block by block (willReadFrequently)
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', read ? { willReadFrequently: true } : undefined);
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; return { c, x, w, h, px: 2, py: 2, row: 0, tex: null };
+}
+function place(pg, w, h) {
+  if (pg.px + w + 2 > pg.w) { pg.px = 2; pg.py += pg.row + 2; pg.row = 0; }
+  if (pg.py + h + 2 > pg.h) return null;
+  const at = { x: pg.px, y: pg.py }; pg.px += w + 2; pg.row = Math.max(pg.row, h); return at;
+}
+
+// THE RENDERER. o: { page (the text atlas), voice ({ lines: [{ start, end }] } or null), pal (slot name -> index),
+//   style ({ width, jitter }), font (a CSS font string -> the one to draw with; 'Kalam' is the hand) }.
+// Returns { strokes, sn, texts, tn, tracks, dur, verts, page, hits, overflow, beats }: strokes are 6 floats per vertex (x, y, t, side,
+// half, ink), one triangle strip; texts are 8 floats per vertex (x, y, u, v, t0, t1, xn, ink), triangles; tracks are
+// where the pen tip runs (tip()); hits are the drawn words and the labelled boxes, with the time each is finished;
+// overflow lists words that cross their box or the field; beats are the voiced lines with when each one's drawing ends.
+// Throws 'the story atlas is full' when the page has no room: give it a fresh page and compile again.
+function compile(script, o) {
+  o = o || {};
+  const storyPage = o.page, voice = o.voice || null, PAL = o.pal || INKS, STYLE = o.style || PLAIN, fontOf = o.font || ((f) => f);
+  const strokes = [], texts = [], tracks = [], hits = [];      // hits: where each drawn word and box sits and when it is finished (drawEls)
+  // Two passes: a dry one prices each spoken beat's drawing, the real one stretches that drawing to fit its own sentence.
+  let dry = !!voice, now = voice ? 0 : .35, pace = 820, seed = 7, beat = -1, k = 1, beatStart = 0; const beatCost = [], scales = [], drawn = [];
+  const rnd = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 * 2 - 1) * a; };
+  const col = (c) => PAL[c || 'ink'];
+
+  function emit(pts, c, half, t0, dur) {     // pts: an evenly sampled polyline
+    let total = 0; const cum = [0];
+    for (let i = 1; i < pts.length; i++) { total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(total); }
+    const start = strokes.length;
+    pts.forEach((p, i) => {
+      const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, pts.length - 1)];
+      let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const n = Math.hypot(nx, ny) || 1; nx /= n; ny /= n;
+      const t = t0 + (total ? cum[i] / total : 0) * dur, o = half + 1;
+      strokes.push(p[0] + nx * o, p[1] + ny * o, t, 1, half, c, p[0] - nx * o, p[1] - ny * o, t, -1, half, c);
+    });
+    if (start) {      // zero-area triangles join this stroke to the last, so the whole story is one draw call
+      const first = strokes.slice(start, start + 6), last = strokes.slice(start - 6, start);
+      Array.prototype.splice.apply(strokes, [start, 0].concat(last, first));
+    }
+    return { pts, cum, total };
+  }
+  function sample(ctrl, step) {
+    const out = [ctrl[0]];
+    for (let i = 1; i < ctrl.length; i++) {
+      const a = ctrl[i - 1], b = ctrl[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+      for (let k = 1; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return out;
+  }
+  const quad = (a, c, b, n) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } return o; };
+  function soften(ctrl) {    // a pen rounds its corners, and a sharp mitre on a thin mesh would spike
+    if (ctrl.length < 3) return ctrl;
+    const out = [ctrl[0]];
+    for (let i = 1; i < ctrl.length - 1; i++) {
+      const p = ctrl[i - 1], c = ctrl[i], n = ctrl[i + 1], lp = Math.hypot(c[0] - p[0], c[1] - p[1]), ln = Math.hypot(n[0] - c[0], n[1] - c[1]), r = Math.min(7, lp / 2, ln / 2);
+      quad([c[0] + (p[0] - c[0]) * r / lp, c[1] + (p[1] - c[1]) * r / lp], c, [c[0] + (n[0] - c[0]) * r / ln, c[1] + (n[1] - c[1]) * r / ln], 4).forEach((q2) => out.push(q2));
+    }
+    out.push(ctrl[ctrl.length - 1]);
+    return out;
+  }
+  function ink(ctrl, c, half, track) {
+    const fine = sample(ctrl, 8), phase = rnd(9), bow = (rnd(.5) + (rnd(1) > 0 ? .9 : -.9)) * STYLE.jitter; half *= STYLE.width;
+    const pts = fine.map((p, i) => { const a = fine[Math.max(i - 1, 0)], b = fine[Math.min(i + 1, fine.length - 1)], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = Math.sin(i * .09 + phase) * bow; return [p[0] - (b[1] - a[1]) / n * w, p[1] + (b[0] - a[0]) / n * w]; });
+    let total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const dur = total / pace * k;
+    if (!dry) { const t = emit(pts, c, half, now, dur); if (track !== false) tracks.push({ t0: now, t1: now + dur, pts: t.pts, cum: t.cum, total: t.total }); }
+    now += dur + .045 * k;
+  }
+  const j = (p) => [p[0] + rnd(2.5) * STYLE.jitter, p[1] + rnd(2.5) * STYLE.jitter];
+  const pen = {
+    pace(v) { pace = v; },
+    pause(s) { now += s * k; },
+    say() {        // starts the next spoken beat. The words themselves are read from the script at build time and voiced there.
+      if (!voice) return;
+      if (dry && beat >= 0) beatCost[beat] = now - beatStart;
+      beat++;
+      const line = voice.lines[beat];
+      if (!line) throw new Error('more pen.say than voiced lines');
+      if (dry) { beatStart = now; return; }
+      if (beat > 0) drawn[beat - 1] = now;
+      if (now < line.start) now = line.start;
+      k = scales[beat];
+    },
+    line(ctrl, o) {
+      o = o || {};
+      const span = Math.hypot(ctrl[1][0] - ctrl[0][0], ctrl[1][1] - ctrl[0][1]);       // a two-pixel shake is a lot on a ten-pixel stroke
+      ink(soften(span < 30 ? ctrl : ctrl.map(j)), col(o.c), (o.w || 4.5) / 2);
+    },
+    curve(a, c, b, o) { o = o || {}; ink(quad(a, c, b, 24), col(o.c), (o.w || 4.5) / 2); },
+    box(x, y, w, h, o) { pen.line([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y - 5]], o); if (!dry) hits.push({ x, y, w, h, t: now, box: 1 }); },
+    arrow(a, b, o) {
+      o = o || {};
+      pen.curve(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - (o.bow === undefined ? 16 : o.bow)], b, o);
+      const th = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      [.5, -.5].forEach((t) => pen.line([[b[0] - 24 * Math.cos(th + t), b[1] - 24 * Math.sin(th + t)], b], o));
+    },
+    marker(x1, y, x2, h, o) { o = o || {}; const sv = pace; pace = 1400; ink([[x1, y], [x2, y]], col(o.c || 'hi'), h / 2); pace = sv; },
+    text(x, y, s, o) {
+      o = o || {};
+      if (dry) { now += (Math.max(.25, s.length * .05) + .06) * k; return; }
+      const size = o.size || 36, g = storyPage.x;
+      g.font = fontOf(`400 ${size}px Kalam`);
+      const w = Math.ceil(g.measureText(s).width) + 4, h = Math.ceil(size * 1.5), at = place(storyPage, w, h);
+      if (!at) throw new Error('the story atlas is full');
+      g.fillText(s, at.x, at.y + size * 1.1);
+      const dur = Math.max(.25, s.length * .05) * k, t0 = now, t1 = now + dur, c = col(o.c), top = y - size * 1.1;
+      const U = (px) => px / storyPage.w, V = (py) => py / storyPage.h;
+      const vert = (vx, vy, u, v, xn) => texts.push(vx, vy, U(u), V(v), t0, t1, xn, c);
+      vert(x, top, at.x, at.y, 0); vert(x + w, top, at.x + w, at.y, 1); vert(x, top + h, at.x, at.y + h, 0);
+      vert(x + w, top, at.x + w, at.y, 1); vert(x + w, top + h, at.x + w, at.y + h, 1); vert(x, top + h, at.x, at.y + h, 0);
+      tracks.push({ t0, t1, pts: [[x, y + 6], [x + w, y + 6]], cum: [0, w], total: w });
+      if (/[\p{L}\p{N}]/u.test(s)) hits.push({ x, y: top, w, h, t: t1, s });
+      now = t1 + .06 * k;
+    },
+  };
+  if (voice) {
+    script(pen); beatCost[beat] = now - beatStart;
+    if (beat + 1 !== voice.lines.length) throw new Error('fewer pen.say than voiced lines');
+    voice.lines.forEach((l, i) => { scales[i] = Math.min(2.6, Math.max(.4, (l.end - l.start) * .94 / beatCost[i])); });
+    dry = false; now = 0; pace = 820; seed = 7; beat = -1; k = 1;
+  }
+  // the progress rule sits under everything, and is always visible (t = -1)
+  emit(sample([[44, 782], [1296, 782]], 8), PAL.rule, 3, -2, 1);
+  script(pen);
+  if (voice) drawn[beat] = now;
+  const dur = Math.max(now, voice ? voice.lines[voice.lines.length - 1].end : 0) + .1;
+  emit(sample([[44, 782], [1296, 782]], 8), PAL.hot, 3, 0, dur);
+  const sv = new Float32Array(strokes), tv = new Float32Array(texts);
+  // a box is its label: the words drawn inside it. ponytail: a box around more than three words is a container, not a thing, and is not clickable
+  // It is clickable once both the box and its label are drawn, never before the label is finished.
+  const words = hits.filter((h) => !h.box), within = (t, b) => t.x + t.w / 2 > b.x && t.x + t.w / 2 < b.x + b.w && t.y + t.h / 2 > b.y && t.y + t.h / 2 < b.y + b.h;
+  const all = hits.filter((h) => h.box).map((b) => { const inside = words.filter((t) => within(t, b)); return { ...b, t: Math.max(b.t, ...inside.map((t) => t.t)), s: inside.map((t) => t.s).join(' '), n: inside.length }; });
+  const boxes = all.filter((b) => b.n && b.n <= 3).sort((a, b) => b.w * b.h - a.w * a.h);
+  // what does not fit: a word that sits in a box but crosses its edge, or runs off the field (measured in the font it was drawn in)
+  const overflow = [];
+  all.forEach((b) => words.forEach((t) => { if (within(t, b) && (t.x < b.x || t.x + t.w > b.x + b.w || t.y + t.h * .2 < b.y || t.y + t.h * .8 > b.y + b.h)) overflow.push({ s: t.s, over: 'box', by: Math.round(Math.max(b.x - t.x, t.x + t.w - b.x - b.w)) }); }));
+  words.forEach((t) => { if (t.x < 0 || t.x + t.w > 1340 || t.y < 0 || t.y + t.h > 806) overflow.push({ s: t.s, over: 'field', by: Math.round(Math.max(-t.x, t.x + t.w - 1340)) }); });
+  // beats: each spoken line and when its drawing ends; a line drawn well before its end leaves the pen resting (a hold)
+  const beats = voice ? voice.lines.map((l, i) => ({ start: l.start, end: l.end, drawn: drawn[i] })) : [];
+  return { strokes: sv, sn: sv.length / 6, texts: tv, tn: tv.length / 8, tracks, dur, verts: sv.length / 6 + tv.length / 8, page: storyPage, hits: boxes.concat(words), overflow, beats };
+}
+
+// THE STRICT FORM: a story as JSON, a list of pen commands. Nothing of it runs: only these nine commands are replayed.
+const OPS = ['pace', 'pause', 'say', 'line', 'curve', 'arrow', 'box', 'marker', 'text'];
+function fromJSON(s, id) {      // a { cmds } story, or a { beats } story (WINQ Strategy lays the beats out into cmds)
+  if (s && s.v === 1 && Array.isArray(s.beats) && !s.cmds) { s = Object.assign({}, s, { cmds: WINQPen.layout(s) }); }
+  if (!s || s.v !== 1 || (id && s.id !== id) || !Array.isArray(s.cmds) || !s.cmds.every((c) => Array.isArray(c) && OPS.indexOf(c[0]) >= 0)) throw new Error('not a strict story: ' + (id || (s && s.id)));
+  return (pen) => s.cmds.forEach((c) => pen[c[0]].apply(pen, c.slice(1)));
+}
+
+function tip(story, t) {     // where the pen is at time t, or null when it is lifted
+  const tr = story.tracks; let lo = 0, hi = tr.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr[m].t0 <= t) lo = m; else hi = m - 1; }
+  const k = tr[lo]; if (!k || t < k.t0 || t > k.t1 + .05) return null;
+  const want = Math.min(1, (t - k.t0) / (k.t1 - k.t0)) * k.total; let a = 0, b = k.cum.length - 1;
+  while (b - a > 1) { const m = (a + b) >> 1; if (k.cum[m] <= want) a = m; else b = m; }
+  const f = k.cum[b] > k.cum[a] ? (want - k.cum[a]) / (k.cum[b] - k.cum[a]) : 0;
+  return [k.pts[a][0] + (k.pts[b][0] - k.pts[a][0]) * f, k.pts[a][1] + (k.pts[b][1] - k.pts[a][1]) * f];
+}
+function hitAt(story, x, y, t) {      // the drawn word or box under (x, y), in the story's own pixels, once it is finished
+  return story.hits.find((h) => h.t <= t && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null;
+}
+
+Object.assign(WINQPen, { VERSION, INKS, newPage, place, compile, fromJSON, OPS, tip, hitAt });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
+// numbers, what changes, what breaks; never pixels. A beat's `form` picks a strategy (flow, change, quantity, timeline,
+// territory, compare, zoom, fail, loop, stack, scene, multiples, note), which lays the beat out in the next free region
+// of the screen, in reading order, and draws it with the pen. Deterministic: no randomness here (the renderer seeds the
+// hand), so the same beats draw the same story. Data in, commands out: nothing in a beat runs.
+// After the renderer: WINQPen.layout(story) -> cmds; WINQPen.fromJSON plays a { beats } story directly.
+(function (root) {
+'use strict';
+const WINQPen = root.WINQPen = root.WINQPen || {};
+const LEFT = 50, RIGHT = 1290, TOP = 84, BOTTOM = 764, GAP = 34, W = RIGHT - LEFT;
+// ponytail: text widths are estimated (Kalam Bold is about half an em a letter) so layout runs in Node with no font;
+// the compiled story's `overflow` is the real measurement, and the bench shows it
+const EM = .54;
+const WIDTH = { full: W, half: (W - GAP) / 2, third: (W - 2 * GAP) / 3, twothirds: W - (W - 2 * GAP) / 3 - GAP };
+const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full' };
+const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44 };
+const FORMS = Object.keys(SIZE);
+
+function layout(story) {
+  const beats = story && story.beats;
+  if (!Array.isArray(beats) || !beats.length) throw new Error('a beat story needs beats: [...]');
+  const cmds = [], things = {};
+  let x = LEFT, y = TOP, rowH = 0;
+  const r1 = (v) => { if (!isFinite(v)) throw new Error('a beat gave a number that is not one'); return Math.round(v * 10) / 10; };
+  const pt = (p) => [r1(p[0]), r1(p[1])];
+  const o = (c, w) => { const r = {}; if (c && c !== 'ink') r.c = c; if (w) r.w = w; return r; };
+  const words = (v) => String(v == null ? '' : v);
+  const num = (v, what) => { const n = +v; if (!isFinite(n)) throw new Error(`${what}: not a number (${v})`); return n; };
+  const list = (v, what) => { if (!Array.isArray(v) || !v.length) throw new Error(`${what}: needs a list`); return v; };
+  const item = (v) => (v && typeof v === 'object' ? v : { label: v });
+
+  // ---- the pen, in field pixels
+  const line = (pts, c, w) => cmds.push(['line', pts.map(pt), o(c, w)]);
+  const curve = (a, k, b, c, w) => cmds.push(['curve', pt(a), pt(k), pt(b), o(c, w)]);
+  const arrow = (a, b, c, bow) => cmds.push(['arrow', pt(a), pt(b), Object.assign(o(c), { bow: bow === undefined ? 6 : bow })]);
+  const box = (bx, by, bw, bh, c, w) => cmds.push(['box', r1(bx), r1(by), r1(bw), r1(bh), o(c, w)]);
+  const fit = (s, size, maxW) => Math.max(14, Math.min(size, maxW / Math.max(1, s.length * EM)));
+  const tw = (s, size) => s.length * size * EM;
+  // text centred on (cx, cy), shrunk to maxW; returns its size
+  function say(s, cx, cy, size, c, maxW) {
+    s = words(s); if (!s) return 0; size = fit(s, size, maxW || W);
+    cmds.push(['text', r1(cx - tw(s, size) / 2), r1(cy + size * .35), s, Object.assign({ size: r1(size) }, o(c))]); return size;
+  }
+  function sayLeft(s, lx, cy, size, c, maxW) {
+    s = words(s); if (!s) return 0; size = fit(s, size, maxW || W);
+    cmds.push(['text', r1(lx), r1(cy + size * .35), s, Object.assign({ size: r1(size) }, o(c))]); return size;
+  }
+  function circle(cx, cy, r, c, w) {      // eight quadratic arcs: a hand's circle, not a compass's
+    const k = r / Math.cos(Math.PI / 8);
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i - 2) * Math.PI / 4, a1 = a0 + Math.PI / 4, am = a0 + Math.PI / 8;
+      curve([cx + r * Math.cos(a0), cy + r * Math.sin(a0)], [cx + k * Math.cos(am), cy + k * Math.sin(am)], [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], c, w);
+    }
+  }
+  const head = (b, ang, c) => [.5, -.5].forEach((t) => line([[b[0] - 20 * Math.cos(ang + t), b[1] - 20 * Math.sin(ang + t)], b], c));
+  function cross(cx, cy, s, c) { line([[cx - s, cy - s], [cx + s, cy + s]], c || 'hot', 6); line([[cx + s, cy - s], [cx - s, cy + s]], c || 'hot', 6); }
+  // where the line from a box's centre toward p leaves the box, pushed out by pad
+  function edge(t, p, pad) {
+    const cx = t.x + t.w / 2, cy = t.y + t.h / 2, dx = p[0] - cx, dy = p[1] - cy;
+    const s = Math.min(Math.abs(dx) > 1e-6 ? (t.w / 2) / Math.abs(dx) : 1e9, Math.abs(dy) > 1e-6 ? (t.h / 2) / Math.abs(dy) : 1e9), n = Math.hypot(dx, dy) || 1;
+    return [cx + dx * s + dx / n * (pad || 10), cy + dy * s + dy / n * (pad || 10)];
+  }
+  const centre = (t) => [t.x + t.w / 2, t.y + t.h / 2];
+  function link(a, b, c, label, lc, bow) {      // an arrow from thing a to thing b, labelled at its middle; bow arcs it over what is between
+    const lift = bow || 0, p = edge(a, centre(b)), q = edge(b, centre(a)), up = Math.abs(q[0] - p[0]) >= Math.abs(q[1] - p[1]);
+    if (lift) { p[1] = a.y - 6; q[1] = b.y - 6; p[0] = a.x + a.w / 2; q[0] = b.x + b.w / 2; }
+    arrow(p, q, c, lift || (up ? 6 : 0));
+    if (label) say(label, (p[0] + q[0]) / 2 + (up ? 0 : 14 + tw(words(label), 20) / 2), (p[1] + q[1]) / 2 - (lift ? lift / 2 - 22 : (up ? 22 : 0)), 20, lc || c || 'meta', Math.max(90, Math.abs(q[0] - p[0]) * .6));
+  }
+  const keep = (id, t) => { if (id !== undefined && id !== '') things[String(id)] = t; return t; };
+
+  // ---- symbols: a known shape reads faster than a word in a box. Each fits a w x h box at (sx, sy).
+  const SYMBOLS = {
+    db(sx, sy, w, h, c) { const e = h * .14, cx = sx + w / 2; curve([sx, sy + e], [cx, sy - e], [sx + w, sy + e], c); curve([sx, sy + e], [cx, sy + 3 * e], [sx + w, sy + e], c); line([[sx, sy + e], [sx, sy + h - e]], c); line([[sx + w, sy + e], [sx + w, sy + h - e]], c); curve([sx, sy + h - e], [cx, sy + h + e], [sx + w, sy + h - e], c); },
+    page(sx, sy, w, h, c) { const f = Math.min(w, h) * .25; line([[sx, sy], [sx + w - f, sy], [sx + w, sy + f], [sx + w, sy + h], [sx, sy + h], [sx, sy - 4]], c); line([[sx + w - f, sy], [sx + w - f, sy + f], [sx + w, sy + f]], c); [.42, .6, .78].forEach((k, i) => line([[sx + w * .18, sy + h * k], [sx + w * (i === 2 ? .6 : .82), sy + h * k]], 'dim', 3)); },
+    person(sx, sy, w, h, c) { const r = h * .17, cx = sx + w / 2; circle(cx, sy + r + 2, r, c); line([[cx, sy + 2 * r + 6], [cx, sy + h * .68]], c); line([[cx - w * .3, sy + h * .45], [cx + w * .3, sy + h * .45]], c); line([[cx - w * .25, sy + h], [cx, sy + h * .68], [cx + w * .25, sy + h]], c); },
+    server(sx, sy, w, h, c) { const u = h / 3; for (let i = 0; i < 3; i++) { line([[sx, sy + i * u + 3], [sx + w, sy + i * u + 3], [sx + w, sy + (i + 1) * u - 3], [sx, sy + (i + 1) * u - 3], [sx, sy + i * u - 1]], c); line([[sx + w * .14, sy + (i + .5) * u], [sx + w * .22, sy + (i + .5) * u]], 'hot', 5); } },
+    cloud(sx, sy, w, h, c) { const b = sy + h * .8; curve([sx + w * .12, b], [sx - w * .1, sy + h * .45], [sx + w * .3, sy + h * .4], c); curve([sx + w * .3, sy + h * .4], [sx + w * .45, sy - h * .1], [sx + w * .68, sy + h * .32], c); curve([sx + w * .68, sy + h * .32], [sx + w * 1.08, sy + h * .3], [sx + w * .88, b], c); line([[sx + w * .88, b], [sx + w * .12, b]], c); },
+    lock(sx, sy, w, h, c) { const t = sy + h * .45; line([[sx, t], [sx + w, t], [sx + w, sy + h], [sx, sy + h], [sx, t - 4]], c); curve([sx + w * .22, t], [sx + w * .22, sy - h * .15], [sx + w * .5, sy + 2], c); curve([sx + w * .5, sy + 2], [sx + w * .78, sy - h * .15], [sx + w * .78, t], c); line([[sx + w / 2, t + h * .18], [sx + w / 2, t + h * .36]], 'hot', 6); },
+    chip(sx, sy, w, h, c) { const i = Math.min(w, h) * .2; line([[sx + i, sy + i], [sx + w - i, sy + i], [sx + w - i, sy + h - i], [sx + i, sy + h - i], [sx + i, sy + i - 4]], c); for (let k = 1; k <= 3; k++) { const fx = sx + i + (w - 2 * i) * k / 4, fy = sy + i + (h - 2 * i) * k / 4; line([[fx, sy], [fx, sy + i - 4]], c, 3); line([[fx, sy + h - i + 4], [fx, sy + h]], c, 3); line([[sx, fy], [sx + i - 4, fy]], c, 3); line([[sx + w - i + 4, fy], [sx + w, fy]], c, 3); } },
+    meter(sx, sy, w, h, c) { const cx = sx + w / 2, by = sy + h * .85, r = Math.min(w / 2, h * .8); curve([cx - r, by], [cx, by - r * 1.95], [cx + r, by], c); line([[cx - r, by], [cx + r, by]], c); line([[cx, by], [cx + r * .55, by - r * .7]], 'hot', 6); },
+    phone(sx, sy, w, h, c) { const pw = Math.min(w, h * .55), px = sx + (w - pw) / 2; line([[px, sy], [px + pw, sy], [px + pw, sy + h], [px, sy + h], [px, sy - 4]], c); line([[px + pw * .35, sy + h * .88], [px + pw * .65, sy + h * .88]], c, 3); },
+    laptop(sx, sy, w, h, c) { line([[sx + w * .12, sy + h * .72], [sx + w * .12, sy], [sx + w * .88, sy], [sx + w * .88, sy + h * .72]], c); line([[sx, sy + h], [sx + w * .12, sy + h * .72], [sx + w * .88, sy + h * .72], [sx + w, sy + h], [sx - 4, sy + h]], c); },
+    key(sx, sy, w, h, c) { const r = Math.min(w, h) * .22, cy = sy + h / 2; circle(sx + r + 2, cy, r, c); line([[sx + 2 * r + 4, cy], [sx + w, cy]], c); line([[sx + w * .72, cy], [sx + w * .72, cy + h * .2]], c); line([[sx + w * .9, cy], [sx + w * .9, cy + h * .26]], c); },
+    packet(sx, sy, w, h, c) { const ph = Math.min(h, w * .7), py = sy + (h - ph) / 2; line([[sx, py], [sx + w, py], [sx + w, py + ph], [sx, py + ph], [sx, py - 4]], c); line([[sx, py], [sx + w / 2, py + ph * .5], [sx + w, py]], c, 3); },
+  };
+  function symbol(kind, sx, sy, w, h, c) {
+    const f = SYMBOLS[kind]; if (!f) throw new Error(`unknown symbol "${kind}" (one of ${Object.keys(SYMBOLS).join(', ')})`);
+    f(sx, sy, w, h, c);
+  }
+  // one thing: a symbol with its label under it, or a box with its label inside. Returns where it sits (for links).
+  function thing(t, cx, cy, bw, bh, c) {
+    t = item(t); const col = t.hot ? 'hot' : (t.c || c), label = words(t.label);
+    if (t.sym) {
+      const s = Math.min(bw, bh - 30), sx = cx - s / 2, sy = cy - bh / 2;
+      symbol(t.sym, sx, sy, s, s, col); say(label, cx, sy + s + 22, 22, col, bw + 30);
+      return keep(t.id || label, { x: sx, y: sy, w: s, h: s });
+    }
+    box(cx - bw / 2, cy - bh / 2, bw, bh, col); say(label, cx, cy, 28, col, bw - 18);
+    return keep(t.id || label, { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh });
+  }
+
+  // ---- the strategies: each draws one beat in its region R = { x, y, w, h }
+  const S = {
+    flow(b, R) {      // how does it get from A to B: steps in reading order, joined by arrows
+      const steps = list(b.steps, 'flow.steps'), n = steps.length, via = b.via || [], gap = via.some(Boolean) ? 110 : 76;
+      const bw = Math.min(230, (R.w - (n - 1) * gap) / n), bh = Math.min(steps.some((s) => item(s).sym) ? 120 : 78, R.h - 10), cy = R.y + R.h / 2;
+      const x0 = R.x + (R.w - (n * bw + (n - 1) * gap)) / 2, at = [];
+      steps.forEach((s, i) => {
+        const t = thing(s, x0 + i * (bw + gap) + bw / 2, cy, bw, bh, b.c);
+        if (i) { const a = at[i - 1]; link(a, t, item(s).hot && b.hotEdges !== false ? 'hot' : 'dim', via[i - 1]); keep(`${item(steps[i - 1]).id || item(steps[i - 1]).label}>${item(s).id || item(s).label}`, { x: (a.x + a.w + t.x) / 2 - 10, y: cy - 10, w: 20, h: 20 }); }
+        at.push(t);
+      });
+    },
+    change(b, R) {      // what changed: the same things in two states, and the operation between them
+      const sw = (R.w - 170) / 2, sides = [b.before || {}, b.after || {}], all = sides.flatMap((s) => list(s.items, 'change items'));
+      const numeric = all.every((v) => v && typeof v === 'object' && v.value !== undefined && v.value !== '' && isFinite(+v.value));
+      const max = numeric ? Math.max(...all.map((v) => num(item(v).value, 'change value'))) : 1;
+      sides.forEach((s, k) => {
+        const sx = R.x + k * (sw + 170), c = k ? (b.c || 'ink') : 'dim', items = s.items, n = items.length;
+        say(s.label, sx + sw / 2, R.y + 14, 24, k ? 'meta' : 'dim', sw);
+        if (k === 1) { const ax = R.x + sw + 25, ay = R.y + R.h / 2 + 8; arrow([ax, ay], [ax + 120, ay], 'hot', 18); say(b.op, ax + 60, ay - 34, 24, 'hot', 160); }
+        const top = R.y + 40, bot = R.y + R.h - (numeric ? 30 : 0), cw = Math.min(numeric ? 110 : 230, sw / n);      // words need wider boxes than bars
+        items.forEach((v, i) => {
+          v = item(v); const cx = sx + (sw - n * cw) / 2 + (i + .5) * cw, col = v.hot ? 'hot' : c;
+          if (numeric) {
+            const h = (bot - top) * num(v.value, 'change value') / max;
+            line([[cx, bot], [cx, bot - Math.max(4, h)]], col, Math.min(26, cw * .5)); say(v.label === undefined ? v.value : v.label, cx, bot + 22, 20, col, cw - 4);
+          } else thing(v, cx, (top + bot) / 2, cw - 14, Math.min(64, bot - top), col);
+        });
+      });
+    },
+    quantity(b, R) {      // how much, how much more: bars drawn to scale (log when the spread is huge), real numbers beside them
+      const items = list(b.items, 'quantity.items').map(item), n = items.length, vals = items.map((v) => num(v.value, 'quantity value'));
+      const pos = vals.filter((v) => v > 0), log = b.scale ? b.scale === 'log' : (pos.length === n && Math.max(...pos) / Math.min(...pos) > 1000);
+      const lo = log ? Math.log10(Math.min(...pos)) - .5 : 0, hi = log ? Math.log10(Math.max(...pos)) : Math.max(...vals);
+      const rowH = (R.h - (b.label ? 34 : 0) - (log ? 24 : 0)) / n, labW = Math.min(R.w * .32, 210), valW = 150, x0 = R.x + labW, x1 = R.x + R.w - valW;
+      let y0 = R.y; if (b.label) { sayLeft(b.label, R.x, R.y + 12, 22, 'meta', R.w); y0 += 34; }
+      items.forEach((v, i) => {
+        const cy = y0 + (i + .5) * rowH, col = v.hot ? 'hot' : (v.c || 'ink'), f = log ? (Math.log10(Math.max(vals[i], 1e-9)) - lo) / (hi - lo) : vals[i] / (hi || 1);
+        sayLeft(v.label, R.x, cy, 24, col, labW - 14);
+        const end = x0 + Math.max(8, (x1 - x0) * f);
+        line([[x0, cy], [end, cy]], col, Math.min(14, rowH * .3));
+        sayLeft(v.show || `${vals[i]}${b.unit ? ' ' + b.unit : ''}`, end + 12, cy, 22, col, valW + (x1 - end) - 16);
+        keep(v.id || v.label, { x: x0, y: cy - 10, w: end - x0, h: 20 });
+      });
+      if (log) sayLeft('(each step to the right is 10× more)', x0, y0 + n * rowH + 6, 16, 'dim', x1 - x0);
+    },
+    timeline(b, R) {      // when, in what order: events spaced by real time, not evenly
+      const ev = list(b.events, 'timeline.events').map(item), ats = ev.map((e) => num(e.at, 'timeline at')), lo = Math.min(...ats), hi = Math.max(...ats);
+      const ay = R.y + R.h * .5, x0 = R.x + 40, x1 = R.x + R.w - 100, X = (a) => x0 + (hi > lo ? (a - lo) / (hi - lo) : .5) * (x1 - x0);
+      arrow([R.x, ay], [R.x + R.w, ay], 'dim', 0);
+      let lastRight = -1e9, flip = false;
+      ev.forEach((e, i) => {
+        const ex = X(ats[i]), col = e.hot ? 'hot' : 'ink', s = words(e.label), size = 24, wide = tw(s, size);
+        flip = ex - wide / 2 < lastRight + 16 ? !flip : false;      // too close to the last label: go below the axis instead
+        if (e.hot) circle(ex, ay, 9, 'hot', 5); else line([[ex, ay - 12], [ex, ay + 12]], col);
+        say(s, ex, flip ? ay + 64 : ay - 36, size, col, (x1 - x0) / Math.max(2, ev.length - 1) * 1.6);
+        if (e.when !== undefined) say(`${e.when}${b.unit ? ' ' + b.unit : ''}`, ex, flip ? ay + 90 : ay + 30, 18, 'dim', 120);
+        if (!flip) lastRight = ex + wide / 2;
+        keep(e.id || s, { x: ex - 12, y: ay - 12, w: 24, h: 24 });
+      });
+    },
+    territory(b, R) {      // where is the line, and what crosses it: regions with their things, one crossing drawn hot
+      const regions = list(b.regions, 'territory.regions'), n = regions.length, g = 60, rw = (R.w - (n - 1) * g) / n;
+      regions.forEach((rg, k) => {
+        const rx = R.x + k * (rw + g), col = rg.hot ? 'hot' : 'dim';
+        line([[rx, R.y], [rx + rw, R.y], [rx + rw, R.y + R.h], [rx, R.y + R.h], [rx, R.y - 4]], col, 2.5);
+        sayLeft(rg.label, rx + 14, R.y + 22, 22, rg.hot ? 'hot' : 'meta', rw - 28);
+        const items = rg.items || [], m = items.length, iw = Math.min(150, (rw - 40) / Math.max(1, m) - 20);
+        items.forEach((t, i) => thing(t, rx + (rw / m) * (i + .5), R.y + 44 + (R.h - 54) / 2, iw, Math.min(item(t).sym ? 110 : 64, R.h - 70), b.c));
+        keep(rg.id || rg.label, { x: rx, y: R.y, w: rw, h: R.h });
+      });
+      (b.cross ? [].concat(b.cross) : []).forEach((x) => { const a = things[x.from], z = things[x.to]; if (!a || !z) throw new Error(`territory.cross: no thing "${a ? x.to : x.from}"`); link(a, z, x.c || 'hot', x.label, x.c || 'hot', x.over ? 70 : 0); });
+    },
+    compare(b, R) {      // A or B: two columns that share most parts; the parts that differ are hot
+      const cols = [b.left || {}, b.right || {}], cw = (R.w - 80) / 2;
+      line([[R.x + R.w / 2, R.y + 6], [R.x + R.w / 2, R.y + R.h - 6]], 'dim', 2);
+      cols.forEach((col, k) => {
+        const steps = list(col.steps, 'compare steps'), n = steps.length, cx = R.x + k * (cw + 80) + cw / 2, stack = b.join === 'stack';
+        say(col.label, cx, R.y + 14, 28, 'meta', cw);
+        const gap = stack ? 6 : 38, bh = Math.min(58, (R.h - 44 - (n - 1) * gap) / n), bw = Math.min(cw * .8, 340); let prev = null;
+        steps.forEach((s, i) => {
+          const t = thing(s, cx, R.y + 44 + i * (bh + gap) + bh / 2, bw, bh, col.c);
+          if (prev && !stack) arrow([cx, prev.y + prev.h + 4], [cx, t.y - 4], 'dim', 0);
+          prev = t;
+        });
+      });
+    },
+    zoom(b, R) {      // what is inside that part: the whole, the one part, and that part magnified
+      const whole = b.whole || {}, parts = list(whole.parts, 'zoom.whole.parts'), n = parts.length, f = Math.max(0, Math.min(n - 1, +b.focus || 0));
+      const ww = R.w * .52, cr = Math.min(R.h / 2 - 8, R.w * .2), ccx = R.x + R.w - cr - 10, ccy = R.y + R.h / 2;
+      line([[R.x, R.y + 30], [R.x + ww, R.y + 30], [R.x + ww, R.y + R.h], [R.x, R.y + R.h], [R.x, R.y + 26]], 'dim', 2.5);
+      sayLeft(whole.label, R.x + 14, R.y + 12, 24, 'meta', ww);
+      const pw = Math.min(150, (ww - 30) / n - 16), ph = Math.min(64, R.h - 90); let fp = null;
+      parts.forEach((p, i) => { const t = thing(i === f ? Object.assign({}, item(p), { hot: true }) : p, R.x + 15 + (ww - 30) / n * (i + .5), R.y + 30 + (R.h - 30) / 2, pw, ph); if (i === f) fp = t; });
+      line([[fp.x + fp.w + 6, fp.y], [ccx - cr * .5, ccy - cr * .87]], 'dim', 2); line([[fp.x + fp.w + 6, fp.y + fp.h], [ccx - cr * .5, ccy + cr * .87]], 'dim', 2);
+      circle(ccx, ccy, cr, 'hot', 5);
+      const inside = b.inside || {}, rows = (inside.items || []).map((v) => words(item(v).label)), lh = Math.min(34, (cr * 1.5) / (rows.length + (inside.label ? 1 : 0)));
+      let ly = ccy - (rows.length + (inside.label ? 1 : 0) - 1) * lh / 2;
+      if (inside.label) { say(inside.label, ccx, ly, 24, 'hot', cr * 1.6); ly += lh; }
+      rows.forEach((s) => { say(s, ccx, ly, 22, 'ink', cr * 1.7); ly += lh; });
+      keep(b.id || inside.label, { x: ccx - cr, y: ccy - cr, w: 2 * cr, h: 2 * cr });
+    },
+    fail(b, R) {      // where exactly it breaks: the mark goes on the thing (or the hop) that fails, never in a caption beside it
+      let t;
+      if (b.at !== undefined) { t = things[String(b.at)]; if (!t) throw new Error(`fail.at: nothing drawn yet is called "${b.at}" (ids so far: ${Object.keys(things).join(', ')})`); }
+      else {
+        const steps = list(b.steps, 'fail.steps'), k = Math.max(1, Math.min(steps.length - 1, +b.broken || 1));
+        S.flow({ steps: steps.map((s, i) => (i === k ? Object.assign({}, item(s), { hot: true }) : s)), hotEdges: false }, { x: R.x, y: R.y, w: R.w, h: R.h - 40 });
+        const a = item(steps[k - 1]), z = item(steps[k]); t = things[`${a.id || a.label}>${z.id || z.label}`];
+        const zb = things[z.id || z.label]; t = { x: t.x, y: t.y, w: t.w, h: t.h, below: zb.y + zb.h + 30 };
+      }
+      const cx = t.x + t.w / 2, cy = t.y + t.h / 2, s = Math.min(26, Math.max(16, Math.min(t.w, t.h) * .35));
+      cross(cx, cy, s);
+      if (b.label) {
+        const below = b.side !== 'above', ly = below ? (t.below || t.y + t.h + 46) : t.y - 34;
+        say(b.label, cx, ly, 26, 'hot', b.at !== undefined ? 420 : R.w);
+      }
+    },
+    loop(b, R) {      // what keeps it going: steps round a circle, each arc pointing to the next
+      const steps = list(b.steps, 'loop.steps').map(item), n = steps.length, cx = R.x + R.w / 2, cy = R.y + R.h / 2 + 6;
+      const r = Math.min(R.h / 2 - 34, R.w / 2 - 130), gap = Math.min(.5, Math.PI / n * .55);
+      steps.forEach((s, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / n, a0 = a + gap, a1 = a + 2 * Math.PI / n - gap, am = (a0 + a1) / 2, k = r / Math.cos((a1 - a0) / 2);
+        const P = (ang, rr) => [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)], col = s.hot ? 'hot' : 'ink';
+        const lx = cx + (r + 18) * Math.cos(a), ly = cy + (r + 18) * Math.sin(a), c = Math.cos(a), size = 24, label = words(s.label);
+        if (Math.abs(c) < .3) say(label, lx, ly + (Math.sin(a) < 0 ? -6 : 10), size, col, 260);
+        else if (c > 0) sayLeft(label, lx, ly, size, col, R.x + R.w - lx);
+        else { const sz = fit(label, size, lx - R.x); sayLeft(label, lx - tw(label, sz), ly, sz, col, lx - R.x); }
+        keep(s.id || label, { x: lx - 12, y: ly - 12, w: 24, h: 24 });
+        curve(P(a0, r), P(am, k), P(a1, r), 'dim'); head(P(a1, r), a1 + Math.PI / 2, 'dim');
+      });
+      if (b.label) say(b.label, cx, cy, 24, 'meta', r * 1.5);
+    },
+    stack(b, R) {      // which layer: the whole stack thin, the layer in play thick and hot
+      const ends = b.top || b.bottom, layers = list(b.layers, 'stack.layers').map(item), n = layers.length, g = 8, lh = Math.min(56, (R.h - (n - 1) * g) / n), lw = Math.min(R.w - (ends ? 190 : 0), 520), lx = ends ? R.x : R.x + (R.w - lw) / 2;
+      layers.forEach((l, i) => { const ly = R.y + i * (lh + g); box(lx, ly, lw, lh, l.hot ? 'hot' : 'dim', l.hot ? 6 : 3); say(l.label, lx + lw / 2, ly + lh / 2, 26, l.hot ? 'hot' : 'ink', lw - 30); keep(l.id || l.label, { x: lx, y: ly, w: lw, h: lh }); });
+      if (ends) { const ax = lx + lw + 26; arrow([ax, R.y + n * (lh + g) - g], [ax, R.y], 'dim', 0); sayLeft(b.top, ax + 14, R.y + 12, 20, 'dim', 150); sayLeft(b.bottom, ax + 14, R.y + n * (lh + g) - g - 12, 20, 'dim', 150); }
+    },
+    scene(b, R) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
+      const ts = list(b.things, 'scene.things').map(item), n = ts.length, cw = R.w / n, s = Math.min(110, R.h - 40, cw - 60);
+      ts.forEach((t, i) => thing(t.sym ? t : Object.assign({}, t), R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, t.sym ? s + 30 : Math.min(200, cw - 70), t.sym ? s + 30 : 70, b.c));
+      (b.links || []).forEach((l) => { const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta'); });
+    },
+    multiples(b, R) {      // which one, among many alike: one shape repeated, the odd ones hot
+      const n = Math.max(1, Math.min(40, Math.round(num(b.n, 'multiples.n')))), odd = new Set([].concat(b.odd === undefined ? [] : b.odd).map(Number)), labels = b.labels || [];
+      const perRow = n > 16 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / perRow), capH = b.label ? 34 : 0, cell = Math.min(110, R.w / perRow, (R.h - capH - (b.oddLabel ? 30 : 0)) / rows);
+      const sz = cell * .7, x0 = R.x + (R.w - perRow * cell) / 2;
+      for (let i = 0; i < n; i++) {
+        const cx = x0 + (i % perRow + .5) * cell, cy = R.y + (Math.floor(i / perRow) + .5) * cell, col = odd.has(i) ? 'hot' : 'dim';
+        if (b.shape && b.shape !== 'box') symbol(b.shape, cx - sz / 2, cy - sz / 2, sz, sz, col);
+        else box(cx - sz / 2, cy - sz / 2, sz, sz, col, odd.has(i) ? 6 : 3);
+        if (labels[i] !== undefined) say(labels[i], cx, cy, 22, odd.has(i) ? 'hot' : 'ink', sz - 8);
+        keep(`${b.id || 'copy'}${i + 1}`, { x: cx - sz / 2, y: cy - sz / 2, w: sz, h: sz });
+        if (odd.has(i) && b.oddLabel) say(b.oddLabel, cx, R.y + rows * cell + 14, 22, 'hot', Math.max(160, cell * 2));
+      }
+      if (b.label) say(b.label, R.x + R.w / 2, R.y + rows * cell + (b.oddLabel ? 46 : 16), 22, 'meta', R.w);
+    },
+    note(b, R) { sayLeft(b.text, R.x, R.y + R.h / 2, b.size || 28, b.c || 'meta', R.w); },
+  };
+
+  // ---- the screen: each beat takes the next free region in reading order (left to right, then down)
+  const placed = [];      // what each beat so far takes up, for the error when the screen is full
+  function region(b) {
+    const size = b.size || SIZE[b.form], w = WIDTH[size]; if (!w) throw new Error(`size "${size}": one of ${Object.keys(WIDTH).join(', ')}`);
+    let h = b.h !== undefined ? num(b.h, 'h') : HEIGHT[b.form];
+    if (h == null) h = b.form === 'quantity' ? 46 * list(b.items, 'quantity.items').length + (b.label ? 34 : 0) + 34 : 64 * list(b.layers, 'stack.layers').length;
+    if (x > LEFT && x + w > RIGHT + 1) { x = LEFT; y += rowH + GAP; rowH = 0; }
+    const n = cmds.filter((c) => c[0] === 'say').length;
+    if (y + h > BOTTOM + 1) throw new Error(`the story does not fit one screen: beat ${n} ("${words(b.say).slice(0, 40)}") needs ${Math.round(h)} px below y = ${Math.round(y)}, and the screen ends at ${BOTTOM}. `
+      + `So far: ${placed.join('; ')}. Beats of size "half" or "third" share a row: make some of them share, lower an "h", or drop a beat.`);
+    placed.push(`beat ${n} ${b.form} ${size} ${Math.round(h)} px tall at y ${Math.round(y)}`);
+    const R = { x, y, w, h }; x += w + GAP; rowH = Math.max(rowH, h); return R;
+  }
+  beats.forEach((b, i) => {
+    if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
+    cmds.push(['say']);
+    if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, 22, 'dim', W);
+    if (b.form === 'fail' && b.at !== undefined) S.fail(b, null); else S[b.form](b, region(b));
+    if (b.hold) cmds.push(['pause', num(b.hold, 'hold')]);
+  });
+  return cmds;
+}
+
+Object.assign(WINQPen, { layout, FORMS: Object.keys(SIZE) });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame
+// is one draw of each with the time t as a uniform, so playing, pausing and seeking are all just "draw at t". The host owns
+// the clock and the voice (play the voice, read its time, pass it in); the player owns the shaders, the buffers and the pen.
+// Classic script, WebGL 1, no extensions: runs on Chromium 69 (2020 TVs).
+(function (root) {
+'use strict';
+const WINQPen = root.WINQPen = root.WINQPen || {};
+const PREC = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
+
+// gl: a WebGL 1 context (blending on, SRC_ALPHA / ONE_MINUS_SRC_ALPHA). size: the field in pixels the coordinates are
+// written in, { w, h }; defaults to the canvas. Shaders compile here, once: one first compiled mid-animation drops a frame.
+function player(gl, size) {
+  size = size || { w: gl.canvas.width, h: gl.canvas.height };
+  const CLIP = `vec4 clip(vec2 p){return vec4(p.x/${size.w / 2}.-1.,1.-p.y/${size.h / 2}.,0.,1.);}`;
+  function program(vs, fs, attrs) {
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([k, src]) => {
+      const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    });
+    attrs.forEach((a, i) => gl.bindAttribLocation(p, i, a));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[name] = gl.getUniformLocation(p, name); }
+    return { p, u };
+  }
+  function vbo(data) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
+  function layout(sizes) {       // sizes = float count per attribute, in binding order
+    const stride = sizes.reduce((a, b) => a + b, 0) * 4; let off = 0;
+    sizes.forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride, off); off += n * 4; });
+    for (let i = sizes.length; i < 6; i++) gl.disableVertexAttribArray(i);
+  }
+  // ink: a stroke appears when uTime passes its vertex's time, so a line draws itself from end to end
+  const strokeP = program(
+    `attribute vec2 aP;attribute float aT,aSide,aHalf,aC;uniform vec2 uOrg;uniform float uTime,uS;uniform vec3 uPal[7];
+     varying float vRev,vSide,vHalf;varying vec3 vCol;${CLIP}
+     void main(){vRev=clamp((uTime-aT)*60.,-1.,1.);vSide=aSide;vHalf=aHalf;vCol=uPal[int(aC)];gl_Position=clip(uOrg+aP*uS);}`,
+    `${PREC}varying float vRev,vSide,vHalf;varying vec3 vCol;
+     void main(){float a=clamp((1.-abs(vSide))*(vHalf+1.),0.,1.)*clamp(vRev*30.+.5,0.,1.);gl_FragColor=vec4(vCol,a);}`, ['aP', 'aT', 'aSide', 'aHalf', 'aC']);
+  // words: each is a quad on the atlas, wiped in from left to right between its t0 and t1
+  const wipeP = program(
+    `attribute vec2 aP,aUV;attribute float aT0,aT1,aXn,aC;uniform vec2 uOrg;uniform float uTime,uS;uniform vec3 uPal[7];
+     varying vec2 vUV;varying float vRev;varying vec3 vCol;${CLIP}
+     void main(){vUV=aUV;vRev=(uTime-aT0)/(aT1-aT0)*1.1-aXn;vCol=uPal[int(aC)];gl_Position=clip(uOrg+aP*uS);}`,
+    `${PREC}varying vec2 vUV;varying float vRev;varying vec3 vCol;uniform sampler2D uTex;
+     void main(){gl_FragColor=vec4(vCol,texture2D(uTex,vUV).a*clamp(vRev*12.+.5,0.,1.));}`, ['aP', 'aUV', 'aT0', 'aT1', 'aXn', 'aC']);
+  // the pen: a short thick body and a dark nib, pointing at (0,0). Built by the same mesher path as a story's ink.
+  const pm = [], seg = (a, b, half, c) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / n, ny = (b[0] - a[0]) / n, o = half + 1; if (pm.length) { pm.push.apply(pm, pm.slice(-6)); pm.push(a[0] + nx * o, a[1] + ny * o, -2, 1, half, c); } pm.push(a[0] + nx * o, a[1] + ny * o, -2, 1, half, c, a[0] - nx * o, a[1] - ny * o, -2, -1, half, c, b[0] + nx * o, b[1] + ny * o, -2, 1, half, c, b[0] - nx * o, b[1] - ny * o, -2, -1, half, c); };
+  seg([0, 0], [10, -14], 3, WINQPen.INKS.ink); seg([10, -14], [52, -72], 8, WINQPen.INKS.hot);
+  const penMesh = { b: vbo(new Float32Array(pm)), n: pm.length / 6 };
+
+  return {
+    setInks(rgb) {      // the seven slots' colours, 0..1, as [[r, g, b] x 7] (WINQPen.INKS gives the order)
+      const flat = new Float32Array([].concat.apply([], rgb));
+      [strokeP, wipeP].forEach((P) => { gl.useProgram(P.p); gl.uniform3fv(P.u.uPal, flat); });
+    },
+    load(story) { story.sb = vbo(story.strokes); story.tb = vbo(story.texts); return story; },      // the renderer's arrays -> GPU buffers
+    unload(story) { gl.deleteBuffer(story.sb); gl.deleteBuffer(story.tb); },
+    uploadPage(pg) {      // a filled atlas page -> an alpha texture; returns how many pixels have ink (0 = blank words)
+      pg.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pg.tex);
+      // Bytes, not the canvas: uploading a canvas straight to an ALPHA texture arrives blank on the 2020 TV, with no GL error, while a Mac draws it fine.
+      const rgba = pg.x.getImageData(0, 0, pg.w, pg.h).data, alpha = new Uint8Array(pg.w * pg.h); let inked = 0;
+      for (let i = 0; i < alpha.length; i++) { const v = rgba[i * 4 + 3]; alpha[i] = v; if (v) inked++; }
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, pg.w, pg.h, 0, gl.ALPHA, gl.UNSIGNED_BYTE, alpha);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      pg.c.width = pg.c.height = 1; pg.x = null;     // the atlas now lives on the GPU; keep no second copy
+      return inked;
+    },
+    // the story as it stands at t seconds, its origin at (ox, oy) on the field, scaled by S; the pen shown while it draws
+    draw(story, t, ox, oy, S) {
+      gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, story.sb); layout([2, 1, 1, 1, 1]);
+      gl.uniform2f(strokeP.u.uOrg, ox, oy); gl.uniform1f(strokeP.u.uS, S); gl.uniform1f(strokeP.u.uTime, t);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, story.sn);
+      if (story.tn) {
+        gl.useProgram(wipeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, story.tb); layout([2, 2, 1, 1, 1, 1]);
+        gl.bindTexture(gl.TEXTURE_2D, story.page.tex);
+        gl.uniform2f(wipeP.u.uOrg, ox, oy); gl.uniform1f(wipeP.u.uS, S); gl.uniform1f(wipeP.u.uTime, t);
+        gl.drawArrays(gl.TRIANGLES, 0, story.tn);
+      }
+      const p = t < story.dur ? WINQPen.tip(story, t) : null;
+      if (p) {
+        gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, penMesh.b); layout([2, 1, 1, 1, 1]);
+        gl.uniform2f(strokeP.u.uOrg, ox + p[0] * S, oy + p[1] * S); gl.uniform1f(strokeP.u.uTime, 1e3);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, penMesh.n);
+      }
+    },
+  };
+}
+WINQPen.player = player;
+})(typeof window !== 'undefined' ? window : globalThis);

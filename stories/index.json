@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hello",
+  "why": "the README example; hand-written"
+ },
+ {
+  "id": "ublocks-element-picker",
+  "why": "the one story voiced by a real voice (OpenAI fable), not the kokoro draft"
+ },
+ {
+  "id": "black-hole-bound",
+  "why": "most curves (4) and hand-drawn lines: a physics picture, not boxes"
+ },
+ {
+  "id": "training-swarms",
+  "why": "drawn by loops: the script computes its layout"
+ },
+ {
+  "id": "fpga",
+  "why": "most free lines (10): a circuit-like drawing"
+ },
+ {
+  "id": "openais-meter",
+  "why": "marker-heavy (4 highlights) over 8 boxes"
+ },
+ {
+  "id": "griottes-two-bugs",
+  "why": "13 boxes: many clickable labels"
+ },
+ {
+  "id": "a-copy-of-the-internet",
+  "why": "the longest script"
+ },
+ {
+  "id": "code-stepper-architecture",
+  "why": "a code story; the shortest script, with loops"
+ },
+ {
+  "id": "investigation-loop",
+  "why": "an inquiry: a loop diagram with a curve and lines"
+ },
+ {
+  "id": "plannotator-architecture",
+  "why": "a repo architecture story"
+ },
+ {
+  "id": "vdffb01dab6d",
+  "why": "a subscription (video) story; shortest voice, 44 s"
+ },
+ {
+  "id": "https-keeps-a-secret",
+  "why": "sample: scene, territory (arcing cross), flow, fail on an earlier thing, quantity"
+ },
+ {
+  "id": "why-caches-are-fast",
+  "why": "sample: stack, quantity on a log scale, change with numbers, multiples, fail"
+ },
+ {
+  "id": "how-git-merges",
+  "why": "sample: timeline, compare (flows), change with things, fail between two steps"
+ },
+ {
+  "id": "how-a-database-index-works",
+  "why": "sample: scene with a link, multiples (a full scan), zoom, quantity, flow"
+ },
+ {
+  "id": "how-tcp-survives-loss",
+  "why": "sample: multiples with labels, fail on one copy, timeline with close events, loop"
+ },
+ {
+  "id": "containers-vs-vms",
+  "why": "sample: compare as stacks, quantity, multiples, territory with a hot crossing"
+ }
+]

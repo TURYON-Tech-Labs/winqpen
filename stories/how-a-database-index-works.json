@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "id": "how-a-database-index-works",
+ "kicker": "how it works · databases",
+ "beats": [
+  {
+   "say": "An app asks its database for one user out of ten million.",
+   "form": "scene",
+   "h": 150,
+   "things": [
+    {
+     "id": "app",
+     "sym": "laptop",
+     "label": "app"
+    },
+    {
+     "id": "db",
+     "sym": "db",
+     "label": "10 million rows"
+    }
+   ],
+   "links": [
+    {
+     "from": "app",
+     "to": "db",
+     "label": "find user 42"
+    }
+   ]
+  },
+  {
+   "say": "Without an index, the database reads page after page until it finds the row. That is a full scan.",
+   "form": "multiples",
+   "h": 120,
+   "n": 16,
+   "odd": [
+    12
+   ],
+   "shape": "page",
+   "oddLabel": "user 42"
+  },
+  {
+   "say": "An index is a B-tree: a sorted tree where each step down narrows the search, until a leaf points at the row.",
+   "form": "zoom",
+   "h": 180,
+   "focus": 2,
+   "whole": {
+    "label": "the index: a B-tree",
+    "parts": [
+     "root",
+     "branch",
+     "leaf"
+    ]
+   },
+   "inside": {
+    "label": "one leaf",
+    "items": [
+     "keys 40 to 49",
+     "42 → page 7"
+    ]
+   }
+  },
+  {
+   "say": "Ten million rows, but only about four levels deep: four reads instead of millions.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "full scan",
+     "value": 10000000,
+     "show": "10,000,000 rows"
+    },
+    {
+     "label": "index",
+     "value": 4,
+     "show": "4 pages",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "The price is paid on writes: every insert now updates the table and the index.",
+   "form": "flow",
+   "size": "half",
+   "h": 112,
+   "steps": [
+    "insert",
+    "table",
+    {
+     "label": "index",
+     "hot": true
+    }
+   ]
+  }
+ ],
+ "audio": "how-a-database-index-works.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.119,
+    "text": "An app asks its database for one user out of ten million."
+   },
+   {
+    "start": 4.419,
+    "end": 11.629,
+    "text": "Without an index, the database reads page after page until it finds the row. That is a full scan."
+   },
+   {
+    "start": 11.929,
+    "end": 19.737,
+    "text": "An index is a B-tree: a sorted tree where each step down narrows the search, until a leaf points at the row."
+   },
+   {
+    "start": 20.037,
+    "end": 26.032,
+    "text": "Ten million rows, but only about four levels deep: four reads instead of millions."
+   },
+   {
+    "start": 26.332,
+    "end": 31.601,
+    "text": "The price is paid on writes: every insert now updates the table and the index."
+   }
+  ]
+ }
+}

@@ -1,0 +1,564 @@
+{
+ "v": 1,
+ "id": "griottes-two-bugs",
+ "from": "curiosity-studio signals/lab/doodle/stories/2026-11-25/griottes-two-bugs.js",
+ "audio": "griottes-two-bugs.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.553,
+    "text": "Griotte is a research proof of the small piece of code that keeps the parts of an embedded chip's firmware apart."
+   },
+   {
+    "start": 7.853,
+    "end": 18.947,
+    "text": "That code is the switcher in CHERIoT, an open source platform for capability hardware on small chips. Against a simplified machine, the proof passed."
+   },
+   {
+    "start": 19.247,
+    "end": 30.873,
+    "text": "Then the team added what an attacker controls: crashes, a hostile scheduler, and the stack watermark, a marker of how deep the stack went. That model found two bugs."
+   },
+   {
+    "start": 31.173,
+    "end": 42.821,
+    "text": "One. A caller narrows its own stack pointer, so the watermark drops below the stack base. The callee faults on its way back, and the caller reads the frame it left behind."
+   },
+   {
+    "start": 43.121,
+    "end": 52.871,
+    "text": "Two. A hostile scheduler wakes a thread that had already exited. Its old context was never cleared, so its capabilities are exposed."
+   },
+   {
+    "start": 53.171,
+    "end": 62.28,
+    "text": "The switch itself held. The holes were in an optimisation and the scheduler path around it, and both are fixed in the shipping project."
+   },
+   {
+    "start": 62.58,
+    "end": 70.687,
+    "text": "Still, the loader is not verified and stays inside what you must trust. And no proof effort or line count is published."
+   },
+   {
+    "start": 70.987,
+    "end": 80.971,
+    "text": "So on any isolation code, check that every exit path clears register and stack state. Trust fails just outside the part you protected."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "Griotte is a research proof of the small piece of code that keeps the parts of an embedded chip's firmware apart."
+  ],
+  [
+   "text",
+   70,
+   195,
+   "research proof · project write-up, Nov 24",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   70,
+   220,
+   470,
+   165,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   90,
+   255,
+   "embedded chip",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   90,
+   270,
+   130,
+   80,
+   {}
+  ],
+  [
+   "text",
+   105,
+   320,
+   "part A",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "box",
+   240,
+   270,
+   110,
+   80,
+   {
+    "c": "cool",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   255,
+   320,
+   "switch",
+   {
+    "size": 28,
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   370,
+   270,
+   130,
+   80,
+   {}
+  ],
+  [
+   "text",
+   385,
+   320,
+   "part B",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   90,
+   377,
+   "Griotte checks the middle",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "That code is the switcher in CHERIoT, an open source platform for capability hardware on small chips. Against a simplified machine, the proof passed."
+  ],
+  [
+   "text",
+   285,
+   255,
+   "CHERIoT, open source",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   590,
+   220,
+   270,
+   70,
+   {}
+  ],
+  [
+   "text",
+   608,
+   265,
+   "simplified machine",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    870,
+    255
+   ],
+   [
+    930,
+    255
+   ],
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   945,
+   268,
+   "proof passed",
+   {
+    "size": 36,
+    "c": "cool"
+   }
+  ],
+  [
+   "say",
+   "Then the team added what an attacker controls: crashes, a hostile scheduler, and the stack watermark, a marker of how deep the stack went. That model found two bugs."
+  ],
+  [
+   "box",
+   590,
+   305,
+   470,
+   80,
+   {
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   608,
+   340,
+   "+ crashes   + hostile scheduler",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "text",
+   608,
+   375,
+   "+ stack watermark (stack depth)",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    1070,
+    345
+   ],
+   [
+    1120,
+    345
+   ],
+   {
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   1130,
+   360,
+   "2 bugs",
+   {
+    "size": 44,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "One. A caller narrows its own stack pointer, so the watermark drops below the stack base. The callee faults on its way back, and the caller reads the frame it left behind."
+  ],
+  [
+   "text",
+   70,
+   470,
+   "bug 1",
+   {
+    "size": 30,
+    "c": "hot"
+   }
+  ],
+  [
+   "box",
+   170,
+   430,
+   230,
+   60,
+   {}
+  ],
+  [
+   "text",
+   185,
+   470,
+   "narrow stack ptr",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    405,
+    460
+   ],
+   [
+    440,
+    460
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   445,
+   430,
+   230,
+   60,
+   {}
+  ],
+  [
+   "text",
+   460,
+   470,
+   "watermark < base",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    680,
+    460
+   ],
+   [
+    715,
+    460
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   720,
+   430,
+   230,
+   60,
+   {}
+  ],
+  [
+   "text",
+   735,
+   470,
+   "callee faults",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    955,
+    460
+   ],
+   [
+    990,
+    460
+   ],
+   {
+    "c": "hot",
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   995,
+   430,
+   230,
+   60,
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   1010,
+   470,
+   "reads its frame",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "Two. A hostile scheduler wakes a thread that had already exited. Its old context was never cleared, so its capabilities are exposed."
+  ],
+  [
+   "text",
+   70,
+   560,
+   "bug 2",
+   {
+    "size": 30,
+    "c": "hot"
+   }
+  ],
+  [
+   "box",
+   170,
+   520,
+   230,
+   60,
+   {}
+  ],
+  [
+   "text",
+   185,
+   560,
+   "hostile scheduler",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    405,
+    550
+   ],
+   [
+    440,
+    550
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   445,
+   520,
+   230,
+   60,
+   {}
+  ],
+  [
+   "text",
+   460,
+   560,
+   "exited thread",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    680,
+    550
+   ],
+   [
+    715,
+    550
+   ],
+   {
+    "c": "hot",
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   720,
+   520,
+   230,
+   60,
+   {
+    "c": "hot",
+    "w": 5
+   }
+  ],
+  [
+   "text",
+   735,
+   560,
+   "stale caps exposed",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "The switch itself held. The holes were in an optimisation and the scheduler path around it, and both are fixed in the shipping project."
+  ],
+  [
+   "marker",
+   74,
+   630,
+   660,
+   44
+  ],
+  [
+   "text",
+   70,
+   640,
+   "the switch held; the holes were around it",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "text",
+   700,
+   640,
+   "both fixed: PRs #799, #769",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "say",
+   "Still, the loader is not verified and stays inside what you must trust. And no proof effort or line count is published."
+  ],
+  [
+   "text",
+   70,
+   695,
+   "loader: not verified, still trusted",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "text",
+   620,
+   695,
+   "proof effort: not published",
+   {
+    "size": 30,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "So on any isolation code, check that every exit path clears register and stack state. Trust fails just outside the part you protected."
+  ],
+  [
+   "marker",
+   74,
+   735,
+   895,
+   50
+  ],
+  [
+   "text",
+   70,
+   748,
+   "check every exit path clears registers and stack",
+   {
+    "size": 38,
+    "c": "hot"
+   }
+  ]
+ ]
+}

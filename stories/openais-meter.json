@@ -1,0 +1,427 @@
+{
+ "v": 1,
+ "id": "openais-meter",
+ "from": "curiosity-studio signals/lab/doodle/stories/2026-11-27/openais-meter.js",
+ "audio": "openais-meter.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.129,
+    "text": "OpenAI corrected the meter that counts use of a paid plan, so the same coding session now uses up more of it."
+   },
+   {
+    "start": 8.429,
+    "end": 20.269,
+    "text": "A plan is a fixed monthly allowance of model use. At launch, a billing mistake counted two GPT six point two models, Astra and Sol, at a discount."
+   },
+   {
+    "start": 20.569,
+    "end": 28.399,
+    "text": "That discount is now removed. The allowance did not shrink, the counting changed, so the same work uses more of it."
+   },
+   {
+    "start": 28.699,
+    "end": 40.155,
+    "text": "The numbers come from a reprint of an X post by Thibault Sottiaux of OpenAI, not read at source. Limits arrive about forty percent sooner on Astra."
+   },
+   {
+    "start": 40.455,
+    "end": 45.297,
+    "text": "On Sol, about twenty five percent sooner, both against the prior week."
+   },
+   {
+    "start": 45.597,
+    "end": 57.245,
+    "text": "The mechanism: use is counted per model, not per task. So one task takes more of a fixed plan, and the price per task rises while the list price stays the same."
+   },
+   {
+    "start": 57.545,
+    "end": 70.025,
+    "text": "Past use is not charged, and each account gets one banked reset, a one time refill. But the original post is unread at source, and the effect per plan is not known."
+   },
+   {
+    "start": 70.325,
+    "end": 81.568,
+    "text": "For an engineer, an agent loop sized to last a week can now run out early. Measure tokens per task, not messages per plan, because the meter is the price."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "OpenAI corrected the meter that counts use of a paid plan, so the same coding session now uses up more of it."
+  ],
+  [
+   "text",
+   70,
+   195,
+   "metering fix, announced, read via a reprint",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "marker",
+   74,
+   242,
+   214,
+   46
+  ],
+  [
+   "box",
+   70,
+   215,
+   560,
+   55,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   650,
+   252,
+   "plan allowance",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "say",
+   "A plan is a fixed monthly allowance of model use. At launch, a billing mistake counted two GPT six point two models, Astra and Sol, at a discount."
+  ],
+  [
+   "text",
+   880,
+   252,
+   "one session, at launch",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   70,
+   298,
+   "Astra, Sol: counted at a discount, by mistake",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "That discount is now removed. The allowance did not shrink, the counting changed, so the same work uses more of it."
+  ],
+  [
+   "marker",
+   74,
+   342,
+   270,
+   46
+  ],
+  [
+   "box",
+   70,
+   315,
+   560,
+   55,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   70,
+   315,
+   200,
+   55,
+   {
+    "c": "hot",
+    "w": 6
+   }
+  ],
+  [
+   "text",
+   650,
+   352,
+   "same allowance",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   880,
+   352,
+   "same session, after the fix",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "The numbers come from a reprint of an X post by Thibault Sottiaux of OpenAI, not read at source. Limits arrive about forty percent sooner on Astra."
+  ],
+  [
+   "text",
+   70,
+   428,
+   "Astra",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "marker",
+   204,
+   415,
+   524,
+   40
+  ],
+  [
+   "box",
+   200,
+   393,
+   328,
+   44,
+   {
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   545,
+   430,
+   "40% sooner",
+   {
+    "size": 44,
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   780,
+   428,
+   "via Notebookcheck reprint of an X post",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "On Sol, about twenty five percent sooner, both against the prior week."
+  ],
+  [
+   "text",
+   70,
+   481,
+   "Sol",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "marker",
+   204,
+   468,
+   404,
+   40
+  ],
+  [
+   "box",
+   200,
+   446,
+   208,
+   44,
+   {
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   425,
+   483,
+   "25% sooner",
+   {
+    "size": 44
+   }
+  ],
+  [
+   "text",
+   780,
+   481,
+   "vs the prior week, same reprint",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "The mechanism: use is counted per model, not per task. So one task takes more of a fixed plan, and the price per task rises while the list price stays the same."
+  ],
+  [
+   "box",
+   70,
+   520,
+   170,
+   60,
+   {}
+  ],
+  [
+   "text",
+   92,
+   560,
+   "one task",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "arrow",
+   [
+    250,
+    550
+   ],
+   [
+    330,
+    550
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   340,
+   520,
+   230,
+   60,
+   {
+    "c": "hot",
+    "w": 6
+   }
+  ],
+  [
+   "text",
+   362,
+   560,
+   "the meter",
+   {
+    "size": 32,
+    "c": "hot"
+   }
+  ],
+  [
+   "arrow",
+   [
+    580,
+    550
+   ],
+   [
+    660,
+    550
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   670,
+   520,
+   230,
+   60,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   692,
+   560,
+   "fixed plan",
+   {
+    "size": 32,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   930,
+   545,
+   "list price: same",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "text",
+   930,
+   582,
+   "price per task: up",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "Past use is not charged, and each account gets one banked reset, a one time refill. But the original post is unread at source, and the effect per plan is not known."
+  ],
+  [
+   "text",
+   70,
+   630,
+   "known: past use not charged, one banked reset",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "text",
+   660,
+   630,
+   "(usable under 80% left, via reprint)",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   70,
+   668,
+   "unknown: the X post at source, the effect per plan",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "For an engineer, an agent loop sized to last a week can now run out early. Measure tokens per task, not messages per plan, because the meter is the price."
+  ],
+  [
+   "text",
+   70,
+   735,
+   "measure tokens per task: the meter is the price",
+   {
+    "size": 40,
+    "c": "hot"
+   }
+  ]
+ ]
+}

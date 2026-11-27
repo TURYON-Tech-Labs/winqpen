@@ -1,0 +1,56 @@
+// node play.mjs <id> [--openai] [--no-voice] [--no-open]: make one of your beat stories (made/<id>.json) playable.
+// 1. Lays it out (the same winqpen.js the player uses) and stops with the beat to fix when it cannot be drawn.
+// 2. Warns where it will read as words, not a picture: labels over four words, lines too long or short for one beat.
+// 3. Voices it (voice.mjs: Kokoro, local and free; --openai is billed), unless its lines are already voiced.
+// 4. Serves this folder on localhost (starts serve.mjs when nothing of ours answers) and opens the player.
+import fs from 'node:fs'
+import vm from 'node:vm'
+import { execFileSync, spawn } from 'node:child_process'
+
+const here = new URL('.', import.meta.url).pathname, args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--'))
+if (!id) { console.error('node play.mjs <id> [--openai] [--no-voice] [--no-open]   (the story is made/<id>.json)'); process.exit(1) }
+const file = here + `made/${id}.json`
+if (!fs.existsSync(file)) { console.error(`no story at made/${id}.json`); process.exit(1) }
+let s
+try { s = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { console.error(`made/${id}.json is not JSON: ${e.message}`); process.exit(1) }
+if (s.v !== 1 || s.id !== id || !Array.isArray(s.beats)) { console.error(`made/${id}.json needs { "v": 1, "id": "${id}", "beats": [...] }`); process.exit(1) }
+
+// 1. layout, exactly as the player will do it
+const ctx = vm.createContext({})
+vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
+const { WINQPen } = ctx
+const page = () => ({ w: 4096, h: 4096, px: 2, py: 2, row: 0, x: { font: '', measureText(t) { return { width: t.length * .54 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
+let r
+try { r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: page() }) } catch (e) { console.error(`cannot draw ${id}: ${e.message}`); process.exit(1) }
+
+// 2. where it will read as words
+const warn = []
+r.hits.filter((h) => !h.box && h.s !== s.kicker && h.s.split(/\s+/).length > 4).forEach((h) => warn.push(`label "${h.s}" is ${h.s.split(/\s+/).length} words: say it, draw less`))
+r.overflow.forEach((o) => warn.push(`"${o.s}" runs past its ${o.over} by about ${o.by} px`))
+s.beats.forEach((b, i) => { const n = String(b.say || '').split(/\s+/).length; if (n > 32) warn.push(`beat ${i + 1} says ${n} words: split it, one idea per beat`); if (n < 6) warn.push(`beat ${i + 1} says ${n} words: too short to draw much in`) })
+if (s.beats.length > 7) warn.push(`${s.beats.length} beats: one screen holds about 4 to 6`)
+warn.forEach((w) => console.log('warn: ' + w))
+
+// 3. the voice, unless every line is already voiced as it now reads
+const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(here + 'made/' + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
+if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'voice.mjs', id, '--dir=made', ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
+
+// 4. the player, on a local server that serves this folder
+const mine = fs.readFileSync(here + 'winqpen.js', 'utf8')
+const ours = async (port) => { try { const x = await fetch(`http://localhost:${port}/winqpen.js`); return x.ok && (await x.text()) === mine } catch { return false } }
+let port = 0
+for (const p of [8000, 8137]) if (await ours(p)) { port = p; break }
+if (!port) {
+  port = (await fetch('http://localhost:8000/').then(() => true, () => false)) ? 8137 : 8000      // 8000 taken by something else: use our own port
+  spawn('node', [here + 'serve.mjs', String(port)], { detached: true, stdio: 'ignore' }).unref()
+  for (let i = 0; i < 40 && !(await ours(port)); i++) await new Promise((ok) => setTimeout(ok, 150))
+  if (!(await ours(port))) { console.error(`could not start a server on ${port}: run node serve.mjs ${port} in ${here}`); process.exit(1) }
+}
+// 5. with the real voice timing: a line whose drawing ends long before the line does leaves the pen resting
+s = JSON.parse(fs.readFileSync(file, 'utf8'))
+if (s.voice) WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice }).beats.forEach((b, i) => {
+  const rest = b.end - b.drawn; if (rest > 1.5) console.log(`warn: beat ${i + 1}: the pen rests ${rest.toFixed(1)} s before its line ends: draw more in it, or end it with "hold" on purpose`)
+})
+const url = `http://localhost:${port}/demo.html?s=${encodeURIComponent(id)}&dir=made`
+console.log(`${id}: ${s.beats.length} beats, ${r.dur.toFixed(0)} s, ${r.hits.filter((h) => h.box).length} clickable boxes\n${url}`)
+if (!args.includes('--no-open')) execFileSync('open', [url])

@@ -54,7 +54,7 @@ These came from using the pen inside WINQPad, its first host, from 2026-11-06 to
    a failure. A Mac being fast proves nothing.
 8. **Readable from the sofa.** Words in a story are legible at ten feet on a TV. A story is complete on one screen,
    with nothing to scroll.
-9. **Small and plain.** Two classic scripts, no build step, no dependencies. Something new is added when a real story
+9. **Small and plain.** Three classic scripts, no build step, no dependencies. Something new is added when a real story
    needs it, never in advance.
 10. **Creativity stays with the author.** The library gives tools: the pen, styles, symbols, spacing, checks. What a
     story's picture *is* (what becomes what, the one idea that lands) is the author's judgment, human or agent. No
