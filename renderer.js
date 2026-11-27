@@ -7,6 +7,8 @@
 (function (root) {
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
+// The library's version (renderer.js and player.js together). Any change to either file bumps it; see CHANGELOG.md.
+const VERSION = '0.1.0';
 // the seven ink slots a script may name; a host maps each slot to a colour (the player's setInks)
 const INKS = { ink: 0, dim: 1, meta: 2, hot: 3, cool: 4, hi: 5, rule: 6 };
 const PLAIN = { width: 1, jitter: 1 };      // a pen style: stroke width and how much the hand shakes
@@ -163,5 +165,5 @@ function hitAt(story, x, y, t) {      // the drawn word or box under (x, y), in 
   return story.hits.find((h) => h.t <= t && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null;
 }
 
-Object.assign(WINQPen, { INKS, newPage, place, compile, fromJSON, OPS, tip, hitAt });
+Object.assign(WINQPen, { VERSION, INKS, newPage, place, compile, fromJSON, OPS, tip, hitAt });
 })(typeof window !== 'undefined' ? window : globalThis);
