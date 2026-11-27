@@ -13,6 +13,8 @@ An independent TURYON library: its own repo, usable by anyone. WINQPad is its fi
 - Runs on WebGL 1 with no extensions, written for Chromium 69 (2020 Samsung TVs); the renderer also runs in Node.
 - Deterministic: the hand wobble is seeded, so the same script draws the same way every time.
 
+Where it is going, and what must stay true on the way: [VISION.md](VISION.md). Read it before changing the pen.
+
 ## Try it
 
 ```bash
