@@ -8,6 +8,23 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.5.0 (2026-11-27)
+
+A repo someone else can use: the format has its own version and a spec, and the top level is the library, a gallery,
+the player and the docs. Nothing drawn changes.
+
+- The story format has its own number, `WINQPen.FORMAT` (2), apart from the library's version, and a spec: `FORMAT.md`.
+  A story says the format it needs in `"v"`. Format 1 is the nine pen commands; format 2 adds `at` and beats. A story
+  that needs a newer format, or uses beats or `at` while saying format 1, is refused with the reason.
+- Beats are checked: a field nothing reads (a typo) is refused, naming the beat, the field and what the form takes.
+- A beat story that also carries `cmds` is frozen: those commands play, so a shared story keeps its look when the
+  strategies improve. `tools/play.mjs <id> --freeze` writes them; delete `cmds` to lay it out afresh.
+- Layout: `index.html` is the gallery (every story playing, click one for the player and its script), `player.html`
+  (was `demo.html`), `tools/` (serve, play, voice, collect), `test/` (check, visual, the bench, hashes and
+  snapshots), `docs/reviews/`. `package.json` has scripts only: `npm start`, `npm test`, `npm run play -- <id>`.
+- `CONTRIBUTING.md`, and `AGENTS.md` for an agent working in the repo. The skill moved to `skills/winqpen/` (the
+  common `SKILL.md` layout) and finds the library from its own location, so it works from any agent's skills folder.
+
 ## 0.4.0 (2026-11-27)
 
 Parts arrive on their words, and the author can see the drawing. Every story without `on` draws exactly as in 0.3.0.

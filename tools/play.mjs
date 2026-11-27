@@ -1,4 +1,4 @@
-// node play.mjs <id> [--openai] [--no-voice] [--no-open]: make one of your beat stories (made/<id>.json) playable.
+// node tools/play.mjs <id> [--openai] [--no-voice] [--no-open] [--freeze]: make one of your beat stories (made/<id>.json) playable.
 // 1. Lays it out (the same winqpen.js the player uses) and stops with the beat to fix when it cannot be drawn.
 // 2. Warns where it will read as words, not a picture: labels over four words, lines too long or short for one beat.
 // 3. Voices it (voice.mjs: Kokoro, local and free; --openai is billed), unless its lines are already voiced.
@@ -6,18 +6,20 @@
 // 5. Saves the finished drawing as made/<id>.png, taken from the player page in a headless Chrome-family browser
 //    (WINQPEN_BROWSER, or the first one installed), so the author can look at what was drawn, and reports what that
 //    browser measured: words past their box, in the real font.
+// --freeze writes the laid-out commands into the story (`cmds`, `laidOut`): what you share then keeps its look when
+// the strategies improve. A frozen story plays its cmds, so after editing its beats, freeze it again (or delete cmds).
 import fs from 'node:fs'
 import os from 'node:os'
 import vm from 'node:vm'
 import { execFileSync, spawn } from 'node:child_process'
 
-const here = new URL('.', import.meta.url).pathname, args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--'))
-if (!id) { console.error('node play.mjs <id> [--openai] [--no-voice] [--no-open]   (the story is made/<id>.json)'); process.exit(1) }
+const here = new URL('..', import.meta.url).pathname, args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--'))
+if (!id) { console.error('node tools/play.mjs <id> [--openai] [--no-voice] [--no-open]   (the story is made/<id>.json)'); process.exit(1) }
 const file = here + `made/${id}.json`
 if (!fs.existsSync(file)) { console.error(`no story at made/${id}.json`); process.exit(1) }
 let s
 try { s = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { console.error(`made/${id}.json is not JSON: ${e.message}`); process.exit(1) }
-if (s.v !== 1 || s.id !== id || !Array.isArray(s.beats)) { console.error(`made/${id}.json needs { "v": 1, "id": "${id}", "beats": [...] }`); process.exit(1) }
+if (s.id !== id || !Array.isArray(s.beats)) { console.error(`made/${id}.json needs { "v": 2, "id": "${id}", "beats": [...] }`); process.exit(1) }
 
 // 1. layout, exactly as the player will do it
 const ctx = vm.createContext({})
@@ -38,7 +40,7 @@ warn.forEach((w) => console.log('warn: ' + w))
 const ons = (o, out = []) => { if (Array.isArray(o)) o.forEach((x) => ons(x, out)); else if (o && typeof o === 'object') { if (typeof o.on === 'string') out.push(o.on.toLowerCase()); Object.values(o).forEach((x) => ons(x, out)) } return out }
 const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(here + 'made/' + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
   && s.beats.every((b, i) => ons(b).every((ph) => s.voice.lines[i].cues && ph in s.voice.lines[i].cues))      // and every `on` phrase has its measured time
-if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'voice.mjs', id, '--dir=made', ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
+if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'tools/voice.mjs', id, '--dir=made', ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
 
 // 4. the player, on a local server that serves this folder
 const mine = fs.readFileSync(here + 'winqpen.js', 'utf8')
@@ -47,17 +49,21 @@ let port = 0
 for (const p of [8000, 8137]) if (await ours(p)) { port = p; break }
 if (!port) {
   port = (await fetch('http://localhost:8000/').then(() => true, () => false)) ? 8137 : 8000      // 8000 taken by something else: use our own port
-  spawn('node', [here + 'serve.mjs', String(port)], { detached: true, stdio: 'ignore' }).unref()
+  spawn('node', [here + 'tools/serve.mjs', String(port)], { detached: true, stdio: 'ignore' }).unref()
   for (let i = 0; i < 40 && !(await ours(port)); i++) await new Promise((ok) => setTimeout(ok, 150))
-  if (!(await ours(port))) { console.error(`could not start a server on ${port}: run node serve.mjs ${port} in ${here}`); process.exit(1) }
+  if (!(await ours(port))) { console.error(`could not start a server on ${port}: run node tools/serve.mjs ${port} in ${here}`); process.exit(1) }
 }
 // 5. with the real voice timing: a line whose drawing ends long before the line does leaves the pen resting
 s = JSON.parse(fs.readFileSync(file, 'utf8'))
+if (args.includes('--freeze')) {      // the layout as it is now, with the voice's cues, kept in the story
+  delete s.cmds; s.cmds = WINQPen.layout(s); s.laidOut = WINQPen.VERSION
+  fs.writeFileSync(file, JSON.stringify(s, null, 1) + '\n'); console.log(`frozen: made/${id}.json keeps the layout of WINQPen ${WINQPen.VERSION} (${s.cmds.length} commands)`)
+} else if (s.cmds) console.log(`warn: made/${id}.json is frozen (laid out by ${s.laidOut || 'an earlier version'}): its cmds play, not its beats. Changed the beats? run with --freeze again, or delete "cmds"`)
 if (s.voice) WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice }).beats.forEach((b, i) => {
   if (ons(s.beats[i]).length) return      // its parts land on their words: the pen rests after the last one by design
   const rest = b.end - b.drawn; if (rest > 1.5) console.log(`warn: beat ${i + 1}: the pen rests ${rest.toFixed(1)} s before its line ends: draw more in it, or end it with "hold" on purpose`)
 })
-const url = `http://localhost:${port}/demo.html?s=${encodeURIComponent(id)}&dir=made`
+const url = `http://localhost:${port}/player.html?s=${encodeURIComponent(id)}&dir=made`
 console.log(`${id}: ${s.beats.length} beats, ${r.dur.toFixed(0)} s, ${r.hits.filter((h) => h.box).length} clickable boxes\n${url}`)
 // the finished frame, and the real measurement
 const BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',

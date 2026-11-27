@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WINQPen demo</title>
+<title>WINQPen player</title>
 <style>
   @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand, pinned: the font measured is the font drawn (as WINQPad) */
   html, body { margin: 0; background: #10141b; color: #ece6d6; font: 15px/1.4 system-ui, sans-serif; }
@@ -16,12 +16,14 @@
   body.frame canvas { border-radius: 0; width: 100vw; }
 </style></head>
 <body><main>
-  <h1>WINQPen</h1>
+  <h1><a href="index.html" style="color:inherit;text-decoration:none">WINQPen</a></h1>
   <p><select id="pick"></select> <span id="why"></span></p>
-  <p>WINQ Renderer draws a story from <code>stories/</code> once; WINQ Player draws it at a time t, with its voice when the story has one. Click anything drawn. <code>demo.html?s=&lt;id&gt;</code> opens one.</p>
+  <p>The story is drawn from its script, in time with its voice. Click anything drawn to see what it is. <a href="index.html" style="color:#f08a55">All stories</a></p>
   <canvas id="c" width="1340" height="806"></canvas>
   <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output><select id="pen" title="when the pen shows"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select></div>
   <p id="said"></p>
+  <p><button id="scriptBtn">Script</button> <span id="scriptNote" style="color:#a6a59b"></span></p>
+  <pre id="script" hidden style="background:#171c25;border:1px solid #2c3340;border-radius:10px;padding:14px;overflow:auto;max-height:70vh;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap"></pre>
 </main>
 <script src="winqpen.js"></script>
 <script>
@@ -72,6 +74,11 @@ fetch('stories/index.json').then((r) => r.json()).then((ix) => {
 pick.onchange = () => { location.search = '?s=' + pick.value; };
 fetch(`${dir}/${encodeURIComponent(want)}.json`).then((r) => r.json()).then((s) => document.fonts.load('400 36px Kalam').then(() => {
   voice = s.voice;
+  // the script: what was written (the beats, or the commands), without the measured voice timing
+  const shown = Object.assign({}, s); delete shown.voice; if (s.beats) delete shown.cmds;
+  document.getElementById('script').textContent = JSON.stringify(shown, null, 1);
+  document.getElementById('scriptNote').textContent = `format ${s.v} · ${s.beats ? s.beats.length + ' beats' + (s.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : s.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB`;
+  document.getElementById('scriptBtn').onclick = () => { const p = document.getElementById('script'); p.hidden = !p.hidden; };
   // labelled audio/mp4 here: Safari trusts the server's type (python's says audio/mp4a-latm, which it will not play)
   if (s.audio) {
     btn.disabled = true; btn.textContent = 'Loading voice…';

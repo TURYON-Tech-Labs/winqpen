@@ -1,4 +1,4 @@
-// node voice.mjs <id>… [--openai] [--dir=made]: give a beat story (stories/<id>.json, or made/<id>.json) its voice. Each beat's `say` is spoken once,
+// node tools/voice.mjs <id>… [--openai] [--dir=made]: give a beat story (stories/<id>.json, or made/<id>.json) its voice. Each beat's `say` is spoken once,
 // the clips are joined with a short gap into <dir>/<id>.m4a, and the story's voice.lines get each line's measured
 // start and end, on the track's clock (t = 0 is the track's start). Clips are cached by voice + text in
 // ~/.cache/winqpen/voice, so a story whose lines did not change costs nothing.
@@ -11,7 +11,7 @@ import os from 'node:os'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
-const here = new URL('.', import.meta.url).pathname, GAP = .3
+const here = new URL('..', import.meta.url).pathname, GAP = .3
 const openai = process.argv.includes('--openai'), engine = openai ? 'gpt-4o-mini-tts-fable' : 'kokoro-am_michael-0.95'
 const cache = (process.env.WINQPEN_VOICE_CACHE || os.homedir() + '/.cache/winqpen/voice') + '/'
 fs.mkdirSync(cache, { recursive: true })
@@ -43,7 +43,7 @@ async function speak(texts) {
 
 const ids = process.argv.slice(2).filter((a) => !a.startsWith('--')), dir = (process.argv.find((a) => a.startsWith('--dir=')) || '--dir=stories').slice(6)
 if (!['stories', 'made'].includes(dir)) throw new Error('--dir is stories or made')
-if (!ids.length) { console.error('node voice.mjs <story id>… [--openai]'); process.exit(1) }
+if (!ids.length) { console.error('node tools/voice.mjs <story id>… [--openai]'); process.exit(1) }
 for (const id of ids) {
   const file = here + `${dir}/${id}.json`, s = JSON.parse(fs.readFileSync(file, 'utf8'))
   if (!Array.isArray(s.beats)) throw new Error(`${id}: voice.mjs voices beat stories (each beat's "say")`)

@@ -1,0 +1,159 @@
+# The WINQPen story format
+
+Format **2**. This file is the reference: what a story file may contain and what a player does with it.
+`winqpen.js` is one player of this format; another one (a video exporter, a native TV player) is checked against the
+same files.
+
+A story is one JSON object. Nothing in it runs: a player reads data and draws.
+
+```json
+{ "v": 2, "id": "why-caches-are-fast", "kicker": "how it works · caching",
+  "beats": [
+    { "say": "A cache remembers answers. The first request still pays a hundred milliseconds; the repeats pay one.",
+      "form": "change", "op": "remember",
+      "before": { "label": "no cache", "items": [{ "value": 100, "label": "100 ms" }, { "value": 100, "label": "100 ms" }] },
+      "after": { "label": "with a cache", "on": "the repeats", "items": [{ "value": 100, "label": "100 ms" }, { "value": 1, "label": "1 ms", "hot": true }] } } ] }
+```
+
+## 1. The story object
+
+| field | |
+|---|---|
+| `v` | The format the story needs: `1` or `2`. Required. |
+| `id` | Its name. A player asked for story X refuses a file whose `id` is not X. |
+| `beats` | The story as meaning (section 4). Format 2. |
+| `cmds` | The story as pen commands (section 3). A story has `beats`, `cmds`, or both (section 6). |
+| `kicker` | With `beats`: a small line at the top, such as `how it works · caching`. |
+| `voice` | `{ "engine", "lines": [{ "start", "end", "text", "cues" }] }`: each spoken line's start and end in seconds, on the audio's clock (0 is the start of the track). One line per beat, or per `say` command. `cues` (optional) is `{ "<words>": seconds into the line }` for the words named by `on`. |
+| `audio` | The voice track's file name, beside the story. |
+| `laidOut` | With frozen `cmds`: the WINQPen version that laid them out. |
+| anything else | Ignored by a player (`from`, `why` and the like are notes for people). |
+
+A story with no `voice` is still a story: it draws at the hand's own speed, silently.
+
+## 2. Format versions
+
+The format has its own number, apart from the version of any library.
+
+- **1**: `cmds` with the nine commands `pace pause say line curve arrow box marker text`.
+- **2**: adds the command `at`, and `beats`.
+
+The number moves only when a story can say something an older player could not draw. A player refuses a story whose
+`v` is greater than the format it draws, saying so, and refuses a story that uses `beats` or `at` while saying
+`"v": 1`. A format 1 story stays valid for ever.
+
+## 3. Pen commands
+
+`cmds` is a list of commands, each `["name", …arguments]`. These ten and no others.
+
+| command | |
+|---|---|
+| `["say"]` | The next spoken line begins. What follows is drawn while it is said. |
+| `["at", f]` | What follows lands on this point of the current line, `f` from 0 to 1: it is finished just as the voice passes it. |
+| `["line", [[x, y], …], o]` | A hand-drawn line through the points. |
+| `["curve", a, c, b, o]` | A curve from `a` to `b`, pulled toward `c` (each `[x, y]`). |
+| `["box", x, y, w, h, o]` | A box. It is clickable by the words drawn inside it, when there are one to three. |
+| `["arrow", a, b, o]` | An arrow from `a` to `b`; `o.bow` is how far it bows (16 if not given). |
+| `["marker", x1, y, x2, h, o]` | A highlighter stroke, `h` thick. |
+| `["text", x, y, s, o]` | The words `s`, written left to right; `y` is the baseline, `o.size` the size (36). |
+| `["pause", s]` | The pen rests `s` seconds. |
+| `["pace", v]` | Pen speed from here on, pixels a second (820). |
+
+`o` is optional: `{ "c": ink, "w": stroke width }`.
+
+**The field.** Coordinates are pixels on a field 1340 wide and 806 high, origin at the top left. A progress rule runs
+along y = 782, so a story keeps above about y = 764.
+
+**Ink.** `c` names a slot, never a colour: `ink` (the default), `dim`, `meta`, `hot`, `cool`, `hi` (the marker),
+`rule`. Whoever shows the story gives each slot its colour, so one story is drawn in any style.
+
+**Time.** The voice is the clock.
+- Each `say` starts at its line's `start`. The drawing that follows is priced at the hand's own speed, then stretched
+  or squeezed (between 0.4 and 2.6 times) to fill 94% of the line.
+- `at` splits a line's drawing into parts. Each part after an `at` is drawn at the hand's own speed, squeezed only if
+  it would not fit since the part before, and timed to finish 0.35 s after its point of the line. The part before the
+  first `at` is fitted to the time that leaves.
+- The number of `say` commands equals the number of `voice.lines`.
+
+**Clicks.** Every drawn word, and every box with one to three words inside it, can be pointed at once it has finished
+drawing. A box is finished when its label is.
+
+## 4. Beats
+
+A beat is one spoken line and what it means. Its `form` says what kind of picture it is; the player lays it out and
+turns it into pen commands. A beat story has no coordinates.
+
+Every beat takes:
+
+| field | |
+|---|---|
+| `say` | The sentence spoken. Required. |
+| `form` | One of the thirteen forms below. Required. |
+| `size` | The width it takes: `full`, `half`, `third`, `twothirds`. |
+| `h` | Its height in pixels. |
+| `on` | Words of `say`: the whole beat waits for them (section 5). |
+| `hold` | Seconds the pen rests after it, on purpose. Ignored when the beat uses `on`. |
+| `id`, `c` | A name for what it draws (where the form uses one), and an ink for it. |
+
+The forms, by the question the line answers:
+
+| form | answers | fields |
+|---|---|---|
+| `flow` | how does it get from A to B | `steps` (things), `via` (a label for each arrow) |
+| `change` | what changed | `before`, `after`: `{ label, items }`; `op` (the word on the arrow between). Items with a `value` draw as bars on one scale across both sides; words draw as boxes. |
+| `quantity` | how much, how much more | `items` (things with `value`; `show` is the text beside the bar), `label`, `unit`, `scale` (`linear` or `log`; log by itself when the largest is over 1000 times the smallest) |
+| `timeline` | when, in what order | `events` (things with `at`, a number: they are spaced by it; `when` is the text under the tick), `unit` |
+| `territory` | where the line is, what crosses it | `regions`: `[{ id, label, items, hot, on }]`; `cross`: `{ from, to, label, over }` (`over` arcs it above what is between) |
+| `compare` | A or B | `left`, `right`: `{ label, steps }`; `join`: `"stack"` draws layers, otherwise arrows |
+| `zoom` | what is inside that part | `whole`: `{ label, parts }`; `focus` (which part, from 0); `inside`: `{ label, items }` |
+| `fail` | where exactly it breaks | `at` (the name of a thing an earlier beat drew: the mark goes on it, and the beat takes no region), or `steps` and `broken` (which step, from 0); `label`; `side` (`"above"`, otherwise below) |
+| `loop` | what keeps it going | `steps`, `label` (in the middle) |
+| `stack` | which layer | `layers` (top first), `top`, `bottom` (a word at each end) |
+| `scene` | what it is, at a glance | `things`, `links`: `[{ from, to, label, hot, on }]` |
+| `multiples` | which one among many alike | `n` (1 to 40), `odd` (which ones, from 0), `oddLabel`, `labels` (one inside each), `shape` (a symbol), `label` (under the row) |
+| `note` | a few words, when nothing else fits | `text` |
+
+**Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
+`{ id, label, sym, hot, on, c, value, show, at, when }`.
+- `sym` draws a known shape instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
+  `laptop` `key` `packet`.
+- `hot` draws it in the `hot` ink: the point of the beat.
+- A thing is named by its `id`, or by its `label` when it has none. A later beat points at it by that name (`fail.at`,
+  `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`.
+
+**The screen.** Each beat takes the next free region, left to right, then down, between y = 84 and y = 764. Most
+forms are `full` wide by default; `quantity`, `loop`, `stack` and a `fail` with steps are `half`. A story that does
+not fit one screen is refused, naming the beat that did not fit and what the beats before it took.
+
+**Mistakes are refused.** An unknown form, a field that nothing reads, a name that points at nothing, an `on` whose
+words are not in `say`: each is refused with the beat's number and what was expected. A player never guesses.
+
+## 5. `on`: a part on its words
+
+```json
+{ "label": "nice 5", "value": 335, "on": "nice five" }
+```
+
+`on` gives the words of the beat's `say` that name a part. The part lands on the page as the voice says them: it
+becomes an `at` just before that part's commands. Any thing takes it, and so do a region, a link, a crossing, a side
+of a `change`, a `fail` (its mark) and a whole beat.
+
+When the words are said comes from `voice.lines[i].cues`, measured from the voice. With no cue, a player guesses from
+where the words sit in the sentence; on real lines that guess was up to a second late.
+
+## 6. Frozen stories
+
+A beat story may also carry `cmds`: the commands its beats were laid out into, and `laidOut`, the version that did
+it. A player plays the `cmds` and leaves the beats alone. That is how a shared story keeps its look when layout
+improves; the beats stay in the file as the source, to edit and lay out again.
+
+## 7. What a player owes a story
+
+- **The same story draws the same way every time.** Any wobble of the hand is seeded.
+- **Nothing runs.** A story is data. A player must be safe to hand a stranger's file.
+- **The voice is the clock.** The drawing is fitted to the voice, never the other way round.
+- **It refuses what it cannot draw**, with the reason, instead of drawing something else.
+
+`stories/` is the test set: twelve format 1 stories and six format 2 beat stories that use every form. `test/` holds
+what `winqpen.js` draws from each (`hashes.json`, and a picture of every finished frame). Exact pixels belong to that
+implementation's hand; times, click targets and the refusals are the format's.

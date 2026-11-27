@@ -1,11 +1,11 @@
-// node check.mjs: the renderer's promises, with no browser. Silent and exit 0 when they hold.
+// node test/check.mjs (npm test): the renderer's promises, with no browser. Silent and exit 0 when they hold.
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
-const here = new URL('.', import.meta.url).pathname
+const here = new URL('..', import.meta.url).pathname
 const ctx = vm.createContext({})
 vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
 const { WINQPen } = ctx
@@ -52,10 +52,10 @@ assert.equal(WINQPen.tip(r, (long.t0 + long.t1) / 2, 'never'), null)
 assert.equal(WINQPen.tip(r, r.dur + 5), null)
 
 // 7. every test story in stories/index.json compiles with its voice, fits its sentences, and draws what it drew last
-// time (stories/hashes.json). A change to the pen that is meant to change the drawing: node check.mjs --update
+// time (test/hashes.json). A change to the pen that is meant to change the drawing: node test/check.mjs --update
 const big = () => ({ ...page(), w: 4096, h: 4096 })
 const index = JSON.parse(fs.readFileSync(here + 'stories/index.json', 'utf8'))
-const hashes = fs.existsSync(here + 'stories/hashes.json') ? JSON.parse(fs.readFileSync(here + 'stories/hashes.json', 'utf8')) : {}
+const hashes = fs.existsSync(here + 'test/hashes.json') ? JSON.parse(fs.readFileSync(here + 'test/hashes.json', 'utf8')) : {}
 const now = {}, moved = []
 for (const { id } of index) {
   const s = JSON.parse(fs.readFileSync(here + `stories/${id}.json`, 'utf8')), r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: big(), voice: s.voice })
@@ -66,8 +66,8 @@ for (const { id } of index) {
   assert.ok(r.tracks.every((k) => k.pts.every(([x, y]) => x > -50 && x < 1390 && y > -50 && y < 856)), `${id}: the pen leaves the 1340 x 806 field`)
   now[id] = hash(r); if (hashes[id] && hashes[id] !== now[id]) moved.push(id)
 }
-if (process.argv.includes('--update') || !fs.existsSync(here + 'stories/hashes.json')) fs.writeFileSync(here + 'stories/hashes.json', JSON.stringify(now, null, 1) + '\n')
-else assert.deepEqual(moved, [], `these stories draw differently now: ${moved.join(', ')} (meant to? node check.mjs --update)`)
+if (process.argv.includes('--update') || !fs.existsSync(here + 'test/hashes.json')) fs.writeFileSync(here + 'test/hashes.json', JSON.stringify(now, null, 1) + '\n')
+else assert.deepEqual(moved, [], `these stories draw differently now: ${moved.join(', ')} (meant to? node test/check.mjs --update)`)
 
 // 9. beats: laid out the same way every time, and refused when they cannot be drawn
 const caches = JSON.parse(fs.readFileSync(here + 'stories/why-caches-are-fast.json', 'utf8'))
@@ -80,13 +80,28 @@ assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'fail', at: 'nowh
 // the sentence are refused
 const said = 'First the small one, then after a long while the big one arrives at last.', word = 10 * said.indexOf('the big one') / said.length
 const landed = (items) => {      // when the last thing drawn of the "big" item (its value) is finished
-  const s = { v: 1, id: 't', beats: [{ say: said, form: 'quantity', items }] }
+  const s = { v: 2, id: 't', beats: [{ say: said, form: 'quantity', items }] }
   return WINQPen.compile(WINQPen.fromJSON(s, 't'), { page: page(), voice: { lines: [{ start: 0, end: 10 }] } }).hits.find((h) => h.s === '9').t
 }
 assert.ok(landed([{ label: 'small', value: 1 }, { label: 'big', value: 9 }]) < word - 1, 'the test needs a part that is early without `on`')
 const on = landed([{ label: 'small', value: 1 }, { label: 'big', value: 9, on: 'the big one' }])
 assert.ok(on >= word && on <= word + .6, `a part with \`on\` lands ${(on - word).toFixed(2)} s from its words`)
 assert.throws(() => WINQPen.layout({ beats: [{ say: said, form: 'quantity', items: [{ label: 'x', value: 1, on: 'not said' }] }] }), /on "not said" is not in what the beat says/)
+
+// 11. the format: a story says the format it needs, and is refused with the reason when it cannot be drawn or is mistyped
+assert.equal(WINQPen.FORMAT, 2)
+assert.throws(() => WINQPen.fromJSON({ v: 3, id: 'x', cmds: [] }, 'x'), /needs format 3; this WINQPen .* draws up to format 2/)
+assert.throws(() => WINQPen.fromJSON({ id: 'x', cmds: [] }, 'x'), /does not say its format/)
+assert.throws(() => WINQPen.fromJSON({ v: 1, id: 'x', beats: [{ say: 'a', form: 'note', text: 'a' }] }, 'x'), /beats, which need format 2/)
+assert.throws(() => WINQPen.fromJSON({ v: 1, id: 'x', cmds: [['say'], ['at', .5]] }, 'x'), /"at" needs format 2/)
+assert.ok(WINQPen.fromJSON({ v: 2, id: 'x', cmds: [['say'], ['at', .5]] }, 'x'))
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'quantity', itmes: [] }] }), /beat 1 \(quantity\): the field "itmes" is not one it reads/)
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ lable: 'x' }, 'y'] }] }), /a thing has the field "lable"/)
+// a beat story that carries cmds is frozen: the cmds play, whatever the beats would lay out to now
+const frozen = WINQPen.compile(WINQPen.fromJSON({ v: 2, id: 'x', beats: caches.beats, cmds: [['say'], ['text', 100, 100, 'frozen']] }, 'x'), { page: page() })
+assert.equal(frozen.hits.map((h) => h.s).join(), 'frozen', 'a frozen beat story was laid out again')
+// package.json carries the same version as the library
+assert.equal(JSON.parse(fs.readFileSync(here + 'package.json', 'utf8')).version, WINQPen.VERSION, 'package.json and WINQPen.VERSION disagree')
 
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to CHANGELOG.md; tag it when it is released.

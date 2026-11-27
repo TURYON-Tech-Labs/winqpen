@@ -1,12 +1,12 @@
-// node visual.cjs: what check.mjs cannot see without a browser. Every test story is drawn in headless Chromium with
-// Kalam (fonts/) and compared with stories/visual/: its finished frame (a PNG, byte for byte) and what it measured
+// node test/visual.cjs: what check.mjs cannot see without a browser. Every test story is drawn in headless Chromium with
+// Kalam (fonts/) and compared with test/visual/: its finished frame (a PNG, byte for byte) and what it measured
 // (overflow, when its boxes become clickable, the bench at phone width). Silent and exit 0 when nothing moved.
-// A change meant to move them: node visual.cjs --update. Needs Playwright: WINQPEN_PLAYWRIGHT=<path to playwright>,
+// A change meant to move them: node test/visual.cjs --update. Needs Playwright: WINQPEN_PLAYWRIGHT=<path to playwright>,
 // WINQPEN_BROWSER=<a Chrome binary> if Playwright has no browser of its own.
 // ponytail: byte-equal PNGs hold for one browser build on one machine; a new Chrome redraws text, so --update after it.
 const { chromium } = require(process.env.WINQPEN_PLAYWRIGHT || 'playwright')
 const fs = require('fs'), http = require('http'), path = require('path')
-const here = __dirname, out = path.join(here, 'stories/visual'), update = process.argv.includes('--update')
+const here = path.join(__dirname, '..'), out = path.join(here, 'test/visual'), update = process.argv.includes('--update')
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.m4a': 'audio/mp4' }
 const server = http.createServer((q, r) => {
   const f = path.join(here, decodeURIComponent(q.url.split(/[?#]/)[0]))
@@ -18,7 +18,7 @@ const server = http.createServer((q, r) => {
   const browser = await chromium.launch({ headless: true, ...(process.env.WINQPEN_BROWSER ? { executablePath: process.env.WINQPEN_BROWSER } : {}) })
   const page = await browser.newPage({ viewport: { width: 1728, height: 1117 }, deviceScaleFactor: 1 }), errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(`http://127.0.0.1:${server.address().port}/bench.html`)
+  await page.goto(`http://127.0.0.1:${server.address().port}/test/bench.html`)
   await page.waitForFunction(() => stories.length && stories.every((s) => s.r || s.ms === undefined) && document.querySelectorAll('.tile p').length === stories.length)
   const now = await page.evaluate(() => ({
     kalam: document.fonts.check('400 36px Kalam'),
@@ -45,6 +45,6 @@ const server = http.createServer((q, r) => {
   const jf = path.join(out, 'visual.json'), was = fs.existsSync(jf) ? JSON.parse(fs.readFileSync(jf, 'utf8')) : null
   if (was && !update) for (const id of Object.keys(now.stories)) if (JSON.stringify(was.stories[id]) !== JSON.stringify(now.stories[id])) moved.push(id + ' (overflow)')
   if (update || !was) fs.writeFileSync(jf, JSON.stringify(now, null, 1) + '\n')
-  if (moved.length) fail.push(`these stories look different now: ${moved.join(', ')} (see stories/visual/*.now.png; meant to? node visual.cjs --update)`)
+  if (moved.length) fail.push(`these stories look different now: ${moved.join(', ')} (see test/visual/*.now.png; meant to? node test/visual.cjs --update)`)
   if (fail.length) { console.error(fail.join('\n')); process.exit(1) }
 })().catch((e) => { console.error(e); process.exit(1) })

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WINQPen bench</title>
 <style>
-  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand, pinned: the font measured is the font drawn (as WINQPad) */
+  @font-face { font-family: Kalam; src: url(../fonts/Kalam-Bold.ttf); }      /* the hand, pinned: the font measured is the font drawn (as WINQPad) */
   :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; }
@@ -65,7 +65,7 @@
   <aside><h2 id="title"></h2><div id="why" class="meta"></div><p id="hit"></p><ol id="lines"></ol><div id="stats" class="meta"></div></aside>
 </section>
 <canvas id="gl" width="2680" height="1612"></canvas>
-<script src="winqpen.js"></script>
+<script src="../winqpen.js"></script>
 <script>
 'use strict';
 // A visual test bench for the test stories (stories/index.json): every story on one clock in a grid, and one story up
@@ -73,7 +73,7 @@
 // stories is not limited by the browser's context cap. The grid is silent; one story up close plays its voice track
 // (the story's "audio" file, on the same clock as its voice.lines), and while it plays the audio is the clock.
 const $ = (id) => document.getElementById(id);
-const W = 1340, H = 806, glc = $('gl'), gl = glc.getContext('webgl', { alpha: false, antialias: false });
+const W = 1340, H = 806, glc = $('gl'), gl = glc.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });      // kept, so each copy to a tile takes what was just drawn: without it Safari copies the frame's last story to every tile
 gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 const player = WINQPen.player(gl, { w: W, h: H });
 const font = (f) => f;      // Kalam only (fonts/): a fallback would measure one font and the bench would review another
@@ -133,7 +133,7 @@ function open(i, at) {
   audio.pause(); audio.removeAttribute('src');
   // fetched whole and played from memory: a plain static server (python -m http.server) has no byte ranges, and without
   // them Chrome cannot seek in a track, so every seek would land at 0
-  if (s.audio) (s.blob = s.blob || fetch('stories/' + encodeURIComponent(s.audio)).then((r) => r.arrayBuffer()).then((a) => URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }))))
+  if (s.audio) (s.blob = s.blob || fetch('../stories/' + encodeURIComponent(s.audio)).then((r) => r.arrayBuffer()).then((a) => URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }))))
     .then((url) => { if (stories[focus] === s) { audio.src = url; dirty = true; } });
   $('title').textContent = s.id; $('why').textContent = s.why;
   // a hold: the line's drawing is done this long before the line is (the pen rests). Make it a pen.pause on purpose, or draw more.
@@ -180,7 +180,7 @@ document.onkeydown = (e) => {
 };
 
 player.setInks(THEMES.dark.inks);
-fetch('stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`stories/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
+fetch('../stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`../stories/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
   .then((list) => document.fonts.load('400 36px Kalam').then(() => {
     stories = list;
     if (!document.fonts.check('400 36px Kalam')) document.querySelector('h1').insertAdjacentHTML('afterend', '<b class="warn">Kalam did not load (fonts/Kalam-Bold.ttf): text is measured in a fallback</b>');

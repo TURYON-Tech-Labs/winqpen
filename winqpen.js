@@ -12,7 +12,10 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
+// The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
+// only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
+const FORMAT = 2;
 // the seven ink slots a script may name; a host maps each slot to a colour (the player's setInks)
 const INKS = { ink: 0, dim: 1, meta: 2, hot: 3, cool: 4, hi: 5, rule: 6 };
 const PLAIN = { width: 1, jitter: 1 };      // a pen style: stroke width and how much the hand shakes
@@ -180,10 +183,19 @@ function compile(script, o) {
 }
 
 // THE STRICT FORM: a story as JSON, a list of pen commands. Nothing of it runs: only these nine commands are replayed.
-const OPS = ['pace', 'pause', 'say', 'at', 'line', 'curve', 'arrow', 'box', 'marker', 'text'];
-function fromJSON(s, id) {      // a { cmds } story, or a { beats } story (WINQ Strategy lays the beats out into cmds)
-  if (s && s.v === 1 && Array.isArray(s.beats) && !s.cmds) { s = Object.assign({}, s, { cmds: WINQPen.layout(s) }); }
-  if (!s || s.v !== 1 || (id && s.id !== id) || !Array.isArray(s.cmds) || !s.cmds.every((c) => Array.isArray(c) && OPS.indexOf(c[0]) >= 0)) throw new Error('not a strict story: ' + (id || (s && s.id)));
+const OPS = ['pace', 'pause', 'say', 'at', 'line', 'curve', 'arrow', 'box', 'marker', 'text'], OPS1 = OPS.filter((o) => o !== 'at');      // OPS1: format 1
+// A story as JSON -> a script. A { cmds } story is replayed as it is. A { beats } story is laid out by WINQ Strategy,
+// unless it also carries `cmds`: then it is frozen (the layout it was shared with), and that is what plays.
+function fromJSON(s, id) {
+  const name = id || (s && s.id);
+  if (!s || typeof s !== 'object' || (id && s.id !== id)) throw new Error('not a strict story: ' + name);
+  if (!(s.v >= 1) || Math.floor(s.v) !== s.v) throw new Error(`story "${name}" does not say its format ("v": ${FORMAT})`);
+  if (s.v > FORMAT) throw new Error(`story "${name}" needs format ${s.v}; this WINQPen (${VERSION}) draws up to format ${FORMAT}`);
+  if (Array.isArray(s.beats) && s.v < 2) throw new Error(`story "${name}" has beats, which need format 2: say "v": 2`);
+  if (Array.isArray(s.beats) && !s.cmds) s = Object.assign({}, s, { cmds: WINQPen.layout(s) });
+  const ops = s.v < 2 ? OPS1 : OPS;
+  if (!Array.isArray(s.cmds)) throw new Error(`story "${name}" has neither cmds nor beats`);
+  s.cmds.forEach((c, i) => { if (!Array.isArray(c) || ops.indexOf(c[0]) < 0) throw new Error(`not a strict story: ${name}: command ${i + 1} is ${JSON.stringify(Array.isArray(c) ? c[0] : c)}, not one of ${ops.join(', ')}${Array.isArray(c) && c[0] === 'at' ? ' ("at" needs format 2)' : ''}`); });
   return (pen) => s.cmds.forEach((c) => pen[c[0]].apply(pen, c.slice(1)));
 }
 
@@ -223,7 +235,7 @@ function hitAt(story, x, y, t) {      // the drawn word or box under (x, y), in 
   return story.hits.find((h) => h.t <= t && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null;
 }
 
-Object.assign(WINQPen, { VERSION, INKS, newPage, place, compile, fromJSON, OPS, PEN, tip, hitAt });
+Object.assign(WINQPen, { VERSION, FORMAT, INKS, newPage, place, compile, fromJSON, OPS, PEN, tip, hitAt });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
@@ -243,6 +255,12 @@ const WIDTH = { full: W, half: (W - GAP) / 2, third: (W - 2 * GAP) / 3, twothird
 const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full' };
 const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44 };
 const FORMS = Object.keys(SIZE);
+// what each form reads from its beat, besides what every beat takes. A field that is in neither list is a mistake.
+const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c'];
+const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
+  compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
+  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'] };
+const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when'];
 
 function layout(story) {
   const beats = story && story.beats;
@@ -255,7 +273,11 @@ function layout(story) {
   const words = (v) => String(v == null ? '' : v);
   const num = (v, what) => { const n = +v; if (!isFinite(n)) throw new Error(`${what}: not a number (${v})`); return n; };
   const list = (v, what) => { if (!Array.isArray(v) || !v.length) throw new Error(`${what}: needs a list`); return v; };
-  const item = (v) => (v && typeof v === 'object' ? v : { label: v });
+  const item = (v) => {
+    if (!v || typeof v !== 'object') return { label: v };
+    const bad = Object.keys(v).find((k) => THING.indexOf(k) < 0); if (bad) throw new Error(`beat ${beatNo}: a thing has the field "${bad}", which nothing reads (a thing takes: ${THING.join(', ')})`);
+    return v;
+  };
 
   // ---- the pen, in field pixels
   const line = (pts, c, w) => cmds.push(['line', pts.map(pt), o(c, w)]);
@@ -522,6 +544,8 @@ function layout(story) {
   }
   beats.forEach((b, i) => {
     if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
+    const bad = Object.keys(b).find((k) => EVERY.indexOf(k) < 0 && FIELDS[b.form].indexOf(k) < 0);
+    if (bad) throw new Error(`beat ${i + 1} (${b.form}): the field "${bad}" is not one it reads (${b.form} takes: ${FIELDS[b.form].join(', ')}; every beat: ${EVERY.join(', ')})`);
     cmds.push(['say']); saying = words(b.say); beatNo = i + 1; cued = false;
     const vl = story.voice && story.voice.lines && story.voice.lines[i]; cues = vl && vl.cues || null; lineDur = vl ? vl.end - vl.start : 0;
     if (b.form !== 'fail') cue(b);      // a beat's own `on` holds the whole beat until those words

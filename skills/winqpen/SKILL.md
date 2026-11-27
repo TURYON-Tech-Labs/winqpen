@@ -1,12 +1,14 @@
 ---
 name: winqpen
-description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that draws itself in time with a voice, and open it in the local player. Use when the user types /winqpen <concept>, or asks to "explain X as a winqpen story", "draw X with the pen", or "make a WINQPen story about X".
+description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that draws itself in time with a voice, and open it in the local player. Use when the user invokes winqpen with a concept (/winqpen <concept> in Claude Code, $winqpen <concept> in Codex), or asks to "explain X as a winqpen story", "draw X with the pen", or "make a WINQPen story about X".
 ---
 
-# /winqpen <concept>
+# winqpen <concept>
 
-The library is `~/work/tooling/winqpen` (or `$WINQPEN_DIR`). This skill lives in that repo, so it always matches the
-beat format of the version there. Before writing, read the README section **"A story as beats"** in that folder:
+This skill lives inside the WINQPen repo, at `skills/winqpen/`, so it always matches the beat format of the version
+there. The library folder is `$WINQPEN_DIR` if that is set; otherwise it is two folders up from this file's real
+location (the skill is usually linked into an agent's skills folder: follow the link). Every path and command below
+is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
 For a worked example, open `stories/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
 at one) or another of the six `how it works` samples.
@@ -20,7 +22,7 @@ would mean and say which in the report; ask only if the two readings would make 
 ## 2. Plan the story
 
 One idea, 4 to 6 beats, one screen. Each beat is one spoken sentence and the picture of it.
-For each sentence ask what question it answers, and pick the form from the README table by that question:
+For each sentence ask what question it answers, and pick the form from FORMAT.md's table by that question:
 
 - a number → `quantity` with real values; a transformation → `change`; where it breaks → `fail`, with `at` pointing
   at the thing an earlier beat drew; a boundary → `territory`; layers → `stack`; many alike → `multiples`;
@@ -39,10 +41,10 @@ If the concept needs a picture no form can draw, use the closest form and name t
 
 ## 3. Write, check, play
 
-Write `made/<id>.json` in the library folder (`{ "v": 1, "id", "kicker", "beats" }`), then run there:
+Write `made/<id>.json` in the library folder (`{ "v": 2, "id", "kicker", "beats" }`), then run there:
 
 ```bash
-node play.mjs <id>
+node tools/play.mjs <id>
 ```
 
 It lays the story out, voices it, saves the finished drawing as `made/<id>.png` and opens the player. When it
@@ -53,7 +55,7 @@ Run it with `--no-open` until the drawing is right, so the user's browser opens 
 
 ## 4. Look at it
 
-Read `made/<id>.png`: it is what the viewer sees when the story ends. The checks cannot see these; you can:
+Open the image `made/<id>.png` and look at it: it is what the viewer sees when the story ends. The checks cannot see these; you can:
 
 - words on top of other words, or on a line, an arrow or a box edge;
 - a label shrunk too small to read from a sofa (compare it with the labels around it);
@@ -71,7 +73,7 @@ most; what still looks wrong after that goes in the report as something the libr
 
 ## 5. Report
 
-Run `node play.mjs <id>` once more without `--no-open`. Then: the player URL, one line per beat (its form and what
+Run `node tools/play.mjs <id>` once more without `--no-open`. Then: the player URL, one line per beat (its form and what
 it shows), and what you changed after looking. Then offer the next step: click anything drawn
-and say "more on <thing>" for a follow-up story, or name a beat to change (edit the JSON and rerun `play.mjs`;
+and say "more on <thing>" for a follow-up story, or name a beat to change (edit the JSON and rerun `tools/play.mjs`;
 only changed lines are voiced again).

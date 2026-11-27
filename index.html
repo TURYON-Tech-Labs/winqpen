@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINQPen</title>
+<style>
+  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }
+  :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  header { max-width: 1500px; margin: 0 auto; padding: 40px 20px 8px; }
+  h1 { font: 700 54px/1 Kalam, cursive; margin: 0 0 10px; } h1 span { color: var(--hot); }
+  header p { max-width: 68ch; margin: 0 0 10px; font-size: 17px; }
+  header nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; }
+  a { color: var(--hot); } nav a { color: var(--mute); }
+  h2 { max-width: 1500px; margin: 26px auto 0; padding: 0 20px; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .grid { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px; padding: 12px 20px 28px; }
+  .tile { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+  .tile:hover, .tile:focus-visible { border-color: var(--hot); outline: none; }
+  .tile canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; }
+  .tile p { margin: 0; padding: 8px 12px 10px; } .tile b { font-weight: 600; } .tile small { color: var(--mute); display: block; }
+  .tile.err { border-color: #c0392b; } .tile.err small { color: #ff8a7a; }
+  #gl { position: fixed; left: -99999px; }
+  footer { max-width: 1500px; margin: 0 auto; padding: 0 20px 40px; color: var(--mute); }
+  code { font: 13px ui-monospace, monospace; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+</style></head>
+<body>
+<header>
+  <h1>WINQ<span>Pen</span></h1>
+  <p>A pen for explanations. A story is a few kilobytes of JSON: what each spoken line means. The pen lays it out, draws it by hand in time with a voice, and what it drew stays clickable.</p>
+  <p>Every picture below is being drawn now, from its script. Open one to hear it and to read the script.</p>
+  <nav><a href="README.md">README</a><a href="FORMAT.md">the story format</a><a href="CONTRIBUTING.md">contributing</a><a href="CHANGELOG.md">changelog</a><a href="VISION.md">vision</a><a href="test/bench.html">the test bench</a><span id="ver"></span></nav>
+</header>
+<h2>Written as meaning: the pen chose the layout</h2>
+<div class="grid" id="beats"></div>
+<h2>Written as pen commands: aired on WINQPad</h2>
+<div class="grid" id="cmds"></div>
+<footer>Make your own: <code>/winqpen &lt;concept&gt;</code> in Claude Code, <code>$winqpen &lt;concept&gt;</code> in Codex, or write <code>made/&lt;id&gt;.json</code> and run <code>npm run play -- &lt;id&gt;</code>.</footer>
+<canvas id="gl" width="1340" height="806"></canvas>
+<script src="winqpen.js"></script>
+<script>
+'use strict';
+// The gallery: every story in stories/index.json drawn live on one silent clock that starts over when the longest is
+// done. One WebGL context draws them all into a hidden canvas that is copied to each tile, so their number is not
+// limited by the browser's context cap. A tile opens the player, with the voice and the script.
+const W = 1340, H = 806, glc = document.getElementById('gl'), gl = glc.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });      // kept, so each copy to a tile takes what was just drawn: without it Safari copies the frame's last story to every tile
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.09, .11, .145, 1);
+const player = WINQPen.player(gl, { w: W, h: H });
+player.setInks([[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]]);
+document.getElementById('ver').textContent = `version ${WINQPen.VERSION} · format ${WINQPen.FORMAT}`;
+const name = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+let stories = [], t0 = 0;
+function frame(now) {
+  const span = Math.max(1, ...stories.map((s) => s.r.dur)) + 3, t = ((now - t0) / 1000 * 2) % span;      // twice as fast as spoken: it is a silent preview
+  stories.forEach((s) => {
+    if (!s.seen) return;      // only the tiles on screen are drawn
+    gl.clear(gl.COLOR_BUFFER_BIT); player.draw(s.r, Math.min(t, s.r.dur), 0, 0, 1, 'never'); s.ctx.drawImage(glc, 0, 0, s.ctx.canvas.width, s.ctx.canvas.height);
+  });
+  requestAnimationFrame(frame);
+}
+fetch('stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`stories/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
+  .then((list) => document.fonts.load('400 36px Kalam').then(() => {
+    const watch = new IntersectionObserver((es) => es.forEach((e) => { e.target.story.seen = e.isIntersecting; }));
+    list.forEach((s) => {
+      const tile = document.createElement('a'); tile.className = 'tile'; tile.href = 'player.html?s=' + encodeURIComponent(s.id);
+      const c = document.createElement('canvas'); c.width = 804; c.height = 484; s.ctx = c.getContext('2d'); tile.append(c); tile.story = s;
+      document.getElementById(s.beats ? 'beats' : 'cmds').append(tile);
+      try {      // a story that cannot be drawn stays in the gallery, red, with why
+        const page = WINQPen.newPage(2048, 2048);
+        s.r = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice: s.voice })); player.uploadPage(page);
+        tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.beats ? s.beats.map((b) => b.form).filter((f, i, a) => a.indexOf(f) === i).join(' · ') : s.why}</small></p>`);
+        stories.push(s); watch.observe(tile);
+      } catch (err) { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${err.message}</small></p>`); }
+    });
+    t0 = performance.now(); requestAnimationFrame(frame);
+  }));
+</script></body></html>

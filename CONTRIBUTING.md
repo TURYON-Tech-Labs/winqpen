@@ -1,0 +1,65 @@
+# Contributing to WINQPen
+
+Read [VISION.md](VISION.md) first: it is short, and it says what must stay true. The two rules that decide most
+questions: a story is data and never runs, and the same story draws the same way every time.
+
+## Set up
+
+Node 20 or later. Nothing to install for the library or its checks.
+
+```bash
+npm start            # http://localhost:8000 : the gallery; /test/bench.html to inspect one story
+npm test             # the library's promises; silent when they hold
+```
+
+For voices: `ffmpeg`, `uv`, and the Kokoro model in `~/.cache/winqpen/kokoro` (see `tools/tts_kokoro.py`).
+For `npm run test:visual`: Playwright, and `WINQPEN_PLAYWRIGHT` / `WINQPEN_BROWSER` pointing at it and at a Chrome.
+
+## The checks
+
+- **`npm test`** (`test/check.mjs`) runs in Node with no browser. It compiles every story in `stories/` and compares
+  what was drawn with `test/hashes.json`.
+- **`npm run test:visual`** (`test/visual.cjs`) draws every story in a real browser and compares each finished frame
+  with `test/visual/`, along with overflow, click timing and the layout at phone width.
+
+A change that is meant to change a drawing is accepted with `node test/check.mjs --update` and
+`node test/visual.cjs --update`. Say in the commit which stories moved and why. A change that moves a story you did
+not mean to touch is a bug.
+
+## Adding a story
+
+Write `stories/<id>.json` as beats ([FORMAT.md](FORMAT.md)), add it to `stories/index.json` with one line on why it
+is there (what it shows that no other story does), voice it (`npm run voice -- <id>`), and accept its hash and
+picture. A story earns its place by using the pen in a way the others do not.
+
+Your own stories that are not test cases go in `made/`, which git ignores.
+
+## Changing the library
+
+`winqpen.js` has three parts, in this order: the renderer (pen commands to a frozen drawing), the strategies (beats
+to pen commands) and the player (WebGL).
+
+- **A new symbol** is one function in `SYMBOLS`: it draws inside the box it is given, with the pen's own `line` and
+  `curve`. Add it to FORMAT.md's list.
+- **A new form** is one function in `S`, its default size and height in `SIZE` and `HEIGHT`, and its fields in
+  `FIELDS`. It draws one beat inside the region it is given, calls `cue(part)` before each part it draws so `on`
+  works, and `keep(id, box)` for each thing a later beat may point at. Add its row to FORMAT.md, and a story that
+  uses it.
+- **A new pen command or a new story field** changes the format. Raise `FORMAT` only if an older player could not
+  draw the story at all, and describe it in FORMAT.md in the same change.
+
+Add something when a real story needs it, not before. Keep it plain JavaScript that a 2020 TV's browser runs
+(Chromium 69): no optional chaining in `winqpen.js`, no modules, no build.
+
+## Versions
+
+Every change to `winqpen.js` bumps `WINQPen.VERSION` (and `package.json`) and adds an entry to
+[CHANGELOG.md](CHANGELOG.md); `npm test` fails while the file differs from the tag of the version it claims. While
+the version is 0.x: a minor bump may change what a story draws or the API, a patch bump changes neither. A release
+is a commit and `git tag -a v<VERSION>`.
+
+## Before you send a change
+
+- `npm test` passes, and `npm run test:visual` if you touched drawing, the player or a page.
+- You looked at it: open the gallery and the stories you changed. Numbers cannot judge how a story looks.
+- Anything that changes the cost of a frame was tried on old hardware, or says that it was not.
