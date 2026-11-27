@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINQPen demo</title>
+<style>
+  html, body { margin: 0; background: #10141b; color: #ece6d6; font: 15px/1.4 system-ui, sans-serif; }
+  main { max-width: 1340px; margin: 24px auto; padding: 0 16px; }
+  canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; background: #171c25; border-radius: 14px; cursor: pointer; }
+  .bar { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
+  input[type=range] { flex: 1; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #2c3340; background: #1d2330; color: inherit; }
+  output { min-width: 7ch; font-variant-numeric: tabular-nums; color: #a6a59b; }
+  #said { color: #a6a59b; min-height: 1.4em; }
+</style></head>
+<body><main>
+  <h1>WINQPen</h1>
+  <p>WINQ Renderer draws <code>stories/hello.json</code> once; WINQ Player draws it at a time t. Serve this folder (<code>python3 -m http.server</code>) and open <code>demo.html</code>.</p>
+  <canvas id="c" width="1340" height="806"></canvas>
+  <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output></div>
+  <p id="said"></p>
+</main>
+<script src="renderer.js"></script><script src="player.js"></script>
+<script>
+'use strict';
+const canvas = document.getElementById('c'), gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.09, .11, .145, 1);
+const player = WINQPen.player(gl);
+// the seven ink slots (WINQPen.INKS order): ink, dim, meta, hot, cool, hi (the marker), rule
+player.setInks([[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]]);
+const font = (f) => f.replace('Kalam', '"Kalam", "Segoe Print", "Bradley Hand", cursive');
+let story = null, voice = null, t = 0, playing = false, t0 = 0;
+const seek = document.getElementById('seek'), at = document.getElementById('at'), said = document.getElementById('said'), btn = document.getElementById('play');
+
+function draw() {
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  player.draw(story, t, 0, 0, 1);
+  seek.value = t; at.textContent = t.toFixed(1) + ' s';
+  const line = voice && voice.lines.filter((l) => l.start <= t).pop(); said.textContent = line ? line.text : '';
+}
+function frame(now) {
+  if (!playing) return;
+  t = (now - t0) / 1000; if (t >= story.dur) { t = story.dur; playing = false; btn.textContent = 'Play'; }
+  draw(); if (playing) requestAnimationFrame(frame);
+}
+btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (t >= story.dur) t = 0; t0 = performance.now() - t * 1000; requestAnimationFrame(frame); };
+seek.oninput = () => { t = +seek.value; t0 = performance.now() - t * 1000; draw(); };
+canvas.onclick = (e) => {      // the box or word under the click, in the story's own pixels
+  const r = canvas.getBoundingClientRect(), h = WINQPen.hitAt(story, (e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height, t);
+  if (h) said.textContent = 'you clicked: ' + h.s;
+};
+
+fetch('stories/hello.json').then((r) => r.json()).then((s) => document.fonts.ready.then(() => {
+  voice = s.voice;
+  const page = WINQPen.newPage(2048, 2048);
+  story = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice, font }));
+  player.uploadPage(page);
+  seek.max = story.dur; draw();
+}));
+</script></body></html>
