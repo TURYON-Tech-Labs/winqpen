@@ -8,6 +8,29 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.4.0 (2026-11-27)
+
+Parts arrive on their words, and the author can see the drawing. Every story without `on` draws exactly as in 0.3.0.
+
+- A tenth pen command, `at(f)`: what follows lands on that point of the spoken line (f is 0 to 1). It is drawn at the
+  hand's own speed and started early enough to be finished just as the voice passes that point; the drawing before
+  it is fitted to the time that leaves. A line with no `at` is one part stretched over its sentence, as before.
+- `on` in a beat story: any part (a thing, an item, an event, a step, a layer, a region, a link, a crossing, a
+  `fail` mark, or a whole beat) can name the words of the sentence that it belongs to, and lands on the page as the
+  voice says them. A phrase that is not in the sentence is refused, naming the beat.
+- `voice.mjs` measures when each `on` phrase is spoken (by speaking the sentence up to it) and keeps it as
+  `voice.lines[i].cues`. Guessing from the position in the text was up to a second late on real lines.
+- The pen shows only where it helps: `player.draw(…, pen)` and `tip(story, t, pen)` take `'calm'` (the default: only on
+  strokes of 60 px or more that last 0.2 s or more and are not dashed off, gliding through the air between them
+  instead of jumping, and coming down onto a stroke after a rest), `'jump'` (calm without the glide), `'always'`
+  (every stroke, as before) or `'never'`, or your own `{ len, dur, speed, glide }`. Decided when a frame is drawn: no story changes. The bench and the
+  player page have a pen switch.
+- (was 0.3.1, never tagged) `play.mjs` saves the finished frame as `made/<id>.png`, taken from the player page in a headless Chrome-family
+  browser (`WINQPEN_BROWSER`, or the first installed), and reports overflow as that browser measured it, in the real
+  font; the Node estimate is only the fallback when no browser is found.
+- `demo.html?frame=end` shows only the finished drawing, edge to edge.
+- The `/winqpen` skill looks at that frame and fixes the story before it shows it: at most two rounds.
+
 ## 0.3.0 (2026-11-27)
 
 Drawing strategies: a story can be written as meaning, not pixels.

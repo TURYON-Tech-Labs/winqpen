@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 // the seven ink slots a script may name; a host maps each slot to a colour (the player's setInks)
 const INKS = { ink: 0, dim: 1, meta: 2, hot: 3, cool: 4, hi: 5, rule: 6 };
 const PLAIN = { width: 1, jitter: 1 };      // a pen style: stroke width and how much the hand shakes
@@ -40,7 +40,7 @@ function compile(script, o) {
   const storyPage = o.page, voice = o.voice || null, PAL = o.pal || INKS, STYLE = o.style || PLAIN, fontOf = o.font || ((f) => f);
   const strokes = [], texts = [], tracks = [], hits = [];      // hits: where each drawn word and box sits and when it is finished (drawEls)
   // Two passes: a dry one prices each spoken beat's drawing, the real one stretches that drawing to fit its own sentence.
-  let dry = !!voice, now = voice ? 0 : .35, pace = 820, seed = 7, beat = -1, k = 1, beatStart = 0; const beatCost = [], scales = [], drawn = [];
+  let dry = !!voice, now = voice ? 0 : .35, pace = 820, seed = 7, beat = -1, k = 1, segStart = 0, seg = 0; const segs = [], drawn = [];      // segs[beat]: the beat's drawing in parts, each { f (where in the line it starts, 0..1), cost, k }
   const rnd = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 * 2 - 1) * a; };
   const col = (c) => PAL[c || 'ink'];
 
@@ -93,14 +93,24 @@ function compile(script, o) {
     pause(s) { now += s * k; },
     say() {        // starts the next spoken beat. The words themselves are read from the script at build time and voiced there.
       if (!voice) return;
-      if (dry && beat >= 0) beatCost[beat] = now - beatStart;
+      if (dry && beat >= 0) segs[beat][segs[beat].length - 1].cost = now - segStart;
       beat++;
       const line = voice.lines[beat];
       if (!line) throw new Error('more pen.say than voiced lines');
-      if (dry) { beatStart = now; return; }
+      if (dry) { segs[beat] = [{ f: 0, cost: 0 }]; segStart = now; return; }
       if (beat > 0) drawn[beat - 1] = now;
       if (now < line.start) now = line.start;
-      k = scales[beat];
+      seg = 0; k = segs[beat][0].k;
+    },
+    // what follows lands on this point of the spoken line: f is how far into the line, 0..1 (when the words that name
+    // a part are said). It is drawn at the hand's own speed and started early enough to be finished just as the voice
+    // passes that point; the drawing before it is fitted to the time that leaves.
+    at(f) {
+      if (!voice || beat < 0) return;
+      if (!(f >= 0 && f <= 1)) throw new Error('pen.at takes a point in the line, 0 to 1: ' + f);
+      if (dry) { const b = segs[beat], last = b[b.length - 1]; last.cost = now - segStart; b.push({ f: Math.max(f, last.f), cost: 0 }); segStart = now; return; }
+      const sg = segs[beat][++seg];
+      now = Math.max(now, sg.t); k = sg.k;
     },
     line(ctrl, o) {
       o = o || {};
@@ -135,9 +145,17 @@ function compile(script, o) {
     },
   };
   if (voice) {
-    script(pen); beatCost[beat] = now - beatStart;
+    script(pen); segs[beat][segs[beat].length - 1].cost = now - segStart;
     if (beat + 1 !== voice.lines.length) throw new Error('fewer pen.say than voiced lines');
-    voice.lines.forEach((l, i) => { scales[i] = Math.min(2.6, Math.max(.4, (l.end - l.start) * .94 / beatCost[i])); });
+    // A line with no pen.at is one part, stretched to fill its sentence. With pen.at, each later part is drawn at the
+    // hand's own speed (faster only when it would not fit since the part before) and starts so that it is finished
+    // LAND seconds after its point of the line: the word is on the page as it is heard. The first part gets what is left.
+    const LAND = .35;
+    voice.lines.forEach((l, i) => {
+      const b = segs[i], dur = l.end - l.start;
+      for (let j = b.length - 1; j >= 1; j--) { const sg = b[j], cost = sg.cost || 1e-9; sg.k = Math.min(1, Math.max(.4, (sg.f - b[j - 1].f) * dur / cost)); sg.t = l.start + sg.f * dur + LAND - cost * sg.k; }
+      b[0].k = Math.min(2.6, Math.max(.4, (b.length > 1 ? Math.max(0, b[1].t - l.start) : dur) * .94 / b[0].cost));
+    });
     dry = false; now = 0; pace = 820; seed = 7; beat = -1; k = 1;
   }
   // the progress rule sits under everything, and is always visible (t = -1)
@@ -162,17 +180,40 @@ function compile(script, o) {
 }
 
 // THE STRICT FORM: a story as JSON, a list of pen commands. Nothing of it runs: only these nine commands are replayed.
-const OPS = ['pace', 'pause', 'say', 'line', 'curve', 'arrow', 'box', 'marker', 'text'];
+const OPS = ['pace', 'pause', 'say', 'at', 'line', 'curve', 'arrow', 'box', 'marker', 'text'];
 function fromJSON(s, id) {      // a { cmds } story, or a { beats } story (WINQ Strategy lays the beats out into cmds)
   if (s && s.v === 1 && Array.isArray(s.beats) && !s.cmds) { s = Object.assign({}, s, { cmds: WINQPen.layout(s) }); }
   if (!s || s.v !== 1 || (id && s.id !== id) || !Array.isArray(s.cmds) || !s.cmds.every((c) => Array.isArray(c) && OPS.indexOf(c[0]) >= 0)) throw new Error('not a strict story: ' + (id || (s && s.id)));
   return (pen) => s.cmds.forEach((c) => pen[c[0]].apply(pen, c.slice(1)));
 }
 
-function tip(story, t) {     // where the pen is at time t, or null when it is lifted
+// WHEN THE PEN SHOWS. The pen leads the eye, so it shows on a stroke long enough to follow and slow enough to see, and
+// stays off the page for arrowheads, ticks, a symbol's small lines and anything dashed off: shown on all of those it
+// flickers several times a second and jumps about. Between two strokes it shows on, it glides through the air (a
+// little lifted) instead of vanishing and reappearing, passing over the small strokes it skips; after a longer rest
+// than `glide` seconds it leaves, and comes back down onto the next stroke. 'calm' is all of that; 'jump' is calm
+// without the glide; 'always' shows it on every stroke (as before 0.4.0); 'never' draws with no pen; or give your own
+// { len (px), dur (s), speed (px a second), glide (s, 0 for none) }.
+const PEN = { calm: { len: 60, dur: .2, speed: 1800, glide: 1.2 }, jump: { len: 60, dur: .2, speed: 1800, glide: 0 }, always: { len: 0, dur: 0, speed: Infinity, glide: 0 } };
+const LAND_IN = .35;      // seconds the pen takes to come down onto a stroke after a rest
+function tip(story, t, pen) {     // where the pen is at time t, or null when it is lifted or (by `pen`) not shown
+  if (pen === 'never') return null;
+  const rule = typeof pen === 'object' && pen ? pen : PEN[pen] || PEN.calm;
+  const shows = (k) => { const d = k.t1 - k.t0; return k.total >= rule.len && d >= rule.dur && k.total <= rule.speed * d; };
   const tr = story.tracks; let lo = 0, hi = tr.length - 1;
   while (lo < hi) { const m = (lo + hi + 1) >> 1; if (tr[m].t0 <= t) lo = m; else hi = m - 1; }
-  const k = tr[lo]; if (!k || t < k.t0 || t > k.t1 + .05) return null;
+  const k = tr[lo]; if (!k) return null;
+  if (t < k.t0 || t > k.t1 + .05 || !shows(k)) {      // not on a stroke it shows on: in the air, or away
+    if (!rule.glide) return null;
+    let p = lo, n = lo; while (p >= 0 && !(shows(tr[p]) && tr[p].t1 <= t)) p--;      // the last stroke it showed on, and the next
+    while (n < tr.length && !(shows(tr[n]) && tr[n].t0 > t)) n++;
+    if (n >= tr.length) return null;
+    const to = tr[n].pts[0]; let from, f;
+    if (p >= 0 && tr[n].t0 - tr[p].t1 <= rule.glide) { from = tr[p].pts[tr[p].pts.length - 1]; f = (t - tr[p].t1) / (tr[n].t0 - tr[p].t1); }
+    else { if (tr[n].t0 - t > LAND_IN) return null; from = [to[0] + 46, to[1] - 60]; f = 1 - (tr[n].t0 - t) / LAND_IN; }
+    const e = f * f * (3 - 2 * f), lift = Math.sin(Math.PI * f) * Math.min(18, Math.hypot(to[0] - from[0], to[1] - from[1]) * .15);
+    return [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e - lift];
+  }
   const want = Math.min(1, (t - k.t0) / (k.t1 - k.t0)) * k.total; let a = 0, b = k.cum.length - 1;
   while (b - a > 1) { const m = (a + b) >> 1; if (k.cum[m] <= want) a = m; else b = m; }
   const f = k.cum[b] > k.cum[a] ? (want - k.cum[a]) / (k.cum[b] - k.cum[a]) : 0;
@@ -182,7 +223,7 @@ function hitAt(story, x, y, t) {      // the drawn word or box under (x, y), in 
   return story.hits.find((h) => h.t <= t && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null;
 }
 
-Object.assign(WINQPen, { VERSION, INKS, newPage, place, compile, fromJSON, OPS, tip, hitAt });
+Object.assign(WINQPen, { VERSION, INKS, newPage, place, compile, fromJSON, OPS, PEN, tip, hitAt });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
@@ -254,6 +295,18 @@ function layout(story) {
     arrow(p, q, c, lift || (up ? 6 : 0));
     if (label) say(label, (p[0] + q[0]) / 2 + (up ? 0 : 14 + tw(words(label), 20) / 2), (p[1] + q[1]) / 2 - (lift ? lift / 2 - 22 : (up ? 22 : 0)), 20, lc || c || 'meta', Math.max(90, Math.abs(q[0] - p[0]) * .6));
   }
+  // `on`: the words of the beat's sentence that name a part. The part lands on the page as the voice says them.
+  // When they are said comes from the voice (voice.lines[i].cues: seconds into the line, measured by voice.mjs).
+  // ponytail: with no measured cue, where the words sit in the text stands in for when they are spoken; that guess
+  // was up to a second late on real lines, so voice the story before judging its timing
+  let saying = '', beatNo = 0, cues = null, lineDur = 0, cued = false;
+  function cue(v) {
+    if (!v || typeof v !== 'object' || v.on === undefined) return;
+    const i = saying.toLowerCase().indexOf(words(v.on).toLowerCase());
+    if (i < 0 || !words(v.on)) throw new Error(`beat ${beatNo}: on "${v.on}" is not in what the beat says ("${saying.slice(0, 50)}…")`);
+    cued = true; const at = cues && cues[words(v.on).toLowerCase()];
+    cmds.push(['at', Math.round(Math.min(1, at !== undefined && lineDur > 0 ? at / lineDur : i / saying.length) * 1000) / 1000]);
+  }
   const keep = (id, t) => { if (id !== undefined && id !== '') things[String(id)] = t; return t; };
 
   // ---- symbols: a known shape reads faster than a word in a box. Each fits a w x h box at (sx, sy).
@@ -277,7 +330,7 @@ function layout(story) {
   }
   // one thing: a symbol with its label under it, or a box with its label inside. Returns where it sits (for links).
   function thing(t, cx, cy, bw, bh, c) {
-    t = item(t); const col = t.hot ? 'hot' : (t.c || c), label = words(t.label);
+    cue(t); t = item(t); const col = t.hot ? 'hot' : (t.c || c), label = words(t.label);
     if (t.sym) {
       const s = Math.min(bw, bh - 30), sx = cx - s / 2, sy = cy - bh / 2;
       symbol(t.sym, sx, sy, s, s, col); say(label, cx, sy + s + 22, 22, col, bw + 30);
@@ -305,12 +358,14 @@ function layout(story) {
       const max = numeric ? Math.max(...all.map((v) => num(item(v).value, 'change value'))) : 1;
       sides.forEach((s, k) => {
         const sx = R.x + k * (sw + 170), c = k ? (b.c || 'ink') : 'dim', items = s.items, n = items.length;
+        cue(s);
         say(s.label, sx + sw / 2, R.y + 14, 24, k ? 'meta' : 'dim', sw);
         if (k === 1) { const ax = R.x + sw + 25, ay = R.y + R.h / 2 + 8; arrow([ax, ay], [ax + 120, ay], 'hot', 18); say(b.op, ax + 60, ay - 34, 24, 'hot', 160); }
         const top = R.y + 40, bot = R.y + R.h - (numeric ? 30 : 0), cw = Math.min(numeric ? 110 : 230, sw / n);      // words need wider boxes than bars
         items.forEach((v, i) => {
           v = item(v); const cx = sx + (sw - n * cw) / 2 + (i + .5) * cw, col = v.hot ? 'hot' : c;
           if (numeric) {
+            cue(v);
             const h = (bot - top) * num(v.value, 'change value') / max;
             line([[cx, bot], [cx, bot - Math.max(4, h)]], col, Math.min(26, cw * .5)); say(v.label === undefined ? v.value : v.label, cx, bot + 22, 20, col, cw - 4);
           } else thing(v, cx, (top + bot) / 2, cw - 14, Math.min(64, bot - top), col);
@@ -324,6 +379,7 @@ function layout(story) {
       const rowH = (R.h - (b.label ? 34 : 0) - (log ? 24 : 0)) / n, labW = Math.min(R.w * .32, 210), valW = 150, x0 = R.x + labW, x1 = R.x + R.w - valW;
       let y0 = R.y; if (b.label) { sayLeft(b.label, R.x, R.y + 12, 22, 'meta', R.w); y0 += 34; }
       items.forEach((v, i) => {
+        cue(v);
         const cy = y0 + (i + .5) * rowH, col = v.hot ? 'hot' : (v.c || 'ink'), f = log ? (Math.log10(Math.max(vals[i], 1e-9)) - lo) / (hi - lo) : vals[i] / (hi || 1);
         sayLeft(v.label, R.x, cy, 24, col, labW - 14);
         const end = x0 + Math.max(8, (x1 - x0) * f);
@@ -339,6 +395,7 @@ function layout(story) {
       arrow([R.x, ay], [R.x + R.w, ay], 'dim', 0);
       let lastRight = -1e9, flip = false;
       ev.forEach((e, i) => {
+        cue(e);
         const ex = X(ats[i]), col = e.hot ? 'hot' : 'ink', s = words(e.label), size = 24, wide = tw(s, size);
         flip = ex - wide / 2 < lastRight + 16 ? !flip : false;      // too close to the last label: go below the axis instead
         if (e.hot) circle(ex, ay, 9, 'hot', 5); else line([[ex, ay - 12], [ex, ay + 12]], col);
@@ -351,6 +408,7 @@ function layout(story) {
     territory(b, R) {      // where is the line, and what crosses it: regions with their things, one crossing drawn hot
       const regions = list(b.regions, 'territory.regions'), n = regions.length, g = 60, rw = (R.w - (n - 1) * g) / n;
       regions.forEach((rg, k) => {
+        cue(rg);
         const rx = R.x + k * (rw + g), col = rg.hot ? 'hot' : 'dim';
         line([[rx, R.y], [rx + rw, R.y], [rx + rw, R.y + R.h], [rx, R.y + R.h], [rx, R.y - 4]], col, 2.5);
         sayLeft(rg.label, rx + 14, R.y + 22, 22, rg.hot ? 'hot' : 'meta', rw - 28);
@@ -358,7 +416,7 @@ function layout(story) {
         items.forEach((t, i) => thing(t, rx + (rw / m) * (i + .5), R.y + 44 + (R.h - 54) / 2, iw, Math.min(item(t).sym ? 110 : 64, R.h - 70), b.c));
         keep(rg.id || rg.label, { x: rx, y: R.y, w: rw, h: R.h });
       });
-      (b.cross ? [].concat(b.cross) : []).forEach((x) => { const a = things[x.from], z = things[x.to]; if (!a || !z) throw new Error(`territory.cross: no thing "${a ? x.to : x.from}"`); link(a, z, x.c || 'hot', x.label, x.c || 'hot', x.over ? 70 : 0); });
+      (b.cross ? [].concat(b.cross) : []).forEach((x) => { cue(x); const a = things[x.from], z = things[x.to]; if (!a || !z) throw new Error(`territory.cross: no thing "${a ? x.to : x.from}"`); link(a, z, x.c || 'hot', x.label, x.c || 'hot', x.over ? 70 : 0); });
     },
     compare(b, R) {      // A or B: two columns that share most parts; the parts that differ are hot
       const cols = [b.left || {}, b.right || {}], cw = (R.w - 80) / 2;
@@ -399,6 +457,7 @@ function layout(story) {
         const zb = things[z.id || z.label]; t = { x: t.x, y: t.y, w: t.w, h: t.h, below: zb.y + zb.h + 30 };
       }
       const cx = t.x + t.w / 2, cy = t.y + t.h / 2, s = Math.min(26, Math.max(16, Math.min(t.w, t.h) * .35));
+      cue(b);      // a fail's own `on` times the mark, not the steps before it
       cross(cx, cy, s);
       if (b.label) {
         const below = b.side !== 'above', ly = below ? (t.below || t.y + t.h + 46) : t.y - 34;
@@ -409,6 +468,7 @@ function layout(story) {
       const steps = list(b.steps, 'loop.steps').map(item), n = steps.length, cx = R.x + R.w / 2, cy = R.y + R.h / 2 + 6;
       const r = Math.min(R.h / 2 - 34, R.w / 2 - 130), gap = Math.min(.5, Math.PI / n * .55);
       steps.forEach((s, i) => {
+        cue(s);
         const a = -Math.PI / 2 + i * 2 * Math.PI / n, a0 = a + gap, a1 = a + 2 * Math.PI / n - gap, am = (a0 + a1) / 2, k = r / Math.cos((a1 - a0) / 2);
         const P = (ang, rr) => [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)], col = s.hot ? 'hot' : 'ink';
         const lx = cx + (r + 18) * Math.cos(a), ly = cy + (r + 18) * Math.sin(a), c = Math.cos(a), size = 24, label = words(s.label);
@@ -422,13 +482,13 @@ function layout(story) {
     },
     stack(b, R) {      // which layer: the whole stack thin, the layer in play thick and hot
       const ends = b.top || b.bottom, layers = list(b.layers, 'stack.layers').map(item), n = layers.length, g = 8, lh = Math.min(56, (R.h - (n - 1) * g) / n), lw = Math.min(R.w - (ends ? 190 : 0), 520), lx = ends ? R.x : R.x + (R.w - lw) / 2;
-      layers.forEach((l, i) => { const ly = R.y + i * (lh + g); box(lx, ly, lw, lh, l.hot ? 'hot' : 'dim', l.hot ? 6 : 3); say(l.label, lx + lw / 2, ly + lh / 2, 26, l.hot ? 'hot' : 'ink', lw - 30); keep(l.id || l.label, { x: lx, y: ly, w: lw, h: lh }); });
+      layers.forEach((l, i) => { cue(l); const ly = R.y + i * (lh + g); box(lx, ly, lw, lh, l.hot ? 'hot' : 'dim', l.hot ? 6 : 3); say(l.label, lx + lw / 2, ly + lh / 2, 26, l.hot ? 'hot' : 'ink', lw - 30); keep(l.id || l.label, { x: lx, y: ly, w: lw, h: lh }); });
       if (ends) { const ax = lx + lw + 26; arrow([ax, R.y + n * (lh + g) - g], [ax, R.y], 'dim', 0); sayLeft(b.top, ax + 14, R.y + 12, 20, 'dim', 150); sayLeft(b.bottom, ax + 14, R.y + n * (lh + g) - g - 12, 20, 'dim', 150); }
     },
     scene(b, R) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
       const ts = list(b.things, 'scene.things').map(item), n = ts.length, cw = R.w / n, s = Math.min(110, R.h - 40, cw - 60);
       ts.forEach((t, i) => thing(t.sym ? t : Object.assign({}, t), R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, t.sym ? s + 30 : Math.min(200, cw - 70), t.sym ? s + 30 : 70, b.c));
-      (b.links || []).forEach((l) => { const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta'); });
+      (b.links || []).forEach((l) => { cue(l); const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta'); });
     },
     multiples(b, R) {      // which one, among many alike: one shape repeated, the odd ones hot
       const n = Math.max(1, Math.min(40, Math.round(num(b.n, 'multiples.n')))), odd = new Set([].concat(b.odd === undefined ? [] : b.odd).map(Number)), labels = b.labels || [];
@@ -462,10 +522,12 @@ function layout(story) {
   }
   beats.forEach((b, i) => {
     if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
-    cmds.push(['say']);
+    cmds.push(['say']); saying = words(b.say); beatNo = i + 1; cued = false;
+    const vl = story.voice && story.voice.lines && story.voice.lines[i]; cues = vl && vl.cues || null; lineDur = vl ? vl.end - vl.start : 0;
+    if (b.form !== 'fail') cue(b);      // a beat's own `on` holds the whole beat until those words
     if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, 22, 'dim', W);
     if (b.form === 'fail' && b.at !== undefined) S.fail(b, null); else S[b.form](b, region(b));
-    if (b.hold) cmds.push(['pause', num(b.hold, 'hold')]);
+    if (b.hold && !cued) cmds.push(['pause', num(b.hold, 'hold')]);      // a beat whose parts land on their words already rests after the last one
   });
   return cmds;
 }
@@ -545,7 +607,7 @@ function player(gl, size) {
       return inked;
     },
     // the story as it stands at t seconds, its origin at (ox, oy) on the field, scaled by S; the pen shown while it draws
-    draw(story, t, ox, oy, S) {
+    draw(story, t, ox, oy, S, pen) {      // pen: 'calm' (the default), 'jump', 'always', 'never' or { len, dur, speed, glide }: see PEN
       gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, story.sb); layout([2, 1, 1, 1, 1]);
       gl.uniform2f(strokeP.u.uOrg, ox, oy); gl.uniform1f(strokeP.u.uS, S); gl.uniform1f(strokeP.u.uTime, t);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, story.sn);
@@ -555,7 +617,7 @@ function player(gl, size) {
         gl.uniform2f(wipeP.u.uOrg, ox, oy); gl.uniform1f(wipeP.u.uS, S); gl.uniform1f(wipeP.u.uTime, t);
         gl.drawArrays(gl.TRIANGLES, 0, story.tn);
       }
-      const p = t < story.dur ? WINQPen.tip(story, t) : null;
+      const p = t < story.dur ? WINQPen.tip(story, t, pen) : null;
       if (p) {
         gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, penMesh.b); layout([2, 1, 1, 1, 1]);
         gl.uniform2f(strokeP.u.uOrg, ox + p[0] * S, oy + p[1] * S); gl.uniform1f(strokeP.u.uTime, 1e3);

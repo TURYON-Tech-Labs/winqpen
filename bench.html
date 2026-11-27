@@ -50,6 +50,7 @@
   <select id="speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select>
   <button id="endBtn" title="every story finished">⇥ End</button>
   <select id="theme"><option value="dark">dark inks</option><option value="paper">paper inks</option><option value="tv">TV contrast</option></select>
+  <select id="pen" title="when the pen shows: calm = only on strokes long and slow enough to follow"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select>
   <button id="hitsBtn" title="outline what is clickable">Hits</button>
   <button id="soundBtn" class="on" hidden title="the story's voice track (stories/&lt;id&gt;.m4a)">🔊 Sound</button>
   <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> line · <kbd>,</kbd><kbd>.</kbd> ±0.1 s · <kbd>Home</kbd><kbd>End</kbd> · <kbd>[</kbd><kbd>]</kbd> story · <kbd>h</kbd> hits · <kbd>m</kbd> sound (one story only) · <kbd>Esc</kbd> all stories · the address keeps story and time, so a link shows what you saw</div>
@@ -105,7 +106,7 @@ function frame(now) {
 }
 function paint(s, ctx) {      // one story at t, through the shared GL canvas, onto a 2D canvas
   const bg = THEMES[theme].bg; gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
-  player.draw(s.r, t, 0, 0, 1);
+  player.draw(s.r, t, 0, 0, 1, $('pen').value);
   ctx.drawImage(glc, 0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 function draw() {
@@ -162,6 +163,7 @@ $('back').onclick = closeFocus;
 $('theme').onchange = () => { theme = $('theme').value; player.setInks(THEMES[theme].inks); document.body.classList.toggle('paper', theme === 'paper'); dirty = true; };
 $('soundBtn').onclick = () => { sound = !sound; $('soundBtn').classList.toggle('on', sound); $('soundBtn').textContent = sound ? '🔊 Sound' : '🔇 Muted'; dirty = true; };
 $('speed').onchange = () => { dirty = true; };
+$('pen').onchange = () => { dirty = true; };
 $('hitsBtn').onclick = () => { showHits = !showHits; $('hitsBtn').classList.toggle('on', showHits); dirty = true; };
 document.onkeydown = (e) => {
   if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' && e.key !== ' ') return;

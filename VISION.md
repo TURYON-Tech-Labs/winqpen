@@ -46,7 +46,7 @@ These came from using the pen inside WINQPad, its first host, from 2026-11-06 to
    the sentence, never the other way round.
 4. **The script says what, the style says how.** Scripts name ink slots, never colours. Paper, inks, width, wobble
    and font belong to the style.
-5. **A stranger's story never runs.** The strict form (JSON, the nine commands) is the only thing a feed, a demo or a
+5. **A stranger's story never runs.** The strict form (JSON, the pen's few commands) is the only thing a feed, a demo or a
    shared link carries. JavaScript stories are for your own machine.
 6. **The host owns the room.** The library owns the drawing, its timing and its hit test. The page around it, the
    audio, the keys and the touch belong to the host. Nothing in WINQPen knows about lanes, cards or agents.

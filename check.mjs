@@ -24,7 +24,7 @@ assert.ok(r.sn > 0 && r.tn > 0, 'nothing drawn')
 // 3. a script and its voice must agree on the number of lines
 assert.throws(() => run({ voice: { lines: hello.voice.lines.slice(0, 2) } }), /more pen.say than voiced lines/)
 assert.throws(() => run({ voice: { lines: [...hello.voice.lines, { start: 13, end: 15 }] } }), /fewer pen.say than voiced lines/)
-// 4. the strict form replays only the nine commands
+// 4. the strict form replays only the pen's ten commands
 assert.throws(() => WINQPen.fromJSON({ v: 1, id: 'x', cmds: [['eval', '1']] }, 'x'), /not a strict story/)
 // 5. a box is clickable by the words inside it, once they are drawn
 const box = r.hits.find((h) => h.box && h.s === 'renderer')
@@ -34,7 +34,21 @@ assert.equal(WINQPen.hitAt(r, box.x + 5, box.y + 5, 0), null, 'a box is clickabl
 const label = r.hits.filter((h) => !h.box && h.s === 'renderer')
 assert.ok(label.length && label.every((w) => box.t >= w.t), 'a box is clickable before its label is finished')
 // 6. the pen tip is on the page while it draws and lifted after
-assert.ok(WINQPen.tip(r, r.tracks[1].t0 + .01), 'no pen tip while drawing')
+assert.ok(WINQPen.tip(r, r.tracks[1].t0 + .01, 'always'), 'no pen tip while drawing')
+// the calm pen (the default) shows on a stroke long enough to follow and stays off a short one; 'never' shows none
+const long = r.tracks.find((k) => k.total >= 200 && k.t1 - k.t0 >= .3), short = r.tracks.find((k) => k.total < 40)
+assert.ok(long && short, 'the hello story needs a long stroke and a short one')
+assert.ok(WINQPen.tip(r, (long.t0 + long.t1) / 2), 'the calm pen is missing on a long stroke')
+assert.equal(WINQPen.tip(r, (short.t0 + short.t1) / 2, 'jump'), null, 'the pen shows on a short stroke')
+// between two strokes it shows on, the calm pen glides from the end of one to the start of the next; 'jump' is away
+const calm = (k) => k.total >= 60 && k.t1 - k.t0 >= .2 && k.total <= 1800 * (k.t1 - k.t0), seen = r.tracks.filter(calm)
+const g = seen.findIndex((k, i) => seen[i + 1] && seen[i + 1].t0 - k.t1 > .1 && seen[i + 1].t0 - k.t1 <= 1.2)
+assert.ok(g >= 0, 'the hello story needs two long strokes with a short gap between')
+const a = seen[g].pts.at(-1), z = seen[g + 1].pts[0], mid = WINQPen.tip(r, (seen[g].t1 + seen[g + 1].t0) / 2)
+assert.ok(mid && Math.abs(mid[0] - (a[0] + z[0]) / 2) < 1 && mid[1] <= Math.max(a[1], z[1]), 'the calm pen does not glide between two strokes')
+assert.equal(WINQPen.tip(r, (seen[g].t1 + seen[g + 1].t0) / 2, 'jump'), null)
+assert.ok(WINQPen.tip(r, (short.t0 + short.t1) / 2, 'always'))
+assert.equal(WINQPen.tip(r, (long.t0 + long.t1) / 2, 'never'), null)
 assert.equal(WINQPen.tip(r, r.dur + 5), null)
 
 // 7. every test story in stories/index.json compiles with its voice, fits its sentences, and draws what it drew last
@@ -61,6 +75,18 @@ assert.deepEqual(WINQPen.layout(caches), WINQPen.layout(caches), 'one beat story
 assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'pie' }] }), /form must be one of/)
 assert.throws(() => WINQPen.layout({ beats: Array(5).fill({ say: 'x', form: 'zoom', whole: { parts: ['a'] } }) }), /does not fit one screen/)
 assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'fail', at: 'nowhere' }] }), /nothing drawn yet is called "nowhere"/)
+
+// 10. `on`: a part lands on its words (finished as they are said, not seconds before), and words that are not in
+// the sentence are refused
+const said = 'First the small one, then after a long while the big one arrives at last.', word = 10 * said.indexOf('the big one') / said.length
+const landed = (items) => {      // when the last thing drawn of the "big" item (its value) is finished
+  const s = { v: 1, id: 't', beats: [{ say: said, form: 'quantity', items }] }
+  return WINQPen.compile(WINQPen.fromJSON(s, 't'), { page: page(), voice: { lines: [{ start: 0, end: 10 }] } }).hits.find((h) => h.s === '9').t
+}
+assert.ok(landed([{ label: 'small', value: 1 }, { label: 'big', value: 9 }]) < word - 1, 'the test needs a part that is early without `on`')
+const on = landed([{ label: 'small', value: 1 }, { label: 'big', value: 9, on: 'the big one' }])
+assert.ok(on >= word && on <= word + .6, `a part with \`on\` lands ${(on - word).toFixed(2)} s from its words`)
+assert.throws(() => WINQPen.layout({ beats: [{ say: said, form: 'quantity', items: [{ label: 'x', value: 1, on: 'not said' }] }] }), /on "not said" is not in what the beat says/)
 
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to CHANGELOG.md; tag it when it is released.

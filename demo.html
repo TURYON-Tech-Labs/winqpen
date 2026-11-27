@@ -8,16 +8,19 @@
   canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; background: #171c25; border-radius: 14px; cursor: pointer; }
   .bar { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
   input[type=range] { flex: 1; }
-  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #2c3340; background: #1d2330; color: inherit; }
+  button, select { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #2c3340; background: #1d2330; color: inherit; }
   output { min-width: 7ch; font-variant-numeric: tabular-nums; color: #a6a59b; }
   #said { color: #a6a59b; min-height: 1.4em; }
+  /* ?frame=end: only the finished drawing, edge to edge, for a still (play.mjs takes it so the author can look at it) */
+  body.frame main { max-width: none; margin: 0; padding: 0; } body.frame main > :not(canvas) { display: none; }
+  body.frame canvas { border-radius: 0; width: 100vw; }
 </style></head>
 <body><main>
   <h1>WINQPen</h1>
   <p><select id="pick"></select> <span id="why"></span></p>
   <p>WINQ Renderer draws a story from <code>stories/</code> once; WINQ Player draws it at a time t, with its voice when the story has one. Click anything drawn. <code>demo.html?s=&lt;id&gt;</code> opens one.</p>
   <canvas id="c" width="1340" height="806"></canvas>
-  <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output></div>
+  <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output><select id="pen" title="when the pen shows"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select></div>
   <p id="said"></p>
 </main>
 <script src="winqpen.js"></script>
@@ -32,12 +35,14 @@ const font = (f) => f;      // Kalam only (fonts/): a fallback would measure one
 let story = null, voice = null, t = 0, playing = false, t0 = 0;
 // the voice is the clock while it plays: fetched whole, so a plain static server (no byte ranges) can still seek it
 const audio = new Audio(), voiced = () => !!audio.src && t < audio.duration;
+const penPick = document.getElementById('pen'); penPick.onchange = () => { if (story) draw(); };
+if (WINQPen.PEN[new URLSearchParams(location.search).get('pen')] || new URLSearchParams(location.search).get('pen') === 'never') penPick.value = new URLSearchParams(location.search).get('pen');      // &pen=always: a link carries the choice
 const pick = document.getElementById('pick'), why = document.getElementById('why');
 const seek = document.getElementById('seek'), at = document.getElementById('at'), said = document.getElementById('said'), btn = document.getElementById('play');
 
 function draw() {
   gl.clear(gl.COLOR_BUFFER_BIT);
-  player.draw(story, t, 0, 0, 1);
+  player.draw(story, t, 0, 0, 1, penPick.value);
   seek.value = t; at.textContent = t.toFixed(1) + ' s';
   const line = voice && voice.lines.filter((l) => l.start <= t).pop(); said.textContent = line ? line.text : '';
 }
@@ -78,6 +83,11 @@ fetch(`${dir}/${encodeURIComponent(want)}.json`).then((r) => r.json()).then((s) 
   const page = WINQPen.newPage(2048, 2048);
   story = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice, font }));
   player.uploadPage(page);
-  seek.max = story.dur; draw();
+  seek.max = story.dur;
+  if (q.get('frame') === 'end') {      // a still of the finished story, and what this browser measured, for play.mjs
+    document.body.classList.add('frame'); t = story.dur;
+    document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: story.overflow, words: story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
+  }
+  draw();
 }));
 </script></body></html>

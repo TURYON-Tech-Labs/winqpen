@@ -34,18 +34,21 @@
     {
      "label": "RAM",
      "value": 100,
-     "show": "~100 ns"
+     "show": "~100 ns",
+     "on": "from RAM"
     },
     {
      "label": "SSD",
      "value": 100000,
-     "show": "~100 µs"
+     "show": "~100 µs",
+     "on": "from an SSD"
     },
     {
      "label": "over an ocean",
      "value": 150000000,
      "show": "~150 ms",
-     "hot": true
+     "hot": true,
+     "on": "across an ocean"
     }
    ]
   },
@@ -89,7 +92,8 @@
       "label": "1 ms",
       "hot": true
      }
-    ]
+    ],
+    "on": "the repeats"
    }
   },
   {
@@ -130,12 +134,20 @@
    {
     "start": 7.896,
     "end": 20.099,
-    "text": "Fetching from L1 takes about a nanosecond, from RAM about a hundred, from an SSD about a hundred thousand, and across an ocean about a hundred and fifty million."
+    "text": "Fetching from L1 takes about a nanosecond, from RAM about a hundred, from an SSD about a hundred thousand, and across an ocean about a hundred and fifty million.",
+    "cues": {
+     "from ram": 2.958,
+     "from an ssd": 5.259,
+     "across an ocean": 8.66
+    }
    },
    {
     "start": 20.399,
     "end": 27.524,
-    "text": "A cache remembers answers. The first request still pays a hundred milliseconds; the repeats pay one."
+    "text": "A cache remembers answers. The first request still pays a hundred milliseconds; the repeats pay one.",
+    "cues": {
+     "the repeats": 5.25
+    }
    },
    {
     "start": 27.824,

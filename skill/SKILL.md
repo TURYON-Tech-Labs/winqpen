@@ -8,7 +8,8 @@ description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that
 The library is `~/work/tooling/winqpen` (or `$WINQPEN_DIR`). This skill lives in that repo, so it always matches the
 beat format of the version there. Before writing, read the README section **"A story as beats"** in that folder:
 the forms, their fields and the symbols are listed there, and they change with the library.
-For a worked example, open one of the six `how it works` samples in `stories/` (`why-caches-are-fast.json`).
+For a worked example, open `stories/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
+at one) or another of the six `how it works` samples.
 
 ## 1. Facts first
 
@@ -28,6 +29,8 @@ For each sentence ask what question it answers, and pick the form from the READM
   filling with separate boxes.
 - The voice carries the sentence; the pen carries the structure. Labels are four words or fewer. Never draw the
   sentence being said.
+- When one sentence names several things, give each part `on`: the words of `say` that name it (`"on": "nice
+  five"`). It is then drawn as the voice says them, not before. Copy the words exactly as they are in `say`.
 - `say`: 12 to 28 words of plain speech, numbers written the way the voice should read them ("one point three",
   "a hundred and fifty milliseconds"); no symbols, no markdown.
 - `id`: kebab-case from the concept. `kicker`: `how it works · <topic>`.
@@ -42,16 +45,33 @@ Write `made/<id>.json` in the library folder (`{ "v": 1, "id", "kicker", "beats"
 node play.mjs <id>
 ```
 
-It lays the story out, voices it and opens the player. When it stops, its message names the beat to fix (too tall
-for the screen, an `at` that points at nothing, an unknown form): change the story and run it again. Fix its
-`warn:` lines too unless there is a reason not to.
+It lays the story out, voices it, saves the finished drawing as `made/<id>.png` and opens the player. When it
+stops, its message names the beat to fix (too tall for the screen, an `at` that points at nothing, an unknown
+form): change the story and run it again. Fix its `warn:` lines too unless there is a reason not to.
+
+Run it with `--no-open` until the drawing is right, so the user's browser opens once, on the finished story.
+
+## 4. Look at it
+
+Read `made/<id>.png`: it is what the viewer sees when the story ends. The checks cannot see these; you can:
+
+- words on top of other words, or on a line, an arrow or a box edge;
+- a label shrunk too small to read from a sofa (compare it with the labels around it);
+- the orange mark of each beat: is it on the point that beat makes, and is there only one;
+- one half of the screen empty while the other is crowded;
+- a beat that is only boxes with words, where a symbol, a number or a change would show it.
+
+Then the real test: from this frame alone, could someone retell the story? Fix what fails by changing the story
+(a shorter label, another `size` or `h`, a different form, a beat moved), run again and look again. Two rounds at
+most; what still looks wrong after that goes in the report as something the library cannot do yet.
 
 - Never edit `winqpen.js` to make a story fit: it is the versioned library.
   Change the story, and report what the library could not do.
 - The voice is Kokoro, local and free. `--openai` sends the lines to OpenAI and is billed: only when the user asks.
 
-## 4. Report
+## 5. Report
 
-The player URL, then one line per beat: its form and what it shows. Then offer the next step: click anything drawn
+Run `node play.mjs <id>` once more without `--no-open`. Then: the player URL, one line per beat (its form and what
+it shows), and what you changed after looking. Then offer the next step: click anything drawn
 and say "more on <thing>" for a follow-up story, or name a beat to change (edit the JSON and rerun `play.mjs`;
 only changed lines are voiced again).

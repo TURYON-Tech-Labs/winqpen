@@ -3,7 +3,11 @@
 // 2. Warns where it will read as words, not a picture: labels over four words, lines too long or short for one beat.
 // 3. Voices it (voice.mjs: Kokoro, local and free; --openai is billed), unless its lines are already voiced.
 // 4. Serves this folder on localhost (starts serve.mjs when nothing of ours answers) and opens the player.
+// 5. Saves the finished drawing as made/<id>.png, taken from the player page in a headless Chrome-family browser
+//    (WINQPEN_BROWSER, or the first one installed), so the author can look at what was drawn, and reports what that
+//    browser measured: words past their box, in the real font.
 import fs from 'node:fs'
+import os from 'node:os'
 import vm from 'node:vm'
 import { execFileSync, spawn } from 'node:child_process'
 
@@ -26,13 +30,14 @@ try { r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: page() }) } catch (e)
 // 2. where it will read as words
 const warn = []
 r.hits.filter((h) => !h.box && h.s !== s.kicker && h.s.split(/\s+/).length > 4).forEach((h) => warn.push(`label "${h.s}" is ${h.s.split(/\s+/).length} words: say it, draw less`))
-r.overflow.forEach((o) => warn.push(`"${o.s}" runs past its ${o.over} by about ${o.by} px`))
 s.beats.forEach((b, i) => { const n = String(b.say || '').split(/\s+/).length; if (n > 32) warn.push(`beat ${i + 1} says ${n} words: split it, one idea per beat`); if (n < 6) warn.push(`beat ${i + 1} says ${n} words: too short to draw much in`) })
 if (s.beats.length > 7) warn.push(`${s.beats.length} beats: one screen holds about 4 to 6`)
 warn.forEach((w) => console.log('warn: ' + w))
 
 // 3. the voice, unless every line is already voiced as it now reads
+const ons = (o, out = []) => { if (Array.isArray(o)) o.forEach((x) => ons(x, out)); else if (o && typeof o === 'object') { if (typeof o.on === 'string') out.push(o.on.toLowerCase()); Object.values(o).forEach((x) => ons(x, out)) } return out }
 const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(here + 'made/' + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
+  && s.beats.every((b, i) => ons(b).every((ph) => s.voice.lines[i].cues && ph in s.voice.lines[i].cues))      // and every `on` phrase has its measured time
 if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'voice.mjs', id, '--dir=made', ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
 
 // 4. the player, on a local server that serves this folder
@@ -49,8 +54,31 @@ if (!port) {
 // 5. with the real voice timing: a line whose drawing ends long before the line does leaves the pen resting
 s = JSON.parse(fs.readFileSync(file, 'utf8'))
 if (s.voice) WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice }).beats.forEach((b, i) => {
+  if (ons(s.beats[i]).length) return      // its parts land on their words: the pen rests after the last one by design
   const rest = b.end - b.drawn; if (rest > 1.5) console.log(`warn: beat ${i + 1}: the pen rests ${rest.toFixed(1)} s before its line ends: draw more in it, or end it with "hold" on purpose`)
 })
 const url = `http://localhost:${port}/demo.html?s=${encodeURIComponent(id)}&dir=made`
 console.log(`${id}: ${s.beats.length} beats, ${r.dur.toFixed(0)} s, ${r.hits.filter((h) => h.box).length} clickable boxes\n${url}`)
+// the finished frame, and the real measurement
+const BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
+const browser = process.env.WINQPEN_BROWSER || BROWSERS.find((b) => fs.existsSync(b)), png = here + `made/${id}.png`
+let measured = null
+if (browser) {
+  try {
+    fs.rmSync(png, { force: true })
+    const dom = execFileSync(browser, ['--headless=new', '--user-data-dir=' + os.tmpdir() + '/winqpen-frame', '--hide-scrollbars', '--window-size=1340,806', '--virtual-time-budget=8000',
+      '--screenshot=' + png, '--dump-dom', url + '&frame=end'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 })
+    const m = /data-report="([^"]*)"/.exec(dom)
+    if (m) measured = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'))
+  } catch (e) { console.log(`warn: no frame: ${browser} failed (${String(e.message).split('\n')[0]})`) }
+}
+if (measured) {
+  if (!measured.kalam) console.log('warn: Kalam did not load in the browser: the frame is drawn in a fallback font')
+  measured.overflow.forEach((o) => console.log(`warn: "${o.s}" runs past its ${o.over} by ${o.by} px (measured in the browser)`))
+  // words drawn over words: a word's ink sits in the middle of its box (the box is 1.5 lines tall), so compare the inked parts
+  const ink = ([s, x, y, w, h]) => ({ s, x0: x + 2, x1: x + w - 2, y0: y + h * .3, y1: y + h * .82 }), ws = (measured.words || []).map(ink)
+  ws.forEach((a, i) => ws.slice(i + 1).forEach((b) => { if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) console.log(`warn: "${a.s}" and "${b.s}" are drawn on top of each other: move or drop one (a "label", "oddLabel" or "fail" label)`) }))
+} else r.overflow.forEach((o) => console.log(`warn: "${o.s}" may run past its ${o.over} by about ${o.by} px (estimated: no browser measured it)`))
+console.log(fs.existsSync(png) ? `frame: made/${id}.png` : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
 if (!args.includes('--no-open')) execFileSync('open', [url])

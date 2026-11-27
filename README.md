@@ -75,24 +75,33 @@ The easy way to write a story: say what each spoken line means, and let WINQ Str
 | form | answers | fields |
 |---|---|---|
 | `flow` | how does it get from A to B | `steps` (things), `via` (labels on the arrows) |
-| `change` | what changed | `before` / `after`: `{ label, items }` (numbers `{ value, label }` draw as bars, words as boxes), `op` (the word on the arrow between) |
+| `change` | what changed | `before` / `after`: `{ label, items }` (numbers `{ value, label }` draw as bars on one scale across both sides, words as boxes; the side's `label` is its heading), `op` (the word on the arrow between) |
 | `quantity` | how much, how much more | `items: [{ label, value, show, hot }]`, `label`, `scale` (`log` by itself when the spread is over 1000×) |
 | `timeline` | when, in what order | `events: [{ at, label, when, hot }]` (spaced by `at`), `unit` |
 | `territory` | where the line is, what crosses it | `regions: [{ label, items }]`, `cross: { from, to, label, over }` |
 | `compare` | A or B | `left` / `right`: `{ label, steps }`, `join: "stack"` for layers |
 | `zoom` | what is inside that part | `whole: { label, parts }`, `focus` (index), `inside: { label, items }` |
-| `fail` | where exactly it breaks | `at` (a thing an earlier beat drew) or `steps` + `broken` (index); `label` |
+| `fail` | where exactly it breaks | `at` (a thing an earlier beat drew: the mark goes on it and takes no region of its own) or `steps` + `broken` (index); `label` (drawn just under the mark, or `side: "above"`) |
 | `loop` | what keeps it going | `steps` |
 | `stack` | which layer | `layers` (top first), `top` / `bottom` |
 | `scene` | what is it, at a glance | `things` (with `sym`), `links: [{ from, to, label }]` |
-| `multiples` | which one among many alike | `n`, `odd` (indexes), `oddLabel`, `labels`, `shape` (a symbol), `label`, `id` |
+| `multiples` | which one among many alike | `n`, `odd` (indexes from 0), `oddLabel` (under each odd one), `labels` (one inside each copy), `shape` (a symbol), `label` (under the row), `id` |
 | `note` | a few words, when nothing else fits | `text` |
 
 A **thing** (flow `steps`, `items`, scene `things`, stack `layers`) is a word or `{ id, label, sym, hot }`; `sym` draws a known shape instead of a box: `db` `page` `person`
 `server` `cloud` `lock` `chip` `meter` `phone` `laptop` `key` `packet`. Things are named by `id` (or their label) so a
-later beat can point at them (`fail.at`, `cross`, `links`); `multiples` names its copies `<id>1`, `<id>2`…
+later beat can point at them (`fail.at`, `cross`, `links`); `multiples` names its copies `<id>1`, `<id>2`… counting from 1,
+so `odd: [3]` is `<id>4`.
+**`on`** puts a part on its words: `{ "label": "nice 5", "value": 335, "on": "nice five" }` is drawn when the voice
+reaches "nice five". Any part takes it (a thing, an item, an event, a step, a layer, a region, a link, a crossing),
+and so does a `fail` (its mark) or a whole beat. The part is finished just as those words are heard. The words must be in the
+beat's `say`; `voice.mjs` measures when they are spoken (until a story is voiced, the time is guessed from where they
+sit in the sentence). Use it when one sentence names several things; parts without `on` are drawn in order.
+
 Any beat takes `size` (`full`, `half`, `third`, `twothirds`), `h` (its height in pixels) and `hold` (seconds the pen
-rests after it, on purpose). A story that does not fit one screen is refused, naming the beat that overflowed.
+rests after drawing it, on purpose: the voice sets the story's length, a hold only says the rest is meant; a beat that uses `on` rests after its last part anyway, and ignores it). Most forms
+are `full` by default (`quantity`, `loop`, `stack` and a standalone `fail` are `half`), and the screen is about 680 px
+tall, so a story of five or six beats needs some of them to share a row. A story that does not fit one screen is refused, naming the beat that overflowed.
 
 Voice it, then play it:
 
@@ -117,17 +126,19 @@ Its stories go in `made/` (not committed). By hand, the same last step is one co
 
 ```bash
 node play.mjs <id>     # made/<id>.json: lays it out (stops naming the beat to fix), warns where it reads as words,
-                       # voices it if its lines changed, serves this folder and opens demo.html?s=<id>&dir=made
+                       # voices it if its lines changed, serves this folder, saves the finished frame as
+                       # made/<id>.png (headless Chrome) and opens demo.html?s=<id>&dir=made
 ```
 
 ## A story as pen commands
 
-Underneath, every story is this: a function of `pen`, or the strict form: JSON, a list of these nine commands and
+Underneath, every story is this: a function of `pen`, or the strict form: JSON, a list of these ten commands and
 nothing else. Beats are laid out into exactly these.
 
 | command | what it draws |
 |---|---|
 | `say()` | starts the next spoken line: what follows is drawn while it is said |
+| `at(f)` | what follows is drawn from this point of the spoken line on, `f` from 0 to 1; the drawing before it is fitted to the line up to here |
 | `line(points, o)` | a hand-drawn polyline, `[[x, y], …]` |
 | `curve(a, c, b, o)` | a quadratic curve from `a` to `b`, pulled toward `c` |
 | `box(x, y, w, h, o)` | a box; clickable by the (at most three) words drawn inside it |
@@ -162,7 +173,7 @@ player.setInks([[r, g, b], …7]);                               // WINQPen.INKS
 const page = WINQPen.newPage(2048, 2048);                      // the text atlas
 const story = player.load(WINQPen.compile(script, { page, voice, style: { width: 1, jitter: 1 }, font: (f) => f }));
 player.uploadPage(page);                                        // once the page is full or the stories are compiled
-player.draw(story, t, x, y, scale);                             // every frame
+player.draw(story, t, x, y, scale, pen);                        // every frame; pen: 'calm' (default: glides), 'jump', 'always', 'never'
 WINQPen.hitAt(story, x, y, t);                                  // the word or box under a point, once drawn
 ```
 
