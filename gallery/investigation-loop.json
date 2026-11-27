@@ -1,0 +1,604 @@
+{
+ "v": 1,
+ "id": "investigation-loop",
+ "from": "aired on WINQPad",
+ "audio": "investigation-loop.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.004,
+    "text": "The investigation loop is a pattern for AI agents on call: when an alert fires, they investigate, and a person decides."
+   },
+   {
+    "start": 9.304,
+    "end": 23.597,
+    "text": "The problem is the minutes after a page, when an engineer arrives to raw logs. By our agent's reading, which is not checked, Rootly, one maker of such an agent, posts a first update within sixty seconds."
+   },
+   {
+    "start": 23.897,
+    "end": 36.143,
+    "text": "One agent with one long context has a known failure. On long incidents across many services, it fills up until it repeats itself and contradicts its own conclusions."
+   },
+   {
+    "start": 36.443,
+    "end": 50.885,
+    "text": "The loop works like this. A lead agent orients: it gathers what changed, deploys and feature flags, plus the telemetry. Then it fans out, sending sub agents to chase different explanations in parallel."
+   },
+   {
+    "start": 51.185,
+    "end": 57.82,
+    "text": "Another agent challenges their conclusions. Only then does the summary land in the incident channel."
+   },
+   {
+    "start": 58.12,
+    "end": 66.504,
+    "text": "There the engineer steers. Asking for more starts new branches. In the end a person, or their coding agent, takes the action."
+   },
+   {
+    "start": 66.804,
+    "end": 78.367,
+    "text": "What is not settled is how to fan out best: by hypothesis, by failure type, or as many agents as useful. Each choice trades latency, accuracy and cost."
+   },
+   {
+    "start": 78.667,
+    "end": 87.477,
+    "text": "So expect this: steer, and the loop fans out again. The pattern to keep is parallel search, independent check, human decision."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "The investigation loop is a pattern for AI agents on call: when an alert fires, they investigate, and a person decides."
+  ],
+  [
+   "text",
+   70,
+   195,
+   "pattern · AI agents on call",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   70,
+   290,
+   150,
+   80,
+   {
+    "c": "hot",
+    "w": 6
+   }
+  ],
+  [
+   "text",
+   88,
+   340,
+   "trigger",
+   {
+    "size": 30,
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   70,
+   402,
+   "alert fires",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   910,
+   290,
+   150,
+   80,
+   {}
+  ],
+  [
+   "text",
+   928,
+   340,
+   "report",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   910,
+   402,
+   "Slack channel",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "The problem is the minutes after a page, when an engineer arrives to raw logs. By our agent's reading, which is not checked, Rootly, one maker of such an agent, posts a first update within sixty seconds."
+  ],
+  [
+   "box",
+   70,
+   470,
+   250,
+   120,
+   {}
+  ],
+  [
+   "line",
+   [
+    [
+     90,
+     500
+    ],
+    [
+     295,
+     500
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     90,
+     525
+    ],
+    [
+     250,
+     525
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     90,
+     550
+    ],
+    [
+     300,
+     550
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     90,
+     575
+    ],
+    [
+     215,
+     575
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "text",
+   70,
+   625,
+   "raw logs",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   360,
+   500,
+   "Rootly: first update within 60 s",
+   {
+    "size": 34
+   }
+  ],
+  [
+   "text",
+   360,
+   545,
+   "full investigation about 5.6 min",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   360,
+   585,
+   "our agent's reading, not checked",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "One agent with one long context has a known failure. On long incidents across many services, it fills up until it repeats itself and contradicts its own conclusions."
+  ],
+  [
+   "box",
+   900,
+   470,
+   370,
+   120,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   920,
+   515,
+   "one long context",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   920,
+   560,
+   "repeats, contradicts itself",
+   {
+    "size": 28,
+    "c": "hot"
+   }
+  ],
+  [
+   "text",
+   900,
+   625,
+   "context rot",
+   {
+    "size": 30,
+    "c": "hot"
+   }
+  ],
+  [
+   "say",
+   "The loop works like this. A lead agent orients: it gathers what changed, deploys and feature flags, plus the telemetry. Then it fans out, sending sub agents to chase different explanations in parallel."
+  ],
+  [
+   "arrow",
+   [
+    225,
+    330
+   ],
+   [
+    275,
+    330
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   280,
+   290,
+   150,
+   80,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   298,
+   340,
+   "orient",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   280,
+   402,
+   "deploys, flags",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   280,
+   434,
+   "telemetry",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "arrow",
+   [
+    435,
+    310
+   ],
+   [
+    485,
+    310
+   ],
+   {
+    "c": "cool",
+    "bow": 0
+   }
+  ],
+  [
+   "arrow",
+   [
+    435,
+    330
+   ],
+   [
+    485,
+    330
+   ],
+   {
+    "c": "cool",
+    "bow": 0
+   }
+  ],
+  [
+   "arrow",
+   [
+    435,
+    350
+   ],
+   [
+    485,
+    350
+   ],
+   {
+    "c": "cool",
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   490,
+   290,
+   150,
+   80,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   508,
+   340,
+   "fan out",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   490,
+   402,
+   "in parallel",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "Another agent challenges their conclusions. Only then does the summary land in the incident channel."
+  ],
+  [
+   "arrow",
+   [
+    645,
+    330
+   ],
+   [
+    695,
+    330
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   700,
+   290,
+   150,
+   80,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   718,
+   340,
+   "verify",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   700,
+   402,
+   "challenges",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "arrow",
+   [
+    855,
+    330
+   ],
+   [
+    905,
+    330
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "say",
+   "There the engineer steers. Asking for more starts new branches. In the end a person, or their coding agent, takes the action."
+  ],
+  [
+   "curve",
+   [
+    985,
+    285
+   ],
+   [
+    775,
+    215
+   ],
+   [
+    565,
+    285
+   ],
+   {}
+  ],
+  [
+   "arrow",
+   [
+    585,
+    270
+   ],
+   [
+    567,
+    286
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "text",
+   650,
+   220,
+   "steer: engineer asks",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    1065,
+    330
+   ],
+   [
+    1115,
+    330
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   1120,
+   290,
+   150,
+   80,
+   {}
+  ],
+  [
+   "text",
+   1138,
+   340,
+   "hand off",
+   {
+    "size": 30,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   1120,
+   402,
+   "person acts",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "What is not settled is how to fan out best: by hypothesis, by failure type, or as many agents as useful. Each choice trades latency, accuracy and cost."
+  ],
+  [
+   "text",
+   70,
+   680,
+   "fan out by: hypothesis? failure type? as many as useful?",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   850,
+   680,
+   "trades latency, accuracy, cost",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "So expect this: steer, and the loop fans out again. The pattern to keep is parallel search, independent check, human decision."
+  ],
+  [
+   "text",
+   70,
+   740,
+   "parallel search, independent check, human decision",
+   {
+    "size": 40,
+    "c": "hot"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "v": 3,
+ "id": "how-a-web-page-loads",
+ "kicker": "how it works · loading a web page",
+ "beats": [
+  {
+   "say": "You type an address and press enter. Before anything can load, your browser has to find the machine that holds the page.",
+   "form": "scene",
+   "h": 170,
+   "things": [
+    {
+     "id": "you",
+     "sym": "laptop",
+     "label": "your browser"
+    },
+    {
+     "id": "site",
+     "sym": "server",
+     "label": "the site",
+     "on": "the machine"
+    }
+   ],
+   "links": [
+    {
+     "from": "you",
+     "to": "site",
+     "label": "where is it?",
+     "on": "the machine"
+    }
+   ]
+  },
+  {
+   "say": "It asks the domain name system, which turns the name into a number: an IP address.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    "the name",
+    {
+     "label": "DNS",
+     "on": "the domain name system"
+    },
+    {
+     "label": "IP address",
+     "hot": true,
+     "on": "an IP address"
+    }
+   ]
+  },
+  {
+   "board": true,
+   "say": "Next it opens a connection with three short messages, a handshake, so both sides agree to talk.",
+   "form": "flow",
+   "h": 120,
+   "steps": [
+    {
+     "label": "SYN",
+     "on": "three short messages"
+    },
+    "SYN-ACK",
+    {
+     "label": "ACK",
+     "hot": true,
+     "on": "a handshake"
+    }
+   ]
+  },
+  {
+   "say": "A second handshake sets up encryption, so nothing in between can read what follows.",
+   "form": "territory",
+   "h": 200,
+   "regions": [
+    {
+     "label": "your laptop",
+     "items": [
+      {
+       "id": "browser",
+       "label": "browser"
+      }
+     ]
+    },
+    {
+     "label": "in between",
+     "items": [
+      "routers"
+     ],
+     "on": "nothing in between"
+    },
+    {
+     "label": "the site",
+     "items": [
+      {
+       "id": "srv",
+       "label": "server"
+      }
+     ]
+    }
+   ],
+   "cross": {
+    "from": "browser",
+    "to": "srv",
+    "label": "encrypted",
+    "over": true,
+    "on": "can read"
+   }
+  },
+  {
+   "say": "Each of those is a round trip across the network, and so is the request itself: three, before one byte of the page arrives.",
+   "form": "multiples",
+   "h": 130,
+   "n": 3,
+   "id": "trip",
+   "labels": [
+    "TCP",
+    "TLS",
+    "GET"
+   ],
+   "odd": [
+    2
+   ],
+   "label": "three round trips"
+  },
+  {
+   "board": true,
+   "say": "Now the browser asks for the page, and the server answers with HTML.",
+   "form": "flow",
+   "size": "half",
+   "h": 120,
+   "steps": [
+    "GET /",
+    {
+     "label": "HTML",
+     "hot": true,
+     "on": "answers with HTML"
+    }
+   ]
+  },
+  {
+   "say": "The HTML names more files: styles, scripts, images and fonts. The browser fetches those too, several at a time.",
+   "form": "multiples",
+   "size": "half",
+   "h": 120,
+   "n": 6,
+   "id": "file",
+   "labels": [
+    "css",
+    "js",
+    "img",
+    "img",
+    "font",
+    "js"
+   ],
+   "label": "fetched together"
+  },
+  {
+   "say": "Finally it combines structure and style into a layout, and paints the pixels you see.",
+   "form": "change",
+   "h": 190,
+   "op": "layout, paint",
+   "before": {
+    "label": "what arrived",
+    "items": [
+     "structure",
+     "style"
+    ]
+   },
+   "after": {
+    "label": "what you see",
+    "on": "paints the pixels",
+    "items": [
+     {
+      "label": "pixels",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "All of it, the lookup, two handshakes and a dozen files, often takes about a second.",
+   "form": "note",
+   "text": "about a second",
+   "c": "hot"
+  }
+ ],
+ "audio": "how-a-web-page-loads.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.364,
+    "text": "You type an address and press enter. Before anything can load, your browser has to find the machine that holds the page.",
+    "cues": {
+     "the machine": 5.64
+    }
+   },
+   {
+    "start": 8.664,
+    "end": 14.616,
+    "text": "It asks the domain name system, which turns the name into a number: an IP address.",
+    "cues": {
+     "the domain name system": 0.833,
+     "an ip address": 4.256
+    }
+   },
+   {
+    "start": 14.916,
+    "end": 21.657,
+    "text": "Next it opens a connection with three short messages, a handshake, so both sides agree to talk.",
+    "cues": {
+     "three short messages": 1.657,
+     "a handshake": 3.303
+    }
+   },
+   {
+    "start": 21.957,
+    "end": 27.419,
+    "text": "A second handshake sets up encryption, so nothing in between can read what follows.",
+    "cues": {
+     "nothing in between": 2.748,
+     "can read": 3.773
+    }
+   },
+   {
+    "start": 27.719,
+    "end": 36.657,
+    "text": "Each of those is a round trip across the network, and so is the request itself: three, before one byte of the page arrives."
+   },
+   {
+    "start": 36.957,
+    "end": 41.928,
+    "text": "Now the browser asks for the page, and the server answers with HTML.",
+    "cues": {
+     "answers with html": 2.964
+    }
+   },
+   {
+    "start": 42.228,
+    "end": 50.953,
+    "text": "The HTML names more files: styles, scripts, images and fonts. The browser fetches those too, several at a time."
+   },
+   {
+    "start": 51.253,
+    "end": 56.779,
+    "text": "Finally it combines structure and style into a layout, and paints the pixels you see.",
+    "cues": {
+     "paints the pixels": 3.684
+    }
+   },
+   {
+    "start": 57.079,
+    "end": 62.689,
+    "text": "All of it, the lookup, two handshakes and a dozen files, often takes about a second."
+   }
+  ]
+ }
+}

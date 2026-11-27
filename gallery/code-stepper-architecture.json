@@ -1,0 +1,326 @@
+{
+ "v": 1,
+ "id": "code-stepper-architecture",
+ "from": "aired on WINQPad",
+ "audio": "code-stepper-architecture.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.972,
+    "text": "This is the architecture lane for code-stepper, and it has not been made yet."
+   },
+   {
+    "start": 5.272,
+    "end": 12.333,
+    "text": "Nobody has read code-stepper for this yet. So the lane is empty, and there is no design to report."
+   },
+   {
+    "start": 12.633,
+    "end": 17.711,
+    "text": "When it is made, this lane holds the parts of code-stepper, one part per card."
+   },
+   {
+    "start": 18.011,
+    "end": 20.891,
+    "text": "Each card comes with a diagram of its part."
+   },
+   {
+    "start": 21.191,
+    "end": 23.772,
+    "text": "And the lane shows how those parts connect."
+   },
+   {
+    "start": 24.072,
+    "end": 31.475,
+    "text": "For you, that means one thing today. Do not read a design into this picture, because the code has not been read."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "This is the architecture lane for code-stepper, and it has not been made yet."
+  ],
+  [
+   "text",
+   70,
+   205,
+   "code-stepper: architecture",
+   {
+    "size": 40
+   }
+  ],
+  [
+   "text",
+   640,
+   205,
+   "not made yet",
+   {
+    "size": 32,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "Nobody has read code-stepper for this yet. So the lane is empty, and there is no design to report."
+  ],
+  [
+   "box",
+   70,
+   250,
+   1210,
+   330,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   95,
+   298,
+   "nothing read yet",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "say",
+   "When it is made, this lane holds the parts of code-stepper, one part per card."
+  ],
+  [
+   "box",
+   100,
+   330,
+   290,
+   210,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   122,
+   375,
+   "a part",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   490,
+   330,
+   290,
+   210,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   512,
+   375,
+   "a part",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "box",
+   880,
+   330,
+   290,
+   210,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   902,
+   375,
+   "a part",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   95,
+   628,
+   "placeholders: the real parts are not known",
+   {
+    "size": 30,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "Each card comes with a diagram of its part."
+  ],
+  [
+   "box",
+   130,
+   420,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   280,
+   460,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     210,
+     445
+    ],
+    [
+     280,
+     485
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "box",
+   520,
+   420,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   670,
+   460,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     600,
+     445
+    ],
+    [
+     670,
+     485
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "box",
+   910,
+   420,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   1060,
+   460,
+   80,
+   50,
+   {
+    "c": "dim"
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     990,
+     445
+    ],
+    [
+     1060,
+     485
+    ]
+   ],
+   {
+    "c": "dim",
+    "w": 3
+   }
+  ],
+  [
+   "say",
+   "And the lane shows how those parts connect."
+  ],
+  [
+   "arrow",
+   [
+    400,
+    435
+   ],
+   [
+    480,
+    435
+   ],
+   {
+    "c": "cool",
+    "bow": 0
+   }
+  ],
+  [
+   "arrow",
+   [
+    790,
+    435
+   ],
+   [
+    870,
+    435
+   ],
+   {
+    "c": "cool",
+    "bow": 0
+   }
+  ],
+  [
+   "say",
+   "For you, that means one thing today. Do not read a design into this picture, because the code has not been read."
+  ],
+  [
+   "text",
+   70,
+   715,
+   "no architecture here until someone reads the code",
+   {
+    "size": 44,
+    "c": "hot"
+   }
+  ]
+ ]
+}

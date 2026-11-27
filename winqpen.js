@@ -12,12 +12,14 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
-const FORMAT = 2;
+// 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
+const FORMAT = 3;
 // the seven ink slots a script may name; a host maps each slot to a colour (the player's setInks)
 const INKS = { ink: 0, dim: 1, meta: 2, hot: 3, cool: 4, hi: 5, rule: 6 };
+const GLIDE = .7;      // seconds the camera takes to reach a new view
 const PLAIN = { width: 1, jitter: 1 };      // a pen style: stroke width and how much the hand shakes
 
 // THE TEXT ATLAS: a page is a 2D canvas plus a cursor; words are packed into it row by row and never redrawn.
@@ -41,6 +43,7 @@ function place(pg, w, h) {
 function compile(script, o) {
   o = o || {};
   const storyPage = o.page, voice = o.voice || null, PAL = o.pal || INKS, STYLE = o.style || PLAIN, fontOf = o.font || ((f) => f);
+  const views = [];      // the camera: each { t, d, x, y, w, h } says that from t, over d seconds, the screen comes to frame that rectangle of the sheet
   const strokes = [], texts = [], tracks = [], hits = [];      // hits: where each drawn word and box sits and when it is finished (drawEls)
   // Two passes: a dry one prices each spoken beat's drawing, the real one stretches that drawing to fit its own sentence.
   let dry = !!voice, now = voice ? 0 : .35, pace = 820, seed = 7, beat = -1, k = 1, segStart = 0, seg = 0; const segs = [], drawn = [];      // segs[beat]: the beat's drawing in parts, each { f (where in the line it starts, 0..1), cost, k }
@@ -94,6 +97,14 @@ function compile(script, o) {
   const pen = {
     pace(v) { pace = v; },
     pause(s) { now += s * k; },
+    // from here the screen frames this rectangle of the sheet (a fresh board, or the whole sheet at the end). The hand
+    // lifts while the camera travels there: GLIDE seconds of its own time.
+    view(x, y, w, h) {
+      if (!(w > 0 && h > 0) || !isFinite(x + y)) throw new Error('pen.view takes a rectangle: x, y, w, h');
+      const d = GLIDE * k, sc = Math.min(1340 / w, 806 / h);
+      if (!dry) views.push({ t: now, d, x, y, w, h, s: sc, ox: (1340 - w * sc) / 2 - x * sc, oy: (806 - h * sc) / 2 - y * sc });
+      now += d;
+    },
     say() {        // starts the next spoken beat. The words themselves are read from the script at build time and voiced there.
       if (!voice) return;
       if (dry && beat >= 0) segs[beat][segs[beat].length - 1].cost = now - segStart;
@@ -163,10 +174,14 @@ function compile(script, o) {
   }
   // the progress rule sits under everything, and is always visible (t = -1)
   emit(sample([[44, 782], [1296, 782]], 8), PAL.rule, 3, -2, 1);
+  const hud0 = strokes.length / 6;      // the progress rule stays put on the screen while the camera moves the rest: [0, hud0) and [hud1, end)
   script(pen);
   if (voice) drawn[beat] = now;
   const dur = Math.max(now, voice ? voice.lines[voice.lines.length - 1].end : 0) + .1;
+  const hud1 = strokes.length / 6;
   emit(sample([[44, 782], [1296, 782]], 8), PAL.hot, 3, 0, dur);
+  // the sheet: the screen, and every rectangle the camera frames
+  const sheet = { w: Math.max.apply(null, [1340].concat(views.map((v) => v.x + v.w))), h: Math.max.apply(null, [806].concat(views.map((v) => v.y + v.h))) };
   const sv = new Float32Array(strokes), tv = new Float32Array(texts);
   // a box is its label: the words drawn inside it. ponytail: a box around more than three words is a container, not a thing, and is not clickable
   // It is clickable once both the box and its label are drawn, never before the label is finished.
@@ -176,14 +191,15 @@ function compile(script, o) {
   // what does not fit: a word that sits in a box but crosses its edge, or runs off the field (measured in the font it was drawn in)
   const overflow = [];
   all.forEach((b) => words.forEach((t) => { if (within(t, b) && (t.x < b.x || t.x + t.w > b.x + b.w || t.y + t.h * .2 < b.y || t.y + t.h * .8 > b.y + b.h)) overflow.push({ s: t.s, over: 'box', by: Math.round(Math.max(b.x - t.x, t.x + t.w - b.x - b.w)) }); }));
-  words.forEach((t) => { if (t.x < 0 || t.x + t.w > 1340 || t.y < 0 || t.y + t.h > 806) overflow.push({ s: t.s, over: 'field', by: Math.round(Math.max(-t.x, t.x + t.w - 1340)) }); });
+  words.forEach((t) => { if (t.x < 0 || t.x + t.w > sheet.w || t.y < 0 || t.y + t.h > sheet.h) overflow.push({ s: t.s, over: 'field', by: Math.round(Math.max(-t.x, t.x + t.w - sheet.w)) }); });
   // beats: each spoken line and when its drawing ends; a line drawn well before its end leaves the pen resting (a hold)
   const beats = voice ? voice.lines.map((l, i) => ({ start: l.start, end: l.end, drawn: drawn[i] })) : [];
-  return { strokes: sv, sn: sv.length / 6, texts: tv, tn: tv.length / 8, tracks, dur, verts: sv.length / 6 + tv.length / 8, page: storyPage, hits: boxes.concat(words), overflow, beats };
+  return { strokes: sv, sn: sv.length / 6, texts: tv, tn: tv.length / 8, tracks, dur, verts: sv.length / 6 + tv.length / 8, page: storyPage, hits: boxes.concat(words), overflow, beats, views, hud: [hud0, hud1], sheet };
 }
 
 // THE STRICT FORM: a story as JSON, a list of pen commands. Nothing of it runs: only these nine commands are replayed.
-const OPS = ['pace', 'pause', 'say', 'at', 'line', 'curve', 'arrow', 'box', 'marker', 'text'], OPS1 = OPS.filter((o) => o !== 'at');      // OPS1: format 1
+const OPS = ['pace', 'pause', 'say', 'at', 'view', 'line', 'curve', 'arrow', 'box', 'marker', 'text'];
+const NEEDS = { at: 2, view: 3 };      // the format a command came in with; the rest are format 1
 // A story as JSON -> a script. A { cmds } story is replayed as it is. A { beats } story is laid out by WINQ Strategy,
 // unless it also carries `cmds`: then it is frozen (the layout it was shared with), and that is what plays.
 function fromJSON(s, id) {
@@ -193,9 +209,9 @@ function fromJSON(s, id) {
   if (s.v > FORMAT) throw new Error(`story "${name}" needs format ${s.v}; this WINQPen (${VERSION}) draws up to format ${FORMAT}`);
   if (Array.isArray(s.beats) && s.v < 2) throw new Error(`story "${name}" has beats, which need format 2: say "v": 2`);
   if (Array.isArray(s.beats) && !s.cmds) s = Object.assign({}, s, { cmds: WINQPen.layout(s) });
-  const ops = s.v < 2 ? OPS1 : OPS;
+  const ops = OPS.filter((op) => (NEEDS[op] || 1) <= s.v);
   if (!Array.isArray(s.cmds)) throw new Error(`story "${name}" has neither cmds nor beats`);
-  s.cmds.forEach((c, i) => { if (!Array.isArray(c) || ops.indexOf(c[0]) < 0) throw new Error(`not a strict story: ${name}: command ${i + 1} is ${JSON.stringify(Array.isArray(c) ? c[0] : c)}, not one of ${ops.join(', ')}${Array.isArray(c) && c[0] === 'at' ? ' ("at" needs format 2)' : ''}`); });
+  s.cmds.forEach((c, i) => { if (!Array.isArray(c) || ops.indexOf(c[0]) < 0) throw new Error(`not a strict story: ${name}: command ${i + 1} is ${JSON.stringify(Array.isArray(c) ? c[0] : c)}, not one of ${ops.join(', ')}${Array.isArray(c) && NEEDS[c[0]] ? ` ("${c[0]}" needs format ${NEEDS[c[0]]})` : ''}`); });
   return (pen) => s.cmds.forEach((c) => pen[c[0]].apply(pen, c.slice(1)));
 }
 
@@ -231,11 +247,22 @@ function tip(story, t, pen) {     // where the pen is at time t, or null when it
   const f = k.cum[b] > k.cum[a] ? (want - k.cum[a]) / (k.cum[b] - k.cum[a]) : 0;
   return [k.pts[a][0] + (k.pts[b][0] - k.pts[a][0]) * f, k.pts[a][1] + (k.pts[b][1] - k.pts[a][1]) * f];
 }
+// THE CAMERA. Where the sheet sits on the 1340 x 806 screen at t: a point (px, py) of the sheet is drawn at
+// (x + px * s, y + py * s). A story with no views never moves: { 0, 0, 1 }.
+const STILL = { x: 0, y: 0, s: 1 };
+function camera(story, t) {
+  const vs = story.views; if (!vs || !vs.length) return STILL;
+  let i = -1; while (i + 1 < vs.length && vs[i + 1].t <= t) i++;
+  if (i < 0) return STILL;
+  const to = vs[i], from = i ? vs[i - 1] : { ox: 0, oy: 0, s: 1 }, f = Math.min(1, (t - to.t) / (to.d || 1e-9)), e = f * f * (3 - 2 * f);
+  return { x: from.ox + (to.ox - from.ox) * e, y: from.oy + (to.oy - from.oy) * e, s: from.s + (to.s - from.s) * e };
+}
+function toSheet(story, x, y, t) { const c = camera(story, t); return [(x - c.x) / c.s, (y - c.y) / c.s]; }      // a point of the screen -> the sheet (for hitAt)
 function hitAt(story, x, y, t) {      // the drawn word or box under (x, y), in the story's own pixels, once it is finished
   return story.hits.find((h) => h.t <= t && x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) || null;
 }
 
-Object.assign(WINQPen, { VERSION, FORMAT, INKS, newPage, place, compile, fromJSON, OPS, PEN, tip, hitAt });
+Object.assign(WINQPen, { VERSION, FORMAT, INKS, newPage, place, compile, fromJSON, OPS, PEN, tip, hitAt, camera, toSheet });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
@@ -256,7 +283,7 @@ const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full',
 const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44 };
 const FORMS = Object.keys(SIZE);
 // what each form reads from its beat, besides what every beat takes. A field that is in neither list is a mistake.
-const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c'];
+const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board'];
 const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
   compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
   scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'] };
@@ -267,6 +294,10 @@ function layout(story) {
   if (!Array.isArray(beats) || !beats.length) throw new Error('a beat story needs beats: [...]');
   const cmds = [], things = {};
   let x = LEFT, y = TOP, rowH = 0;
+  // BOARDS (format 3). The sheet is boards of one screen each, two across, then down. A story starts on the first; when
+  // it is full, or a beat asks (`"board": true`), the story turns to the next and the camera follows. Nothing is erased.
+  const boards = story.v >= 3; let board = 0, bx = 0, by = 0;
+  function turn() { board++; bx = (board % 2) * 1340; by = Math.floor(board / 2) * 806; x = LEFT; y = TOP; rowH = 0; cmds.push(['view', bx, by, 1340, 806]); }
   const r1 = (v) => { if (!isFinite(v)) throw new Error('a beat gave a number that is not one'); return Math.round(v * 10) / 10; };
   const pt = (p) => [r1(p[0]), r1(p[1])];
   const o = (c, w) => { const r = {}; if (c && c !== 'ink') r.c = c; if (w) r.w = w; return r; };
@@ -537,10 +568,12 @@ function layout(story) {
     if (h == null) h = b.form === 'quantity' ? 46 * list(b.items, 'quantity.items').length + (b.label ? 34 : 0) + 34 : 64 * list(b.layers, 'stack.layers').length;
     if (x > LEFT && x + w > RIGHT + 1) { x = LEFT; y += rowH + GAP; rowH = 0; }
     const n = cmds.filter((c) => c[0] === 'say').length;
+    if (y + h > BOTTOM + 1 && boards && y > TOP) { turn(); placed.length = 0; }      // the board is full: on to the next
     if (y + h > BOTTOM + 1) throw new Error(`the story does not fit one screen: beat ${n} ("${words(b.say).slice(0, 40)}") needs ${Math.round(h)} px below y = ${Math.round(y)}, and the screen ends at ${BOTTOM}. `
-      + `So far: ${placed.join('; ')}. Beats of size "half" or "third" share a row: make some of them share, lower an "h", or drop a beat.`);
+      + `So far: ${placed.join('; ')}. Beats of size "half" or "third" share a row: make some of them share, lower an "h", or drop a beat`
+      + (boards ? '.' : `; or say "v": 3, and the story goes on to a fresh board when one is full.`));
     placed.push(`beat ${n} ${b.form} ${size} ${Math.round(h)} px tall at y ${Math.round(y)}`);
-    const R = { x, y, w, h }; x += w + GAP; rowH = Math.max(rowH, h); return R;
+    const R = { x: x + bx, y: y + by, w, h }; x += w + GAP; rowH = Math.max(rowH, h); return R;
   }
   beats.forEach((b, i) => {
     if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
@@ -548,11 +581,14 @@ function layout(story) {
     if (bad) throw new Error(`beat ${i + 1} (${b.form}): the field "${bad}" is not one it reads (${b.form} takes: ${FIELDS[b.form].join(', ')}; every beat: ${EVERY.join(', ')})`);
     cmds.push(['say']); saying = words(b.say); beatNo = i + 1; cued = false;
     const vl = story.voice && story.voice.lines && story.voice.lines[i]; cues = vl && vl.cues || null; lineDur = vl ? vl.end - vl.start : 0;
+    if (b.board) { if (!boards) throw new Error(`beat ${i + 1}: a new board needs format 3: say "v": 3`); if (i) { turn(); placed.length = 0; } }
     if (b.form !== 'fail') cue(b);      // a beat's own `on` holds the whole beat until those words
     if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, 22, 'dim', W);
     if (b.form === 'fail' && b.at !== undefined) S.fail(b, null); else S[b.form](b, region(b));
     if (b.hold && !cued) cmds.push(['pause', num(b.hold, 'hold')]);      // a beat whose parts land on their words already rests after the last one
   });
+  // the story lands: as the last line ends, the camera pulls back to the whole sheet
+  if (board > 0 && story.land !== false) cmds.push(['at', 1], ['view', 0, 0, 2680, (Math.floor(board / 2) + 1) * 806]);
   return cmds;
 }
 
@@ -633,22 +669,95 @@ function player(gl, size) {
     // the story as it stands at t seconds, its origin at (ox, oy) on the field, scaled by S; the pen shown while it draws
     draw(story, t, ox, oy, S, pen) {      // pen: 'calm' (the default), 'jump', 'always', 'never' or { len, dur, speed, glide }: see PEN
       gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, story.sb); layout([2, 1, 1, 1, 1]);
-      gl.uniform2f(strokeP.u.uOrg, ox, oy); gl.uniform1f(strokeP.u.uS, S); gl.uniform1f(strokeP.u.uTime, t);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, story.sn);
+      const c = WINQPen.camera(story, t), cx = ox + c.x * S, cy = oy + c.y * S, cs = S * c.s;
+      gl.uniform1f(strokeP.u.uTime, t);
+      if (!story.views || !story.views.length) { gl.uniform2f(strokeP.u.uOrg, ox, oy); gl.uniform1f(strokeP.u.uS, S); gl.drawArrays(gl.TRIANGLE_STRIP, 0, story.sn); }      // no camera: one draw, as ever
+      else {      // the sheet through the camera, then the progress rule where it always is
+        gl.uniform2f(strokeP.u.uOrg, cx, cy); gl.uniform1f(strokeP.u.uS, cs); gl.drawArrays(gl.TRIANGLE_STRIP, story.hud[0], story.hud[1] - story.hud[0]);
+        gl.uniform2f(strokeP.u.uOrg, ox, oy); gl.uniform1f(strokeP.u.uS, S); gl.drawArrays(gl.TRIANGLE_STRIP, 0, story.hud[0]); gl.drawArrays(gl.TRIANGLE_STRIP, story.hud[1], story.sn - story.hud[1]);
+      }
       if (story.tn) {
         gl.useProgram(wipeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, story.tb); layout([2, 2, 1, 1, 1, 1]);
         gl.bindTexture(gl.TEXTURE_2D, story.page.tex);
-        gl.uniform2f(wipeP.u.uOrg, ox, oy); gl.uniform1f(wipeP.u.uS, S); gl.uniform1f(wipeP.u.uTime, t);
+        gl.uniform2f(wipeP.u.uOrg, cx, cy); gl.uniform1f(wipeP.u.uS, cs); gl.uniform1f(wipeP.u.uTime, t);
         gl.drawArrays(gl.TRIANGLES, 0, story.tn);
       }
       const p = t < story.dur ? WINQPen.tip(story, t, pen) : null;
       if (p) {
         gl.useProgram(strokeP.p); gl.bindBuffer(gl.ARRAY_BUFFER, penMesh.b); layout([2, 1, 1, 1, 1]);
-        gl.uniform2f(strokeP.u.uOrg, ox + p[0] * S, oy + p[1] * S); gl.uniform1f(strokeP.u.uTime, 1e3);
+        gl.uniform2f(strokeP.u.uOrg, cx + p[0] * cs, cy + p[1] * cs); gl.uniform1f(strokeP.u.uS, S); gl.uniform1f(strokeP.u.uTime, 1e3);      // the pen keeps its size
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, penMesh.n);
       }
     },
   };
 }
 WINQPen.player = player;
+
+// THE ONE CALL: a story in, a playing drawing out.
+//   WINQPen.play(canvas, story, { audio }).then((show) => { … })
+// story is the story's JSON. o (all optional): audio (the voice track: a URL or an <audio> element), pen ('calm',
+// 'jump', 'always', 'never'), paused (true: draw the start and wait for show.play()), inks (seven [r, g, b], in
+// WINQPen.INKS order), paper ([r, g, b] behind the ink), ondraw (called with the time after every frame), onlost and
+// onrestored (the browser took the drawing surface away, and gave it back).
+// It waits for the hand font (Kalam, which the page declares with @font-face), draws the story, and plays it with its
+// voice as the clock. Sound needs a click first in most browsers: when the voice is not allowed to start, the show
+// waits, paused, for show.play() from your button.
+// The show: play(), pause(), seek(seconds), time, duration, playing, line() (the sentence being said), at(event) (the
+// drawn word or box under a click or touch, or null), story (the compiled drawing), lost, close().
+// A browser may drop a WebGL context at any time (its graphics process restarts, memory runs short). The show asks
+// for it back and, when it comes, builds everything again and carries on from the same moment. close() gives the
+// context up at once: a page that opens many shows, or is left, does not leave them for the browser to collect.
+// An app that draws many stories or owns its own clock uses WINQPen.player and WINQPen.compile directly instead.
+const DARK = { paper: [.09, .11, .145], inks: [[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]] };
+function play(canvas, json, o) {
+  o = o || {};
+  const fonts = root.document && root.document.fonts, ready = fonts ? fonts.load('400 36px Kalam').then(null, () => null) : Promise.resolve();
+  // the voice is fetched whole and named audio/mp4: a plain server may not serve byte ranges, or may name an .m4a
+  // something Safari will not play
+  const voice = typeof o.audio === 'string'
+    ? fetch(o.audio).then((r) => (r.ok ? r.arrayBuffer() : null)).then((a) => { if (!a) return null; const el = new Audio(); el.src = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' })); return new Promise((ok) => { el.addEventListener('loadedmetadata', () => ok(el)); el.addEventListener('error', () => ok(null)); }); }, () => null)
+    : Promise.resolve(o.audio || null);
+  return Promise.all([ready, voice]).then((got) => {
+    const audio = got[1], gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+    if (!gl) throw new Error('WINQPen.play needs WebGL');
+    const paper = o.paper || DARK.paper; let pl, story, lost = false;
+    function build() {      // everything that lives on the GPU: at the start, and again after the context is restored
+      pl = player(gl, { w: 1340, h: 806 }); const page = WINQPen.newPage(2048, 2048);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(paper[0], paper[1], paper[2], 1);
+      pl.setInks(o.inks || DARK.inks);
+      story = pl.load(WINQPen.compile(WINQPen.fromJSON(json), { page, voice: json.voice })); pl.uploadPage(page);
+    }
+    build();
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; if (o.onlost && !closed) o.onlost(); });      // preventDefault: we want it back
+    canvas.addEventListener('webglcontextrestored', () => { if (closed) return; build(); lost = false; t0 = performance.now() - t * 1000; draw(); if (o.onrestored) o.onrestored(); });
+    let t = 0, playing = false, t0 = 0, raf = 0, closed = false;
+    const voiced = () => !!audio && t < audio.duration;
+    function draw() { if (!lost && !closed) { gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); pl.draw(story, t, 0, 0, 1, show.pen); } if (o.ondraw) o.ondraw(t); }
+    function frame(now) {
+      raf = 0; if (!playing || closed) return;
+      t = voiced() && !audio.paused ? audio.currentTime : (now - t0) / 1000;
+      if (t >= story.dur) { t = story.dur; playing = false; if (audio) audio.pause(); }
+      draw(); if (playing) raf = requestAnimationFrame(frame);
+    }
+    const show = {
+      pen: o.pen || 'calm', get story() { return story; }, get lost() { return lost; },
+      get time() { return t; }, get duration() { return story.dur; }, get playing() { return playing; },
+      play() {      // call it from a click or a key press, so the browser lets the voice start
+        if (closed || playing) return; if (t >= story.dur) t = 0;
+        playing = true; t0 = performance.now() - t * 1000;
+        if (voiced()) { audio.currentTime = t; const p = audio.play(); if (p && p.then) p.then(null, () => { if (playing && audio.paused) show.pause(); }); }
+        if (!raf) raf = requestAnimationFrame(frame);
+      },
+      pause() { playing = false; if (audio) audio.pause(); draw(); },
+      seek(s) { t = Math.max(0, Math.min(story.dur, +s || 0)); t0 = performance.now() - t * 1000; if (voiced()) audio.currentTime = t; draw(); },
+      line() { const ls = json.voice && json.voice.lines || []; let said = ''; for (let i = 0; i < ls.length; i++) if (ls[i].start <= t) said = ls[i].text || ''; return said; },
+      at(e) { const r = canvas.getBoundingClientRect(), p = WINQPen.toSheet(story, (e.clientX - r.left) * 1340 / r.width, (e.clientY - r.top) * 806 / r.height, t); return WINQPen.hitAt(story, p[0], p[1], t); },
+      redraw: draw,
+      close() { closed = true; playing = false; if (raf) cancelAnimationFrame(raf); if (audio) { audio.pause(); if (typeof o.audio === 'string') URL.revokeObjectURL(audio.src); } if (!lost) pl.unload(story); const give = gl.getExtension('WEBGL_lose_context'); if (give) give.loseContext(); },
+    };
+    draw(); if (!o.paused) show.play();
+    return show;
+  });
+}
+WINQPen.play = play;
 })(typeof window !== 'undefined' ? window : globalThis);

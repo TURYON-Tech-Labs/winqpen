@@ -1,0 +1,660 @@
+{
+ "v": 1,
+ "id": "fpga",
+ "from": "aired on WINQPad, 2026-11-22",
+ "audio": "fpga.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.001,
+    "text": "This is one engineer's build log: he had AI agents tune his own chip design that runs a language model."
+   },
+   {
+    "start": 8.301,
+    "end": 19.288,
+    "text": "The chip is an FPGA, a chip you rewire after it is made, rented on Amazon's cloud. His design started at about six tokens a second."
+   },
+   {
+    "start": 19.588,
+    "end": 29.999,
+    "text": "After hundreds of agent experiments, it reached about two hundred and thirteen. That is thirty three times faster, by his own numbers, on one design."
+   },
+   {
+    "start": 30.299,
+    "end": 39.173,
+    "text": "The new move: every change an agent proposed was run against a reference model, and kept only if the output matched it bit for bit."
+   },
+   {
+    "start": 39.473,
+    "end": 52.465,
+    "text": "Most single steps gave one and a half times or less, and they added up. The check also rejected all five numeric shortcuts in his design prompt, because each one changed the output bits."
+   },
+   {
+    "start": 52.765,
+    "end": 61.341,
+    "text": "But simulation did not catch everything. Two hangs appeared only on the real hardware, and cost him about thirty eight hours."
+   },
+   {
+    "start": 61.641,
+    "end": 68.617,
+    "text": "It cost about ten thousand dollars in tokens. Whether it holds on other models, nobody knows yet."
+   },
+   {
+    "start": 68.917,
+    "end": 76.939,
+    "text": "So what he really built is the check, not the agent. Build the bit exact reference before you let agents optimise."
+   }
+  ]
+ },
+ "cmds": [
+  [
+   "say",
+   "This is one engineer's build log: he had AI agents tune his own chip design that runs a language model."
+  ],
+  [
+   "text",
+   80,
+   200,
+   "build log · one engineer · one design",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "box",
+   80,
+   215,
+   220,
+   160,
+   {
+    "c": "cool",
+    "w": 4
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     60,
+     245
+    ],
+    [
+     80,
+     245
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     60,
+     295
+    ],
+    [
+     80,
+     295
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     60,
+     345
+    ],
+    [
+     80,
+     345
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     300,
+     245
+    ],
+    [
+     320,
+     245
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     300,
+     295
+    ],
+    [
+     320,
+     295
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     300,
+     345
+    ],
+    [
+     320,
+     345
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 3
+   }
+  ],
+  [
+   "text",
+   110,
+   290,
+   "chip",
+   {
+    "size": 40,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   110,
+   340,
+   "runs an LLM",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "say",
+   "The chip is an FPGA, a chip you rewire after it is made, rented on Amazon's cloud. His design started at about six tokens a second."
+  ],
+  [
+   "text",
+   80,
+   415,
+   "FPGA: a chip you rewire after it is made",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "marker",
+   404,
+   250,
+   423,
+   54,
+   null
+  ],
+  [
+   "box",
+   400,
+   220,
+   27,
+   60,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   440,
+   262,
+   "6.43 tok/s  at the start",
+   {
+    "size": 36
+   }
+  ],
+  [
+   "say",
+   "After hundreds of agent experiments, it reached about two hundred and thirteen. That is thirty three times faster, by his own numbers, on one design."
+  ],
+  [
+   "marker",
+   404,
+   330,
+   1044,
+   54,
+   null
+  ],
+  [
+   "box",
+   400,
+   300,
+   648,
+   60,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   420,
+   342,
+   "after hundreds of agent runs",
+   {
+    "size": 28,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   1060,
+   342,
+   "213.13",
+   {
+    "size": 44
+   }
+  ],
+  [
+   "text",
+   1060,
+   380,
+   "tok/s, 33x",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   640,
+   415,
+   "his own numbers, one design",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "The new move: every change an agent proposed was run against a reference model, and kept only if the output matched it bit for bit."
+  ],
+  [
+   "box",
+   80,
+   460,
+   200,
+   90,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   100,
+   500,
+   "agents",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   100,
+   535,
+   "propose",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    295,
+    505
+   ],
+   [
+    370,
+    505
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   385,
+   460,
+   220,
+   90,
+   {
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   405,
+   500,
+   "simulate",
+   {
+    "size": 34,
+    "c": "cool"
+   }
+  ],
+  [
+   "text",
+   405,
+   535,
+   "test, synth",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    620,
+    505
+   ],
+   [
+    695,
+    505
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "box",
+   710,
+   460,
+   260,
+   90,
+   {}
+  ],
+  [
+   "text",
+   728,
+   500,
+   "reference model",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   728,
+   535,
+   "bit for bit?",
+   {
+    "size": 28
+   }
+  ],
+  [
+   "arrow",
+   [
+    985,
+    490
+   ],
+   [
+    1060,
+    490
+   ],
+   {
+    "bow": 0
+   }
+  ],
+  [
+   "text",
+   1075,
+   502,
+   "keep",
+   {
+    "size": 38
+   }
+  ],
+  [
+   "arrow",
+   [
+    985,
+    530
+   ],
+   [
+    1060,
+    550
+   ],
+   {
+    "c": "dim",
+    "bow": 0
+   }
+  ],
+  [
+   "text",
+   1075,
+   560,
+   "else drop",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "text",
+   710,
+   590,
+   "bit-exact: identical output bits",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "Most single steps gave one and a half times or less, and they added up. The check also rejected all five numeric shortcuts in his design prompt, because each one changed the output bits."
+  ],
+  [
+   "line",
+   [
+    [
+     80,
+     690
+    ],
+    [
+     120,
+     690
+    ],
+    [
+     120,
+     670
+    ],
+    [
+     160,
+     670
+    ],
+    [
+     160,
+     650
+    ],
+    [
+     200,
+     650
+    ],
+    [
+     200,
+     630
+    ],
+    [
+     240,
+     630
+    ]
+   ],
+   {
+    "c": "cool",
+    "w": 4
+   }
+  ],
+  [
+   "text",
+   260,
+   665,
+   "most steps 1.5x or less",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "text",
+   640,
+   665,
+   "5 numeric shortcuts",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     635,
+     655
+    ],
+    [
+     905,
+     655
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 4
+   }
+  ],
+  [
+   "text",
+   930,
+   665,
+   "rejected: bits changed",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "But simulation did not catch everything. Two hangs appeared only on the real hardware, and cost him about thirty eight hours."
+  ],
+  [
+   "line",
+   [
+    [
+     255,
+     228
+    ],
+    [
+     285,
+     258
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 4
+   }
+  ],
+  [
+   "line",
+   [
+    [
+     285,
+     228
+    ],
+    [
+     255,
+     258
+    ]
+   ],
+   {
+    "c": "hot",
+    "w": 4
+   }
+  ],
+  [
+   "text",
+   80,
+   718,
+   "2 hangs on hardware only: about 38 h",
+   {
+    "size": 30
+   }
+  ],
+  [
+   "say",
+   "It cost about ten thousand dollars in tokens. Whether it holds on other models, nobody knows yet."
+  ],
+  [
+   "text",
+   680,
+   718,
+   "about $10,000 tokens",
+   {
+    "size": 32
+   }
+  ],
+  [
+   "text",
+   990,
+   718,
+   "other models? unknown",
+   {
+    "size": 28,
+    "c": "dim"
+   }
+  ],
+  [
+   "say",
+   "So what he really built is the check, not the agent. Build the bit exact reference before you let agents optimise."
+  ],
+  [
+   "box",
+   704,
+   454,
+   272,
+   102,
+   {
+    "c": "hot",
+    "w": 6
+   }
+  ],
+  [
+   "text",
+   80,
+   755,
+   "build the bit-exact check first, then the agents",
+   {
+    "size": 36,
+    "c": "hot"
+   }
+  ]
+ ]
+}

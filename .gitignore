@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
 .playwright-mcp/
-made/
-test/visual/*.now.png
+made/*
+!made/README.md
+gallery/*.now.png

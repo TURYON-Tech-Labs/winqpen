@@ -1,5 +1,5 @@
-// node tools/voice.mjs <id>… [--openai] [--dir=made]: give a beat story (stories/<id>.json, or made/<id>.json) its voice. Each beat's `say` is spoken once,
-// the clips are joined with a short gap into <dir>/<id>.m4a, and the story's voice.lines get each line's measured
+// node tools/voice.mjs <story.json | gallery id>… [--openai]: give a beat story its voice. Each beat's `say` is spoken once,
+// the clips are joined with a short gap into <id>.m4a beside the story, and the story's voice.lines get each line's measured
 // start and end, on the track's clock (t = 0 is the track's start). Clips are cached by voice + text in
 // ~/.cache/winqpen/voice, so a story whose lines did not change costs nothing.
 // Kokoro (local, free, tools/tts_kokoro.py) by default; --openai uses gpt-4o-mini-tts "fable" (OPENAI_API_KEY, billed).
@@ -8,6 +8,7 @@
 // Needs ffmpeg and, for Kokoro, uv.
 import fs from 'node:fs'
 import os from 'node:os'
+import path from 'node:path'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
@@ -41,11 +42,11 @@ async function speak(texts) {
   }
 }
 
-const ids = process.argv.slice(2).filter((a) => !a.startsWith('--')), dir = (process.argv.find((a) => a.startsWith('--dir=')) || '--dir=stories').slice(6)
-if (!['stories', 'made'].includes(dir)) throw new Error('--dir is stories or made')
-if (!ids.length) { console.error('node tools/voice.mjs <story id>… [--openai]'); process.exit(1) }
-for (const id of ids) {
-  const file = here + `${dir}/${id}.json`, s = JSON.parse(fs.readFileSync(file, 'utf8'))
+const ids = process.argv.slice(2).filter((a) => !a.startsWith('--'))      // a path to a story file, or the id of one in gallery/
+if (!ids.length) { console.error('node tools/voice.mjs <story.json | gallery id>… [--openai]'); process.exit(1) }
+for (const arg of ids) {
+  const file = arg.endsWith('.json') ? path.resolve(arg) : here + `gallery/${arg}.json`, s = JSON.parse(fs.readFileSync(file, 'utf8')), id = s.id
+  if (id !== path.basename(file, '.json')) throw new Error(`${file}: its "id" is "${id}", and a story's file is named <id>.json`)
   if (!Array.isArray(s.beats)) throw new Error(`${id}: voice.mjs voices beat stories (each beat's "say")`)
   const texts = s.beats.map((b, i) => { if (!b.say) throw new Error(`${id}: beat ${i + 1} has nothing to say`); return b.say })
   // the sentence up to each `on` phrase: its length is when the phrase is said
@@ -59,7 +60,7 @@ for (const id of ids) {
     lines.push(line); files.push(clip(x), gap); t += d + GAP
   })
   fs.writeFileSync(cache + 'list.txt', files.map((f) => `file '${f}'\n`).join(''))
-  ff('-f', 'concat', '-safe', '0', '-i', cache + 'list.txt', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '24000', '-ac', '1', '-c:a', 'aac', '-b:a', '48k', here + `${dir}/${id}.m4a`)
+  ff('-f', 'concat', '-safe', '0', '-i', cache + 'list.txt', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '24000', '-ac', '1', '-c:a', 'aac', '-b:a', '48k', path.join(path.dirname(file), id + '.m4a'))
   s.audio = id + '.m4a'; s.voice = { engine, lines }
   fs.writeFileSync(file, JSON.stringify(s, null, 1) + '\n')
   console.log(`${id}: ${lines.length} lines, ${t.toFixed(0)} s, ${engine}`)

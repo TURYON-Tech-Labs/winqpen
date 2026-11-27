@@ -10,8 +10,8 @@ there. The library folder is `$WINQPEN_DIR` if that is set; otherwise it is two 
 location (the skill is usually linked into an agent's skills folder: follow the link). Every path and command below
 is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
-For a worked example, open `stories/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
-at one) or another of the six `how it works` samples.
+For a worked example, open `gallery/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
+at one) or another of the six `how it works` stories there; each has its picture beside it, `<id>.png`.
 
 ## 1. Facts first
 
@@ -21,7 +21,11 @@ would mean and say which in the report; ask only if the two readings would make 
 
 ## 2. Plan the story
 
-One idea, 4 to 6 beats, one screen. Each beat is one spoken sentence and the picture of it.
+One idea, 4 to 6 beats, one screen. Each beat is one spoken sentence and the picture of it. A subject with several
+stages (a request's journey, a pipeline, before and after a fix) gets a longer story instead: say `"v": 3`, give
+each stage its own board by putting `"board": true` on the beat that starts it (2 to 4 beats a board, one idea a
+board), and the camera follows the story and pulls back to the whole sheet at the end. `gallery/how-a-web-page-loads.json`
+is one.
 For each sentence ask what question it answers, and pick the form from FORMAT.md's table by that question:
 
 - a number → `quantity` with real values; a transformation → `change`; where it breaks → `fail`, with `at` pointing
@@ -44,7 +48,7 @@ If the concept needs a picture no form can draw, use the closest form and name t
 Write `made/<id>.json` in the library folder (`{ "v": 2, "id", "kicker", "beats" }`), then run there:
 
 ```bash
-node tools/play.mjs <id>
+node tools/play.mjs made/<id>.json
 ```
 
 It lays the story out, voices it, saves the finished drawing as `made/<id>.png` and opens the player. When it
@@ -73,7 +77,7 @@ most; what still looks wrong after that goes in the report as something the libr
 
 ## 5. Report
 
-Run `node tools/play.mjs <id>` once more without `--no-open`. Then: the player URL, one line per beat (its form and what
+Run `node tools/play.mjs made/<id>.json` once more without `--no-open`. Then: the player URL, one line per beat (its form and what
 it shows), and what you changed after looking. Then offer the next step: click anything drawn
 and say "more on <thing>" for a follow-up story, or name a beat to change (edit the JSON and rerun `tools/play.mjs`;
 only changed lines are voiced again).

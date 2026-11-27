@@ -1,12 +1,12 @@
 // node test/visual.cjs: what check.mjs cannot see without a browser. Every test story is drawn in headless Chromium with
-// Kalam (fonts/) and compared with test/visual/: its finished frame (a PNG, byte for byte) and what it measured
+// Kalam (fonts/) and compared with gallery/ and test/visual.json: its finished frame (a PNG, byte for byte) and what it measured
 // (overflow, when its boxes become clickable, the bench at phone width). Silent and exit 0 when nothing moved.
 // A change meant to move them: node test/visual.cjs --update. Needs Playwright: WINQPEN_PLAYWRIGHT=<path to playwright>,
 // WINQPEN_BROWSER=<a Chrome binary> if Playwright has no browser of its own.
 // ponytail: byte-equal PNGs hold for one browser build on one machine; a new Chrome redraws text, so --update after it.
 const { chromium } = require(process.env.WINQPEN_PLAYWRIGHT || 'playwright')
 const fs = require('fs'), http = require('http'), path = require('path')
-const here = path.join(__dirname, '..'), out = path.join(here, 'test/visual'), update = process.argv.includes('--update')
+const here = path.join(__dirname, '..'), out = path.join(here, 'gallery'), report = path.join(here, 'test/visual.json'), update = process.argv.includes('--update')
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.m4a': 'audio/mp4' }
 const server = http.createServer((q, r) => {
   const f = path.join(here, decodeURIComponent(q.url.split(/[?#]/)[0]))
@@ -42,9 +42,9 @@ const server = http.createServer((q, r) => {
   if (now.phone.stage < 300 || now.phone.scroll > 390) fail.push(`at 390 px the drawing is ${now.phone.stage} px wide and the page ${now.phone.scroll} px`)
   for (const [id, s] of Object.entries(now.stories)) if (s.earlyBoxes && s.earlyBoxes.length) fail.push(`${id}: clickable before their labels are drawn: ${s.earlyBoxes.join(', ')}`)
   if (errors.length) fail.push('page errors: ' + errors.join(' | '))
-  const jf = path.join(out, 'visual.json'), was = fs.existsSync(jf) ? JSON.parse(fs.readFileSync(jf, 'utf8')) : null
+  const jf = report, was = fs.existsSync(jf) ? JSON.parse(fs.readFileSync(jf, 'utf8')) : null
   if (was && !update) for (const id of Object.keys(now.stories)) if (JSON.stringify(was.stories[id]) !== JSON.stringify(now.stories[id])) moved.push(id + ' (overflow)')
   if (update || !was) fs.writeFileSync(jf, JSON.stringify(now, null, 1) + '\n')
-  if (moved.length) fail.push(`these stories look different now: ${moved.join(', ')} (see test/visual/*.now.png; meant to? node test/visual.cjs --update)`)
+  if (moved.length) fail.push(`these stories look different now: ${moved.join(', ')} (see gallery/*.now.png; meant to? node test/visual.cjs --update)`)
   if (fail.length) { console.error(fail.join('\n')); process.exit(1) }
 })().catch((e) => { console.error(e); process.exit(1) })

@@ -52,7 +52,7 @@
   <select id="theme"><option value="dark">dark inks</option><option value="paper">paper inks</option><option value="tv">TV contrast</option></select>
   <select id="pen" title="when the pen shows: calm = only on strokes long and slow enough to follow"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select>
   <button id="hitsBtn" title="outline what is clickable">Hits</button>
-  <button id="soundBtn" class="on" hidden title="the story's voice track (stories/&lt;id&gt;.m4a)">🔊 Sound</button>
+  <button id="soundBtn" class="on" hidden title="the story's voice track (gallery/&lt;id&gt;.m4a)">🔊 Sound</button>
   <div class="keys"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> line · <kbd>,</kbd><kbd>.</kbd> ±0.1 s · <kbd>Home</kbd><kbd>End</kbd> · <kbd>[</kbd><kbd>]</kbd> story · <kbd>h</kbd> hits · <kbd>m</kbd> sound (one story only) · <kbd>Esc</kbd> all stories · the address keeps story and time, so a link shows what you saw</div>
 </header>
 <div id="grid"></div>
@@ -68,7 +68,7 @@
 <script src="../winqpen.js"></script>
 <script>
 'use strict';
-// A visual test bench for the test stories (stories/index.json): every story on one clock in a grid, and one story up
+// A visual test bench for the test stories (gallery/index.json): every story on one clock in a grid, and one story up
 // close. One WebGL context draws everything into an offscreen canvas that is copied to each tile, so the number of
 // stories is not limited by the browser's context cap. The grid is silent; one story up close plays its voice track
 // (the story's "audio" file, on the same clock as its voice.lines), and while it plays the audio is the clock.
@@ -86,6 +86,19 @@ const THEMES = {
 let stories = [], t = 0, playing = false, last = 0, focus = -1, showHits = false, theme = 'dark', sound = true;
 const audio = new Audio();
 const voiced = () => focus >= 0 && sound && !!stories[focus].audio;
+// The words of all the stories share text pages; a new page starts only when one is full. A page for each story
+// (eighteen 2048 x 2048 textures) is more than Safari gives one page: it drops the WebGL context and nothing draws.
+let page = WINQPen.newPage(2048, 2048);
+function compileShared(s, more) {
+  const go = () => WINQPen.compile(WINQPen.fromJSON(s, s.id), Object.assign({ page, voice: s.voice }, more));
+  try { return go(); } catch (e) { if (!/atlas is full/.test(e.message)) throw e; player.uploadPage(page); page = WINQPen.newPage(2048, 2048); return go(); }
+}
+// A browser may drop the WebGL context. Ask for it back, and start the page afresh when it comes; say so meanwhile.
+glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.querySelector('header').insertAdjacentHTML('beforeend', '<p id="lost" style="color:#ff8a7a;width:100%">This browser dropped the drawing surface, so the pictures stopped. Waiting for it to come back… If nothing changes, reload; then quit the browser and open it again.</p>'); });
+glc.addEventListener('webglcontextrestored', () => location.reload());
+// leaving the page gives the context back at once; a page revived from the back button starts afresh
+addEventListener('pagehide', () => { const give = gl.getExtension('WEBGL_lose_context'); if (give) give.loseContext(); });
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 function syncAudio() {      // the voice follows the bench: playing, at t, at the chosen speed; it never plays in the grid
   if (!(voiced() && playing && t < audio.duration)) { if (!audio.paused) audio.pause(); return; }
   audio.playbackRate = +$('speed').value;
@@ -118,7 +131,9 @@ function draw() {
   $('said').textContent = n >= 0 ? s.voice.lines[n].text : '';
   [...$('lines').children].forEach((li, i) => li.classList.toggle('now', i === n));
   const o = $('over').getContext('2d'); o.clearRect(0, 0, W, H);
+  const cam = WINQPen.camera(s.r, t); o.setTransform(cam.s, 0, 0, cam.s, cam.x, cam.y);      // what is clickable, where the camera shows it
   if (showHits) s.r.hits.forEach((h) => { if (h.t > t) return; o.strokeStyle = h.box ? '#f08a55' : '#7fb0f0'; o.lineWidth = h.box ? 3 : 1; o.setLineDash(h.box ? [] : [4, 4]); o.strokeRect(h.x, h.y, h.w, h.h); });
+  o.setTransform(1, 0, 0, 1, 0, 0);
   if (!playing) history.replaceState(null, '', `#${s.id}@${t.toFixed(1)}`);
 }
 
@@ -133,7 +148,7 @@ function open(i, at) {
   audio.pause(); audio.removeAttribute('src');
   // fetched whole and played from memory: a plain static server (python -m http.server) has no byte ranges, and without
   // them Chrome cannot seek in a track, so every seek would land at 0
-  if (s.audio) (s.blob = s.blob || fetch('../stories/' + encodeURIComponent(s.audio)).then((r) => r.arrayBuffer()).then((a) => URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }))))
+  if (s.audio) (s.blob = s.blob || fetch('../gallery/' + encodeURIComponent(s.audio)).then((r) => r.arrayBuffer()).then((a) => URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }))))
     .then((url) => { if (stories[focus] === s) { audio.src = url; dirty = true; } });
   $('title').textContent = s.id; $('why').textContent = s.why;
   // a hold: the line's drawing is done this long before the line is (the pen rests). Make it a pen.pause on purpose, or draw more.
@@ -148,7 +163,7 @@ function open(i, at) {
 }
 function closeFocus() { focus = -1; audio.pause(); $('soundBtn').hidden = true; $('grid').hidden = false; $('focus').classList.remove('open'); $('back').hidden = true; history.replaceState(null, '', '#'); setT(t); }
 $('big').onclick = (e) => {
-  const b = e.target.getBoundingClientRect(), h = WINQPen.hitAt(stories[focus].r, (e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height, t);
+  const b = e.target.getBoundingClientRect(), p = WINQPen.toSheet(stories[focus].r, (e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height, t), h = WINQPen.hitAt(stories[focus].r, p[0], p[1], t);
   $('hit').textContent = h ? `clicked ${h.box ? 'box' : 'word'}: “${h.s}”` : 'clicked nothing (not drawn yet, or not a word or labelled box)';
 };
 
@@ -180,7 +195,7 @@ document.onkeydown = (e) => {
 };
 
 player.setInks(THEMES.dark.inks);
-fetch('../stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`../stories/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
+fetch('../gallery/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`../gallery/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
   .then((list) => document.fonts.load('400 36px Kalam').then(() => {
     stories = list;
     if (!document.fonts.check('400 36px Kalam')) document.querySelector('h1').insertAdjacentHTML('afterend', '<b class="warn">Kalam did not load (fonts/Kalam-Bold.ttf): text is measured in a fallback</b>');
@@ -189,12 +204,13 @@ fetch('../stories/index.json').then((r) => r.json()).then((ix) => Promise.all(ix
       const c = document.createElement('canvas'); c.width = 804; c.height = 484; s.ctx = c.getContext('2d');
       tile.append(c); tile.onclick = () => open(i); $('grid').append(tile);
       try {      // a story that fails to compile stays on the bench, red, with why
-        const page = WINQPen.newPage(2048, 2048), t0 = performance.now();
-        s.r = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice: s.voice, font }));
-        s.ms = performance.now() - t0; player.uploadPage(page);
+        const t0 = performance.now();
+        s.r = player.load(compileShared(s, { font }));
+        s.ms = performance.now() - t0;
         tile.insertAdjacentHTML('beforeend', `<p><b>${s.id}</b> <small>${s.r.dur.toFixed(0)} s · ${s.voice.lines.length} lines</small>${s.r.overflow.length ? ` <small class="warn">· ${s.r.overflow.length} overflow</small>` : ''}<br><small>${s.why}</small></p>`);
       } catch (err) { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${s.id}</b><br>${err.message}</p>`); }
     });
+    player.uploadPage(page);      // the last page, once every story is on one
     fromHash(); requestAnimationFrame(frame);
     addEventListener('hashchange', fromHash);      // a pasted link in an open bench changes only the hash
   }));

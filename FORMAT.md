@@ -1,6 +1,6 @@
 # The WINQPen story format
 
-Format **2**. This file is the reference: what a story file may contain and what a player does with it.
+Format **3**. This file is the reference: what a story file may contain and what a player does with it.
 `winqpen.js` is one player of this format; another one (a video exporter, a native TV player) is checked against the
 same files.
 
@@ -37,6 +37,7 @@ The format has its own number, apart from the version of any library.
 
 - **1**: `cmds` with the nine commands `pace pause say line curve arrow box marker text`.
 - **2**: adds the command `at`, and `beats`.
+- **3**: adds the command `view` (the camera), and boards: a beat story that goes on to fresh areas of a larger sheet.
 
 The number moves only when a story can say something an older player could not draw. A player refuses a story whose
 `v` is greater than the format it draws, saying so, and refuses a story that uses `beats` or `at` while saying
@@ -44,7 +45,7 @@ The number moves only when a story can say something an older player could not d
 
 ## 3. Pen commands
 
-`cmds` is a list of commands, each `["name", …arguments]`. These ten and no others.
+`cmds` is a list of commands, each `["name", …arguments]`. These eleven and no others.
 
 | command | |
 |---|---|
@@ -56,6 +57,7 @@ The number moves only when a story can say something an older player could not d
 | `["arrow", a, b, o]` | An arrow from `a` to `b`; `o.bow` is how far it bows (16 if not given). |
 | `["marker", x1, y, x2, h, o]` | A highlighter stroke, `h` thick. |
 | `["text", x, y, s, o]` | The words `s`, written left to right; `y` is the baseline, `o.size` the size (36). |
+| `["view", x, y, w, h]` | From here the screen frames this rectangle of the sheet. The camera glides there (0.7 s of the hand's time) and the pen waits for it. Format 3. |
 | `["pause", s]` | The pen rests `s` seconds. |
 | `["pace", v]` | Pen speed from here on, pixels a second (820). |
 
@@ -63,6 +65,11 @@ The number moves only when a story can say something an older player could not d
 
 **The field.** Coordinates are pixels on a field 1340 wide and 806 high, origin at the top left. A progress rule runs
 along y = 782, so a story keeps above about y = 764.
+
+**The sheet and the camera.** With `view`, the story's coordinates run past one screen: the sheet is as large as the
+rectangles the camera frames. A view is fitted inside the screen and centred. A story with no `view` never moves.
+The progress rule stays where it is on the screen. A player maps a click back through the camera before asking what
+is under it.
 
 **Ink.** `c` names a slot, never a colour: `ink` (the default), `dim`, `meta`, `hot`, `cool`, `hi` (the marker),
 `rule`. Whoever shows the story gives each slot its colour, so one story is drawn in any style.
@@ -93,6 +100,7 @@ Every beat takes:
 | `h` | Its height in pixels. |
 | `on` | Words of `say`: the whole beat waits for them (section 5). |
 | `hold` | Seconds the pen rests after it, on purpose. Ignored when the beat uses `on`. |
+| `board` | `true`: this beat starts a fresh board (format 3). |
 | `id`, `c` | A name for what it draws (where the form uses one), and an ink for it. |
 
 The forms, by the question the line answers:
@@ -125,6 +133,12 @@ The forms, by the question the line answers:
 forms are `full` wide by default; `quantity`, `loop`, `stack` and a `fail` with steps are `half`. A story that does
 not fit one screen is refused, naming the beat that did not fit and what the beats before it took.
 
+**Boards (format 3).** A story that says `"v": 3` is not held to one screen. Its sheet is made of boards, each one
+screen in size, two across and then down. The story starts on the first; when a board is full, or a beat says
+`"board": true` (a turn in the story), it goes on to the next and the camera follows. Nothing is erased. As the last
+line ends the camera pulls back to the whole sheet, unless the story says `"land": false`. One board holds one idea;
+a mark that points back at a thing on an earlier board (`fail.at`) is drawn there, out of view until the story lands.
+
 **Mistakes are refused.** An unknown form, a field that nothing reads, a name that points at nothing, an `on` whose
 words are not in `say`: each is refused with the beat's number and what was expected. A player never guesses.
 
@@ -154,6 +168,6 @@ improves; the beats stay in the file as the source, to edit and lay out again.
 - **The voice is the clock.** The drawing is fitted to the voice, never the other way round.
 - **It refuses what it cannot draw**, with the reason, instead of drawing something else.
 
-`stories/` is the test set: twelve format 1 stories and six format 2 beat stories that use every form. `test/` holds
-what `winqpen.js` draws from each (`hashes.json`, and a picture of every finished frame). Exact pixels belong to that
+`gallery/` is the test set: twelve format 1 stories, six format 2 beat stories that use every form and one format 3 story on three boards, each with the
+picture `winqpen.js` draws from it (`<id>.png`, its finished frame); `test/hashes.json` holds what each compiles to. Exact pixels belong to that
 implementation's hand; times, click targets and the refusals are the format's.

@@ -1,0 +1,107 @@
+{
+ "kalam": true,
+ "stories": {
+  "hello": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "ublocks-element-picker": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "black-hole-bound": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "training-swarms": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "fpga": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "openais-meter": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "griottes-two-bugs": {
+   "overflow": [
+    {
+     "s": "CHERIoT, open source",
+     "over": "box",
+     "by": 17
+    },
+    {
+     "s": "watermark < base",
+     "over": "box",
+     "by": 13
+    },
+    {
+     "s": "stale caps exposed",
+     "over": "box",
+     "by": 25
+    }
+   ],
+   "earlyBoxes": []
+  },
+  "a-copy-of-the-internet": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "code-stepper-architecture": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "investigation-loop": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "plannotator-architecture": {
+   "overflow": [
+    {
+     "s": "Claude Code, others",
+     "over": "box",
+     "by": 42
+    }
+   ],
+   "earlyBoxes": []
+  },
+  "vdffb01dab6d": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "https-keeps-a-secret": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "why-caches-are-fast": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "how-git-merges": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "how-a-database-index-works": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "how-tcp-survives-loss": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "containers-vs-vms": {
+   "overflow": [],
+   "earlyBoxes": []
+  },
+  "how-a-web-page-loads": {
+   "overflow": [],
+   "earlyBoxes": []
+  }
+ },
+ "phone": {
+  "stage": 358,
+  "scroll": 390
+ }
+}

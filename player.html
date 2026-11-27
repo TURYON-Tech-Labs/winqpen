@@ -2,99 +2,76 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WINQPen player</title>
 <style>
-  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand, pinned: the font measured is the font drawn (as WINQPad) */
+  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand: WINQPen.play waits for it */
   html, body { margin: 0; background: #10141b; color: #ece6d6; font: 15px/1.4 system-ui, sans-serif; }
   main { max-width: 1340px; margin: 24px auto; padding: 0 16px; }
+  a { color: #f08a55; } h1 a { color: inherit; text-decoration: none; }
   canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; background: #171c25; border-radius: 14px; cursor: pointer; }
-  .bar { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
-  input[type=range] { flex: 1; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+  input[type=range] { flex: 1; min-width: 140px; }
   button, select { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #2c3340; background: #1d2330; color: inherit; }
-  output { min-width: 7ch; font-variant-numeric: tabular-nums; color: #a6a59b; }
+  output, .mute { color: #a6a59b; } output { min-width: 7ch; font-variant-numeric: tabular-nums; }
   #said { color: #a6a59b; min-height: 1.4em; }
-  /* ?frame=end: only the finished drawing, edge to edge, for a still (play.mjs takes it so the author can look at it) */
+  pre { background: #171c25; border: 1px solid #2c3340; border-radius: 10px; padding: 14px; overflow: auto; max-height: 70vh; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+  /* ?frame=end: only the finished drawing, edge to edge, for a still (tools/play.mjs takes it so the author can look at it) */
   body.frame main { max-width: none; margin: 0; padding: 0; } body.frame main > :not(canvas) { display: none; }
   body.frame canvas { border-radius: 0; width: 100vw; }
 </style></head>
 <body><main>
-  <h1><a href="index.html" style="color:inherit;text-decoration:none">WINQPen</a></h1>
-  <p><select id="pick"></select> <span id="why"></span></p>
-  <p>The story is drawn from its script, in time with its voice. Click anything drawn to see what it is. <a href="index.html" style="color:#f08a55">All stories</a></p>
+  <h1><a href="index.html">WINQPen</a></h1>
+  <p><select id="pick"></select> <span id="why" class="mute"></span> · <a href="index.html">all stories</a></p>
   <canvas id="c" width="1340" height="806"></canvas>
-  <div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output><select id="pen" title="when the pen shows"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select></div>
+  <div class="bar"><button id="play" disabled>Loading…</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output>
+    <select id="pen" title="when the pen shows"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select></div>
   <p id="said"></p>
-  <p><button id="scriptBtn">Script</button> <span id="scriptNote" style="color:#a6a59b"></span></p>
-  <pre id="script" hidden style="background:#171c25;border:1px solid #2c3340;border-radius:10px;padding:14px;overflow:auto;max-height:70vh;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap"></pre>
+  <p><button id="scriptBtn">Script</button> <span id="scriptNote" class="mute"></span></p>
+  <pre id="script" hidden></pre>
 </main>
 <script src="winqpen.js"></script>
 <script>
 'use strict';
-const canvas = document.getElementById('c'), gl = canvas.getContext('webgl', { alpha: false, antialias: false });
-gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.09, .11, .145, 1);
-const player = WINQPen.player(gl);
-// the seven ink slots (WINQPen.INKS order): ink, dim, meta, hot, cool, hi (the marker), rule
-player.setInks([[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]]);
-const font = (f) => f;      // Kalam only (fonts/): a fallback would measure one font and the bench would review another
-let story = null, voice = null, t = 0, playing = false, t0 = 0;
-// the voice is the clock while it plays: fetched whole, so a plain static server (no byte ranges) can still seek it
-const audio = new Audio(), voiced = () => !!audio.src && t < audio.duration;
-const penPick = document.getElementById('pen'); penPick.onchange = () => { if (story) draw(); };
-if (WINQPen.PEN[new URLSearchParams(location.search).get('pen')] || new URLSearchParams(location.search).get('pen') === 'never') penPick.value = new URLSearchParams(location.search).get('pen');      // &pen=always: a link carries the choice
-const pick = document.getElementById('pick'), why = document.getElementById('why');
-const seek = document.getElementById('seek'), at = document.getElementById('at'), said = document.getElementById('said'), btn = document.getElementById('play');
+// One story, played with WINQPen.play: its drawing, its voice, and its script.
+//   ?s=<id>     a story in gallery/        ?f=<path>   any story file in this folder, such as made/my-story.json
+//   &pen=never  when the pen shows         &frame=end  only the finished drawing (a still)
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+const file = q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), still = q.get('frame') === 'end';
+if (WINQPen.PEN[q.get('pen')] || q.get('pen') === 'never') $('pen').value = q.get('pen');
 
-function draw() {
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  player.draw(story, t, 0, 0, 1, penPick.value);
-  seek.value = t; at.textContent = t.toFixed(1) + ' s';
-  const line = voice && voice.lines.filter((l) => l.start <= t).pop(); said.textContent = line ? line.text : '';
-}
-function frame(now) {
-  if (!playing) return;
-  t = voiced() && !audio.paused ? audio.currentTime : (now - t0) / 1000; if (t >= story.dur) { t = story.dur; playing = false; btn.textContent = 'Play'; }
-  draw(); if (playing) requestAnimationFrame(frame);
-}
-btn.onclick = () => {
-  playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; if (t >= story.dur) t = 0; t0 = performance.now() - t * 1000;
-  if (playing && voiced()) { audio.currentTime = t; audio.play().catch(() => {}); } else audio.pause();
-  requestAnimationFrame(frame);
-};
-seek.oninput = () => { t = +seek.value; t0 = performance.now() - t * 1000; if (voiced()) audio.currentTime = t; draw(); };
-canvas.onclick = (e) => {      // the box or word under the click, in the story's own pixels
-  const r = canvas.getBoundingClientRect(), h = WINQPen.hitAt(story, (e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height, t);
-  if (h) said.textContent = 'you clicked: ' + h.s;
-};
-
-// the stories in stories/index.json; ?s=<id> opens one, with its voice track (the story's "audio") when it has one
-// ?s=<id> opens stories/<id>.json; ?s=<id>&dir=made opens one of your own (made/, written by /winqpen)
-const q = new URLSearchParams(location.search), want = q.get('s') || 'hello', dir = q.get('dir') === 'made' ? 'made' : 'stories';
-fetch('stories/index.json').then((r) => r.json()).then((ix) => {
-  pick.innerHTML = (dir === 'made' ? `<option selected>${want}</option>` : '') + ix.map((x) => `<option value="${x.id}"${dir === 'stories' && x.id === want ? ' selected' : ''}>${x.id}</option>`).join('');
-  why.textContent = (ix.find((x) => x.id === want) || {}).why || '';
+fetch('gallery/index.json').then((r) => r.json()).then((ix) => {
+  const here = ix.find((x) => `gallery/${x.id}.json` === file);
+  $('pick').innerHTML = (here ? '' : `<option selected>${file}</option>`) + ix.map((x) => `<option value="${x.id}"${x === here ? ' selected' : ''}>${x.id}</option>`).join('');
+  $('why').textContent = here ? here.why : '';
 });
-pick.onchange = () => { location.search = '?s=' + pick.value; };
-fetch(`${dir}/${encodeURIComponent(want)}.json`).then((r) => r.json()).then((s) => document.fonts.load('400 36px Kalam').then(() => {
-  voice = s.voice;
-  // the script: what was written (the beats, or the commands), without the measured voice timing
-  const shown = Object.assign({}, s); delete shown.voice; if (s.beats) delete shown.cmds;
-  document.getElementById('script').textContent = JSON.stringify(shown, null, 1);
-  document.getElementById('scriptNote').textContent = `format ${s.v} · ${s.beats ? s.beats.length + ' beats' + (s.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : s.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB`;
-  document.getElementById('scriptBtn').onclick = () => { const p = document.getElementById('script'); p.hidden = !p.hidden; };
-  // labelled audio/mp4 here: Safari trusts the server's type (python's says audio/mp4a-latm, which it will not play)
-  if (s.audio) {
-    btn.disabled = true; btn.textContent = 'Loading voice…';
-    const ready = () => { btn.disabled = false; btn.textContent = playing ? 'Pause' : 'Play'; };
-    audio.addEventListener('loadedmetadata', ready, { once: true }); audio.addEventListener('error', ready, { once: true });
-    fetch(dir + '/' + encodeURIComponent(s.audio)).then((r) => r.ok ? r.arrayBuffer() : null)
-      .then((a) => { if (a) audio.src = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' })); else ready(); }, ready);
-  }
-  const page = WINQPen.newPage(2048, 2048);
-  story = player.load(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice, font }));
-  player.uploadPage(page);
-  seek.max = story.dur;
-  if (q.get('frame') === 'end') {      // a still of the finished story, and what this browser measured, for play.mjs
-    document.body.classList.add('frame'); t = story.dur;
-    document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: story.overflow, words: story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
-  }
-  draw();
-}));
+$('pick').onchange = () => { location.search = '?s=' + $('pick').value; };
+
+fetch(file).then((r) => r.json()).then((story) => {
+  // the script as written (the beats, or the commands), without the measured voice timing
+  const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
+  $('script').textContent = JSON.stringify(shown, null, 1);
+  $('scriptNote').textContent = `format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB`;
+  $('scriptBtn').onclick = () => { $('script').hidden = !$('script').hidden; };
+
+  return WINQPen.play($('c'), story, {
+    audio: story.audio && !still ? base + story.audio : null, pen: $('pen').value, paused: true,
+    // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
+    onlost() { $('said').textContent = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload; then quit the browser and open it again.'; },
+    onrestored() { $('said').textContent = show.line(); },
+    ondraw(t) { $('seek').value = t; $('at').textContent = t.toFixed(1) + ' s'; if (show) { $('said').textContent = show.line(); $('play').textContent = show.playing ? 'Pause' : 'Play'; } },
+  }).then((s) => {
+    show = s; $('seek').max = show.duration; $('play').disabled = false; $('play').textContent = 'Play';
+    $('play').onclick = () => { if (show.playing) show.pause(); else show.play(); };
+    $('seek').oninput = () => show.seek($('seek').value);
+    $('pen').onchange = () => { show.pen = $('pen').value; show.redraw(); };
+    $('c').onclick = (e) => { const hit = show.at(e); if (hit) { show.pause(); $('said').textContent = 'you clicked: ' + hit.s; } };
+    if (still) {      // the finished drawing, and what this browser measured, for tools/play.mjs
+      document.body.classList.add('frame'); show.seek(show.duration);
+      document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
+        words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
+    } else show.redraw();
+  });
+}).catch((err) => { $('said').textContent = 'cannot play ' + file + ': ' + err.message; $('play').textContent = 'Cannot play'; });
+let show = null;
+// leaving the page gives the WebGL context back at once; a page revived from the back button starts afresh
+addEventListener('pagehide', () => { if (show) show.close(); });
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 </script></body></html>

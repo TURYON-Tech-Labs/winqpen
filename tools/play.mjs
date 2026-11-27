@@ -1,25 +1,28 @@
-// node tools/play.mjs <id> [--openai] [--no-voice] [--no-open] [--freeze]: make one of your beat stories (made/<id>.json) playable.
+// node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze]: make a beat story playable. The story is
+// any <id>.json inside this folder (made/ is there for yours); a bare <id> means made/<id>.json.
 // 1. Lays it out (the same winqpen.js the player uses) and stops with the beat to fix when it cannot be drawn.
 // 2. Warns where it will read as words, not a picture: labels over four words, lines too long or short for one beat.
 // 3. Voices it (voice.mjs: Kokoro, local and free; --openai is billed), unless its lines are already voiced.
 // 4. Serves this folder on localhost (starts serve.mjs when nothing of ours answers) and opens the player.
-// 5. Saves the finished drawing as made/<id>.png, taken from the player page in a headless Chrome-family browser
+// 5. Saves the finished drawing as <id>.png beside the story, taken from the player page in a headless Chrome-family browser
 //    (WINQPEN_BROWSER, or the first one installed), so the author can look at what was drawn, and reports what that
 //    browser measured: words past their box, in the real font.
 // --freeze writes the laid-out commands into the story (`cmds`, `laidOut`): what you share then keeps its look when
 // the strategies improve. A frozen story plays its cmds, so after editing its beats, freeze it again (or delete cmds).
 import fs from 'node:fs'
 import os from 'node:os'
+import path from 'node:path'
 import vm from 'node:vm'
 import { execFileSync, spawn } from 'node:child_process'
 
-const here = new URL('..', import.meta.url).pathname, args = process.argv.slice(2), id = args.find((a) => !a.startsWith('--'))
-if (!id) { console.error('node tools/play.mjs <id> [--openai] [--no-voice] [--no-open]   (the story is made/<id>.json)'); process.exit(1) }
-const file = here + `made/${id}.json`
-if (!fs.existsSync(file)) { console.error(`no story at made/${id}.json`); process.exit(1) }
+const here = new URL('..', import.meta.url).pathname, args = process.argv.slice(2), arg = args.find((a) => !a.startsWith('--'))
+if (!arg) { console.error('node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze]   (a bare <id> means made/<id>.json)'); process.exit(1) }
+const file = arg.endsWith('.json') ? path.resolve(arg) : here + `made/${arg}.json`, id = path.basename(file, '.json'), rel = path.relative(here, file), dir = path.dirname(file) + '/'
+if (!fs.existsSync(file)) { console.error(`no story at ${rel}`); process.exit(1) }
+if (rel.startsWith('..')) { console.error(`${file} is outside ${here}: the player can only open a story inside this folder (made/ is there for yours)`); process.exit(1) }
 let s
-try { s = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { console.error(`made/${id}.json is not JSON: ${e.message}`); process.exit(1) }
-if (s.id !== id || !Array.isArray(s.beats)) { console.error(`made/${id}.json needs { "v": 2, "id": "${id}", "beats": [...] }`); process.exit(1) }
+try { s = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { console.error(`${rel} is not JSON: ${e.message}`); process.exit(1) }
+if (s.id !== id || !Array.isArray(s.beats)) { console.error(`${rel} needs { "v": 2, "id": "${id}", "beats": [...] } (the id is the file's name)`); process.exit(1) }
 
 // 1. layout, exactly as the player will do it
 const ctx = vm.createContext({})
@@ -33,14 +36,14 @@ try { r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: page() }) } catch (e)
 const warn = []
 r.hits.filter((h) => !h.box && h.s !== s.kicker && h.s.split(/\s+/).length > 4).forEach((h) => warn.push(`label "${h.s}" is ${h.s.split(/\s+/).length} words: say it, draw less`))
 s.beats.forEach((b, i) => { const n = String(b.say || '').split(/\s+/).length; if (n > 32) warn.push(`beat ${i + 1} says ${n} words: split it, one idea per beat`); if (n < 6) warn.push(`beat ${i + 1} says ${n} words: too short to draw much in`) })
-if (s.beats.length > 7) warn.push(`${s.beats.length} beats: one screen holds about 4 to 6`)
+if (s.beats.length > 7 && !(s.v >= 3)) warn.push(`${s.beats.length} beats: one screen holds about 4 to 6 (say "v": 3 and the story goes on to fresh boards)`)
 warn.forEach((w) => console.log('warn: ' + w))
 
 // 3. the voice, unless every line is already voiced as it now reads
 const ons = (o, out = []) => { if (Array.isArray(o)) o.forEach((x) => ons(x, out)); else if (o && typeof o === 'object') { if (typeof o.on === 'string') out.push(o.on.toLowerCase()); Object.values(o).forEach((x) => ons(x, out)) } return out }
-const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(here + 'made/' + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
+const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(dir + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
   && s.beats.every((b, i) => ons(b).every((ph) => s.voice.lines[i].cues && ph in s.voice.lines[i].cues))      // and every `on` phrase has its measured time
-if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'tools/voice.mjs', id, '--dir=made', ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
+if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'tools/voice.mjs', file, ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
 
 // 4. the player, on a local server that serves this folder
 const mine = fs.readFileSync(here + 'winqpen.js', 'utf8')
@@ -57,18 +60,18 @@ if (!port) {
 s = JSON.parse(fs.readFileSync(file, 'utf8'))
 if (args.includes('--freeze')) {      // the layout as it is now, with the voice's cues, kept in the story
   delete s.cmds; s.cmds = WINQPen.layout(s); s.laidOut = WINQPen.VERSION
-  fs.writeFileSync(file, JSON.stringify(s, null, 1) + '\n'); console.log(`frozen: made/${id}.json keeps the layout of WINQPen ${WINQPen.VERSION} (${s.cmds.length} commands)`)
-} else if (s.cmds) console.log(`warn: made/${id}.json is frozen (laid out by ${s.laidOut || 'an earlier version'}): its cmds play, not its beats. Changed the beats? run with --freeze again, or delete "cmds"`)
+  fs.writeFileSync(file, JSON.stringify(s, null, 1) + '\n'); console.log(`frozen: ${rel} keeps the layout of WINQPen ${WINQPen.VERSION} (${s.cmds.length} commands)`)
+} else if (s.cmds) console.log(`warn: ${rel} is frozen (laid out by ${s.laidOut || 'an earlier version'}): its cmds play, not its beats. Changed the beats? run with --freeze again, or delete "cmds"`)
 if (s.voice) WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice }).beats.forEach((b, i) => {
   if (ons(s.beats[i]).length) return      // its parts land on their words: the pen rests after the last one by design
   const rest = b.end - b.drawn; if (rest > 1.5) console.log(`warn: beat ${i + 1}: the pen rests ${rest.toFixed(1)} s before its line ends: draw more in it, or end it with "hold" on purpose`)
 })
-const url = `http://localhost:${port}/player.html?s=${encodeURIComponent(id)}&dir=made`
+const url = `http://localhost:${port}/player.html?f=${encodeURIComponent(rel)}`
 console.log(`${id}: ${s.beats.length} beats, ${r.dur.toFixed(0)} s, ${r.hits.filter((h) => h.box).length} clickable boxes\n${url}`)
 // the finished frame, and the real measurement
 const BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
   '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
-const browser = process.env.WINQPEN_BROWSER || BROWSERS.find((b) => fs.existsSync(b)), png = here + `made/${id}.png`
+const browser = process.env.WINQPEN_BROWSER || BROWSERS.find((b) => fs.existsSync(b)), png = dir + id + '.png'
 let measured = null
 if (browser) {
   try {
@@ -86,5 +89,5 @@ if (measured) {
   const ink = ([s, x, y, w, h]) => ({ s, x0: x + 2, x1: x + w - 2, y0: y + h * .3, y1: y + h * .82 }), ws = (measured.words || []).map(ink)
   ws.forEach((a, i) => ws.slice(i + 1).forEach((b) => { if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) console.log(`warn: "${a.s}" and "${b.s}" are drawn on top of each other: move or drop one (a "label", "oddLabel" or "fail" label)`) }))
 } else r.overflow.forEach((o) => console.log(`warn: "${o.s}" may run past its ${o.over} by about ${o.by} px (estimated: no browser measured it)`))
-console.log(fs.existsSync(png) ? `frame: made/${id}.png` : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
+console.log(fs.existsSync(png) ? `frame: ${path.relative(here, png)}` : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
 if (!args.includes('--no-open')) execFileSync('open', [url])

@@ -11,7 +11,7 @@ vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
 const { WINQPen } = ctx
 // ponytail: no font in Node; a Kalam letter is about half an em wide, close enough to see a word run off the page
 const page = () => ({ w: 2048, h: 2048, px: 2, py: 2, row: 0, x: { font: '', measureText(s) { return { width: s.length * .5 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
-const hello = JSON.parse(fs.readFileSync(here + 'stories/hello.json', 'utf8'))
+const hello = JSON.parse(fs.readFileSync(here + 'gallery/hello.json', 'utf8'))
 const run = (o) => WINQPen.compile(WINQPen.fromJSON(hello, 'hello'), { page: page(), ...o })
 const hash = (r) => crypto.createHash('sha1').update(Buffer.from(r.strokes.buffer)).update(Buffer.from(r.texts.buffer)).update(JSON.stringify([r.tracks, r.hits, r.dur])).digest('hex')
 
@@ -51,26 +51,26 @@ assert.ok(WINQPen.tip(r, (short.t0 + short.t1) / 2, 'always'))
 assert.equal(WINQPen.tip(r, (long.t0 + long.t1) / 2, 'never'), null)
 assert.equal(WINQPen.tip(r, r.dur + 5), null)
 
-// 7. every test story in stories/index.json compiles with its voice, fits its sentences, and draws what it drew last
+// 7. every test story in gallery/index.json compiles with its voice, fits its sentences, and draws what it drew last
 // time (test/hashes.json). A change to the pen that is meant to change the drawing: node test/check.mjs --update
 const big = () => ({ ...page(), w: 4096, h: 4096 })
-const index = JSON.parse(fs.readFileSync(here + 'stories/index.json', 'utf8'))
+const index = JSON.parse(fs.readFileSync(here + 'gallery/index.json', 'utf8'))
 const hashes = fs.existsSync(here + 'test/hashes.json') ? JSON.parse(fs.readFileSync(here + 'test/hashes.json', 'utf8')) : {}
 const now = {}, moved = []
 for (const { id } of index) {
-  const s = JSON.parse(fs.readFileSync(here + `stories/${id}.json`, 'utf8')), r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: big(), voice: s.voice })
+  const s = JSON.parse(fs.readFileSync(here + `gallery/${id}.json`, 'utf8')), r = WINQPen.compile(WINQPen.fromJSON(s, id), { page: big(), voice: s.voice })
   assert.ok(r.dur >= s.voice.lines.at(-1).end, `${id}: the drawing ends before its voice`)
   assert.ok(r.hits.some((h) => h.box), `${id}: no clickable box`)
   for (const b of r.hits.filter((h) => h.box)) for (const w of r.hits.filter((h) => !h.box && h.x + h.w / 2 > b.x && h.x + h.w / 2 < b.x + b.w && h.y + h.h / 2 > b.y && h.y + h.h / 2 < b.y + b.h))
     assert.ok(b.t >= w.t, `${id}: box "${b.s}" is clickable before "${w.s}" is drawn`)
-  assert.ok(r.tracks.every((k) => k.pts.every(([x, y]) => x > -50 && x < 1390 && y > -50 && y < 856)), `${id}: the pen leaves the 1340 x 806 field`)
+  assert.ok(r.tracks.every((k) => k.pts.every(([x, y]) => x > -50 && x < r.sheet.w + 50 && y > -50 && y < r.sheet.h + 50)), `${id}: the pen leaves its sheet (${r.sheet.w} x ${r.sheet.h})`)
   now[id] = hash(r); if (hashes[id] && hashes[id] !== now[id]) moved.push(id)
 }
 if (process.argv.includes('--update') || !fs.existsSync(here + 'test/hashes.json')) fs.writeFileSync(here + 'test/hashes.json', JSON.stringify(now, null, 1) + '\n')
 else assert.deepEqual(moved, [], `these stories draw differently now: ${moved.join(', ')} (meant to? node test/check.mjs --update)`)
 
 // 9. beats: laid out the same way every time, and refused when they cannot be drawn
-const caches = JSON.parse(fs.readFileSync(here + 'stories/why-caches-are-fast.json', 'utf8'))
+const caches = JSON.parse(fs.readFileSync(here + 'gallery/why-caches-are-fast.json', 'utf8'))
 assert.deepEqual(WINQPen.layout(caches), WINQPen.layout(caches), 'one beat story laid out twice differs')
 assert.throws(() => WINQPen.layout({ beats: [{ say: 'x', form: 'pie' }] }), /form must be one of/)
 assert.throws(() => WINQPen.layout({ beats: Array(5).fill({ say: 'x', form: 'zoom', whole: { parts: ['a'] } }) }), /does not fit one screen/)
@@ -89,8 +89,9 @@ assert.ok(on >= word && on <= word + .6, `a part with \`on\` lands ${(on - word)
 assert.throws(() => WINQPen.layout({ beats: [{ say: said, form: 'quantity', items: [{ label: 'x', value: 1, on: 'not said' }] }] }), /on "not said" is not in what the beat says/)
 
 // 11. the format: a story says the format it needs, and is refused with the reason when it cannot be drawn or is mistyped
-assert.equal(WINQPen.FORMAT, 2)
-assert.throws(() => WINQPen.fromJSON({ v: 3, id: 'x', cmds: [] }, 'x'), /needs format 3; this WINQPen .* draws up to format 2/)
+assert.equal(WINQPen.FORMAT, 3)
+assert.throws(() => WINQPen.fromJSON({ v: 4, id: 'x', cmds: [] }, 'x'), /needs format 4; this WINQPen .* draws up to format 3/)
+assert.throws(() => WINQPen.fromJSON({ v: 2, id: 'x', cmds: [['say'], ['view', 0, 0, 1340, 806]] }, 'x'), /"view" needs format 3/)
 assert.throws(() => WINQPen.fromJSON({ id: 'x', cmds: [] }, 'x'), /does not say its format/)
 assert.throws(() => WINQPen.fromJSON({ v: 1, id: 'x', beats: [{ say: 'a', form: 'note', text: 'a' }] }, 'x'), /beats, which need format 2/)
 assert.throws(() => WINQPen.fromJSON({ v: 1, id: 'x', cmds: [['say'], ['at', .5]] }, 'x'), /"at" needs format 2/)
@@ -103,10 +104,30 @@ assert.equal(frozen.hits.map((h) => h.s).join(), 'frozen', 'a frozen beat story 
 // package.json carries the same version as the library
 assert.equal(JSON.parse(fs.readFileSync(here + 'package.json', 'utf8')).version, WINQPen.VERSION, 'package.json and WINQPen.VERSION disagree')
 
+// 12. boards and the camera (format 3): a story too long for one screen goes on to a fresh board, the camera follows,
+// and as the last line ends it pulls back to the whole sheet. A story with no view never moves.
+{
+const flowBeat = (n) => ({ say: 'Step ' + n + ' follows the one before it in order.', form: 'flow', h: 300, steps: ['a' + n, 'b' + n] })
+const tall = { v: 3, id: 'long', beats: [1, 2, 3, 4, 5].map(flowBeat) }, longVoice = { lines: tall.beats.map((b, i) => ({ start: i * 5, end: i * 5 + 4.5, text: b.say })) }
+assert.throws(() => WINQPen.layout({ v: 2, beats: tall.beats }), /does not fit one screen.*or say "v": 3/)
+const L = WINQPen.compile(WINQPen.fromJSON(tall, 'long'), { page: big(), voice: longVoice })
+assert.equal(L.views.length, 3, 'five tall beats: two turns to a new board, and the landing')
+assert.equal(L.sheet.w + 'x' + L.sheet.h, '2680x1612', 'three boards make a sheet two across and two down')
+assert.equal(WINQPen.camera(L, 0).s, 1); assert.equal(WINQPen.camera(L, 0).x, 0)
+const mid = WINQPen.camera(L, L.views[0].t + L.views[0].d + .01)
+assert.equal(Math.round(mid.x) + ',' + Math.round(mid.y) + ',' + mid.s, '-1340,0,1', 'after the first turn the screen frames the second board')
+const end = WINQPen.camera(L, L.dur)
+assert.equal(end.s, .5, 'the story lands on the whole sheet'); assert.ok(L.views[2].t + L.views[2].d <= longVoice.lines[4].end + .5, 'the landing ends with the last line')
+const onB2 = L.hits.find((h) => h.s === 'a3'), at = (x, y, t) => { const p = WINQPen.toSheet(L, x, y, t); return WINQPen.hitAt(L, p[0], p[1], t) }
+assert.ok(onB2 && onB2.x > 1340, 'the third beat is drawn on the second board')
+assert.equal(at((onB2.x + 5) * .5, (onB2.y + 5) * .5, L.dur).s, 'a3', 'a click is mapped back through the camera')
+assert.equal(WINQPen.camera(r, 5), WINQPen.camera(r, 0), 'a story with no view has a camera that moves')
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
-// a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to CHANGELOG.md; tag it when it is released.
+// a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-assert.match(fs.readFileSync(here + 'CHANGELOG.md', 'utf8'), new RegExp(`^## ${WINQPen.VERSION.replace(/\./g, '\\.')} `, 'm'), `CHANGELOG.md has no entry for ${WINQPen.VERSION}`)
+assert.match(fs.readFileSync(here + 'docs/CHANGELOG.md', 'utf8'), new RegExp(`^## ${WINQPen.VERSION.replace(/\./g, '\\.')} `, 'm'), `docs/CHANGELOG.md has no entry for ${WINQPen.VERSION}`)
 let tagged = true; try { git('rev-parse', '--verify', '--quiet', tag + '^{commit}') } catch { tagged = false }
 if (tagged) for (const f of ['winqpen.js'].filter((f) => { try { git('cat-file', '-e', `${tag}:${f}`); return true } catch { return false } }))
-  assert.equal(git('show', `${tag}:${f}`), fs.readFileSync(here + f, 'utf8'), `${f} differs from ${tag}: bump WINQPen.VERSION in winqpen.js and add it to CHANGELOG.md`)
+  assert.equal(git('show', `${tag}:${f}`), fs.readFileSync(here + f, 'utf8'), `${f} differs from ${tag}: bump WINQPen.VERSION in winqpen.js and add it to docs/CHANGELOG.md`)
