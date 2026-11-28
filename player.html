@@ -274,9 +274,14 @@ fetch(file).then((r) => r.json()).then((story) => {
         .then((got) => { got.t0 = t0; L('asked', { qid: got.qid }); status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
         .catch((err) => status(label, 'Could not ask: ' + err.message));
     }
+    // is an agent listening? It says so every second while it waits for questions (tools/asks.mjs)
+    const heard = () => fetch('made/asks/listening.json', { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((x) => !!x && Date.now() - Date.parse(x.at) < 90e3);
     function poll(got, label, text, since) {
       fetch(got.answer, { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
-        if (!ans) { if (Date.now() - since < 15 * 60e3) setTimeout(() => poll(got, label, text, since), 1500); else status(label, 'No answer came.'); return; }
+        if (!ans) {
+          got.n = (got.n || 0) + 1; if (got.n % 8 === 1) heard().then((on) => status(label, on ? 'Asked. An agent is answering it…' : 'Asked, but no agent is answering right now. In Claude Code run /winqpen answer; it will be drawn here when it comes.'));
+          if (Date.now() - since < 60 * 60e3) setTimeout(() => poll(got, label, text, since), 1500); else status(label, 'No answer came.'); return;
+        }
         L('answered', { qid: got.qid, thing: label, ms: Date.now() - got.t0, beats: ans.story ? ans.story.beats.length : 0, about: !!ans.about });
         const knows = { about: ans.about, more: ans.more, sources: ans.sources };
         if (ans.about || ans.more || ans.sources) { try { show.know(label, knows); } catch (e) { /* the thing is a word the beats do not name: its card shows what came instead */ } }

@@ -65,7 +65,7 @@ const POSTS = { '/ask': ask, '/want': want, '/log': log }
 http.createServer((q, r) => {
   if (q.method === 'POST') return POSTS[q.url] ? POSTS[q.url](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want and /log' })
   const rel = decodeURIComponent(q.url.split(/[?#]/)[0]), f = path.join(here, rel === '/' ? '/index.html' : rel)
-  if (/^\/made\/(asks\/[qw]-[\w-]+\.answer|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
+  if (/^\/made\/(asks\/[qw]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
   if (!f.startsWith(here + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': 'text/plain' }); return r.end('not found') }
   const size = fs.statSync(f).size, head = { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' }
   const m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.range || '')

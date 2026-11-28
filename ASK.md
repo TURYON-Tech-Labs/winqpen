@@ -45,7 +45,8 @@ An answer is one or both of:
   section 7). `audio` is a path from the served folder's root.
 
 Until the answer exists, the server answers its address with `204 No Content`, and the player asks again every second
-and a half, for up to fifteen minutes.
+and a half, for up to an hour. An agent waiting for questions writes `made/asks/listening.json` (`{ "at" }`) every
+second; when it is more than 90 seconds old, the card tells the viewer that no agent is answering, and how to start one.
 
 ## 3. Asking ahead, and in depth
 

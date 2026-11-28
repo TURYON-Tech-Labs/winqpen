@@ -37,9 +37,13 @@ function brief(a) {
 }
 
 if (cmd === 'list') { open().forEach((a) => console.log(`${a.qid}  ${a.story}  "${a.to}": ${a.q}`)); process.exit(0) }
+// an agent that is waiting says so (made/asks/listening.json, every second), so the player can tell a viewer whether
+// anyone will answer
+const listening = () => { fs.mkdirSync(asks, { recursive: true }); write(asks + 'listening.json', { at: new Date().toISOString(), pid: process.pid }) }
 if (cmd === 'wait') {
   const until = opt('--timeout') ? Date.now() + +opt('--timeout') * 1000 : Infinity
   for (;;) {
+    listening()
     const a = open()[0]
     if (a) { console.log(JSON.stringify(brief(a), null, 1)); process.exit(0) }
     if (Date.now() > until) { console.error('no question'); process.exit(2) }
@@ -50,6 +54,7 @@ if (cmd === 'answer') {
   const [qid, file] = rest.filter((x) => !x.startsWith('--'))
   if (!/^[qw]-[\w-]+$/.test(qid || '') || !fs.existsSync(asks + qid + '.json')) { console.error(`no question ${qid} in made/asks/`); process.exit(1) }
   if (!file || !fs.existsSync(file)) { console.error('node tools/asks.mjs answer <qid> <answer.json>'); process.exit(1) }
+  listening()      // answering counts as listening
   const a = read(asks + qid + '.json'), ans = read(file), out = { qid, to: a.to, q: a.q }
   const bad = Object.keys(ans).find((k) => ['about', 'more', 'sources', 'beats'].indexOf(k) < 0)
   if (bad) { console.error(`an answer takes about, more, sources and beats, not "${bad}"`); process.exit(1) }
