@@ -68,7 +68,8 @@ An agent answers these like any question, after the viewers' own. Every answer i
 
 The player reads the store as the story opens and every few seconds while it plays: a card fills in while the viewer
 watches, and opens at once on the next visit. `deeper` is the thing's picture: the card offers "Show me, drawn", which
-draws it at once as more of the story.
+draws it at once as more of the story. A thing with no picture yet offers "Draw it for me", which asks for one as a
+viewer's question (answered first, with beats) and draws it when it comes.
 
 **Depth.** A story is a player in two directions: along its time, and down into any thing it names. When an answer
 asked ahead has beats, the things those beats name are asked about in turn, one level deeper, except the ones the
@@ -91,7 +92,7 @@ the beats with Kokoro (`--no-voice` skips it; `--openai` is billed), and writes 
 
 The player sends what happens to `POST /log`, in batches: `open`, `ready` (how long it took), `play`, `pause`,
 `seek`, `skip`, `end`, `click` (where, and the thing hit or nothing), `card` (and whether the thing knew anything or had
-a picture), `ask`, `answered` (how long the answer took), `drawn`, `deeper`, `more`, `learned`, `want`, `save`,
+a picture), `ask`, `draw-asked` ("Draw it for me"), `answered` (how long the answer took), `drawn`, `deeper`, `more`, `learned`, `want`, `save`,
 `speed`, `mute`, `captions`, `fullscreen`, `error`, `lost`, `leave` (how long the viewer stayed and how far they got).
 Each line carries the visit (`sid`), the story and the time in it. The server appends them to `made/logs/<day>.jsonl`;
 `node tools/report.mjs` turns them into what to fix: stories left early, clicks that hit nothing, things opened that

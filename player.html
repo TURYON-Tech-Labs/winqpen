@@ -216,12 +216,17 @@ fetch(file).then((r) => r.json()).then((story) => {
       const looking = !k.about && !d && wanted[key] ? 'Being looked up in the background…' : '';
       $('cardBody').innerHTML = `<small>${esc(clock(show.time))} · paused</small><h2>${esc(k.label)}</h2>`
         + (k.about ? `<p>${esc(k.about)}</p>` : `<p class="none">${looking || 'Nothing is attached to this yet.'}</p>`)
-        + (d && !shown[d.id] ? `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)">Show me, drawn →</button><br>` : '')
+        // the way into the thing's own story: drawn at once when its picture is made, asked for when it is not
+        + (d && shown[d.id] ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : 'Draw it for me →'}</button><br>`)
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
         + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || '')}</p>`;
       $('card').hidden = false; cardFor = { hit, e }; L('card', { thing: k.label, part: hit.part || null, about: !!k.about, deeper: !!d, more: !!k.more });
-      if ($('showMe')) $('showMe').onclick = () => { L('deeper', { thing: name, id: d.id }); draw(name, d.q, d); };
+      if ($('showMe')) $('showMe').onclick = () => {
+        if (d) { L('deeper', { thing: name, id: d.id }); return draw(name, d.q, d); }
+        L('draw-asked', { thing: name }); $('showMe').textContent = 'Drawing it…'; $('showMe').disabled = true;
+        ask(name, `Draw how ${k.label} works here, as a short story.`, hit.part);      // a viewer's question: answered before the background ones, and drawn when it comes
+      };
       const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = () => L('more', { thing: k.label, to: k.more });
       $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
     }

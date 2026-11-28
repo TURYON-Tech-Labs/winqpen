@@ -101,7 +101,7 @@ drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in
 Questions come in two kinds (the `kind` that `wait` prints):
 
 - `question`: a viewer typed it and is waiting. Answer it first, and fully: `about`, `sources` and two or three
-  `beats` when a picture helps.
+  `beats` when a picture helps. "Draw how X works here" is the card's "Draw it for me": it always needs `beats`.
 - `explain`: asked ahead, in the background, for every thing a story names (`depth` 1), and for the new things of an
   answer you drew (`depth` 2). Nobody is waiting, so be right rather than quick: `about` and `sources` always; `beats`
   when the thing is a mechanism worth a picture (a resolver, a cache, a handshake), not for a plain word ("your
