@@ -8,6 +8,27 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.10.0 (2026-11-28)
+
+A player in two directions: along the story's time, and down into any thing it names, asked about ahead in the
+background. The format is checked more strictly, and the player says what viewers did. Nothing drawn changes.
+
+- `WINQPen.things(story)`: every thing a story names, once each (not arrow captions or group headings). The player
+  sends the ones that know nothing to `POST /want` as it opens; an agent explains them in the background
+  (`made/asks/w-*.json`, after the viewers' own questions), and what it says is kept with the story in
+  `made/knows/<id>.json`. Cards fill in while the story plays, and open at once next time; a thing with a picture
+  offers "Show me, drawn", which draws it at once as more of the story.
+- Depth: an answer asked ahead that has beats gets its own things asked about, one level deeper (to depth 2),
+  skipping what the story above already asks about. Clicking a thing inside an answer goes deeper still.
+- `WINQPen.lint(story)`: stricter than playing: voice and beats that disagree, two things under one name when one
+  knows something, answers that are not frozen, fields nothing reads, labels of more than four words. Every gallery
+  story passes; `tools/play.mjs` and `tools/asks.mjs` run it. FORMAT.md section 1 lists every story field.
+- `answer()` finds the thing it answers by its id as well as its label; the player names things by id when they
+  have one, so two things with one label stay apart.
+- What the viewer did: the player logs plays, seeks, clicks (on what, or on nothing), cards, questions, answers and
+  their waits, errors and how far a visit got, through `POST /log` to `made/logs/<day>.jsonl`.
+  `node tools/report.mjs` turns them into what to improve.
+
 ## 0.9.0 (2026-11-28)
 
 Ask, and an agent answers: pause, click a thing, type a question, and a drawn, spoken answer appears on a new board

@@ -128,37 +128,55 @@ function voiceOf(url) {
   }, () => null);
 }
 
+// WHAT THE VIEWER DID (ASK.md section 5): every play, seek, click (and what it hit or missed), card, question and answer,
+// sent in batches to the local server (made/logs/<day>.jsonl) so the player and the stories can be improved from use.
+// tools/report.mjs reads them. On a static host the sends fail quietly and nothing else changes.
 let show = null;
+const SID = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), LOG = [], opened = performance.now();
+let farthest = 0;
+function L(e, d) { if (!still) LOG.push(Object.assign({ e, sid: SID, story: file, ts: Date.now(), at: show ? Math.round(show.time * 100) / 100 : 0 }, d || {})); }
+function flush(beacon) {
+  if (!LOG.length) return; const events = LOG.splice(0, LOG.length), body = JSON.stringify({ events });
+  if (beacon && navigator.sendBeacon) navigator.sendBeacon('log', new Blob([body], { type: 'application/json' }));
+  else fetch('log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+}
+setInterval(flush, 5000);
+addEventListener('pagehide', () => { L('leave', { stayed: Math.round(performance.now() - opened), farthest: Math.round(farthest * 10) / 10 }); flush(true); });
+addEventListener('error', (e) => L('error', { message: String(e.message).slice(0, 300) }));
+L('open', { w: innerWidth, h: innerHeight, ua: navigator.userAgent.replace(/^.*\) /, '').slice(0, 80) });
+
 fetch(file).then((r) => r.json()).then((story) => {
   $('kicker').textContent = story.kicker || '';
   // the script as written (the beats, or the commands), without the measured voice timing
   const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
   $('script').textContent = JSON.stringify(shown, null, 1);
   $('scriptNote').textContent = `Format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB of JSON`;
-  let started = false, note = '';      // note: a message shown in place of the caption until the next play
+  let started = false, note = '', wasPlaying = false;      // note: a message shown in place of the caption until the next play
 
   return voiceOf(story.audio && !still ? base + story.audio : null).then((audio) => WINQPen.play($('c'), story, {
     audio, base, pen: $('pen').value, paused: true,
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
-    onlost() { note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
-    onrestored() { note = ''; },
+    onlost() { L('lost'); note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
+    onrestored() { L('restored'); note = ''; },
     ondraw(t) {
       if (show) $('seek').max = show.duration; $('seek').value = t; if (!show) return;
-      const end = !show.playing && t >= show.duration;
+      const end = !show.playing && t >= show.duration; farthest = Math.max(farthest, t);
+      if (end && wasPlaying) L('end', { dur: Math.round(show.duration * 10) / 10 }); wasPlaying = show.playing;
       $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
       $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
       $('play').title = show.playing ? 'Pause (k)' : end && started ? 'Play again' : 'Play (k)';
       $('said').textContent = note || (started ? show.line() : '');
     },
   }).then((s) => {
-    show = s; $('seek').max = show.duration; $('play').disabled = false;
+    show = s; $('seek').max = show.duration; $('play').disabled = false; L('ready', { ms: Math.round(performance.now() - opened), dur: Math.round(show.duration * 10) / 10, things: WINQPen.things(story).length });
     const go = () => { started = true; note = ''; $('big').hidden = true; };
-    const toggle = () => { go(); if (show.playing) show.pause(); else { $('card').hidden = true; show.play(); } };
-    const skip = (d) => { go(); show.seek(show.time + d); };
+    const toggle = () => { go(); if (show.playing) { show.pause(); L('pause'); } else { $('card').hidden = true; L('play'); show.play(); } };
+    const skip = (d) => { go(); L('skip', { by: d }); show.seek(show.time + d); };
     const full = () => {
       const el = $('player'), on = document.fullscreenElement || document.webkitFullscreenElement;
       if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      L('fullscreen', { on: !on });
     };
     // a session (a story with answers) is saved as one story file meant for made/: its voices' paths are rewritten
     // to be read from there, so ?f=made/<file> replays it exactly
@@ -169,23 +187,24 @@ fetch(file).then((r) => r.json()).then((story) => {
       rec.asks.forEach((a) => { if (a.story.audio) a.story.audio = fromMade(a.story.audio); });
       rec.id = (story.id || id) + '-session'; const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(rec, null, 1) + '\n'], { type: 'application/json' })); a.download = rec.id + '.json'; a.click();
-      note = `Saved ${rec.id}.json. Put it in made/ and open player.html?f=made/${rec.id}.json to replay it.`; show.redraw();
+      L('save', { answers: rec.asks.length }); note = `Saved ${rec.id}.json. Put it in made/ and open player.html?f=made/${rec.id}.json to replay it.`; show.redraw();
     };
     window.ask = (a) => show.append(a).then((rec) => { $('save').hidden = false; return rec; });      // more of the story, from outside (step 3 drives this)
     if ((story.asks || []).length) $('save').hidden = false;
-    const cc = () => { const on = $('player').classList.toggle('nocc'); $('cc').setAttribute('aria-pressed', String(!on)); };
+    const cc = () => { const on = $('player').classList.toggle('nocc'); L('captions', { on: !on }); $('cc').setAttribute('aria-pressed', String(!on)); };
     $('play').onclick = $('big').onclick = toggle;
     $('back').onclick = () => skip(-5); $('fwd').onclick = () => skip(5);
     $('seek').oninput = () => { go(); show.seek($('seek').value); };
+    $('seek').onchange = () => L('seek', { to: Math.round(+$('seek').value * 10) / 10 });
     $('full').onclick = full; $('cc').onclick = cc;
     $('pen').onchange = () => { show.pen = $('pen').value; show.redraw(); };
     if (audio) {
       document.querySelectorAll('.audio').forEach((el) => { el.hidden = false; });
       const sound = () => { $('mute').innerHTML = audio.muted || !audio.volume ? ICON.muted : ICON.sound; $('vol').value = audio.muted ? 0 : audio.volume; };
-      $('mute').onclick = () => { audio.muted = !audio.muted; if (!audio.muted && !audio.volume) audio.volume = 1; sound(); };
+      $('mute').onclick = () => { L('mute', { on: !audio.muted }); audio.muted = !audio.muted; if (!audio.muted && !audio.volume) audio.volume = 1; sound(); };
       $('vol').oninput = () => { audio.volume = +$('vol').value; audio.muted = !audio.volume; sound(); };
       const SPEEDS = [1, 1.25, 1.5, 2, 0.75];      // the drawing follows the voice's clock, so it speeds up with it
-      $('speed').onclick = () => { audio.playbackRate = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; $('speed').textContent = audio.playbackRate + '×'; };
+      $('speed').onclick = () => { audio.playbackRate = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; $('speed').textContent = audio.playbackRate + '×'; L('speed', { rate: audio.playbackRate }); };
     }
     // a click on the drawing: a drawn thing pauses there and shows what it knows; anywhere else plays or pauses
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -193,41 +212,77 @@ fetch(file).then((r) => r.json()).then((story) => {
     const closeCard = () => { $('card').hidden = true; };
     function openCard(hit, e) {      // on the half of the drawing away from the click, so the thing stays in view
       const r = $('c').getBoundingClientRect(); $('card').classList.toggle('left', e.clientX > r.left + r.width / 2);
-      const k = hit.thing || { label: hit.s, about: null, more: null, sources: [] };
+      const k = hit.thing || { label: hit.s, about: null, more: null, sources: [] }, name = k.id || k.label, key = (hit.part || story.id) + '|' + name.toLowerCase(), d = deep[key];
+      const looking = !k.about && !d && wanted[key] ? 'Being looked up in the background…' : '';
       $('cardBody').innerHTML = `<small>${esc(clock(show.time))} · paused</small><h2>${esc(k.label)}</h2>`
-        + (k.about ? `<p>${esc(k.about)}</p>` : '<p class="none">Nothing is attached to this yet.</p>')
+        + (k.about ? `<p>${esc(k.about)}</p>` : `<p class="none">${looking || 'Nothing is attached to this yet.'}</p>`)
+        + (d && !shown[d.id] ? `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)">Show me, drawn →</button><br>` : '')
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
-        + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[k.label] || '')}</p>`;
-      $('card').hidden = false; cardFor = { hit, e };
-      $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(k.label, text, hit.part); };
+        + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || '')}</p>`;
+      $('card').hidden = false; cardFor = { hit, e }; L('card', { thing: k.label, part: hit.part || null, about: !!k.about, deeper: !!d, more: !!k.more });
+      if ($('showMe')) $('showMe').onclick = () => { L('deeper', { thing: name, id: d.id }); draw(name, d.q, d); };
+      const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = () => L('more', { thing: k.label, to: k.more });
+      $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
     }
     // ASKING (ASK.md): the question goes to the local server, an agent answers it in a file, and the answer is drawn here:
     // what the thing means on its card, and a few beats on a fresh board of this story
-    let cardFor = null; const waiting = {};
-    const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && (cardFor.hit.thing || { label: cardFor.hit.s }).label === label) $('askStatus').textContent = text; };
+    let cardFor = null; const waiting = {}, deep = {}, wanted = {}, shown = {}, learned = {};
+    // ASKING AHEAD: what each thing of the story (and of each answer drawn) means is asked for in the background, and
+    // kept with its story (made/knows/<id>.json): a card fills in while the story plays, and opens at once next time
+    const parts = [{ id: story.id, path: file, depth: 1 }];
+    function want(p, json, above) {      // above: names the story it answers already asks about
+      if (still) return; const skip = (above || []).map((t) => t.label.toLowerCase());
+      const names = WINQPen.things(json).filter((t) => !t.about && !deep[p.id + '|' + t.id.toLowerCase()] && skip.indexOf(t.label.toLowerCase()) < 0).map((t) => t.id);
+      names.forEach((n) => { wanted[p.id + '|' + n.toLowerCase()] = 1; });
+      if (names.length) fetch('want', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: p.path, things: names, depth: p.depth }) })
+        .then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) L('want', { part: p.id, things: names.length, filed: x.filed }); }, () => {});
+    }
+    function learn(p) {
+      if (!/^[\w.-]+$/.test(p.id || '')) return Promise.resolve();
+      return fetch(fromRoot('made/knows/' + p.id + '.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((store) => {
+        if (!store || !store.things) return; let n = 0;
+        Object.keys(store.things).forEach((label) => {
+          const k = store.things[label], key = p.id + '|' + label.toLowerCase(); if (learned[key] === k.at) return;
+          learned[key] = k.at; n++;
+          if (k.about || k.more || k.sources) { try { show.know(label, { about: k.about, more: k.more, sources: k.sources }); } catch (e) { /* named only in an answer not drawn yet */ } }
+          if (k.deeper) deep[key] = k.deeper;
+        });
+        if (n) { L('learned', { part: p.id, things: n }); if (cardFor && !$('card').hidden) { const h = show.at(cardFor.e); if (h) openCard(h, cardFor.e); } }
+      });
+    }
+    // a deeper picture, drawn here as more of this story; its own things are then asked about in turn
+    function draw(label, q, d) {
+      const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = fromRoot(st.audio);
+      return show.append({ to: label, q, story: st }).then((rec) => {
+        shown[d.id] = 1; L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
+        const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2 }; parts.push(p); learn(p).then(() => want(p, rec.story, WINQPen.things(story)));
+      }, (err) => { L('error', { message: 'drawing ' + d.id + ': ' + err.message }); status(label, 'The answer could not be drawn: ' + err.message); });
+    }
+    const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };
     const fromRoot = (p) => '../'.repeat(base.split('/').filter(Boolean).length) + p;      // a path from the served folder's root -> from this story's folder
+    if (!still) { learn(parts[0]).then(() => want(parts[0], story)); setInterval(() => { if (!document.hidden) parts.forEach(learn); }, 4000); }
     function ask(label, text, part) {
-      status(label, 'Asking…');
+      status(label, 'Asking…'); L('ask', { thing: label, q: text.slice(0, 500), part: part || null }); const t0 = Date.now();
       fetch('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
         .then((r) => (r.ok ? r.json() : r.json().then((x) => { throw new Error(x.error || r.status); }, () => { throw new Error('asking needs the local server (npm start)'); })))
-        .then((got) => { status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
+        .then((got) => { got.t0 = t0; L('asked', { qid: got.qid }); status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
         .catch((err) => status(label, 'Could not ask: ' + err.message));
     }
     function poll(got, label, text, since) {
       fetch(got.answer, { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
         if (!ans) { if (Date.now() - since < 15 * 60e3) setTimeout(() => poll(got, label, text, since), 1500); else status(label, 'No answer came.'); return; }
+        L('answered', { qid: got.qid, thing: label, ms: Date.now() - got.t0, beats: ans.story ? ans.story.beats.length : 0, about: !!ans.about });
         const knows = { about: ans.about, more: ans.more, sources: ans.sources };
         if (ans.about || ans.more || ans.sources) { try { show.know(label, knows); } catch (e) { /* the thing is a word the beats do not name: its card shows what came instead */ } }
         if (!ans.story) { status(label, 'Answered.'); if (cardFor && !$('card').hidden) openCard(Object.assign({}, cardFor.hit, { thing: Object.assign({ label, more: null, sources: [] }, (cardFor.hit.thing || {}), JSON.parse(JSON.stringify(knows))) }), cardFor.e); $('save').hidden = false; return; }
-        const st = Object.assign({}, ans.story); if (st.audio) st.audio = fromRoot(st.audio);
-        status(label, 'Answered: drawing it now.');
-        show.append({ to: label, q: text, story: st }).then(() => { $('save').hidden = false; closeCard(); go(); show.play(); }, (err) => status(label, 'The answer could not be drawn: ' + err.message));
+        status(label, 'Answered: drawing it now.'); draw(label, text, ans.story);
       });
     }
     $('cardX').onclick = closeCard;
     $('c').onclick = (e) => {
-      const hit = started && show.at(e);
+      const hit = started && show.at(e), r = $('c').getBoundingClientRect();
+      if (started) L('click', { x: Math.round((e.clientX - r.left) / r.width * 1000) / 1000, y: Math.round((e.clientY - r.top) / r.height * 1000) / 1000, hit: hit ? hit.s : null, part: hit && hit.part || null, about: !!(hit && hit.thing && hit.thing.about) });
       if (!hit) { closeCard(); return toggle(); }
       show.pause(); openCard(hit, e);
     };

@@ -1,7 +1,8 @@
-// node tools/asks.mjs <wait | list | answer>: the agent's side of asking (ASK.md). The player files a question about a
-// drawn thing as made/asks/<qid>.json (through tools/serve.mjs); an agent answers it here, and the player draws it.
-//   wait [--timeout <s>]   waits for the oldest question with no answer, prints it with what the story says, and exits
-//                          (exit 2 when the time runs out; no timeout waits for ever)
+// node tools/asks.mjs <wait | list | answer>: the agent's side of asking (ASK.md). The player files a viewer's question
+// about a drawn thing (made/asks/q-*.json) and, in the background, one for each thing of an open story that knows
+// nothing yet (made/asks/w-*.json); an agent answers them here, and the player draws the answers.
+//   wait [--timeout <s>]   waits for the next question with no answer (a viewer's first, then the background ones,
+//                          shallowest first), prints it with what the story says, and exits (2 when the time runs out)
 //   list                   the questions with no answer yet
 //   answer <qid> <file>    publishes the answer in <file>: { "about", "more", "sources", "beats" } (any of them). Beats
 //                          are laid out (one board, refused with the reason when they do not fit) and voiced (Kokoro;
@@ -9,22 +10,30 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import vm from 'node:vm'
+import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 
-const here = new URL('..', import.meta.url).pathname, asks = here + 'made/asks/', answers = here + 'made/answers/'
+const here = new URL('..', import.meta.url).pathname, asks = here + 'made/asks/', answers = here + 'made/answers/', store = here + 'made/knows/'
+// how deep the background goes on its own: a thing of the story (1), a thing of an answer about it (2). A viewer can
+// always ask deeper; only the asking ahead stops here.
+const DEEPEST = 2
 const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); const { WINQPen } = ctx
 const [cmd, ...rest] = process.argv.slice(2), flag = (f) => rest.includes(f), opt = (f) => { const i = rest.indexOf(f); return i >= 0 ? rest[i + 1] : null }
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
-const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^q-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f)).sort((a, b) => (a.asked < b.asked ? -1 : 1))
+const rank = (a) => (a.kind === 'explain' ? 1 : 0)
+const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^[qw]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f))
+  .sort((a, b) => rank(a) - rank(b) || (a.depth || 0) - (b.depth || 0) || (a.asked < b.asked ? -1 : 1))
 const write = (f, o) => { fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(f + '.tmp', f) }      // whole, or not at all: the player may read it at any moment
 
 // a question, and what the agent needs to answer it: the story's sentences, and what the thing already knows
 function brief(a) {
   const s = fs.existsSync(here + a.story) ? read(here + a.story) : null, beats = s && s.beats || []
   const named = (b) => JSON.stringify(b).toLowerCase().includes(JSON.stringify(a.to.toLowerCase()).slice(1, -1))
-  return { qid: a.qid, q: a.q, to: a.to, at: a.at, story: a.story, kicker: s && s.kicker, knows: s ? WINQPen.thing(s, a.to) : null,
-    says: beats.map((b, i) => (named(b) ? '→ ' : '  ') + (i + 1) + '. ' + b.say), part: a.part,
-    then: `write the answer as JSON ({ "about", "sources", "beats" }) and run: node tools/asks.mjs answer ${a.qid} <file>` }
+  return { qid: a.qid, kind: a.kind || 'question', depth: a.depth || null, q: a.q, to: a.to, at: a.at, story: a.story, kicker: s && s.kicker, knows: s ? WINQPen.thing(s, a.to) : null,
+    says: beats.map((b, i) => (named(b) ? '→ ' : '  ') + (i + 1) + '. ' + b.say), part: a.part, open: open().length,
+    then: a.kind === 'explain'
+      ? `asked ahead, nobody is waiting: write { "about", "sources" } and, when a picture would teach it, two or three "beats"; run: node tools/asks.mjs answer ${a.qid} <file>`
+      : `a viewer is waiting: write { "about", "sources", "beats" } and run: node tools/asks.mjs answer ${a.qid} <file>` }
 }
 
 if (cmd === 'list') { open().forEach((a) => console.log(`${a.qid}  ${a.story}  "${a.to}": ${a.q}`)); process.exit(0) }
@@ -39,7 +48,7 @@ if (cmd === 'wait') {
 }
 if (cmd === 'answer') {
   const [qid, file] = rest.filter((x) => !x.startsWith('--'))
-  if (!/^q-[\w-]+$/.test(qid || '') || !fs.existsSync(asks + qid + '.json')) { console.error(`no question ${qid} in made/asks/`); process.exit(1) }
+  if (!/^[qw]-[\w-]+$/.test(qid || '') || !fs.existsSync(asks + qid + '.json')) { console.error(`no question ${qid} in made/asks/`); process.exit(1) }
   if (!file || !fs.existsSync(file)) { console.error('node tools/asks.mjs answer <qid> <answer.json>'); process.exit(1) }
   const a = read(asks + qid + '.json'), ans = read(file), out = { qid, to: a.to, q: a.q }
   const bad = Object.keys(ans).find((k) => ['about', 'more', 'sources', 'beats'].indexOf(k) < 0)
@@ -51,6 +60,9 @@ if (cmd === 'answer') {
   if (ans.beats) {
     const st = { v: 2, id: qid, beats: ans.beats }
     try { WINQPen.layout(st) } catch (e) { console.error('the answer cannot be drawn: ' + e.message.replace('does not fit one screen', 'does not fit one board')); process.exit(1) }
+    const lint = WINQPen.lint(st).filter((x) => x.where !== 'voice')
+    lint.forEach((x) => console.error(`${x.level}: ${x.where}: ${x.says}`))
+    if (lint.some((x) => x.level === 'error')) process.exit(1)
     fs.mkdirSync(answers, { recursive: true }); fs.writeFileSync(answers + qid + '.json', JSON.stringify(st, null, 1) + '\n')
     if (!flag('--no-voice')) execFileSync('node', [here + 'tools/voice.mjs', answers + qid + '.json'].concat(flag('--openai') ? ['--openai'] : []), { stdio: 'inherit' })
     const v = read(answers + qid + '.json')
@@ -59,6 +71,27 @@ if (cmd === 'answer') {
   }
   if (!out.about && !out.more && !out.sources && !out.story) { console.error('the answer is empty'); process.exit(1) }
   write(asks + qid + '.answer.json', out)
+  // what the thing knows, kept with its story (made/knows/<story id>.json), so the next viewer has it at once; the
+  // answer's beats are its deeper picture
+  const told = fs.existsSync(here + a.story) ? read(here + a.story) : null, sid = told && told.id
+  if (sid && /^[\w.-]+$/.test(sid)) {
+    fs.mkdirSync(store, { recursive: true })
+    const kf = store + sid + '.json', kept = fs.existsSync(kf) ? read(kf) : { story: a.story, things: {} }, k = kept.things[a.to] || {}
+    ;['about', 'more', 'sources'].forEach((f) => { if (out[f]) k[f] = out[f] })
+    if (out.story) k.deeper = Object.assign(a.kind === 'explain' ? {} : { q: a.q }, out.story)      // asked ahead: nobody asked, so no question heads it
+    k.by = qid; k.at = new Date().toISOString(); kept.things[a.to] = k; write(kf, kept)
+  }
+  // asked ahead, and drawn: its own things are asked about too, one level deeper, until DEEPEST
+  if (out.story && (a.depth || 1) < DEEPEST) {
+    const sub = 'made/answers/' + qid + '.json', d = (a.depth || 1) + 1; let n = 0
+    const above = told ? WINQPen.things(told).map((t) => t.label.toLowerCase()) : []      // the story it answers already asks about these
+    WINQPen.things(read(here + sub)).forEach((t) => {
+      if (t.about || above.indexOf(t.label.toLowerCase()) >= 0) return
+      const w = 'w-' + crypto.createHash('sha1').update(sub + '\n' + t.id.trim().toLowerCase()).digest('hex').slice(0, 12)      // named as serve.mjs names it
+      if (!fs.existsSync(asks + w + '.json')) { write(asks + w + '.json', { qid: w, kind: 'explain', story: sub, to: t.id, q: `What is "${t.label}" here?`, depth: d, asked: new Date().toISOString() }); n++ }
+    })
+    if (n) console.log(`asked ahead about ${n} things of the answer (depth ${d})`)
+  }
   console.log(`answered ${qid}: ${['about', 'more', 'sources'].filter((k) => out[k]).join(', ')}${out.story ? (out.about ? ', ' : '') + out.story.beats.length + ' beats' + (out.story.audio ? ', voiced' : '') : ''}`)
   process.exit(0)
 }

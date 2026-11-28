@@ -16,14 +16,15 @@ The player sends `POST /ask` to the local server (`npm start`), which files it a
 
 | field | |
 |---|---|
-| `qid` | The question's name: `q-` and letters, digits and dashes. Its answer is named after it. |
+| `qid` | The question's name: `q-` (a viewer's) or `w-` (asked ahead, section 3), then letters, digits and dashes. Its answer is named after it. |
 | `story` | The story file asked about, from the served folder's root. |
-| `to` | The drawn thing it is about: its label as drawn (the player finds the thing by it, `WINQPen.thing`). |
+| `to` | The drawn thing it is about: its `id`, or its label as drawn when it has none (`WINQPen.thing` finds it by either). |
 | `q` | The question, as typed (500 characters at most). |
 | `at` | When it was asked, in seconds of the session (the story with the answers it already has). |
 | `part` | `null` when the thing is in the story; the id of an earlier answer when it is in one. |
 
-The server takes nothing else: one JSON body of at most 16 KB, only on 127.0.0.1, only into `made/asks/`.
+The server takes nothing else: small JSON bodies, only on 127.0.0.1, only into `made/` (`/ask` and `/want` into
+`made/asks/`, `/log` into `made/logs/`).
 
 ## 2. The answer (agent → surface)
 
@@ -46,19 +47,57 @@ An answer is one or both of:
 Until the answer exists, the server answers its address with `204 No Content`, and the player asks again every second
 and a half, for up to fifteen minutes.
 
-## 3. The agent's loop
+## 3. Asking ahead, and in depth
+
+A viewer should not have to wait. When a story opens, the player sends `POST /want` with every thing it names that
+knows nothing yet (`WINQPen.things`); the server files one background question for each, `made/asks/w-<hash>.json`,
+named by the story and the thing so it is filed once however often the story is opened:
+
+```json
+{ "qid": "w-513b8dc3b3bc", "kind": "explain", "story": "gallery/how-dns-finds-a-website.json", "to": "resolver",
+  "q": "What is \"resolver\" here?", "depth": 1, "asked": "…" }
+```
+
+An agent answers these like any question, after the viewers' own. Every answer is also kept with its story, in
+`made/knows/<story id>.json`, keyed by the thing's id (its label when it has none):
+
+```json
+{ "story": "gallery/how-dns-finds-a-website.json",
+  "things": { "resolver": { "about": "…", "sources": ["…"], "deeper": { "id": "w-…", "beats": […], "voice": {…}, "audio": "made/answers/w-….m4a" }, "by": "w-…", "at": "…" } } }
+```
+
+The player reads the store as the story opens and every few seconds while it plays: a card fills in while the viewer
+watches, and opens at once on the next visit. `deeper` is the thing's picture: the card offers "Show me, drawn", which
+draws it at once as more of the story.
+
+**Depth.** A story is a player in two directions: along its time, and down into any thing it names. When an answer
+asked ahead has beats, the things those beats name are asked about in turn, one level deeper, except the ones the
+story above already asks about. The background stops at depth 2 (`DEEPEST` in `tools/asks.mjs`); a viewer can always
+go deeper by clicking a thing in an answer, which asks about its things too.
+
+## 4. The agent's loop
 
 ```bash
-node tools/asks.mjs wait                    # the oldest open question, with every sentence of its story; exits when one comes
+node tools/asks.mjs wait                    # the next open question (a viewer's first, then asked-ahead, shallowest first); exits when one comes
 node tools/asks.mjs answer <qid> <file>     # file: { "about", "more", "sources", "beats" }: lays out, voices, publishes
 node tools/asks.mjs list                    # the questions still open
 ```
 
-`answer` refuses beats that cannot be drawn (with the beat and the reason) and fields an answer does not take, voices
+`answer` refuses beats that cannot be drawn or fail the lint (with the beat and the reason) and fields an answer does not take, voices
 the beats with Kokoro (`--no-voice` skips it; `--openai` is billed), and writes the answer file. The `winqpen` skill
 (`skills/winqpen/SKILL.md`) runs this loop.
 
-## 4. What stays true
+## 5. What the viewer did
+
+The player sends what happens to `POST /log`, in batches: `open`, `ready` (how long it took), `play`, `pause`,
+`seek`, `skip`, `end`, `click` (where, and the thing hit or nothing), `card` (and whether the thing knew anything or had
+a picture), `ask`, `answered` (how long the answer took), `drawn`, `deeper`, `more`, `learned`, `want`, `save`,
+`speed`, `mute`, `captions`, `fullscreen`, `error`, `lost`, `leave` (how long the viewer stayed and how far they got).
+Each line carries the visit (`sid`), the story and the time in it. The server appends them to `made/logs/<day>.jsonl`;
+`node tools/report.mjs` turns them into what to fix: stories left early, clicks that hit nothing, things opened that
+knew nothing, how long answers took, errors. Logs stay on this machine, in `made/`, which git ignores.
+
+## 6. What stays true
 
 - **Answers are data.** The surface draws beats and shows text; nothing an agent sends runs.
 - **The record replays.** "Save session" keeps the story with its answers (`asks`) and what things learned; played

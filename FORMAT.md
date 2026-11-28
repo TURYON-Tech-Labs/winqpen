@@ -19,7 +19,7 @@ A story is one JSON object. Nothing in it runs: a player reads data and draws.
 
 | field | |
 |---|---|
-| `v` | The format the story needs: `1` or `2`. Required. |
+| `v` | The format the story needs: `1`, `2` or `3`. Required. |
 | `id` | Its name. A player asked for story X refuses a file whose `id` is not X. |
 | `beats` | The story as meaning (section 4). Format 2. |
 | `cmds` | The story as pen commands (section 3). A story has `beats`, `cmds`, or both (section 6). |
@@ -27,7 +27,16 @@ A story is one JSON object. Nothing in it runs: a player reads data and draws.
 | `voice` | `{ "engine", "lines": [{ "start", "end", "text", "cues" }] }`: each spoken line's start and end in seconds, on the audio's clock (0 is the start of the track). One line per beat, or per `say` command. `cues` (optional) is `{ "<words>": seconds into the line }` for the words named by `on`. |
 | `audio` | The voice track's file name, beside the story. |
 | `laidOut` | With frozen `cmds`: the WINQPen version that laid them out. |
-| anything else | Ignored by a player (`from`, `why` and the like are notes for people). |
+| `land` | Format 3: `false` keeps the camera on the last board instead of pulling back to the whole sheet. |
+| `asks` | The answers the story grew while it played (section 7). |
+| `sources` | Where the story's claims come from: a list of addresses or citations. |
+| `from`, `why`, `title` | Notes for people: where the story came from, why it is in a gallery, a title. |
+| anything else | Ignored by a player, so an old story stays valid; `WINQPen.lint` warns about it, since it is usually a typo. |
+
+**Checked more strictly than played.** A player draws any story it can. `WINQPen.lint(story)` says what an author or
+an agent should fix: a voice that does not match its beats (an error), two different things under one name when one
+of them knows something (an error: it cannot be asked about), an answer that is not frozen, a field nothing reads, a
+label of more than four words. The tools run it (`tools/play.mjs`, `tools/asks.mjs`) and every gallery story passes it.
 
 A story with no `voice` is still a story: it draws at the hand's own speed, silently.
 

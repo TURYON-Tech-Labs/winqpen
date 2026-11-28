@@ -37,6 +37,7 @@ const warn = []
 r.hits.filter((h) => !h.box && h.s !== s.kicker && h.s.split(/\s+/).length > 4).forEach((h) => warn.push(`label "${h.s}" is ${h.s.split(/\s+/).length} words: say it, draw less`))
 s.beats.forEach((b, i) => { const n = String(b.say || '').split(/\s+/).length; if (n > 32) warn.push(`beat ${i + 1} says ${n} words: split it, one idea per beat`); if (n < 6) warn.push(`beat ${i + 1} says ${n} words: too short to draw much in`) })
 if (s.beats.length > 7 && !(s.v >= 3)) warn.push(`${s.beats.length} beats: one screen holds about 4 to 6 (say "v": 3 and the story goes on to fresh boards)`)
+WINQPen.lint(s).filter((x) => !(x.where === 'voice' && !s.voice)).forEach((x) => warn.push(`${x.where}: ${x.says}${x.level === 'error' ? ' (error)' : ''}`))
 warn.forEach((w) => console.log('warn: ' + w))
 
 // 3. the voice, unless every line is already voiced as it now reads

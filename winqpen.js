@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.9.0';
+const VERSION = '0.10.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -637,6 +637,76 @@ function thing(story, name) {
   return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [] };
 }
 
+// EVERY THING A STORY NAMES, once each, in the order the beats name them: [{ id, label, about, more, sources }] (as
+// thing() gives them). A host asks an agent ahead of time about the ones that know nothing yet.
+function things(story) {
+  const seen = {}, out = [], key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!story || !Array.isArray(story.beats)) return out;
+  // things are what the lists hold (steps, items, events, layers, parts, things); a beat's own words, an arrow's
+  // caption and a group's heading (a label over items) are not
+  const SKIP = ['say', 'on', 'sources', 'text', 'labels', 'via', 'links', 'cross', 'label', 'oddLabel', 'op', 'top', 'bottom', 'unit', 'show', 'when'];
+  story.beats.forEach(function each(b) { walk(b, false); });
+  function walk(v, inList) {
+    if (Array.isArray(v)) { v.forEach((x) => (typeof x === 'string' ? note(x) : walk(x, true))); return; }
+    if (!v || typeof v !== 'object') return;
+    const group = v.items || v.steps || v.parts;
+    if (inList && !group && v.label !== undefined && String(v.label).trim()) note(v.label);
+    Object.keys(v).forEach((k) => { if (SKIP.indexOf(k) < 0) walk(v[k], false); });
+  }
+  function note(name) { const k = key(name); if (!k || seen[k] || !/[\p{L}\p{N}]/u.test(k)) return; seen[k] = 1; out.push(thing(story, name)); }
+  return out;
+}
+
+// CHECKED MORE STRICTLY THAN PLAYED. A player draws any story it can (unknown fields are ignored, so an old story
+// stays valid); lint(story) says what an author or an agent should fix: [{ level: 'error' | 'warn', where, says }].
+// An error is a story that will mislead (a voice that does not match its beats, an answer that will not replay);
+// a warning is one that will read worse than it could. Tools and tests run it; it never stops a story playing.
+const STORY = ['v', 'id', 'kicker', 'beats', 'cmds', 'laidOut', 'voice', 'audio', 'land', 'asks', 'sources', 'from', 'why', 'title'];
+function lint(story) {
+  const out = [], err = (where, says) => out.push({ level: 'error', where, says }), warn = (where, says) => out.push({ level: 'warn', where, says });
+  if (!story || typeof story !== 'object') { err('story', 'not a story object'); return out; }
+  Object.keys(story).forEach((k) => { if (STORY.indexOf(k) < 0) warn('story', `"${k}" is not a field any player reads (a typo? a story takes: ${STORY.join(', ')})`); });
+  if (typeof story.id !== 'string' || !/^[a-z0-9][\w.-]*$/i.test(story.id)) err('story', 'id: letters, digits, dots and dashes (it names the file and the voice)');
+  const beats = Array.isArray(story.beats) ? story.beats : null, lines = story.voice && story.voice.lines;
+  if (beats && Array.isArray(lines)) {
+    if (lines.length !== beats.length) err('voice', `${lines.length} voiced lines for ${beats.length} beats: voice it again`);
+    lines.forEach((l, i) => {
+      if (!(l.end > l.start)) err('voice', `line ${i + 1} ends before it starts`);
+      if (beats[i] && typeof l.text === 'string' && l.text !== beats[i].say) err('voice', `line ${i + 1} says something other than beat ${i + 1}: voice it again`);
+      if (typeof l.text !== 'string') warn('voice', `line ${i + 1} has no text, so it has no caption`);
+    });
+  }
+  if (story.audio && !lines) err('voice', 'an audio track with no voice lines: the drawing cannot keep time with it');
+  if (lines && !story.audio) warn('voice', 'voice lines with no audio track: it plays silently');
+  if (story.sources !== undefined && (!Array.isArray(story.sources) || !story.sources.every((x) => typeof x === 'string' && x))) err('story', 'sources: a list of strings');
+  if (beats) {
+    // one name, one thing: two different things under one name cannot both be clicked, asked about or taught
+    const named = {};
+    function walk(v, inList, at) {
+      if (Array.isArray(v)) { v.forEach((x) => walk(x, true, at)); return; }
+      if (!v || typeof v !== 'object' || !inList) { if (v && typeof v === 'object') Object.keys(v).forEach((k) => { if (k !== 'say') walk(v[k], false, at); }); return; }
+      if (v.label !== undefined && !(v.items || v.steps || v.parts)) {
+        const k = String(v.label).replace(/\s+/g, ' ').trim().toLowerCase(), id = v.id || k;
+        if (named[k] && named[k].id !== id && (v.about || named[k].about)) err(at, `two things are called "${v.label}" and one knows something: give them ids, or one name`);
+        named[k] = named[k] || { id, about: v.about };
+        if (String(v.label).trim().split(/\s+/).length > 4) warn(at, `"${v.label}": a label of more than four words reads as a sentence, not a thing`);
+        if (v.about && v.about.length > 400) warn(at, `what "${v.label}" is about is ${v.about.length} characters: a card holds two sentences`);
+      }
+      Object.keys(v).forEach((k) => { if (k !== 'say') walk(v[k], false, at); });
+    }
+    beats.forEach((b, i) => walk(b, false, 'beat ' + (i + 1)));
+  }
+  (story.asks || []).forEach((a, i) => {
+    const where = 'asks ' + (i + 1);
+    if (!(a && a.at >= 0)) err(where, 'at: when it was asked, in seconds');
+    if (!a || typeof a.to !== 'string' || !a.to.trim()) err(where, 'to: the thing it answers');
+    if (!a || !(a.slot >= 1) || Math.floor(a.slot) !== a.slot) err(where, 'slot: the board it is drawn on, 1 or more');
+    if (!a || !a.story || !Array.isArray(a.story.cmds)) err(where, 'story: the answer, frozen (cmds), so it replays as it was drawn');
+    (story.asks || []).slice(0, i).forEach((b) => { if (b && a && b.slot === a.slot) err(where, `slot ${a.slot} is taken by an earlier answer`); });
+  });
+  return out;
+}
+
 // A THING LEARNS. attach(story, name, knows) -> a copy of the story in which every thing called `name` (by id or label)
 // carries `knows` ({ about, more, sources }, any of them). A thing written as a plain word becomes { label: word },
 // which draws the same. Throws when nothing is called that, or when what it is given is not what a thing takes.
@@ -685,7 +755,8 @@ function answer(main, drawn, ask) {
   if (!st || !Array.isArray(st.beats) || !st.beats.length) throw new Error('an answer needs story: { id, beats: [...] }');
   if (typeof st.id !== 'string' || !st.id) throw new Error('an answer needs an id');
   if (!(ask.slot >= 1) || Math.floor(ask.slot) !== ask.slot) throw new Error('an answer needs a free board (slot 1 or more)');
-  const own = { v: 2, beats: st.beats, voice: st.voice, kicker: ask.q ? 'you asked: ' + ask.q : 'more on ' + ask.to };
+  const named = thing(main, ask.to), label = named ? named.label : ask.to;      // `to` may be the thing's id: it is drawn by its label
+  const own = { v: 2, beats: st.beats, voice: st.voice, kicker: ask.q ? 'you asked: ' + ask.q : 'more on ' + label };
   let cmds;
   try { cmds = layout(own); } catch (e) { throw new Error('the answer "' + st.id + '": ' + e.message.replace('does not fit one screen', 'does not fit one board')); }
   const dx = (ask.slot % 2) * 1340, dy = Math.floor(ask.slot / 2) * 806;
@@ -693,7 +764,7 @@ function answer(main, drawn, ask) {
   const c = WINQPen.camera(drawn, ask.at), back = ['view', r1(-c.x / c.s), r1(-c.y / c.s), r1(1340 / c.s), r1(806 / c.s)];
   const out = [cmds[0], ['view', dx, dy, 1340, 806]].concat(cmds.slice(1), [['at', 1], back]);
   // the thing it answers, by its name: a box before a word, and the arrow from its edge toward the board
-  const key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase(), hs = drawn.hits.filter((h) => key(h.s) === key(ask.to || ''));
+  const key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase(), hs = drawn.hits.filter((h) => key(h.s) === key(label || ''));
   const h = hs.filter((x) => x.box)[0] || hs[0];
   if (h) {
     const to = [dx + 40, dy + 70], cx = h.x + h.w / 2, cy = h.y + h.h / 2, ddx = to[0] - cx, ddy = to[1] - cy;
@@ -704,7 +775,7 @@ function answer(main, drawn, ask) {
   function r1(v) { return Math.round(v * 10) / 10; }
 }
 
-Object.assign(WINQPen, { layout, thing, attach, shift, answer, FORMS: Object.keys(SIZE) });
+Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, FORMS: Object.keys(SIZE) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame

@@ -97,3 +97,14 @@ drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in
    only with the id of a gallery story that really goes deeper.
 4. `node tools/asks.mjs answer <qid> <file>`. It refuses beats that cannot be drawn and says why: fix and run again.
 5. Go back to 1. Stop when the user says so.
+
+Questions come in two kinds (the `kind` that `wait` prints):
+
+- `question`: a viewer typed it and is waiting. Answer it first, and fully: `about`, `sources` and two or three
+  `beats` when a picture helps.
+- `explain`: asked ahead, in the background, for every thing a story names (`depth` 1), and for the new things of an
+  answer you drew (`depth` 2). Nobody is waiting, so be right rather than quick: `about` and `sources` always; `beats`
+  when the thing is a mechanism worth a picture (a resolver, a cache, a handshake), not for a plain word ("your
+  laptop", "pixels"). What you write is kept with the story (`made/knows/`) for every later viewer.
+
+`node tools/report.mjs` shows what viewers did with the answers: read it before changing how you answer.

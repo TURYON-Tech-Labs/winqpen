@@ -178,6 +178,21 @@ assert.throws(() => WINQPen.attach(web, 'DNS', { colour: 'red' }), /does not tak
 assert.throws(() => WINQPen.attach(web, 'DNS', { sources: 'one' }), /"sources" must be a list/)
 }
 
+// 16. the things a story names (what is asked about ahead), and the lint: every gallery story is free of errors
+{
+const dns = JSON.parse(fs.readFileSync(here + 'gallery/how-dns-finds-a-website.json', 'utf8'))
+assert.equal(WINQPen.things(dns).map((t) => t.label).join('|'), 'your laptop|resolver|root|.com servers|name server|example.com|IP address|cached|full walk', 'things(): the things, without captions or headings')
+for (const { id } of index) {
+  const errors = WINQPen.lint(JSON.parse(fs.readFileSync(here + `gallery/${id}.json`, 'utf8'))).filter((x) => x.level === 'error')
+  assert.equal(JSON.stringify(errors.map((x) => x.where + ': ' + x.says)), '[]', `${id} does not pass the lint`)
+}
+const says = (s) => WINQPen.lint(s).map((x) => x.level + ' ' + x.says).join('\n')
+assert.match(says({ ...dns, kickr: 'x' }), /warn "kickr" is not a field/)
+assert.match(says({ ...dns, voice: { lines: dns.voice.lines.slice(1) } }), /error 4 voiced lines for 5 beats/)
+assert.match(says({ ...dns, asks: [{ at: 3, to: 'root', slot: 1, story: { id: 'a', beats: [] } }] }), /error story: the answer, frozen/)
+assert.match(says({ v: 2, id: 'x', beats: [{ say: 'a', form: 'flow', steps: [{ id: 'a', label: 'DNS', about: 'x' }, { id: 'b', label: 'DNS' }] }] }), /two things are called "DNS"/)
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })

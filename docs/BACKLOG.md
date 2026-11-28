@@ -75,6 +75,22 @@ Still open: asking by remote or voice (the card takes typing only), and a thing 
 - Should the landing pull back to everything, or to the main story with branches folded away? Judge on the TV.
 - How is a thing named so the same thing is recognised across stories (needed for `more`, and for the wiki below)?
 
+## Found in use (2026-11-28), to fix next
+
+Seen while testing the player in depth (0.10.0). The logs (`node tools/report.mjs`) will add to this list.
+
+- **A fail mark hides the word it marks.** The cross in `how-dns-finds-a-website` is drawn over "name server", which
+  can then not be read. Draw the mark beside the label, or strike through the box's edge.
+- **Headings float away from what they head.** In the same story, "name" and "address" (a `change`) and "time to
+  answer" (a `quantity`) sit far from their items. Put a heading right over its column.
+- **An answer has no progress of its own.** While an answer plays, the rule at the bottom shows the main story's
+  progress, which holds still. Show the answer's, or both.
+- **Speed and volume reach only the main voice.** The player's controls do not reach an answer's voice yet.
+- **Names.** A thing with no `id` is named by its label, and the same label means different things in different
+  stories ("browser", "IP address"). Give ids to things worth explaining; the lint catches the conflicts it can.
+- **Asking needs this machine.** On a static host a story plays and its cards show what is kept with it, but
+  nothing can be asked. A hosted contract (the same files behind an endpoint) is for later.
+
 ## Next: wikis as stories
 
 Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) into playable stories.
