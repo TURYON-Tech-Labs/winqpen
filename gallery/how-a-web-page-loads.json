@@ -37,12 +37,22 @@
     "the name",
     {
      "label": "DNS",
-     "on": "the domain name system"
+     "on": "the domain name system",
+     "about": "The domain name system: the internet's phone book. Your browser asks it which numeric address a name like example.com stands for, before it can connect to anything.",
+     "more": "how-dns-finds-a-website",
+     "sources": [
+      "https://www.rfc-editor.org/rfc/rfc1034",
+      "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+     ]
     },
     {
      "label": "IP address",
      "hot": true,
-     "on": "an IP address"
+     "on": "an IP address",
+     "about": "The number a machine is reached by on the internet, such as 93.184.215.14. Routers move packets by these numbers, never by names.",
+     "sources": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/IP_Address"
+     ]
     }
    ]
   },
@@ -130,7 +140,11 @@
     {
      "label": "HTML",
      "hot": true,
-     "on": "answers with HTML"
+     "on": "answers with HTML",
+     "about": "The page itself: text and structure, plus the names of every other file the browser must fetch to show it.",
+     "sources": [
+      "https://html.spec.whatwg.org/"
+     ]
     }
    ]
   },

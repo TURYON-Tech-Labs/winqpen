@@ -122,10 +122,14 @@ The forms, by the question the line answers:
 | `note` | a few words, when nothing else fits | `text` |
 
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
-`{ id, label, sym, hot, on, c, value, show, at, when }`.
+`{ id, label, sym, hot, on, c, value, show, at, when, about, more, sources }`.
 - `sym` draws a known shape instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
   `laptop` `key` `packet`.
 - `hot` draws it in the `hot` ink: the point of the beat.
+- `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
+  means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a
+  list of where its claims come from (addresses or citations). A player shows them when the thing is clicked. A player
+  that does not know them still draws the story the same way.
 - A thing is named by its `id`, or by its `label` when it has none. A later beat points at it by that name (`fail.at`,
   `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`.
 

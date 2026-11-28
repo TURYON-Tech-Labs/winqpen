@@ -1,0 +1,128 @@
+{
+ "v": 2,
+ "id": "how-dns-finds-a-website",
+ "kicker": "how it works · DNS",
+ "beats": [
+  {
+   "say": "When you type a website's name, your laptop cannot use it directly, so it asks a resolver, usually run by your internet provider.",
+   "form": "scene",
+   "things": [
+    {
+     "id": "laptop",
+     "label": "your laptop",
+     "sym": "laptop"
+    },
+    {
+     "id": "resolver",
+     "label": "resolver",
+     "sym": "server"
+    }
+   ],
+   "links": [
+    {
+     "from": "laptop",
+     "to": "resolver",
+     "label": "where is example.com?"
+    }
+   ],
+   "size": "half"
+  },
+  {
+   "say": "The resolver walks down the tree: a root server points it to the dot com servers, which point it to the site's own name server.",
+   "form": "flow",
+   "steps": [
+    {
+     "id": "root",
+     "label": "root"
+    },
+    {
+     "id": "tld",
+     "label": ".com servers"
+    },
+    {
+     "id": "auth",
+     "label": "name server",
+     "hot": true
+    }
+   ],
+   "via": [
+    "ask .com",
+    "ask its server"
+   ]
+  },
+  {
+   "say": "That name server holds the real answer, and turns the name people remember into the address computers route by.",
+   "form": "change",
+   "before": {
+    "label": "name",
+    "items": [
+     "example.com"
+    ]
+   },
+   "after": {
+    "label": "address",
+    "items": [
+     "IP address"
+    ]
+   },
+   "op": "lookup",
+   "size": "half"
+  },
+  {
+   "say": "The resolver caches the answer, so the next lookup takes a few milliseconds instead of about a hundred.",
+   "form": "quantity",
+   "label": "time to answer",
+   "items": [
+    {
+     "label": "cached",
+     "value": 2,
+     "show": "~2 ms"
+    },
+    {
+     "label": "full walk",
+     "value": 100,
+     "show": "~100 ms",
+     "hot": true
+    }
+   ],
+   "size": "half"
+  },
+  {
+   "say": "And if the site's name server stops answering, the website is still running, but nobody can find it.",
+   "form": "fail",
+   "at": "auth",
+   "label": "no answer"
+  }
+ ],
+ "audio": "how-dns-finds-a-website.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.751,
+    "text": "When you type a website's name, your laptop cannot use it directly, so it asks a resolver, usually run by your internet provider."
+   },
+   {
+    "start": 10.051,
+    "end": 18.435,
+    "text": "The resolver walks down the tree: a root server points it to the dot com servers, which point it to the site's own name server."
+   },
+   {
+    "start": 18.735,
+    "end": 26.009,
+    "text": "That name server holds the real answer, and turns the name people remember into the address computers route by."
+   },
+   {
+    "start": 26.309,
+    "end": 32.624,
+    "text": "The resolver caches the answer, so the next lookup takes a few milliseconds instead of about a hundred."
+   },
+   {
+    "start": 32.924,
+    "end": 39.452,
+    "text": "And if the site's name server stops answering, the website is still running, but nobody can find it."
+   }
+  ]
+ }
+}

@@ -17,6 +17,9 @@ It is three steps. Do them in this order; each is useful by itself.
 
 ### Step 1. Things that carry knowledge (`about`, `more`, `sources`)
 
+**Done in 0.7.0.** `WINQPen.thing`, `show.at(e).thing`, the player's card; "DNS" in `gallery/how-a-web-page-loads`
+opens `gallery/how-dns-finds-a-website`.
+
 A drawn thing gets a stable identity and attachments that stay silent until asked.
 
 - **Format.** A thing may carry `about` (a sentence or two on what it means here), `more` (the id or path of a story

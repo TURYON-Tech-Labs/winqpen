@@ -8,6 +8,22 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.7.0 (2026-11-28)
+
+Things that know: a drawn thing carries what it means, a deeper story and its sources, silent until it is clicked.
+Nothing drawn changes; the format number stays 3 (a player that ignores the new fields still draws the story).
+
+- A thing may carry `about` (a sentence or two on what it means here), `more` (the id or path of a story that goes
+  deeper) and `sources` (where its claims come from). They are checked like every other field: the wrong type is
+  refused with the beat's number.
+- `WINQPen.thing(story, name)`: from a clicked word or box back to the thing it names in the beats, by id or label,
+  with what is attached: `{ id, label, about, more, sources }`. `show.at(event)` returns it with the hit (`.thing`).
+- The player: clicking a thing pauses and shows a card with its meaning, a link to the deeper story (it opens in the
+  same player) and its sources. A thing with nothing attached says so.
+- `gallery/how-a-web-page-loads`: "DNS", "IP address" and "HTML" carry attachments; "DNS" opens
+  `gallery/how-dns-finds-a-website`, which joins the gallery as the example of a deeper story.
+- The gallery picks inks and a pen style for every tile at once, and the player has the usual video controls.
+
 ## 0.6.0 (2026-11-27)
 
 A story in, a playing drawing out: one call, and a repo that shows it. Nothing drawn changes.

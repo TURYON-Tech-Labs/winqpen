@@ -124,6 +124,21 @@ assert.equal(at((onB2.x + 5) * .5, (onB2.y + 5) * .5, L.dur).s, 'a3', 'a click i
 assert.equal(WINQPen.camera(r, 5), WINQPen.camera(r, 0), 'a story with no view has a camera that moves')
 }
 
+// 13. things that know: a click on a drawn word or box finds its thing in the beats, and what is attached to it
+{
+const web = JSON.parse(fs.readFileSync(here + 'gallery/how-a-web-page-loads.json', 'utf8'))
+const W2 = WINQPen.compile(WINQPen.fromJSON(web, web.id), { page: big(), voice: web.voice })
+const dnsHit = W2.hits.find((h) => h.box && h.s === 'DNS'), dns = WINQPen.thing(web, dnsHit.s)
+assert.ok(dns.about && dns.sources.length, 'the DNS box does not carry what it means')
+assert.equal(dns.more, 'how-dns-finds-a-website'); assert.ok(index.some((x) => x.id === dns.more), '`more` points at a story that is not in the gallery')
+assert.deepEqual(WINQPen.thing(web, '  dns '), dns, 'the lookup minds case or spacing')
+assert.equal(JSON.stringify(WINQPen.thing(web, 'SYN-ACK')), JSON.stringify({ id: 'SYN-ACK', label: 'SYN-ACK', about: null, more: null, sources: [] }), 'a plain word is a thing that knows nothing')
+assert.equal(WINQPen.thing(web, 'nothing drawn'), null)
+assert.equal(W2.hits.map((h) => h.s).join(), WINQPen.compile(WINQPen.fromJSON(JSON.parse(JSON.stringify(web, (k, v) => (['about', 'more', 'sources'].includes(k) ? undefined : v))), web.id), { page: big(), voice: web.voice }).hits.map((h) => h.s).join(), 'what a thing knows changes what is drawn')
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ label: 'x', sources: 'one' }, 'y'] }] }), /"sources" must be a list/)
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ label: 'x', about: 3 }, 'y'] }] }), /"about" must be a sentence/)
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })

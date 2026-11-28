@@ -74,5 +74,9 @@
  {
   "id": "how-a-web-page-loads",
   "why": "format 3: three boards and a camera; the story turns to a fresh board twice and lands on the whole sheet"
+ },
+ {
+  "id": "how-dns-finds-a-website",
+  "why": "the deeper story behind a thing: \"DNS\" in how-a-web-page-loads opens it (`more`)"
  }
 ]

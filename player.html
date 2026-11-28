@@ -23,6 +23,13 @@
   .big:hover { transform: scale(1.06); } .big[hidden] { display: none; } .big svg { width: 34px; height: 34px; margin-left: 5px; }
   #said { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: 86%; margin: 0; padding: 6px 14px; border-radius: 8px; background: #000b; color: #fff; font-size: 17px; line-height: 1.45; text-align: center; pointer-events: none; }
   #said:empty, .nocc #said { display: none; }
+  /* what a clicked thing knows: a card over the drawing */
+  .card { position: absolute; right: 16px; top: 16px; z-index: 1; width: min(340px, 42%); min-width: 240px; max-height: calc(100% - 32px); overflow: auto; padding: 16px 18px; border-radius: 12px; background: #0f1319f2; border: 1px solid var(--line); box-shadow: 0 12px 40px #000a; }
+  .card.left { right: auto; left: 16px; } .card[hidden] { display: none; } .stage:has(.card:not([hidden])) #said { display: none; } .card h2 { margin: 0 30px 6px 0; font: 700 24px/1.2 Kalam, cursive; color: var(--hot); }
+  .card p { margin: 0 0 10px; } .card .none { color: var(--mute); } .card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--mute); }
+  .card ul a { color: var(--mute); word-break: break-all; } .card .deeper { display: inline-block; margin: 2px 0 12px; font-weight: 600; text-decoration: none; }
+  .card .x { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--mute); font-size: 20px; cursor: pointer; } .card .x:hover { color: var(--fg); background: #ffffff14; }
+  .card small { display: block; margin: 0 0 4px; color: var(--mute); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
   /* the control bar: the seek line on top, the buttons under it, as video players have it */
   .controls { padding: 6px 10px 8px; border-top: 1px solid var(--line); }
   #seek { width: 100%; margin: 0; accent-color: var(--hot); cursor: pointer; display: block; }
@@ -57,6 +64,7 @@
       <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas>
       <button class="big" id="big" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg></button>
       <p id="said"></p>
+      <aside class="card" id="card" hidden aria-live="polite"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></aside>
     </div>
     <div class="controls">
       <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek">
@@ -79,7 +87,7 @@
     <div class="opts"><span id="scriptNote"></span>
       <label>Pen <select id="pen" title="When the pen shows"><option value="calm">calm</option><option value="jump">no glide</option><option value="always">always</option><option value="never">hidden</option></select></label>
       <label>Another story <select id="pick"></select></label></div>
-    <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span>Click a drawn word to see what it is.</span></div>
+    <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span>Click a drawn thing to see what it means.</span><span><kbd>Esc</kbd> closes it</span></div>
     <pre id="script"></pre>
   </details>
 </main>
@@ -141,7 +149,7 @@ fetch(file).then((r) => r.json()).then((story) => {
   }).then((s) => {
     show = s; $('seek').max = show.duration; $('play').disabled = false;
     const go = () => { started = true; note = ''; $('big').hidden = true; };
-    const toggle = () => { go(); if (show.playing) show.pause(); else show.play(); };
+    const toggle = () => { go(); if (show.playing) show.pause(); else { $('card').hidden = true; show.play(); } };
     const skip = (d) => { go(); show.seek(show.time + d); };
     const full = () => {
       const el = $('player'), on = document.fullscreenElement || document.webkitFullscreenElement;
@@ -162,16 +170,29 @@ fetch(file).then((r) => r.json()).then((story) => {
       const SPEEDS = [1, 1.25, 1.5, 2, 0.75];      // the drawing follows the voice's clock, so it speeds up with it
       $('speed').onclick = () => { audio.playbackRate = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; $('speed').textContent = audio.playbackRate + '×'; };
     }
-    // a click on the drawing: a drawn word or box says what it is and pauses there; anywhere else plays or pauses
+    // a click on the drawing: a drawn thing pauses there and shows what it knows; anywhere else plays or pauses
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const link = (more) => (/\.json$/.test(more) ? 'player.html?f=' + encodeURIComponent(more) : 'player.html?s=' + encodeURIComponent(more));
+    const closeCard = () => { $('card').hidden = true; };
+    function openCard(hit, e) {      // on the half of the drawing away from the click, so the thing stays in view
+      const r = $('c').getBoundingClientRect(); $('card').classList.toggle('left', e.clientX > r.left + r.width / 2);
+      const k = hit.thing || { label: hit.s, about: null, more: null, sources: [] };
+      $('cardBody').innerHTML = `<small>${esc(clock(show.time))} · paused</small><h2>${esc(k.label)}</h2>`
+        + (k.about ? `<p>${esc(k.about)}</p>` : '<p class="none">Nothing is attached to this yet.</p>')
+        + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
+        + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '');
+      $('card').hidden = false;
+    }
+    $('cardX').onclick = closeCard;
     $('c').onclick = (e) => {
       const hit = started && show.at(e);
-      if (!hit) return toggle();
-      show.pause(); note = 'You clicked: ' + hit.s; show.redraw();
+      if (!hit) { closeCard(); return toggle(); }
+      show.pause(); openCard(hit, e);
     };
     addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
       const k = e.key.toLowerCase(), act = { ' ': toggle, k: toggle, arrowleft: () => skip(-5), arrowright: () => skip(5), j: () => skip(-10), l: () => skip(10),
-        m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9) }[k];
+        m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9), escape: () => { $('card').hidden = true; } }[k];
       if (!act || k === ' ' && e.target.tagName === 'BUTTON') return;      // a focused button takes Space as its own click
       e.preventDefault(); act();
     });

@@ -17,5 +17,6 @@
  "how-a-database-index-works": "eb89fa9cd0e42343600541e11e3882efdbacca23",
  "how-tcp-survives-loss": "9e30f84b0d91f3833792a7cf856f29a116cfe1fe",
  "containers-vs-vms": "94f0e235887f03a906914f1c3975679abc973e19",
- "how-a-web-page-loads": "b5025df2f2ac13ea622cdaa7564807d5cc45c1ba"
+ "how-a-web-page-loads": "b5025df2f2ac13ea622cdaa7564807d5cc45c1ba",
+ "how-dns-finds-a-website": "92e118a295171b09a0e4aaa120e33061e019621a"
 }

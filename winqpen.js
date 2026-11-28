@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.6.0';
+const VERSION = '0.7.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -287,7 +287,9 @@ const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board'];
 const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
   compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
   scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'] };
-const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when'];
+const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources'];
+// what a thing carries that is not drawn: silent until someone points at it (thing())
+const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
 
 function layout(story) {
   const beats = story && story.beats;
@@ -307,6 +309,8 @@ function layout(story) {
   const item = (v) => {
     if (!v || typeof v !== 'object') return { label: v };
     const bad = Object.keys(v).find((k) => THING.indexOf(k) < 0); if (bad) throw new Error(`beat ${beatNo}: a thing has the field "${bad}", which nothing reads (a thing takes: ${THING.join(', ')})`);
+    const wrong = Object.keys(KNOWS).find((k) => v[k] !== undefined && (k === 'sources' ? !Array.isArray(v[k]) || !v[k].every((x) => typeof x === 'string' && x) : typeof v[k] !== 'string' || !v[k]));
+    if (wrong) throw new Error(`beat ${beatNo}: a thing's "${wrong}" must be ${KNOWS[wrong]}${wrong === 'sources' ? ' (strings)' : ''}`);
     return v;
   };
 
@@ -592,7 +596,24 @@ function layout(story) {
   return cmds;
 }
 
-Object.assign(WINQPen, { layout, FORMS: Object.keys(SIZE) });
+// WHAT A DRAWN THING KNOWS. A click finds a drawn word or box (hitAt); this finds the thing it names in the story's
+// beats, by id or by label (case and spacing ignored), and what is attached to it: { id, label, about, more, sources }.
+// A thing named twice answers with the one that carries the most. null when nothing in the beats has that name.
+function thing(story, name) {
+  const key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase(), want = key(name || ''), found = [];
+  if (!want || !story || !Array.isArray(story.beats)) return null;
+  (function walk(v) {
+    if (Array.isArray(v)) { v.forEach((x) => (typeof x === 'string' ? key(x) === want && found.push({ label: x }) : walk(x))); return; }
+    if (!v || typeof v !== 'object') return;
+    if ((v.label !== undefined && key(v.label) === want) || (typeof v.id === 'string' && key(v.id) === want)) found.push(v);
+    Object.keys(v).forEach((k) => { if (k !== 'say' && k !== 'on' && k !== 'sources') walk(v[k]); });
+  })(story.beats);
+  if (!found.length) return null;
+  const weight = (t) => (t.about ? 1 : 0) + (t.more ? 1 : 0) + (t.sources ? 1 : 0), best = found.reduce((a, b) => (weight(b) > weight(a) ? b : a));
+  return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [] };
+}
+
+Object.assign(WINQPen, { layout, thing, FORMS: Object.keys(SIZE) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame
@@ -751,7 +772,10 @@ function play(canvas, json, o) {
       pause() { playing = false; if (audio) audio.pause(); draw(); },
       seek(s) { t = Math.max(0, Math.min(story.dur, +s || 0)); t0 = performance.now() - t * 1000; if (voiced()) audio.currentTime = t; draw(); },
       line() { const ls = json.voice && json.voice.lines || []; let said = ''; for (let i = 0; i < ls.length; i++) if (ls[i].start <= t) said = ls[i].text || ''; return said; },
-      at(e) { const r = canvas.getBoundingClientRect(), p = WINQPen.toSheet(story, (e.clientX - r.left) * 1340 / r.width, (e.clientY - r.top) * 806 / r.height, t); return WINQPen.hitAt(story, p[0], p[1], t); },
+      at(e) {      // what is under a click or touch: the drawn word or box, and the thing it names in the beats (or null)
+        const r = canvas.getBoundingClientRect(), p = WINQPen.toSheet(story, (e.clientX - r.left) * 1340 / r.width, (e.clientY - r.top) * 806 / r.height, t), h = WINQPen.hitAt(story, p[0], p[1], t);
+        return h && Object.assign({}, h, { thing: WINQPen.thing(json, h.s) });
+      },
       redraw: draw,
       close() { closed = true; playing = false; if (raf) cancelAnimationFrame(raf); if (audio) { audio.pause(); if (typeof o.audio === 'string') URL.revokeObjectURL(audio.src); } if (!lost) pl.unload(story); const give = gl.getExtension('WEBGL_lose_context'); if (give) give.loseContext(); },
     };
