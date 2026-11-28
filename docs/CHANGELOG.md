@@ -8,6 +8,25 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.8.0 (2026-11-28)
+
+A story that grows while it plays. Nothing drawn changes for a story with no answers.
+
+- `show.append({ to, q, story })`: an answer about a thing, drawn on a fresh board of the same sheet where the story
+  stands. The camera goes to the answer as its first line starts and comes back to where the story was as its last
+  ends; an arrow links the thing to its answer; the story then plays on. The answer has its own voice, captions and
+  clickable things.
+- `show.record()`: the story with its answers (`asks`, FORMAT.md section 7). Replaying it draws the session exactly
+  (checked pixel for pixel in a browser): answers are kept frozen (`WINQPen.answer` returns their `cmds`).
+- One clock through the story and its answers (`WINQPen.timeline`): seek, captions, the voice that sounds, and clicks
+  all follow it. As a story with answers ends, the camera pulls back to the whole sheet, answers and all.
+- Decided (the backlog's open questions): an answer goes on the next free board, after the story's own boards and the
+  answers before it; the landing shows everything.
+- `WINQPen.shift(cmds, dx, dy)` moves pen commands on the sheet. `camera(story, t, start)` takes where the camera
+  starts. `player.draw` takes `{ cam, hud }`: another camera, and no progress rule.
+- `play` takes `o.base`, the folder an answer's voice is read from. The player has "Save session" once a story has
+  answers, and plays a saved one from `made/` (`?f=made/<id>.json`).
+
 ## 0.7.0 (2026-11-28)
 
 Things that know: a drawn thing carries what it means, a deeper story and its sources, silent until it is clicked.

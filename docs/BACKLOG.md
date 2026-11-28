@@ -36,6 +36,10 @@ A drawn thing gets a stable identity and attachments that stay silent until aske
 
 ### Step 2. A story that grows while it plays
 
+**Done in 0.8.0.** A list of compiled parts on one clock (`WINQPen.timeline`), answers frozen on the next free
+board (`WINQPen.answer`), `show.append`, `show.record`, "Save session" in the player. The open questions below on
+where an answer goes and what the landing shows are decided: the next free board, and everything.
+
 - **Append.** `show.append(beats)`: the playing story takes more beats and draws them without starting over. Today
   everything is compiled before the first stroke (`compile` in `winqpen.js` makes two passes over the whole script);
   the simplest honest version compiles the appended beats as their own small story on a new board and plays it as a

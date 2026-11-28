@@ -76,6 +76,7 @@
         <input id="vol" class="audio" hidden type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
         <output id="at">0:00 / 0:00</output>
         <span class="grow"></span>
+        <button id="save" class="txt" hidden title="Save this story with its answers, to replay it">Save session</button>
         <button id="speed" class="txt audio" hidden title="Playback speed">1×</button>
         <button id="cc" class="txt" title="Captions (c)" aria-pressed="true">CC</button>
         <button id="full" title="Full screen (f)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -134,12 +135,12 @@ fetch(file).then((r) => r.json()).then((story) => {
   let started = false, note = '';      // note: a message shown in place of the caption until the next play
 
   return voiceOf(story.audio && !still ? base + story.audio : null).then((audio) => WINQPen.play($('c'), story, {
-    audio, pen: $('pen').value, paused: true,
+    audio, base, pen: $('pen').value, paused: true,
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
     onlost() { note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
     onrestored() { note = ''; },
     ondraw(t) {
-      $('seek').value = t; if (!show) return;
+      if (show) $('seek').max = show.duration; $('seek').value = t; if (!show) return;
       const end = !show.playing && t >= show.duration;
       $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
       $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
@@ -156,6 +157,19 @@ fetch(file).then((r) => r.json()).then((story) => {
       if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
     };
+    // a session (a story with answers) is saved as one story file meant for made/: its voices' paths are rewritten
+    // to be read from there, so ?f=made/<file> replays it exactly
+    const tidy = (p) => { const out = []; p.split('/').forEach((x) => { if (x === '..' && out.length && out[out.length - 1] !== '..') out.pop(); else if (x && x !== '.') out.push(x); }); return out.join('/'); };
+    const fromMade = (p) => { const f = tidy(base + p); return f.indexOf('made/') === 0 ? f.slice(5) : '../' + f; };
+    $('save').onclick = () => {
+      const rec = show.record(); if (rec.audio) rec.audio = fromMade(rec.audio);
+      rec.asks.forEach((a) => { if (a.story.audio) a.story.audio = fromMade(a.story.audio); });
+      rec.id = (story.id || id) + '-session'; const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(rec, null, 1) + '\n'], { type: 'application/json' })); a.download = rec.id + '.json'; a.click();
+      note = `Saved ${rec.id}.json. Put it in made/ and open player.html?f=made/${rec.id}.json to replay it.`; show.redraw();
+    };
+    window.ask = (a) => show.append(a).then((rec) => { $('save').hidden = false; return rec; });      // more of the story, from outside (step 3 drives this)
+    if ((story.asks || []).length) $('save').hidden = false;
     const cc = () => { const on = $('player').classList.toggle('nocc'); $('cc').setAttribute('aria-pressed', String(!on)); };
     $('play').onclick = $('big').onclick = toggle;
     $('back').onclick = () => skip(-5); $('fwd').onclick = () => skip(5);

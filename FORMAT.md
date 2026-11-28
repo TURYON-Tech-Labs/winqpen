@@ -165,7 +165,29 @@ A beat story may also carry `cmds`: the commands its beats were laid out into, a
 it. A player plays the `cmds` and leaves the beats alone. That is how a shared story keeps its look when layout
 improves; the beats stay in the file as the source, to edit and lay out again.
 
-## 7. What a player owes a story
+## 7. A story that grew: `asks`
+
+A story can grow while it plays. Someone pauses, points at a drawn thing and asks; the answer is drawn as more of the
+same sheet, and the story plays on. A story that grew carries its answers, in the order they were asked:
+
+```json
+"asks": [{ "at": 14, "to": "DNS", "q": "why is DNS so fast?", "slot": 3,
+           "story": { "v": 3, "id": "why-dns-is-fast", "beats": [...], "cmds": [...], "laidOut": "0.8.0", "voice": {...}, "audio": "answers/why-dns-is-fast.m4a" } }]
+```
+
+| field | |
+|---|---|
+| `at` | When it was asked, in the main story's seconds. The answer plays there; the main story holds still meanwhile. |
+| `to` | The name of the thing it answers (its id or label). An arrow runs from that thing to the answer's board. |
+| `q` | The question, written at the top of the answer's board. |
+| `slot` | The board the answer is drawn on: boards are numbered from 0, two across and then down, and an answer takes the next one free (after the story's own boards and the answers before it). |
+| `story` | The answer: a story of its own, one board of beats, frozen (`cmds`): it goes to its board as its first line starts and back to where the main story was as its last line ends. Its `audio` is read from the story file's folder. |
+
+Replaying a story with `asks` draws the session exactly as it was: the answers are frozen, and everything else is the
+same story drawn the same way. As the story ends, the camera pulls back to the whole sheet, answers and all. A player
+that does not know `asks` draws the main story alone.
+
+## 8. What a player owes a story
 
 - **The same story draws the same way every time.** Any wobble of the hand is seeded.
 - **Nothing runs.** A story is data. A player must be safe to hand a stranger's file.

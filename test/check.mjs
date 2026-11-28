@@ -139,6 +139,33 @@ assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{
 assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ label: 'x', about: 3 }, 'y'] }] }), /"about" must be a sentence/)
 }
 
+// 14. a story that grows: an answer is laid out on a fresh board, goes there and comes back, links the thing it answers,
+// and is frozen, so a saved session draws the same way; one clock runs through the story and its answers
+{
+const web = JSON.parse(fs.readFileSync(here + 'gallery/how-a-web-page-loads.json', 'utf8'))
+const M = WINQPen.compile(WINQPen.fromJSON(web, web.id), { page: big(), voice: web.voice })
+const st = { id: 'a1', beats: [{ say: 'It is a phone book for the internet.', form: 'flow', steps: ['name', { label: 'DNS', hot: true }, 'number'] }, { say: 'Answers are kept for later.', form: 'note', text: 'cached' }],
+  voice: { lines: [{ start: 0, end: 3, text: 'It is a phone book for the internet.' }, { start: 3.3, end: 5, text: 'Answers are kept for later.' }] } }
+const ask = { at: 14, to: 'DNS', q: 'what is it?', slot: 3, story: st }, A = WINQPen.answer(web, M, ask)
+assert.equal(JSON.stringify(A), JSON.stringify(WINQPen.answer(web, M, ask)), 'one answer laid out twice differs')
+assert.deepEqual([...A.cmds[1]], ['view', 1340, 806, 1340, 806], 'the answer does not go to its board first')
+const back = A.cmds.findLast((c) => c[0] === 'view'), was = WINQPen.camera(M, 14)
+assert.equal(back[1] + ',' + back[2] + ',' + back[3], `${Math.round(-was.x / was.s * 10) / 10 || 0},${Math.round(-was.y / was.s * 10) / 10 || 0},${Math.round(1340 / was.s * 10) / 10}`, 'the answer does not come back to where the story was')
+const arrow = A.cmds.at(-1), dnsBox = M.hits.find((h) => h.box && h.s === 'DNS')
+assert.ok(arrow[0] === 'arrow' && Math.abs(arrow[1][0] - (dnsBox.x + dnsBox.w / 2)) <= dnsBox.w / 2 + 12, 'no arrow from the thing to its answer')
+const R = WINQPen.compile(WINQPen.fromJSON(A), { page: big(), voice: A.voice })
+assert.ok(R.hits.every((h) => h.x >= 1340 && h.y >= 806), 'the answer is drawn outside its board')
+assert.equal(hash(R), hash(WINQPen.compile(WINQPen.fromJSON(JSON.parse(JSON.stringify(A))), { page: big(), voice: A.voice })), 'a saved answer draws differently')
+assert.throws(() => WINQPen.answer(web, M, { ...ask, story: { id: 'x', beats: Array(5).fill({ say: 'x', form: 'zoom', whole: { parts: ['a'] } }) } }), /does not fit one board/)
+assert.throws(() => WINQPen.answer(web, M, { ...ask, slot: 0 }), /free board/)
+// the clock: the main story holds still while an answer plays, and runs on after it
+const T = WINQPen.timeline(60, [{ at: 20, dur: 10 }, { at: 5, dur: 4 }])
+assert.equal(T.total, 74)
+const w = (g) => { const x = T.where(g); return [x.i, +x.m.toFixed(2), +x.local.toFixed(2)].join() }
+assert.deepEqual([3, 6, 10, 25, 33, 35, 80].map(w), ['0,3,3', '2,5,1', '0,6,6', '1,20,1', '1,20,9', '0,21,21', '0,60,60'])
+assert.equal(WINQPen.timeline(30, []).total, 30)
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
