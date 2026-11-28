@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2310141b%22/%3E%3Cpath d=%22M7 22c4-9 7-12 9-6s5 3 9-8%22 fill=%22none%22 stroke=%22%23f08a55%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <title>WINQPen</title>
 <style>
   @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }
@@ -18,6 +19,12 @@
   .tile canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; transform: scaleY(-1); }      /* WebGL's pixels come out bottom row first */
   .tile p { margin: 0; padding: 8px 12px 10px; } .tile b { font-weight: 600; } .tile small { color: var(--mute); display: block; }
   .tile.err { border-color: #c0392b; } .tile.err small { color: #ff8a7a; }
+  .note { max-width: 68ch; margin: 18px 0 6px; padding: 4px 0 4px 16px; border-left: 3px solid var(--hot); color: var(--mute); }
+  .note p { font-size: 15px; }
+  .note:not(.open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .note:not(.open) p { display: inline; }
+  .more { background: none; border: 0; padding: 0; margin: 0 0 6px 19px; color: var(--hot); font: inherit; font-size: 14px; cursor: pointer; } .note b { color: var(--fg); }
+  .pens { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; color: var(--mute); font-size: 14px; }
+  .pens label { display: flex; gap: 6px; align-items: center; } .pens select { background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; font: inherit; }
   #gl { position: fixed; left: -99999px; }
   footer { max-width: 1500px; margin: 0 auto; padding: 0 20px 40px; color: var(--mute); }
   code { font: 13px ui-monospace, monospace; background: var(--card); padding: 1px 5px; border-radius: 4px; }
@@ -25,9 +32,18 @@
 <body>
 <header>
   <h1>WINQ<span>Pen</span></h1>
-  <p>A pen for explanations. A story is a few kilobytes of JSON: what each spoken line means. The pen lays it out, draws it by hand in time with a voice, and what it drew stays clickable.</p>
-  <p>Every picture below is being drawn now, from its script. Open one to hear it and to read the script.</p>
+  <p>A few kilobytes of JSON, drawn by hand in time with a voice. Everything it draws stays clickable. Pick one and press play.</p>
+  <section class="note" id="note">
+    <p>Hi. This is a fast JavaScript player that draws a story from compatible JSON. The interesting part is that each laid-out item is clickable: wherever the story is frozen, an item opens up another drawable story, or an interactive storyboard, on the same canvas.</p>
+    <p>I first wanted to check whether I could generate movie-like HTML files and play them on a Samsung TV through Tizen devtools, at no less than 30 fps and targeting 60 fps. I experimented with a couple of formats, arrived at this player, and soon found it is good even for reading news and exploring topics on the computer. I have enhanced it from there.</p>
+    <p>I currently use it in my WINQPad app to generate tech stories daily, so I consume and understand them, and read the daily morning developer and tech news on the <b>TURYON Signals</b> channel with my take on them.</p>
+  </section>
+  <button class="more" id="more" aria-controls="note" aria-expanded="false">More of the story</button>
   <nav><a href="README.md">README</a><a href="FORMAT.md">the story format</a><a href="docs/CONTRIBUTING.md">contributing</a><a href="docs/CHANGELOG.md">changelog</a><a href="docs/VISION.md">vision</a><a href="test/bench.html">the test bench</a><span id="ver"></span></nav>
+  <div class="pens">
+    <label>Inks <select id="inks"><option>chalkboard</option><option>paper</option><option>blueprint</option><option>neon</option><option>mono</option></select></label>
+    <label>Pen <select id="style"><option>plain</option><option>fine and steady</option><option>marker</option><option>shaky hand</option><option>ruler</option></select></label>
+  </div>
 </header>
 <h2>Written as meaning: the pen chose the layout</h2>
 <div class="grid" id="beats"></div>
@@ -45,11 +61,24 @@ const W = 1340, H = 806, glc = document.getElementById('gl'), gl = glc.getContex
 // Each story is drawn into the hidden canvas at a tile's size, and its pixels are read back and put on the tile.
 // Not drawImage(glc): Safari gives every tile the same stale picture that way, or none.
 const TW = glc.width, TH = glc.height, pixels = new Uint8ClampedArray(TW * TH * 4), image = new ImageData(pixels, TW, TH), bytes = new Uint8Array(pixels.buffer);
-gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.09, .11, .145, 1);
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 const player = WINQPen.player(gl, { w: W, h: H });
-player.setInks([[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]]);
+// Pen choices for every tile at once. Inks are the seven slots (WINQPen.INKS order: ink dim meta hot cool hi rule) and
+// the paper behind them: a uniform, so a change shows on the next frame. A pen style ({ width, jitter }) is baked in
+// when a story is compiled, so changing it compiles every story again.
+const INKS = {
+  chalkboard: { paper: [.09, .11, .145], inks: [[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]] },
+  paper: { paper: [.965, .945, .9], inks: [[.13, .14, .17], [.45, .45, .43], [.7, .33, .2], [.84, .3, .12], [.15, .38, .72], [.99, .87, .45], [.86, .84, .79]] },
+  blueprint: { paper: [.08, .2, .38], inks: [[.93, .96, 1], [.62, .74, .88], [.98, .85, .5], [1, .72, .35], [.55, .9, 1], [.16, .32, .52], [.14, .28, .46]] },
+  neon: { paper: [.04, .03, .07], inks: [[.92, .9, 1], [.55, .5, .7], [1, .45, .8], [1, .25, .55], [.2, 1, .85], [.3, .1, .35], [.12, .1, .18]] },
+  mono: { paper: [.1, .1, .1], inks: [[.92, .92, .92], [.6, .6, .6], [.8, .8, .8], [1, 1, 1], [.75, .75, .75], [.28, .28, .28], [.18, .18, .18]] },
+};
+const STYLES = { plain: { width: 1, jitter: 1 }, 'fine and steady': { width: .6, jitter: .3 }, marker: { width: 1.8, jitter: .8 }, 'shaky hand': { width: 1, jitter: 3 }, ruler: { width: 1, jitter: 0 } };
+function setInks(name) { const k = INKS[name]; player.setInks(k.inks); gl.clearColor(k.paper[0], k.paper[1], k.paper[2], 1); }
+setInks('chalkboard');
+document.getElementById('more').onclick = (e) => { const open = document.getElementById('note').classList.toggle('open'); e.target.textContent = open ? 'Less' : 'More of the story'; e.target.setAttribute('aria-expanded', open); };
 document.getElementById('ver').textContent = `version ${WINQPen.VERSION} · format ${WINQPen.FORMAT}`;
-const name = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const name = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
 let stories = [], t0 = 0;
 // A browser may drop the WebGL context. Ask for it back, and start the page afresh when it comes; say so meanwhile.
 glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.querySelector('header').insertAdjacentHTML('beforeend', '<p id="lost" style="color:#ff8a7a;width:100%">This browser dropped the drawing surface, so the pictures stopped. Waiting for it to come back… If nothing changes, reload; then quit the browser and open it again.</p>'); });
@@ -59,15 +88,22 @@ addEventListener('pagehide', () => { const give = gl.getExtension('WEBGL_lose_co
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 // The words of all the stories share text pages; a new page starts only when one is full. A page for each story
 // (eighteen 2048 x 2048 textures) is more than Safari gives one page: it drops the WebGL context and nothing draws.
-let page = WINQPen.newPage(2048, 2048);
-function compileShared(s, more) {
-  const go = () => WINQPen.compile(WINQPen.fromJSON(s, s.id), Object.assign({ page, voice: s.voice }, more));
-  try { return go(); } catch (e) { if (!/atlas is full/.test(e.message)) throw e; player.uploadPage(page); page = WINQPen.newPage(2048, 2048); return go(); }
+let page, pages = [];
+function compileShared(s, style) {
+  const go = () => WINQPen.compile(WINQPen.fromJSON(s, s.id), { page, voice: s.voice, style });
+  try { return go(); } catch (e) { if (!/atlas is full/.test(e.message)) throw e; player.uploadPage(page); page = WINQPen.newPage(2048, 2048); pages.push(page); return go(); }
+}
+// every story with this pen style: the old buffers and text pages go back to the GPU first
+function build(list, style) {
+  list.forEach((s) => { if (s.r) player.unload(s.r); s.r = null; }); pages.forEach((pg) => pg.tex && gl.deleteTexture(pg.tex));
+  page = WINQPen.newPage(2048, 2048); pages = [page];
+  list.forEach((s) => { try { s.r = player.load(compileShared(s, style)); } catch (err) { s.err = err; } });
+  player.uploadPage(page);      // the last page, once every story is on one
 }
 function frame(now) {
   const span = Math.max(1, ...stories.map((s) => s.r.dur)) + 3, t = ((now - t0) / 1000 * 2) % span;      // twice as fast as spoken: it is a silent preview
   stories.forEach((s) => {
-    if (!s.seen) return;      // only the tiles on screen are drawn
+    if (!s.seen || !s.r) return;      // only the tiles on screen are drawn
     gl.clear(gl.COLOR_BUFFER_BIT); player.draw(s.r, Math.min(t, s.r.dur), 0, 0, 1, 'never');
     gl.readPixels(0, 0, TW, TH, gl.RGBA, gl.UNSIGNED_BYTE, bytes); s.ctx.putImageData(image, 0, 0);
   });
@@ -76,17 +112,18 @@ function frame(now) {
 fetch('gallery/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`gallery/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
   .then((list) => document.fonts.load('400 36px Kalam').then(() => {
     const watch = new IntersectionObserver((es) => es.forEach((e) => { e.target.story.seen = e.isIntersecting; }));
+    build(list, STYLES.plain);
     list.forEach((s) => {
       const tile = document.createElement('a'); tile.className = 'tile'; tile.href = 'player.html?s=' + encodeURIComponent(s.id);
       const c = document.createElement('canvas'); c.width = TW; c.height = TH; s.ctx = c.getContext('2d'); tile.append(c); tile.story = s;
       document.getElementById(s.beats ? 'beats' : 'cmds').append(tile);
-      try {      // a story that cannot be drawn stays in the gallery, red, with why
-        s.r = player.load(compileShared(s));
+      if (!s.err) {      // a story that cannot be drawn stays in the gallery, red, with why
         tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.beats ? s.beats.map((b) => b.form).filter((f, i, a) => a.indexOf(f) === i).join(' · ') : s.why}</small></p>`);
         stories.push(s); watch.observe(tile);
-      } catch (err) { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${err.message}</small></p>`); }
+      } else { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.err.message}</small></p>`); }
     });
-    player.uploadPage(page);      // the last page, once every story is on one
+    document.getElementById('inks').onchange = (e) => setInks(e.target.value);
+    document.getElementById('style').onchange = (e) => build(stories, STYLES[e.target.value]);
     t0 = performance.now(); requestAnimationFrame(frame);
   }));
 </script></body></html>

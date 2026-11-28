@@ -1,76 +1,188 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WINQPen player</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2310141b%22/%3E%3Cpath d=%22M7 22c4-9 7-12 9-6s5 3 9-8%22 fill=%22none%22 stroke=%22%23f08a55%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>WINQPen</title>
+<meta name="description" content="A hand-drawn explanation that draws itself in time with a voice. Made with WINQPen.">
 <style>
   @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }      /* the hand: WINQPen.play waits for it */
-  html, body { margin: 0; background: #10141b; color: #ece6d6; font: 15px/1.4 system-ui, sans-serif; }
-  main { max-width: 1340px; margin: 24px auto; padding: 0 16px; }
-  a { color: #f08a55; } h1 a { color: inherit; text-decoration: none; }
-  canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; background: #171c25; border-radius: 14px; cursor: pointer; }
-  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
-  input[type=range] { flex: 1; min-width: 140px; }
-  button, select { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #2c3340; background: #1d2330; color: inherit; }
-  output, .mute { color: #a6a59b; } output { min-width: 7ch; font-variant-numeric: tabular-nums; }
-  #said { color: #a6a59b; min-height: 1.4em; }
-  pre { background: #171c25; border: 1px solid #2c3340; border-radius: 10px; padding: 14px; overflow: auto; max-height: 70vh; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+  :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  /* the stage fits the window: the drawing, its controls and its caption are all on screen at once */
+  main { width: min(100% - 32px, (100vh - 250px) * 1340 / 806, 1340px); min-width: min(100% - 32px, 560px); margin: 0 auto; padding: 18px 0 40px; }
+  a { color: var(--hot); }
+  header { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin: 0 0 14px; }
+  .brand { font: 700 28px/1 Kalam, cursive; color: var(--fg); text-decoration: none; } .brand span { color: var(--hot); }
+  .back { color: var(--mute); text-decoration: none; font-size: 14px; } .back:hover { color: var(--fg); }
+  .title { margin: 0 0 12px; } .title small { display: block; color: var(--hot); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .title h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; font-weight: 650; }
+  .player { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .stage { position: relative; }
+  canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; cursor: pointer; }
+  .big { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--hot); color: #10141b; cursor: pointer; box-shadow: 0 8px 30px #0008; display: grid; place-items: center; transition: transform .15s; }
+  .big:hover { transform: scale(1.06); } .big[hidden] { display: none; } .big svg { width: 34px; height: 34px; margin-left: 5px; }
+  #said { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: 86%; margin: 0; padding: 6px 14px; border-radius: 8px; background: #000b; color: #fff; font-size: 17px; line-height: 1.45; text-align: center; pointer-events: none; }
+  #said:empty, .nocc #said { display: none; }
+  /* the control bar: the seek line on top, the buttons under it, as video players have it */
+  .controls { padding: 6px 10px 8px; border-top: 1px solid var(--line); }
+  #seek { width: 100%; margin: 0; accent-color: var(--hot); cursor: pointer; display: block; }
+  .row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
+  .row button { width: 36px; height: 36px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; }
+  .row button:hover, .row button:focus-visible { background: #ffffff14; outline: none; } .row button:disabled { opacity: .4; cursor: default; }
+  .row svg { width: 20px; height: 20px; } .row .txt { width: auto; padding: 0 8px; font: 600 13px system-ui, sans-serif; }
+  .row button[aria-pressed=false] { color: var(--mute); }
+  #vol { width: 80px; accent-color: var(--fg); }
+  output { margin: 0 8px; color: var(--mute); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+  .grow { flex: 1; }
+  .audio[hidden] { display: none; }
+  .player:fullscreen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; background: #000; }
+  .player:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; background: #000; }
+  .player:fullscreen canvas { width: min(100vw, (100vh - 80px) * 1340 / 806); margin: 0 auto; }
+  .player:-webkit-full-screen canvas { width: min(100vw, (100vh - 80px) * 1340 / 806); margin: 0 auto; }
+  details { margin: 26px 0 0; border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute); }
+  summary { cursor: pointer; font-size: 14px; } summary:hover { color: var(--fg); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 10px 0; font-size: 13px; }
+  select { font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; max-height: 60vh; font: 12.5px/1.5 ui-monospace, monospace; white-space: pre-wrap; color: var(--fg); }
   /* ?frame=end: only the finished drawing, edge to edge, for a still (tools/play.mjs takes it so the author can look at it) */
-  body.frame main { max-width: none; margin: 0; padding: 0; } body.frame main > :not(canvas) { display: none; }
-  body.frame canvas { border-radius: 0; width: 100vw; }
+  body.frame main { width: auto; min-width: 0; max-width: none; margin: 0; padding: 0; } body.frame main > :not(.player), body.frame .big, body.frame .controls, body.frame #said { display: none; }
+  body.frame .player { border: 0; border-radius: 0; } body.frame canvas { width: 100vw; }
 </style></head>
 <body><main>
-  <h1><a href="index.html">WINQPen</a></h1>
-  <p><select id="pick"></select> <span id="why" class="mute"></span> · <a href="index.html">all stories</a></p>
-  <canvas id="c" width="1340" height="806"></canvas>
-  <div class="bar"><button id="play" disabled>Loading…</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0"><output id="at">0.0 s</output>
-    <select id="pen" title="when the pen shows"><option value="calm">pen: calm (glides)</option><option value="jump">pen: calm, no glide</option><option value="always">pen: always</option><option value="never">pen: never</option></select></div>
-  <p id="said"></p>
-  <p><button id="scriptBtn">Script</button> <span id="scriptNote" class="mute"></span></p>
-  <pre id="script" hidden></pre>
+  <header><a class="brand" href="index.html">WINQ<span>Pen</span></a><a class="back" href="index.html">← All stories</a></header>
+  <div class="title"><small id="kicker"></small><h1 id="name"></h1></div>
+  <div class="player" id="player">
+    <div class="stage">
+      <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas>
+      <button class="big" id="big" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg></button>
+      <p id="said"></p>
+    </div>
+    <div class="controls">
+      <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek">
+      <div class="row">
+        <button id="play" title="Play (k)" disabled></button>
+        <button id="back" title="Back 5 s (←)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5" font-size="7.5" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="700">5</text></svg></button>
+        <button id="fwd" title="Forward 5 s (→)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5" font-size="7.5" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="700">5</text></svg></button>
+        <span class="audio" hidden><button id="mute" title="Mute (m)"></button></span>
+        <input id="vol" class="audio" hidden type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <output id="at">0:00 / 0:00</output>
+        <span class="grow"></span>
+        <button id="speed" class="txt audio" hidden title="Playback speed">1×</button>
+        <button id="cc" class="txt" title="Captions (c)" aria-pressed="true">CC</button>
+        <button id="full" title="Full screen (f)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <details id="more">
+    <summary>The script behind this drawing</summary>
+    <div class="opts"><span id="scriptNote"></span>
+      <label>Pen <select id="pen" title="When the pen shows"><option value="calm">calm</option><option value="jump">no glide</option><option value="always">always</option><option value="never">hidden</option></select></label>
+      <label>Another story <select id="pick"></select></label></div>
+    <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span>Click a drawn word to see what it is.</span></div>
+    <pre id="script"></pre>
+  </details>
 </main>
 <script src="winqpen.js"></script>
 <script>
 'use strict';
-// One story, played with WINQPen.play: its drawing, its voice, and its script.
+// One story, played with WINQPen.play: its drawing, its voice, and its script, under the usual video controls.
 //   ?s=<id>     a story in gallery/        ?f=<path>   any story file in this folder, such as made/my-story.json
 //   &pen=never  when the pen shows         &frame=end  only the finished drawing (a still)
+// Before it plays, the page shows the finished drawing with a play button; play starts it from the beginning.
+// The page makes the voice's <audio> itself (fetched whole, as WINQPen.play would) so the bar can set its volume and speed.
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
 const file = q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), still = q.get('frame') === 'end';
+const id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, ''), name = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
+const svg = (d) => `<svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg>`;
+const ICON = { play: svg('M7 4l13 8-13 8z'), pause: svg('M6 4h4v16H6zM14 4h4v16h-4z'), replay: svg('M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z'),
+  sound: svg('M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7v-2a2.5 2.5 0 0 0 0-3zM16 4.5a8.5 8.5 0 0 1 0 15v-2a6.5 6.5 0 0 0 0-11z'), muted: svg('M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1L23 9.4l-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z') };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 if (WINQPen.PEN[q.get('pen')] || q.get('pen') === 'never') $('pen').value = q.get('pen');
+$('name').textContent = name(id); document.title = name(id) + ' · WINQPen'; $('play').innerHTML = ICON.play; $('mute').innerHTML = ICON.sound;
 
 fetch('gallery/index.json').then((r) => r.json()).then((ix) => {
   const here = ix.find((x) => `gallery/${x.id}.json` === file);
-  $('pick').innerHTML = (here ? '' : `<option selected>${file}</option>`) + ix.map((x) => `<option value="${x.id}"${x === here ? ' selected' : ''}>${x.id}</option>`).join('');
-  $('why').textContent = here ? here.why : '';
+  $('pick').innerHTML = (here ? '' : `<option selected>${name(id)}</option>`) + ix.map((x) => `<option value="${x.id}"${x === here ? ' selected' : ''}>${name(x.id)}</option>`).join('');
 });
 $('pick').onchange = () => { location.search = '?s=' + $('pick').value; };
 
+// the voice as an <audio> element, or null when the story has none or it will not load
+function voiceOf(url) {
+  if (!url) return Promise.resolve(null);
+  return fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((a) => {
+    if (!a) return null; const el = new Audio(); el.src = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }));
+    return new Promise((ok) => { el.addEventListener('loadedmetadata', () => ok(el)); el.addEventListener('error', () => ok(null)); });
+  }, () => null);
+}
+
+let show = null;
 fetch(file).then((r) => r.json()).then((story) => {
+  $('kicker').textContent = story.kicker || '';
   // the script as written (the beats, or the commands), without the measured voice timing
   const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
   $('script').textContent = JSON.stringify(shown, null, 1);
-  $('scriptNote').textContent = `format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB`;
-  $('scriptBtn').onclick = () => { $('script').hidden = !$('script').hidden; };
+  $('scriptNote').textContent = `Format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB of JSON`;
+  let started = false, note = '';      // note: a message shown in place of the caption until the next play
 
-  return WINQPen.play($('c'), story, {
-    audio: story.audio && !still ? base + story.audio : null, pen: $('pen').value, paused: true,
+  return voiceOf(story.audio && !still ? base + story.audio : null).then((audio) => WINQPen.play($('c'), story, {
+    audio, pen: $('pen').value, paused: true,
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
-    onlost() { $('said').textContent = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload; then quit the browser and open it again.'; },
-    onrestored() { $('said').textContent = show.line(); },
-    ondraw(t) { $('seek').value = t; $('at').textContent = t.toFixed(1) + ' s'; if (show) { $('said').textContent = show.line(); $('play').textContent = show.playing ? 'Pause' : 'Play'; } },
+    onlost() { note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
+    onrestored() { note = ''; },
+    ondraw(t) {
+      $('seek').value = t; if (!show) return;
+      const end = !show.playing && t >= show.duration;
+      $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
+      $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
+      $('play').title = show.playing ? 'Pause (k)' : end && started ? 'Play again' : 'Play (k)';
+      $('said').textContent = note || (started ? show.line() : '');
+    },
   }).then((s) => {
-    show = s; $('seek').max = show.duration; $('play').disabled = false; $('play').textContent = 'Play';
-    $('play').onclick = () => { if (show.playing) show.pause(); else show.play(); };
-    $('seek').oninput = () => show.seek($('seek').value);
+    show = s; $('seek').max = show.duration; $('play').disabled = false;
+    const go = () => { started = true; note = ''; $('big').hidden = true; };
+    const toggle = () => { go(); if (show.playing) show.pause(); else show.play(); };
+    const skip = (d) => { go(); show.seek(show.time + d); };
+    const full = () => {
+      const el = $('player'), on = document.fullscreenElement || document.webkitFullscreenElement;
+      if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    };
+    const cc = () => { const on = $('player').classList.toggle('nocc'); $('cc').setAttribute('aria-pressed', String(!on)); };
+    $('play').onclick = $('big').onclick = toggle;
+    $('back').onclick = () => skip(-5); $('fwd').onclick = () => skip(5);
+    $('seek').oninput = () => { go(); show.seek($('seek').value); };
+    $('full').onclick = full; $('cc').onclick = cc;
     $('pen').onchange = () => { show.pen = $('pen').value; show.redraw(); };
-    $('c').onclick = (e) => { const hit = show.at(e); if (hit) { show.pause(); $('said').textContent = 'you clicked: ' + hit.s; } };
+    if (audio) {
+      document.querySelectorAll('.audio').forEach((el) => { el.hidden = false; });
+      const sound = () => { $('mute').innerHTML = audio.muted || !audio.volume ? ICON.muted : ICON.sound; $('vol').value = audio.muted ? 0 : audio.volume; };
+      $('mute').onclick = () => { audio.muted = !audio.muted; if (!audio.muted && !audio.volume) audio.volume = 1; sound(); };
+      $('vol').oninput = () => { audio.volume = +$('vol').value; audio.muted = !audio.volume; sound(); };
+      const SPEEDS = [1, 1.25, 1.5, 2, 0.75];      // the drawing follows the voice's clock, so it speeds up with it
+      $('speed').onclick = () => { audio.playbackRate = SPEEDS[(SPEEDS.indexOf(audio.playbackRate) + 1) % SPEEDS.length]; $('speed').textContent = audio.playbackRate + '×'; };
+    }
+    // a click on the drawing: a drawn word or box says what it is and pauses there; anywhere else plays or pauses
+    $('c').onclick = (e) => {
+      const hit = started && show.at(e);
+      if (!hit) return toggle();
+      show.pause(); note = 'You clicked: ' + hit.s; show.redraw();
+    };
+    addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
+      const k = e.key.toLowerCase(), act = { ' ': toggle, k: toggle, arrowleft: () => skip(-5), arrowright: () => skip(5), j: () => skip(-10), l: () => skip(10),
+        m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9) }[k];
+      if (!act || k === ' ' && e.target.tagName === 'BUTTON') return;      // a focused button takes Space as its own click
+      e.preventDefault(); act();
+    });
+    show.seek(show.duration);      // the finished drawing is the poster; play starts from the beginning
     if (still) {      // the finished drawing, and what this browser measured, for tools/play.mjs
-      document.body.classList.add('frame'); show.seek(show.duration);
+      document.body.classList.add('frame');
       document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
         words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
-    } else show.redraw();
-  });
-}).catch((err) => { $('said').textContent = 'cannot play ' + file + ': ' + err.message; $('play').textContent = 'Cannot play'; });
-let show = null;
+    } else $('big').hidden = false;
+  }));
+}).catch((err) => { $('said').textContent = 'Cannot play ' + file + ': ' + err.message; });
 // leaving the page gives the WebGL context back at once; a page revived from the back button starts afresh
 addEventListener('pagehide', () => { if (show) show.close(); });
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
