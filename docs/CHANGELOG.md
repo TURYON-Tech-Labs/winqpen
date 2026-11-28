@@ -8,6 +8,18 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.10.1 (2026-11-28)
+
+From the first background run (40 answers by an agent): fewer, better questions. Nothing drawn changes.
+
+- `lint` warns about a `quantity` with one bar (it compares nothing).
+- `tools/asks.mjs`: what a thing knows is kept under one key, its id, however the question named it (the run had
+  "name server" and "auth" kept twice). Depth 2 asks only about things an answer's author gave an `id` (worth a card),
+  once under each first story: the run had filed captions such as "connect please" and one idea under three answers.
+- The player finds a kept thing by its id or its label; every card leads to the thing's own story ("Show me, drawn",
+  or "Draw it for me", which asks for a picture and draws it when it comes).
+- The skill says when to give an answer's things ids, and that a `flow` reads as who sends to whom.
+
 ## 0.10.0 (2026-11-28)
 
 A player in two directions: along the story's time, and down into any thing it names, asked about ahead in the

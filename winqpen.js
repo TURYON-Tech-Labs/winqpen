@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.10.0';
+const VERSION = '0.10.1';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -695,6 +695,7 @@ function lint(story) {
       Object.keys(v).forEach((k) => { if (k !== 'say') walk(v[k], false, at); });
     }
     beats.forEach((b, i) => walk(b, false, 'beat ' + (i + 1)));
+    beats.forEach((b, i) => { if (b && b.form === 'quantity' && Array.isArray(b.items) && b.items.length < 2) warn('beat ' + (i + 1), 'a quantity with one bar compares nothing: give it two or more, or make it a note'); });
   }
   (story.asks || []).forEach((a, i) => {
     const where = 'asks ' + (i + 1);

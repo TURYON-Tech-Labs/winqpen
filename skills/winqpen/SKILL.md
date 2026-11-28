@@ -107,4 +107,8 @@ Questions come in two kinds (the `kind` that `wait` prints):
   when the thing is a mechanism worth a picture (a resolver, a cache, a handshake), not for a plain word ("your
   laptop", "pixels"). What you write is kept with the story (`made/knows/`) for every later viewer.
 
+In an answer's beats, give an `id` only to the things worth a card of their own (a "key share", a "trusted root"):
+those, and only those, are asked about in turn one level deeper. Captions on steps ("connect please", "closed") stay
+plain words. A `flow` reads left to right as who sends to whom: check the arrows go between the right parties.
+
 `node tools/report.mjs` shows what viewers did with the answers: read it before changing how you answer.

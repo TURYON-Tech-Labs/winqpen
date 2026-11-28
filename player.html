@@ -248,7 +248,7 @@ fetch(file).then((r) => r.json()).then((story) => {
       return fetch(fromRoot('made/knows/' + p.id + '.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((store) => {
         if (!store || !store.things) return; let n = 0;
         Object.keys(store.things).forEach((label) => {
-          const k = store.things[label], key = p.id + '|' + label.toLowerCase(); if (learned[key] === k.at) return;
+          const k = store.things[label], named = WINQPen.thing(p.json || story, label), key = p.id + '|' + (named ? named.id : label).toLowerCase(); if (learned[key] === k.at) return;
           learned[key] = k.at; n++;
           if (k.about || k.more || k.sources) { try { show.know(label, { about: k.about, more: k.more, sources: k.sources }); } catch (e) { /* named only in an answer not drawn yet */ } }
           if (k.deeper) deep[key] = k.deeper;
@@ -261,7 +261,7 @@ fetch(file).then((r) => r.json()).then((story) => {
       const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = fromRoot(st.audio);
       return show.append({ to: label, q, story: st }).then((rec) => {
         shown[d.id] = 1; L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
-        const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2 }; parts.push(p); learn(p).then(() => want(p, rec.story, WINQPen.things(story)));
+        const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2, json: rec.story }; parts.push(p); learn(p).then(() => want(p, rec.story, WINQPen.things(story)));
       }, (err) => { L('error', { message: 'drawing ' + d.id + ': ' + err.message }); status(label, 'The answer could not be drawn: ' + err.message); });
     }
     const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };

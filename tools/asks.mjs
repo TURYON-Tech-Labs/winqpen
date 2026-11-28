@@ -76,19 +76,24 @@ if (cmd === 'answer') {
   const told = fs.existsSync(here + a.story) ? read(here + a.story) : null, sid = told && told.id
   if (sid && /^[\w.-]+$/.test(sid)) {
     fs.mkdirSync(store, { recursive: true })
-    const kf = store + sid + '.json', kept = fs.existsSync(kf) ? read(kf) : { story: a.story, things: {} }, k = kept.things[a.to] || {}
+    const t = WINQPen.thing(told, a.to), key = t ? t.id : a.to      // one key a thing: its id (its label when it has none), however it was asked
+    const kf = store + sid + '.json', kept = fs.existsSync(kf) ? read(kf) : { story: a.story, things: {} }, k = kept.things[key] || {}
     ;['about', 'more', 'sources'].forEach((f) => { if (out[f]) k[f] = out[f] })
     if (out.story) k.deeper = Object.assign(a.kind === 'explain' ? {} : { q: a.q }, out.story)      // asked ahead: nobody asked, so no question heads it
-    k.by = qid; k.at = new Date().toISOString(); kept.things[a.to] = k; write(kf, kept)
+    k.by = qid; k.at = new Date().toISOString(); kept.things[key] = k; write(kf, kept)
   }
   // asked ahead, and drawn: its own things are asked about too, one level deeper, until DEEPEST
   if (out.story && (a.depth || 1) < DEEPEST) {
     const sub = 'made/answers/' + qid + '.json', d = (a.depth || 1) + 1; let n = 0
-    const above = told ? WINQPen.things(told).map((t) => t.label.toLowerCase()) : []      // the story it answers already asks about these
+    // only what the answer's author marked as worth a card (a thing with an `id`), and nothing already asked anywhere
+    // under the same first story (the story above, or a sibling answer)
+    const root = a.root || a.story, asked = fs.readdirSync(asks).filter((f) => /^w-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json')).map((f) => read(asks + f)).filter((w) => (w.root || w.story) === root || w.story === root)
+    const above = (told ? WINQPen.things(told).map((t) => t.label.toLowerCase()) : []).concat(asked.map((w) => String(w.label || w.to).toLowerCase()))
     WINQPen.things(read(here + sub)).forEach((t) => {
-      if (t.about || above.indexOf(t.label.toLowerCase()) >= 0) return
+      if (t.about || t.id === t.label || above.indexOf(t.label.toLowerCase()) >= 0) return
+      above.push(t.label.toLowerCase())
       const w = 'w-' + crypto.createHash('sha1').update(sub + '\n' + t.id.trim().toLowerCase()).digest('hex').slice(0, 12)      // named as serve.mjs names it
-      if (!fs.existsSync(asks + w + '.json')) { write(asks + w + '.json', { qid: w, kind: 'explain', story: sub, to: t.id, q: `What is "${t.label}" here?`, depth: d, asked: new Date().toISOString() }); n++ }
+      if (!fs.existsSync(asks + w + '.json')) { write(asks + w + '.json', { qid: w, kind: 'explain', story: sub, root, to: t.id, label: t.label, q: `What is "${t.label}" here?`, depth: d, asked: new Date().toISOString() }); n++ }
     })
     if (n) console.log(`asked ahead about ${n} things of the answer (depth ${d})`)
   }

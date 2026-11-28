@@ -59,7 +59,7 @@ named by the story and the thing so it is filed once however often the story is 
 ```
 
 An agent answers these like any question, after the viewers' own. Every answer is also kept with its story, in
-`made/knows/<story id>.json`, keyed by the thing's id (its label when it has none):
+`made/knows/<story id>.json`, keyed by the thing's id (its label when it has none), however the question named it:
 
 ```json
 { "story": "gallery/how-dns-finds-a-website.json",
@@ -72,8 +72,9 @@ draws it at once as more of the story. A thing with no picture yet offers "Draw 
 viewer's question (answered first, with beats) and draws it when it comes.
 
 **Depth.** A story is a player in two directions: along its time, and down into any thing it names. When an answer
-asked ahead has beats, the things those beats name are asked about in turn, one level deeper, except the ones the
-story above already asks about. The background stops at depth 2 (`DEEPEST` in `tools/asks.mjs`); a viewer can always
+asked ahead has beats, the things those beats name with an `id` (the author's mark: worth a card of its own) are
+asked about in turn, one level deeper, except what is already asked anywhere under the same first story (the story
+above, or a sibling answer). The background stops at depth 2 (`DEEPEST` in `tools/asks.mjs`); a viewer can always
 go deeper by clicking a thing in an answer, which asks about its things too.
 
 ## 4. The agent's loop
