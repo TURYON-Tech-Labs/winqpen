@@ -63,6 +63,21 @@ if (cmd === 'answer') {
   try { WINQPen.attach({ beats: [{ steps: [a.to] }] }, a.to, knows) } catch (e) { console.error(e.message); process.exit(1) }
   Object.keys(knows).forEach((k) => { if (knows[k] !== undefined) out[k] = knows[k] })
   if (ans.beats) {
+    // a thing the story already draws is pointed back to (`is`), not drawn again as if new: drawn quieter, and its
+    // card is the one it already has
+    const rootPath = a.root || a.story, base = fs.existsSync(here + rootPath) ? read(here + rootPath) : null, drawn = {}
+    if (base) WINQPen.things(base).forEach((t) => { drawn[t.label.toLowerCase()] = t.id })
+    let marked = 0
+    const SKIP = ['say', 'on', 'sources', 'text', 'labels', 'via', 'links', 'cross', 'label', 'oddLabel', 'op', 'top', 'bottom', 'unit', 'show', 'when']
+    const mark = (v) => {
+      if (!Array.isArray(v)) { if (v && typeof v === 'object') Object.keys(v).forEach((k) => { if (SKIP.indexOf(k) < 0) mark(v[k]) }); return }
+      v.forEach((x, i) => {
+        const label = typeof x === 'string' ? x : x && !(x.items || x.steps || x.parts) && x.label, id = label != null && drawn[String(label).trim().toLowerCase()]
+        if (id && (typeof x === 'string' || !x.is)) { v[i] = Object.assign(typeof x === 'string' ? { label: x } : x, { is: id }); marked++ } else mark(x)
+      })
+    }
+    ans.beats.forEach((b) => mark(b))
+    if (marked) console.log(`${marked} things of the answer are already drawn in the story: pointed back to them (is)`)
     const st = { v: 2, id: qid, beats: ans.beats }
     try { WINQPen.layout(st) } catch (e) { console.error('the answer cannot be drawn: ' + e.message.replace('does not fit one screen', 'does not fit one board')); process.exit(1) }
     const lint = WINQPen.lint(st).filter((x) => x.where !== 'voice')

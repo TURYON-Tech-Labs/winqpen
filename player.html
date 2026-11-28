@@ -165,7 +165,9 @@ fetch(file).then((r) => r.json()).then((story) => {
       $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
       $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
       $('play').title = show.playing ? 'Pause (k)' : end && started ? 'Play again' : 'Play (k)';
-      $('said').textContent = note || (started ? show.line() : '');
+      // at the end of a story that grew: the way the viewer went, numbered as on the sheet
+      const trail = end && started && !note && show.trail ? show.trail() : [];
+      $('said').textContent = note || (trail.length ? 'Your path: ' + trail.map((x) => x.n + ' ' + x.to).join('  →  ') : started ? show.line() : '');
     },
   }).then((s) => {
     show = s; $('seek').max = show.duration; $('play').disabled = false; L('ready', { ms: Math.round(performance.now() - opened), dur: Math.round(show.duration * 10) / 10, things: WINQPen.things(story).length });
@@ -223,7 +225,7 @@ fetch(file).then((r) => r.json()).then((story) => {
         + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || '')}</p>`;
       $('card').hidden = false; cardFor = { hit, e }; L('card', { thing: k.label, part: hit.part || null, about: !!k.about, deeper: !!d, more: !!k.more });
       if ($('showMe')) $('showMe').onclick = () => {
-        if (d) { L('deeper', { thing: name, id: d.id }); return draw(name, d.q, d); }
+        if (d) { L('deeper', { thing: name, id: d.id }); return draw(name, d.q, d, hit.part); }
         L('draw-asked', { thing: name }); $('showMe').textContent = 'Drawing it…'; $('showMe').disabled = true;
         ask(name, `Draw how ${k.label} works here, as a short story.`, hit.part);      // a viewer's question: answered before the background ones, and drawn when it comes
       };
@@ -257,9 +259,9 @@ fetch(file).then((r) => r.json()).then((story) => {
       });
     }
     // a deeper picture, drawn here as more of this story; its own things are then asked about in turn
-    function draw(label, q, d) {
+    function draw(label, q, d, parent) {      // parent: the answer the thing is in (none: the main story)
       const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = fromRoot(st.audio);
-      return show.append({ to: label, q, story: st }).then((rec) => {
+      return show.append({ to: label, q, story: st, parent: parent || undefined }).then((rec) => {
         shown[d.id] = 1; L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
         const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2, json: rec.story }; parts.push(p); learn(p).then(() => want(p, rec.story, WINQPen.things(story)));
       }, (err) => { L('error', { message: 'drawing ' + d.id + ': ' + err.message }); status(label, 'The answer could not be drawn: ' + err.message); });
@@ -271,7 +273,7 @@ fetch(file).then((r) => r.json()).then((story) => {
       status(label, 'Asking…'); L('ask', { thing: label, q: text.slice(0, 500), part: part || null }); const t0 = Date.now();
       fetch('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
         .then((r) => (r.ok ? r.json() : r.json().then((x) => { throw new Error(x.error || r.status); }, () => { throw new Error('asking needs the local server (npm start)'); })))
-        .then((got) => { got.t0 = t0; L('asked', { qid: got.qid }); status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
+        .then((got) => { got.t0 = t0; got.part = part; L('asked', { qid: got.qid }); status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
         .catch((err) => status(label, 'Could not ask: ' + err.message));
     }
     // is an agent listening? It says so every second while it waits for questions (tools/asks.mjs)
@@ -286,7 +288,7 @@ fetch(file).then((r) => r.json()).then((story) => {
         const knows = { about: ans.about, more: ans.more, sources: ans.sources };
         if (ans.about || ans.more || ans.sources) { try { show.know(label, knows); } catch (e) { /* the thing is a word the beats do not name: its card shows what came instead */ } }
         if (!ans.story) { status(label, 'Answered.'); if (cardFor && !$('card').hidden) openCard(Object.assign({}, cardFor.hit, { thing: Object.assign({ label, more: null, sources: [] }, (cardFor.hit.thing || {}), JSON.parse(JSON.stringify(knows))) }), cardFor.e); $('save').hidden = false; return; }
-        status(label, 'Answered: drawing it now.'); draw(label, text, ans.story);
+        status(label, 'Answered: drawing it now.'); draw(label, text, ans.story, got.part);
       });
     }
     $('cardX').onclick = closeCard;

@@ -131,7 +131,7 @@ The forms, by the question the line answers:
 | `note` | a few words, when nothing else fits | `text` |
 
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
-`{ id, label, sym, hot, on, c, value, show, at, when, about, more, sources }`.
+`{ id, label, sym, hot, on, c, value, show, at, when, about, more, sources, is }`.
 - `sym` draws a known shape instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
   `laptop` `key` `packet`.
 - `hot` draws it in the `hot` ink: the point of the beat.
@@ -139,6 +139,9 @@ The forms, by the question the line answers:
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a
   list of where its claims come from (addresses or citations). A player shows them when the thing is clicked. A player
   that does not know them still draws the story the same way.
+- `is` names a thing already drawn elsewhere on the sheet (in the story an answer answers): this one is the same
+  thing, drawn again for the picture to read. It is drawn in the `dim` ink unless it is `hot`, and a click on it opens
+  the card of the one it is.
 - A thing is named by its `id`, or by its `label` when it has none. A later beat points at it by that name (`fail.at`,
   `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`.
 
@@ -180,8 +183,9 @@ A story can grow while it plays. Someone pauses, points at a drawn thing and ask
 same sheet, and the story plays on. A story that grew carries its answers, in the order they were asked:
 
 ```json
-"asks": [{ "at": 14, "to": "DNS", "q": "why is DNS so fast?", "slot": 3,
-           "story": { "v": 3, "id": "why-dns-is-fast", "beats": [...], "cmds": [...], "laidOut": "0.8.0", "voice": {...}, "audio": "answers/why-dns-is-fast.m4a" } }]
+"asks": [{ "at": 14, "to": "DNS", "q": "why is DNS so fast?",
+           "story": { "v": 2, "id": "why-dns-is-fast", "beats": [...], "cmds": [...], "laidOut": "0.11.0", "voice": {...}, "audio": "answers/why-dns-is-fast.m4a" } },
+         { "at": 14, "to": "cache", "q": "how long is it kept?", "parent": "why-dns-is-fast", "story": { ... } }]
 ```
 
 | field | |
@@ -189,8 +193,19 @@ same sheet, and the story plays on. A story that grew carries its answers, in th
 | `at` | When it was asked, in the main story's seconds. The answer plays there; the main story holds still meanwhile. |
 | `to` | The name of the thing it answers (its id or label). An arrow runs from that thing to the answer's board. |
 | `q` | The question, written at the top of the answer's board. |
-| `slot` | The board the answer is drawn on: boards are numbered from 0, two across and then down, and an answer takes the next one free (after the story's own boards and the answers before it). |
-| `story` | The answer: a story of its own, one board of beats, frozen (`cmds`): it goes to its board as its first line starts and back to where the main story was as its last line ends. Its `audio` is read from the story file's folder. |
+| `parent` | The `id` of the answer the thing is in, when the question was asked inside an answer; none for the story itself. |
+| `story` | The answer: a story of its own, one board of beats, frozen (`cmds`), laid out on its own board from (0, 0). Its `audio` is read from the story file's folder. |
+| `slot` | Only in answers recorded before 0.11: the board of a two-across grid the answer was drawn on, with its camera and its arrow in its `cmds`. A player still plays them so. |
+
+**Where answers go: a tree.** The story keeps its sheet. An answer is placed one column to the right of what it
+answers (the story, or its `parent`), on a row of its own below the answers asked before it, children under their
+parent: read across, how deep; read down, in what order. A row is as tall as the answer's drawing. The columns are
+260 pixels apart, and that gutter is the only place a link runs: from the side of what it answers, at the height of
+the thing, down the gutter, into the answer's board. The thing and the answer carry the same number, the order in
+which it was asked. The camera glides to an answer's board as it starts (0.7 s), and back to where it was as it ends.
+The places are worked out from `asks` whenever it grows, so a story with answers is placed and drawn the same way
+every time it is played. As it ends, the camera pulls back to the whole sheet, and a player says the way the viewer
+went (the trail: the numbers in order).
 
 Replaying a story with `asks` draws the session exactly as it was: the answers are frozen, and everything else is the
 same story drawn the same way. As the story ends, the camera pulls back to the whole sheet, answers and all. A player

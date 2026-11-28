@@ -8,6 +8,24 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.11.0 (2026-11-28)
+
+Exploring makes a map. Answers go where they belong, linked without crossing a drawing, numbered in the order asked;
+an answer that names a thing already drawn points back to it; and the end shows the way the viewer went. Stories with
+no answers draw as before; answers recorded before 0.11 still play as they were.
+
+- `WINQPen.tree(main, asks, heights)`: where answers go. Each answer is a board one column right of what it answers
+  (`parent`: an answer's id, or the story), on its own row in the order asked, children under their parent; a row is
+  as tall as the answer's drawing. Worked out again from the record whenever it grows, so a saved session is placed
+  and drawn the same way (checked pixel for pixel).
+- `WINQPen.link(...)`: the link from a thing to its answer, drawn as a layer of its own: a numbered badge on the thing,
+  a line that runs only in the gutter between columns, and the same number on the answer's board.
+- `answer()` lays an answer out on its own board; the player places it, glides the camera there and back, and draws
+  its link. `show.append` takes `parent`; `show.trail()` is the way the viewer went, and the player shows it at the end.
+- A thing may say `is`: it is a thing already drawn on the sheet. It is drawn in the `dim` ink, and a click on it opens
+  the original's card. `tools/asks.mjs` marks such things in an answer's beats by itself.
+- `lint` checks `parent`; `slot` is only for answers recorded before 0.11.
+
 ## 0.10.1 (2026-11-28)
 
 From the first background run (40 answers by an agent): fewer, better questions. Nothing drawn changes.

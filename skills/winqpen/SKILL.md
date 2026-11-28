@@ -110,5 +110,7 @@ Questions come in two kinds (the `kind` that `wait` prints):
 In an answer's beats, give an `id` only to the things worth a card of their own (a "key share", a "trusted root"):
 those, and only those, are asked about in turn one level deeper. Captions on steps ("connect please", "closed") stay
 plain words. A `flow` reads left to right as who sends to whom: check the arrows go between the right parties.
+A thing the story already draws can appear in your beats when the picture needs it; `tools/asks.mjs` marks it
+(`is`) so it is drawn quieter and opens the card it already has. Draw only what the answer adds, plus what it needs.
 
 `node tools/report.mjs` shows what viewers did with the answers: read it before changing how you answer.

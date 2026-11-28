@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.10.1';
+const VERSION = '0.11.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -311,7 +311,7 @@ const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board'];
 const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
   compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
   scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'] };
-const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources'];
+const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources', 'is'];
 // what a thing carries that is not drawn: silent until someone points at it (thing())
 const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
 
@@ -335,6 +335,7 @@ function layout(story) {
     const bad = Object.keys(v).find((k) => THING.indexOf(k) < 0); if (bad) throw new Error(`beat ${beatNo}: a thing has the field "${bad}", which nothing reads (a thing takes: ${THING.join(', ')})`);
     const wrong = Object.keys(KNOWS).find((k) => v[k] !== undefined && (k === 'sources' ? !Array.isArray(v[k]) || !v[k].every((x) => typeof x === 'string' && x) : typeof v[k] !== 'string' || !v[k]));
     if (wrong) throw new Error(`beat ${beatNo}: a thing's "${wrong}" must be ${KNOWS[wrong]}${wrong === 'sources' ? ' (strings)' : ''}`);
+    if (v.is !== undefined && (typeof v.is !== 'string' || !v.is.trim())) throw new Error(`beat ${beatNo}: a thing's "is" names a thing drawn elsewhere on the sheet`);
     return v;
   };
 
@@ -411,7 +412,7 @@ function layout(story) {
   }
   // one thing: a symbol with its label under it, or a box with its label inside. Returns where it sits (for links).
   function thing(t, cx, cy, bw, bh, c) {
-    cue(t); t = item(t); const col = t.hot ? 'hot' : (t.c || c), label = words(t.label);
+    cue(t); t = item(t); const col = t.hot ? 'hot' : (t.c || (t.is ? 'dim' : c)), label = words(t.label);      // `is`: seen before, so drawn quieter
     if (t.sym) {
       const s = Math.min(bw, bh - 30), sx = cx - s / 2, sy = cy - bh / 2;
       symbol(t.sym, sx, sy, s, s, col); say(label, cx, sy + s + 22, 22, col, bw + 30);
@@ -634,7 +635,7 @@ function thing(story, name) {
   })(story.beats);
   if (!found.length) return null;
   const weight = (t) => (t.about ? 1 : 0) + (t.more ? 1 : 0) + (t.sources ? 1 : 0), best = found.reduce((a, b) => (weight(b) > weight(a) ? b : a));
-  return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [] };
+  return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [], is: best.is || null };
 }
 
 // EVERY THING A STORY NAMES, once each, in the order the beats name them: [{ id, label, about, more, sources }] (as
@@ -701,9 +702,10 @@ function lint(story) {
     const where = 'asks ' + (i + 1);
     if (!(a && a.at >= 0)) err(where, 'at: when it was asked, in seconds');
     if (!a || typeof a.to !== 'string' || !a.to.trim()) err(where, 'to: the thing it answers');
-    if (!a || !(a.slot >= 1) || Math.floor(a.slot) !== a.slot) err(where, 'slot: the board it is drawn on, 1 or more');
+    if (a && a.slot !== undefined && (!(a.slot >= 1) || Math.floor(a.slot) !== a.slot)) err(where, 'slot (before 0.11): the board it is drawn on, 1 or more');
+    if (a && a.parent != null && !(story.asks || []).slice(0, i).some((b) => b && b.story && b.story.id === a.parent)) err(where, `parent "${a.parent}" is not an answer asked before it`);
     if (!a || !a.story || !Array.isArray(a.story.cmds)) err(where, 'story: the answer, frozen (cmds), so it replays as it was drawn');
-    (story.asks || []).slice(0, i).forEach((b) => { if (b && a && b.slot === a.slot) err(where, `slot ${a.slot} is taken by an earlier answer`); });
+    (story.asks || []).slice(0, i).forEach((b) => { if (b && a && a.slot !== undefined && b.slot === a.slot) err(where, `slot ${a.slot} is taken by an earlier answer`); });
   });
   return out;
 }
@@ -727,6 +729,47 @@ function attach(story, name, knows) {
     Object.keys(v).forEach((k) => { if (k !== 'say' && k !== 'on' && k !== 'sources' && k !== 'cmds' && k !== 'voice') walk(v[k]); });
   })(out.beats);
   if (!n) throw new Error(`nothing in the story is called "${name}"`);
+  return out;
+}
+
+// WHERE ANSWERS GO: a tree. tree(main, asks, heights) -> one { x, y, depth } per ask (null for one drawn before 0.11, which
+// carries its own `slot`). The main story keeps its sheet at (0, 0); an answer is a board one column to the right of
+// what it answers (`parent`: the id of an answer, or none for the main story), and a row of its own below the ones
+// before it, in the order asked, children under their parent: read left to right it is how deep, top to bottom when.
+// The gutters between columns are left empty for the links (link()). heights (optional): how tall each answer's
+// drawing is (a short answer takes a short row; a board is 806 at most). Worked out again from the record whenever
+// it grows, so a saved session is placed the same way.
+const BOARD_GAP = 260, ROW_GAP = 120;
+function tree(main, asks, heights) {
+  const kids = {}, out = asks.map(() => null); let row = 0;
+  asks.forEach((a, k) => { if (a && a.slot === undefined) { const p = a.parent || ''; (kids[p] = kids[p] || []).push(k); } });
+  const ids = asks.map((a) => a && a.story && a.story.id);
+  (function place(parent, depth) {
+    (kids[parent] || []).forEach((k) => {
+      if (out[k]) return;      // an answer is placed once, whatever names it
+      out[k] = { x: main.w + BOARD_GAP + (depth - 1) * (1340 + BOARD_GAP), y: row, depth }; row += Math.min(806, (heights && heights[k]) || 806) + ROW_GAP;
+      place(ids[k], depth + 1);
+    });
+  })('', 1);
+  return out;
+}
+// THE LINK from a thing to its answer, in sheet pixels, as pen commands: a numbered badge on the thing (n, the order
+// it was asked), a line that leaves the side of what it answers at the thing's height and runs down the gutter to the
+// answer's board, and the same number on the board. It never crosses a drawing: only the gutter. thing: the thing's
+// box (null when it is not drawn), edge: the right side of what it answers, to: the answer's board { x, y }, lane: which
+// of the gutter's lanes it runs in.
+function link(thing, edge, to, n, lane) {
+  const r1 = (v) => Math.round(v * 10) / 10, out = [['say'], ['pace', 2400]];
+  const badge = (cx, cy) => {
+    const r = 15, k = r / Math.cos(Math.PI / 8);
+    for (let i = 0; i < 8; i++) { const a0 = (i - 2) * Math.PI / 4, a1 = a0 + Math.PI / 4, am = a0 + Math.PI / 8; out.push(['curve', [r1(cx + r * Math.cos(a0)), r1(cy + r * Math.sin(a0))], [r1(cx + k * Math.cos(am)), r1(cy + k * Math.sin(am))], [r1(cx + r * Math.cos(a1)), r1(cy + r * Math.sin(a1))], { c: 'hot', w: 3 }]); }
+    out.push(['text', r1(cx - 6 * String(n).length), r1(cy + 7), String(n), { size: 20, c: 'hot' }]);
+  };
+  const y0 = thing ? thing.y + thing.h / 2 : to.y + 403, gx = r1(to.x - BOARD_GAP + 46 + (lane % 6) * 30), ty = to.y + 40;
+  if (thing) badge(thing.x + thing.w + 2, thing.y + 2);
+  out.push(['line', [[r1(edge + 14), r1(y0)], [gx, r1(y0)], [gx, r1(ty)], [r1(to.x - 28), r1(ty)]], { c: 'meta', w: 3 }]);
+  out.push(['arrow', [r1(to.x - 40), r1(ty)], [r1(to.x + 4), r1(ty)], { c: 'meta', bow: 0 }]);
+  badge(to.x + 24, ty);
   return out;
 }
 
@@ -755,11 +798,13 @@ function answer(main, drawn, ask) {
   const st = ask && ask.story;
   if (!st || !Array.isArray(st.beats) || !st.beats.length) throw new Error('an answer needs story: { id, beats: [...] }');
   if (typeof st.id !== 'string' || !st.id) throw new Error('an answer needs an id');
-  if (!(ask.slot >= 1) || Math.floor(ask.slot) !== ask.slot) throw new Error('an answer needs a free board (slot 1 or more)');
+  const local = ask.slot === undefined;      // 0.11: laid out on its own board; the player places it on the sheet (tree)
+  if (!local && (!(ask.slot >= 1) || Math.floor(ask.slot) !== ask.slot)) throw new Error('an answer needs a free board (slot 1 or more)');
   const named = thing(main, ask.to), label = named ? named.label : ask.to;      // `to` may be the thing's id: it is drawn by its label
   const own = { v: 2, beats: st.beats, voice: st.voice, kicker: ask.q ? 'you asked: ' + ask.q : 'more on ' + label };
   let cmds;
   try { cmds = layout(own); } catch (e) { throw new Error('the answer "' + st.id + '": ' + e.message.replace('does not fit one screen', 'does not fit one board')); }
+  if (local) return { v: 2, id: st.id, kicker: own.kicker, beats: st.beats, cmds, laidOut: WINQPen.VERSION, voice: st.voice, audio: st.audio };
   const dx = (ask.slot % 2) * 1340, dy = Math.floor(ask.slot / 2) * 806;
   cmds = shift(cmds, dx, dy);
   const c = WINQPen.camera(drawn, ask.at), back = ['view', r1(-c.x / c.s), r1(-c.y / c.s), r1(1340 / c.s), r1(806 / c.s)];
@@ -776,7 +821,7 @@ function answer(main, drawn, ask) {
   function r1(v) { return Math.round(v * 10) / 10; }
 }
 
-Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, FORMS: Object.keys(SIZE) });
+Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, tree, link, FORMS: Object.keys(SIZE) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame
@@ -908,49 +953,92 @@ function play(canvas, json, o) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
     if (!gl) throw new Error('WINQPen.play needs WebGL');
     const paper = o.paper || DARK.paper; let pl, lost = false;
-    // the parts: the main story, then each answer, in the order they were asked. Each has its own drawing and voice.
-    const parts = [{ json, audio: got[1] }].concat(json.asks.map((a, k) => ({ json: a.story, ask: a, audio: got[k + 2] })));
+    // the parts: the main story, then each answer, in the order they were asked. Each has its own drawing and voice,
+    // and a place on the sheet (x, y: where its own (0, 0) is drawn). An answer from before 0.11 carries its place in
+    // its drawing (`slot`) and its own camera; since 0.11 an answer is placed by the tree, the camera glides to it and
+    // back (lead: the glide in), and its link to the thing it answers is drawn as a layer of its own.
+    const GL_IN = .7, parts = [{ json, audio: got[1], x: 0, y: 0 }].concat(json.asks.map((a, k) => ({ json: a.story, ask: a, audio: got[k + 2] })));
     const compileOne = (p) => { const page = WINQPen.newPage(2048, 2048); p.story = pl.load(WINQPen.compile(WINQPen.fromJSON(p.json), { page, voice: p.json.voice })); pl.uploadPage(page); };
-    let tl;
-    function clock() { tl = WINQPen.timeline(parts[0].story.dur, parts.slice(1).map((p) => ({ at: p.ask.at, dur: p.story.dur }))); }
+    const placed = (p) => p.ask && p.ask.slot === undefined;
+    let tl, linkPage = null;
+    function place() {      // where every answer goes (the tree), and the links drawn to them
+      // how tall an answer's drawing is: its lowest stroke or word, and a margin
+      const tall = (r) => { let y = 0; r.tracks.forEach((k) => k.pts.forEach((q) => { if (q[1] > y) y = q[1]; })); r.hits.forEach((h) => { if (h.y + h.h > y) y = h.y + h.h; }); return Math.min(806, Math.ceil(y + 50)); };
+      parts.slice(1).forEach((p) => { p.h = placed(p) ? tall(p.story) : p.story.sheet.h; });
+      const main = parts[0].story, at = WINQPen.tree(main.sheet, json.asks, parts.slice(1).map((p) => p.h)), byId = {};
+      parts.slice(1).forEach((p, k) => { const q = at[k]; p.x = q ? q.x : 0; p.y = q ? q.y : 0; p.lead = q ? GL_IN : 0; p.D = p.story.dur + 2 * p.lead; byId[p.json.id] = p; });
+      if (linkPage) { parts.forEach((p) => { if (p.link) { pl.unload(p.link); p.link = null; } }); gl.deleteTexture(linkPage.tex); }
+      linkPage = WINQPen.newPage(1024, 256); let n = 0;
+      parts.slice(1).forEach((p, k) => {
+        if (!placed(p)) return; n++;
+        const from = (p.ask.parent && byId[p.ask.parent]) || parts[0], w = from === parts[0] ? main.sheet.w : 1340;
+        const named = WINQPen.thing(from.json, p.ask.to), key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase();
+        const hs = from.story.hits.filter((h) => key(h.s) === key(named ? named.label : p.ask.to)), h = hs.filter((x) => x.box)[0] || hs[0];
+        const box = h ? { x: h.x + from.x, y: h.y + from.y, w: h.w, h: h.h } : null;
+        p.n = n; p.link = pl.load(WINQPen.compile(WINQPen.fromJSON({ v: 2, id: 'link', cmds: WINQPen.link(box, from.x + w, { x: p.x, y: p.y }, n, k) }), { page: linkPage }));
+      });
+      pl.uploadPage(linkPage);
+    }
+    function clock() { tl = WINQPen.timeline(parts[0].story.dur, parts.slice(1).map((p) => ({ at: p.ask.at, dur: p.D }))); }
     function build() {      // everything that lives on the GPU: at the start, and again after the context is restored
-      pl = player(gl, { w: 1340, h: 806 });
+      pl = player(gl, { w: 1340, h: 806 }); linkPage = null;
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(paper[0], paper[1], paper[2], 1);
       pl.setInks(o.inks || DARK.inks);
-      parts.forEach(compileOne); clock();
+      parts.forEach(compileOne); place(); clock();
     }
     build();
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; if (o.onlost && !closed) o.onlost(); });      // preventDefault: we want it back
     canvas.addEventListener('webglcontextrestored', () => { if (closed) return; build(); lost = false; t0 = performance.now() - t * 1000; draw(); if (o.onrestored) o.onrestored(); });
     let t = 0, playing = false, t0 = 0, raf = 0, closed = false, sounding = null;
-    const voiced = (p, local) => !!p.audio && local < p.audio.duration;
-    // where the camera is at session time g: the playing answer's own camera (starting from where the main story
-    // was), or the main story's; when answers exist, the end pulls back to the whole sheet, answers and all
-    function cam(w) {
-      const main = parts[0].story;
-      if (w.i) return WINQPen.camera(parts[w.i].story, w.local, WINQPen.camera(main, w.m));
+    const voiced = (p, e) => !!p.audio && e >= 0 && e < p.audio.duration;
+    const own = (p, w) => w.local - (p.lead || 0);      // a part's own time: an answer starts drawing once the camera is there
+    const ease = (f) => { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
+    const mix = (a, b, f) => ({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, s: a.s + (b.s - a.s) * f });
+    const sheet = () => {      // the whole sheet: the story and every answer where it is placed
+      let W = parts[0].story.sheet.w, H = parts[0].story.sheet.h;
+      parts.slice(1).forEach((p) => { W = Math.max(W, p.x + (placed(p) ? 1340 : p.story.sheet.w)); H = Math.max(H, p.y + p.h); });
+      return { W, H };
+    };
+    // where the camera is at session time g. In the main story: its own camera. In an answer placed by the tree: it
+    // glides from where it was to the answer's board, stays there while it is drawn, and glides back. (One from before
+    // 0.11 has its own camera.) When answers exist, the end pulls back to the whole sheet, answers and all.
+    function camAt(g) {
+      const w = tl.where(g), main = parts[0].story;
+      if (w.i) {
+        const p = parts[w.i], before = camAt(tl.G[w.i - 1] - 1e-3);
+        if (!placed(p)) return WINQPen.camera(p.story, w.local, WINQPen.camera(main, w.m));
+        const there = { x: -p.x, y: -p.y, s: 1 };
+        return w.local < p.lead ? mix(before, there, ease(w.local / p.lead)) : w.local > p.D - p.lead ? mix(there, before, ease((w.local - (p.D - p.lead)) / p.lead)) : there;
+      }
       const c = WINQPen.camera(main, w.m), from = tl.total - 1.2;
-      if (parts.length < 2 || t < from) return c;
-      const W = Math.max.apply(null, parts.map((p) => p.story.sheet.w)), H = Math.max.apply(null, parts.map((p) => p.story.sheet.h)), s = Math.min(1340 / W, 806 / H);
-      const f = Math.min(1, (t - from) / .7), e = f * f * (3 - 2 * f), x = (1340 - W * s) / 2, y = (806 - H * s) / 2;
-      return { x: c.x + (x - c.x) * e, y: c.y + (y - c.y) * e, s: c.s + (s - c.s) * e };
+      if (parts.length < 2 || g < from) return c;
+      const z = sheet(), s = Math.min(1340 / z.W, 806 / z.H);
+      return mix(c, { x: (1340 - z.W * s) / 2, y: (806 - z.H * s) / 2, s }, ease((g - from) / .7));
     }
-    // each answer that has begun is drawn at its own time (a finished one stays finished); the main story holds still while one plays
+    const at = (c, p) => ({ x: c.x + p.x * c.s, y: c.y + p.y * c.s, s: c.s });      // the camera, for a part placed at (p.x, p.y)
+    // each answer that has begun is drawn at its own time (a finished one stays finished), and its link as it starts;
+    // the main story holds still while one plays
     function draw() {
       if (!lost && !closed) {
         gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
-        const w = tl.where(t), c = parts.length > 1 ? cam(w) : null;
+        const w = tl.where(t), c = parts.length > 1 ? camAt(t) : null;
         pl.draw(parts[0].story, w.m, 0, 0, 1, w.i ? 'never' : show.pen, c ? { cam: c } : undefined);
-        for (let k = 1; k < parts.length; k++) if (t >= tl.G[k - 1]) pl.draw(parts[k].story, Math.min(t - tl.G[k - 1], parts[k].story.dur), 0, 0, 1, w.i === k ? show.pen : 'never', { cam: c, hud: false });
+        for (let k = 1; k < parts.length; k++) {
+          const p = parts[k]; if (t < tl.G[k - 1]) continue;
+          const local = t - tl.G[k - 1];
+          if (p.link) pl.draw(p.link, Math.min(local, p.link.dur), 0, 0, 1, 'never', { cam: c, hud: false });
+          pl.draw(p.story, Math.min(local - (p.lead || 0), p.story.dur), 0, 0, 1, w.i === k ? show.pen : 'never', { cam: at(c, p), hud: false });
+        }
       }
       if (o.ondraw) o.ondraw(t);
     }
     // the voice of the part that plays at t, and only that one, sounds from the right moment
+    function wanted() { const w = tl.where(t), p = parts[w.i]; return playing && voiced(p, own(p, w)) ? p.audio : null; }
     function sound() {
-      const w = tl.where(t), p = parts[w.i], want = playing && voiced(p, w.local) ? p.audio : null;
+      const w = tl.where(t), p = parts[w.i], want = wanted();
       parts.forEach((q) => { if (q.audio && q.audio !== want && !q.audio.paused) q.audio.pause(); });
       if (want && (want !== sounding || want.paused)) {
-        want.currentTime = w.local; const pr = want.play();
+        want.currentTime = own(p, w); const pr = want.play();
         if (pr && pr.then) pr.then(null, () => { if (playing && want.paused) show.pause(); });
       }
       sounding = want;
@@ -958,16 +1046,17 @@ function play(canvas, json, o) {
     function frame(now) {
       raf = 0; if (!playing || closed) return;
       const w = tl.where(t), p = parts[w.i];
-      if (sounding && !sounding.paused && sounding === p.audio) t = (w.i ? tl.G[w.i - 1] : w.off) + sounding.currentTime;      // the voice is the clock
+      if (sounding && !sounding.paused && sounding === p.audio) t = (w.i ? tl.G[w.i - 1] + (p.lead || 0) : w.off) + sounding.currentTime;      // the voice is the clock
       else t = (now - t0) / 1000;
       t0 = now - t * 1000;
       if (t >= tl.total) { t = tl.total; playing = false; }
-      if (tl.where(t).i !== w.i || !playing) sound();
+      const want = wanted(); if (tl.where(t).i !== w.i || !playing || want !== sounding || (want && want.paused)) sound();
       draw(); if (playing) raf = requestAnimationFrame(frame);
     }
     function find(part, x, y, local) {      // what is under (x, y) of the sheet in one part, with what it knows
-      const h = WINQPen.hitAt(part.story, x, y, local);
-      return h && Object.assign({}, h, { thing: WINQPen.thing(part.json, h.s), part: part.ask ? part.json.id : null });
+      const h = WINQPen.hitAt(part.story, x - (part.x || 0), y - (part.y || 0), local); if (!h) return null;
+      const k = WINQPen.thing(part.json, h.s), orig = k && k.is ? WINQPen.thing(parts[0].json, k.is) : null;      // `is`: the thing drawn before, with what it knows
+      return Object.assign({}, h, orig ? { thing: orig, part: null, copy: part.json.id } : { thing: k, part: part.ask ? part.json.id : null });
     }
     const show = {
       pen: o.pen || 'calm', get story() { return parts[0].story; }, get lost() { return lost; },
@@ -979,23 +1068,26 @@ function play(canvas, json, o) {
       },
       pause() { playing = false; sound(); draw(); },
       seek(s) { t = Math.max(0, Math.min(tl.total, +s || 0)); t0 = performance.now() - t * 1000; sounding = null; sound(); draw(); },
-      line() { const w = tl.where(t), ls = parts[w.i].json.voice && parts[w.i].json.voice.lines || []; let said = ''; for (let i = 0; i < ls.length; i++) if (ls[i].start <= w.local) said = ls[i].text || ''; return said; },
+      line() { const w = tl.where(t), p = parts[w.i], e = own(p, w), ls = p.json.voice && p.json.voice.lines || []; let said = ''; for (let i = 0; i < ls.length; i++) if (ls[i].start <= e) said = ls[i].text || ''; return said; },
       at(e) {      // what is under a click or touch: the drawn word or box, the thing it names in the beats, and the answer it is in (null: the main story)
-        const r = canvas.getBoundingClientRect(), w = tl.where(t), c = parts.length > 1 ? cam(w) : WINQPen.camera(parts[0].story, w.m);
+        const r = canvas.getBoundingClientRect(), w = tl.where(t), c = parts.length > 1 ? camAt(t) : WINQPen.camera(parts[0].story, w.m);
         const x = ((e.clientX - r.left) * 1340 / r.width - c.x) / c.s, y = ((e.clientY - r.top) * 806 / r.height - c.y) / c.s;
-        for (let k = parts.length - 1; k >= 1; k--) if (t >= tl.G[k - 1]) { const h = find(parts[k], x, y, t - tl.G[k - 1]); if (h) return h; }
+        for (let k = parts.length - 1; k >= 1; k--) if (t >= tl.G[k - 1]) { const h = find(parts[k], x, y, t - tl.G[k - 1] - (parts[k].lead || 0)); if (h) return h; }
         return find(parts[0], x, y, w.m);
       },
-      // more of the story, here: an answer to a question about a thing, drawn on a fresh board where the story stands now.
-      // ask: { to (the thing's name), q (the question), story: { id, beats, voice, audio (a path from o.base) } }.
-      // Resolves to the answer as recorded (frozen); the story then plays on through it.
+      // the way the viewer went: every answer in the order asked, with its number on the sheet
+      trail() { return parts.slice(1).map((p, k) => { const from = p.ask.parent ? parts.filter((q) => q.json.id === p.ask.parent)[0] : parts[0], named = from && WINQPen.thing(from.json, p.ask.to); return { n: p.n || k + 1, to: named ? named.label : p.ask.to, q: p.ask.q || null, depth: p.ask.parent ? 2 : 1 }; }); },
+      // more of the story, here: an answer to a question about a thing, on a board of its own beside what it answers
+      // (the tree), linked to the thing, where the story stands now. ask: { to (the thing's name), q (the question),
+      // parent (the id of the answer the thing is in; none for the main story), story: { id, beats, voice, audio (a
+      // path from o.base) } }. Resolves to the answer as recorded (frozen); the story then plays on through it.
       append(ask) {
-        const w = tl.where(t), main = parts[0].story, boards = 1 + (main.views || []).filter((v) => v.w === 1340 && v.h === 806).length;
-        const rec = { at: Math.round(w.m * 1000) / 1000, to: ask.to, q: ask.q, slot: boards + parts.length - 1 };
-        rec.story = WINQPen.answer(json, main, Object.assign({}, rec, { story: ask.story }));
+        const w = tl.where(t), rec = { at: Math.round(w.m * 1000) / 1000, to: ask.to, q: ask.q };
+        if (ask.parent) { if (!parts.some((p) => p.ask && p.json.id === ask.parent)) throw new Error(`no answer "${ask.parent}" to answer inside`); rec.parent = ask.parent; }
+        rec.story = WINQPen.answer(json, parts[0].story, Object.assign({}, rec, { story: ask.story }));
         return askAudio(rec).then((audio) => {
           const p = { json: rec.story, ask: rec, audio }; compileOne(p);
-          parts.push(p); json.asks.push(rec); clock(); sounding = null; sound(); draw();
+          parts.push(p); json.asks.push(rec); place(); clock(); sounding = null; sound(); draw();
           return rec;
         });
       },
@@ -1011,7 +1103,7 @@ function play(canvas, json, o) {
       redraw: draw,
       close() {
         closed = true; playing = false; if (raf) cancelAnimationFrame(raf);
-        parts.forEach((p) => { if (p.audio) { p.audio.pause(); if (p.audio !== o.audio) URL.revokeObjectURL(p.audio.src); } if (!lost) pl.unload(p.story); });
+        parts.forEach((p) => { if (p.audio) { p.audio.pause(); if (p.audio !== o.audio) URL.revokeObjectURL(p.audio.src); } if (!lost) { pl.unload(p.story); if (p.link) pl.unload(p.link); } });
         const give = gl.getExtension('WEBGL_lose_context'); if (give) give.loseContext();
       },
     };

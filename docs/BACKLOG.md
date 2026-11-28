@@ -75,6 +75,13 @@ Still open: asking by remote or voice (the card takes typing only), and a thing 
 - Should the landing pull back to everything, or to the main story with branches folded away? Judge on the TV.
 - How is a thing named so the same thing is recognised across stories (needed for `more`, and for the wiki below)?
 
+## Connecting what the viewer explores (0.11.0)
+
+Done: answers form a tree beside what they answer, links run only in the gutters with matching numbers, an answer's
+thing that the story already draws points back to it (`is`), and the end shows the trail. Next to try: **zoom in**,
+an answer drawn small inside its thing and the camera diving into it (truly vertical, any depth); judge legibility
+on the TV before choosing it over the tree. Also: a mini-map of the tree beside the drawing, to jump between answers.
+
 ## Found in use (2026-11-28), to fix next
 
 Seen while testing the player in depth (0.10.0). The logs (`node tools/report.mjs`) will add to this list.

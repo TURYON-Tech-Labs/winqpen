@@ -41,8 +41,9 @@ An answer is one or both of:
 - **What the thing knows**: `about`, `more`, `sources`, as FORMAT.md section 4 has them for a thing. The player
   attaches them to every thing of that name (`show.know`); nothing drawn changes, and its card shows them.
 - **More of the story**: `story`, two or three beats (FORMAT.md section 4) that fit one board, with their voice. The
-  player draws them on the next free board where the story stands, goes there and comes back (`show.append`; FORMAT.md
-  section 7). `audio` is a path from the served folder's root.
+  player draws them on a board beside what they answer (the tree), linked to the thing by a numbered line, goes there
+  and comes back (`show.append`; FORMAT.md section 7). `audio` is a path from the served folder's root. A thing of the
+  beats that the story already draws is pointed back to (`is`) by `tools/asks.mjs`, so it is not drawn as if new.
 
 Until the answer exists, the server answers its address with `204 No Content`, and the player asks again every second
 and a half, for up to an hour. An agent waiting for questions writes `made/asks/listening.json` (`{ "at" }`) every

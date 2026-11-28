@@ -132,7 +132,7 @@ const dnsHit = W2.hits.find((h) => h.box && h.s === 'DNS'), dns = WINQPen.thing(
 assert.ok(dns.about && dns.sources.length, 'the DNS box does not carry what it means')
 assert.equal(dns.more, 'how-dns-finds-a-website'); assert.ok(index.some((x) => x.id === dns.more), '`more` points at a story that is not in the gallery')
 assert.deepEqual(WINQPen.thing(web, '  dns '), dns, 'the lookup minds case or spacing')
-assert.equal(JSON.stringify(WINQPen.thing(web, 'SYN-ACK')), JSON.stringify({ id: 'SYN-ACK', label: 'SYN-ACK', about: null, more: null, sources: [] }), 'a plain word is a thing that knows nothing')
+assert.equal(JSON.stringify(WINQPen.thing(web, 'SYN-ACK')), JSON.stringify({ id: 'SYN-ACK', label: 'SYN-ACK', about: null, more: null, sources: [], is: null }), 'a plain word is a thing that knows nothing')
 assert.equal(WINQPen.thing(web, 'nothing drawn'), null)
 assert.equal(W2.hits.map((h) => h.s).join(), WINQPen.compile(WINQPen.fromJSON(JSON.parse(JSON.stringify(web, (k, v) => (['about', 'more', 'sources'].includes(k) ? undefined : v))), web.id), { page: big(), voice: web.voice }).hits.map((h) => h.s).join(), 'what a thing knows changes what is drawn')
 assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ label: 'x', sources: 'one' }, 'y'] }] }), /"sources" must be a list/)
@@ -191,6 +191,32 @@ assert.match(says({ ...dns, kickr: 'x' }), /warn "kickr" is not a field/)
 assert.match(says({ ...dns, voice: { lines: dns.voice.lines.slice(1) } }), /error 4 voiced lines for 5 beats/)
 assert.match(says({ ...dns, asks: [{ at: 3, to: 'root', slot: 1, story: { id: 'a', beats: [] } }] }), /error story: the answer, frozen/)
 assert.match(says({ v: 2, id: 'x', beats: [{ say: 'a', form: 'flow', steps: [{ id: 'a', label: 'DNS', about: 'x' }, { id: 'b', label: 'DNS' }] }] }), /two things are called "DNS"/)
+}
+
+// 17. the tree (0.11): an answer sits one column right of what it answers, a row of its own in the order asked;
+// links run only in the gutters; answers are laid out on their own board; `is` points back to a thing already drawn
+{
+const J = (v) => JSON.stringify(v)
+const asks = [{ to: 'a', story: { id: 'x1' } }, { to: 'b', story: { id: 'x2' } }, { to: 'c', parent: 'x1', story: { id: 'x3' } }, { to: 'd', slot: 3, story: { id: 'old' } }]
+const T = WINQPen.tree({ w: 1340, h: 806 }, asks), G = 260
+assert.equal(J(T), J([{ x: 1340 + G, y: 0, depth: 1 }, { x: 1340 + G, y: 2 * (806 + 120), depth: 1 }, { x: 1340 + G + 1340 + G, y: 806 + 120, depth: 2 }, null]), 'the tree places answers by parent, then in order')
+assert.equal(J(WINQPen.tree({ w: 1340, h: 806 }, asks, [300, 400, 200]).map((q) => q && q.y)), J([0, 300 + 120 + 200 + 120, 300 + 120, null]), 'a short answer takes a short row')
+assert.equal(J(WINQPen.tree({ w: 1340, h: 806 }, asks.slice(0, 2))), J(WINQPen.tree({ w: 1340, h: 806 }, asks.slice(0, 2))), 'the tree is not the same twice')
+const L = WINQPen.link({ x: 100, y: 200, w: 120, h: 60 }, 1340, { x: 1600, y: 0 }, 1, 0), line = L.find((c) => c[0] === 'line')[1]
+assert.ok(line.every(([x], i) => i === 0 ? x >= 1340 : x >= 1340 && x <= 1600), 'a link leaves the drawing: it runs only in the gutter')
+assert.equal(L.filter((c) => c[0] === 'text').map((c) => c[3]).join(), '1,1', 'a link has the same number on the thing and on the answer')
+const web = JSON.parse(fs.readFileSync(here + 'gallery/how-a-web-page-loads.json', 'utf8')), M = WINQPen.compile(WINQPen.fromJSON(web, web.id), { page: big(), voice: web.voice })
+const st = { id: 'a1', beats: [{ say: 'It is a phone book for the internet.', form: 'flow', steps: ['name', { label: 'DNS', hot: true, is: 'DNS' }, 'number'] }] }
+const A = WINQPen.answer(web, M, { at: 14, to: 'DNS', q: 'what is it?', story: st })
+assert.ok(!A.cmds.some((c) => c[0] === 'view' || c[0] === 'arrow' && c[3] && c[3].bow === 40), 'a 0.11 answer bakes in no camera and no link: the player places it')
+const R = WINQPen.compile(WINQPen.fromJSON(A), { page: big() })
+assert.ok(R.hits.every((h) => h.x < 1340 && h.y < 806), 'a 0.11 answer is laid out on its own board')
+assert.equal(WINQPen.thing(A, 'DNS').is, 'DNS')
+const plain = { v: 2, id: 'p', beats: [{ say: 'a b c d e f', form: 'flow', steps: ['one', 'two'] }] }, seen = { v: 2, id: 'p', beats: [{ say: 'a b c d e f', form: 'flow', steps: ['one', { label: 'two', is: 'two' }] }] }
+const inks = (s) => { const r = WINQPen.compile(WINQPen.fromJSON(s, 'p'), { page: page() }); return Array.from({ length: r.tn / 6 }, (_, i) => r.texts[i * 48 + 7]) }
+assert.deepEqual([inks(plain)[1], inks(seen)[1]], [WINQPen.INKS.ink, WINQPen.INKS.dim], 'a thing that is drawn elsewhere (is) is not drawn quieter')
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{ label: 'x', is: 3 }, 'y'] }] }), /"is" names a thing/)
+assert.match(WINQPen.lint({ ...web, asks: [{ at: 1, to: 'DNS', parent: 'nobody', story: { id: 'z', cmds: [] } }] }).map((x) => x.says).join(), /parent "nobody" is not an answer asked before it/)
 }
 
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
