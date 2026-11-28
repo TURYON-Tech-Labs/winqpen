@@ -3,7 +3,7 @@
 What is next, in order. Start at the top. Each item says why it matters, what is already decided, where to begin and
 how we will know it is done. Written 2026-11-27, at the end of the session that took WINQPen from 0.1.0 to 0.6.0.
 
-## High priority: Growing stories
+## Done: Growing stories (0.7.0 to 0.9.0)
 
 **The idea.** A story should not end where its author stopped. You pause, point at something drawn, and ask. The
 answer arrives as more of the same drawing: a fresh board beside the one you are on, drawn and spoken as a short
@@ -56,6 +56,10 @@ where an answer goes and what the landing shows are decided: the next free board
   voice, the camera returns, and reloading the saved file replays the whole session identically.
 
 ### Step 3. Ask, and an agent answers (the two-way contract)
+
+**Done in 0.9.0.** `ASK.md`, `POST /ask` in `tools/serve.mjs`, `tools/asks.mjs`, the card's Ask box, `show.know`, and
+section 6 of the skill. Tried end to end: a question about SYN-ACK was answered, voiced and drawn on a new board.
+Still open: asking by remote or voice (the card takes typing only), and a thing named the same across stories.
 
 - **Events out.** The surface reports what the viewer did: `asked { story, thing, time, question }`, by click, key,
   remote or voice.

@@ -8,6 +8,22 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.9.0 (2026-11-28)
+
+Ask, and an agent answers: pause, click a thing, type a question, and a drawn, spoken answer appears on a new board
+without leaving the page. Nothing drawn changes.
+
+- `ASK.md`: the two-way contract. A question goes out as a file (`made/asks/<qid>.json`: the story, the thing, the
+  question, when); an answer comes back as a file: what the thing knows (`about`, `more`, `sources`), more of the
+  story (a few voiced beats), or both. Any agent in any harness can drive it; the library knows nothing of agents.
+- `WINQPen.attach(story, name, knows)`: a copy of the story in which a thing has learned what it means; it draws the
+  same. `show.know(name, knows)` does it to a playing story, and `record()` keeps it.
+- `tools/serve.mjs` takes one write, `POST /ask` (local only, small, only into `made/asks/`), and answers `204` for an
+  answer that has not come yet. `tools/asks.mjs` is the agent's side: `wait`, `list`, and `answer <qid> <file>`, which
+  lays the beats out, voices them and publishes the answer.
+- The player's card has an Ask box. The answer fills in the card, and its beats are drawn and played at once.
+- The `winqpen` skill answers questions from the player (`/winqpen answer`, section 6).
+
 ## 0.8.0 (2026-11-28)
 
 A story that grows while it plays. Nothing drawn changes for a story with no answers.

@@ -1,6 +1,6 @@
 ---
 name: winqpen
-description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that draws itself in time with a voice, and open it in the local player. Use when the user invokes winqpen with a concept (/winqpen <concept> in Claude Code, $winqpen <concept> in Codex), or asks to "explain X as a winqpen story", "draw X with the pen", or "make a WINQPen story about X".
+description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that draws itself in time with a voice, and open it in the local player; and answer the questions viewers ask about drawn things while a story plays. Use when the user invokes winqpen with a concept (/winqpen <concept> in Claude Code, $winqpen <concept> in Codex), asks to "explain X as a winqpen story", "draw X with the pen", "make a WINQPen story about X", or to "answer questions from the player" / "/winqpen answer".
 ---
 
 # winqpen <concept>
@@ -81,3 +81,19 @@ Run `node tools/play.mjs made/<id>.json` once more without `--no-open`. Then: th
 it shows), and what you changed after looking. Then offer the next step: click anything drawn
 and say "more on <thing>" for a follow-up story, or name a beat to change (edit the JSON and rerun `tools/play.mjs`;
 only changed lines are voiced again).
+
+## 6. Answering questions from the player (`/winqpen answer`)
+
+A viewer pauses a story, clicks a drawn thing and types a question; it arrives as a file, and the answer you write is
+drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in the library folder. The loop:
+
+1. `npm start` must be running (it takes the questions). Then wait for one, in the background so you are told when it
+   comes: `node tools/asks.mjs wait`. It prints the question, the thing, what it already knows, and every sentence of
+   the story (the one that names the thing is marked `→`).
+2. Answer what was asked, about that thing, in the story's own terms. Facts first, as in section 1.
+3. Write the answer as JSON: `about` (one or two sentences: what the thing means here), `sources` (where that comes
+   from) and, when the question needs a picture, `beats`: two or three, one board, written as in section 2 (forms by
+   the question each line answers, labels of four words or fewer, `on` where a line names several parts). Add `more`
+   only with the id of a gallery story that really goes deeper.
+4. `node tools/asks.mjs answer <qid> <file>`. It refuses beats that cannot be drawn and says why: fix and run again.
+5. Go back to 1. Stop when the user says so.

@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -637,6 +637,28 @@ function thing(story, name) {
   return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [] };
 }
 
+// A THING LEARNS. attach(story, name, knows) -> a copy of the story in which every thing called `name` (by id or label)
+// carries `knows` ({ about, more, sources }, any of them). A thing written as a plain word becomes { label: word },
+// which draws the same. Throws when nothing is called that, or when what it is given is not what a thing takes.
+function attach(story, name, knows) {
+  const key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase(), want = key(name || ''), add = {};
+  Object.keys(knows || {}).forEach((k) => {
+    const v = knows[k]; if (v === undefined || v === null) return;
+    if (!KNOWS[k]) throw new Error(`a thing does not take "${k}" (it takes: ${Object.keys(KNOWS).join(', ')})`);
+    if (k === 'sources' ? !Array.isArray(v) || !v.every((x) => typeof x === 'string' && x) : typeof v !== 'string' || !v) throw new Error(`"${k}" must be ${KNOWS[k]}`);
+    add[k] = k === 'sources' ? v.slice() : v;
+  });
+  const out = JSON.parse(JSON.stringify(story)); let n = 0;
+  (function walk(v) {
+    if (Array.isArray(v)) { v.forEach((x, i) => { if (typeof x === 'string' && key(x) === want) { v[i] = Object.assign({ label: x }, add); n++; } else walk(x); }); return; }
+    if (!v || typeof v !== 'object') return;
+    if ((v.label !== undefined && key(v.label) === want) || (typeof v.id === 'string' && key(v.id) === want)) { Object.assign(v, add); n++; }
+    Object.keys(v).forEach((k) => { if (k !== 'say' && k !== 'on' && k !== 'sources' && k !== 'cmds' && k !== 'voice') walk(v[k]); });
+  })(out.beats);
+  if (!n) throw new Error(`nothing in the story is called "${name}"`);
+  return out;
+}
+
 // pen commands moved by (dx, dy) on the sheet
 function shift(cmds, dx, dy) {
   const P = (p) => [r1(p[0] + dx), r1(p[1] + dy)], r1 = (v) => Math.round(v * 10) / 10;
@@ -682,7 +704,7 @@ function answer(main, drawn, ask) {
   function r1(v) { return Math.round(v * 10) / 10; }
 }
 
-Object.assign(WINQPen, { layout, thing, shift, answer, FORMS: Object.keys(SIZE) });
+Object.assign(WINQPen, { layout, thing, attach, shift, answer, FORMS: Object.keys(SIZE) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame
@@ -904,6 +926,14 @@ function play(canvas, json, o) {
           parts.push(p); json.asks.push(rec); clock(); sounding = null; sound(); draw();
           return rec;
         });
+      },
+      // what a thing knows, learned while the story plays (an agent's answer): { about, more, sources }. The story and
+      // every answer that names it learn it; nothing drawn changes, and record() keeps it.
+      know(name, knows) {
+        let n = 0;
+        parts.forEach((p, k) => { try { p.json = WINQPen.attach(p.json, name, knows); n++; } catch (e) { if (!/nothing in the story is called/.test(e.message)) throw e; } if (k) json.asks[k - 1].story = p.json; });
+        if (!n) throw new Error(`nothing drawn is called "${name}"`);
+        const asks = json.asks; json = Object.assign({}, parts[0].json, { asks });
       },
       record() { return JSON.parse(JSON.stringify(json)); },      // the story and every answer, in the order asked: replays the session exactly
       redraw: draw,

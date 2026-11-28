@@ -1,6 +1,6 @@
 {
   "name": "winqpen",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "A pen for explanations: a story is a small script of what the pen draws, in time with a voice. One file, no build step, no dependencies.",
   "main": "winqpen.js",

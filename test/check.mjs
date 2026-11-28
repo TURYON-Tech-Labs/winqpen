@@ -166,6 +166,18 @@ assert.deepEqual([3, 6, 10, 25, 33, 35, 80].map(w), ['0,3,3', '2,5,1', '0,6,6', 
 assert.equal(WINQPen.timeline(30, []).total, 30)
 }
 
+// 15. a thing learns (an agent's answer): what it knows is attached without changing what is drawn
+{
+const web = JSON.parse(fs.readFileSync(here + 'gallery/how-a-web-page-loads.json', 'utf8')), drawn = (s) => hash(WINQPen.compile(WINQPen.fromJSON(s, s.id), { page: big(), voice: s.voice }))
+const L = WINQPen.attach(web, 'syn-ack', { about: 'The server agrees, and asks back.', sources: ['https://www.rfc-editor.org/rfc/rfc9293'] })
+assert.equal(WINQPen.thing(L, 'SYN-ACK').about, 'The server agrees, and asks back.')
+assert.equal(WINQPen.thing(web, 'SYN-ACK').about, null, 'attach changed the story it was given')
+assert.equal(drawn(L), drawn(web), 'a thing that learned draws differently')
+assert.throws(() => WINQPen.attach(web, 'nothing drawn', { about: 'x' }), /nothing in the story is called/)
+assert.throws(() => WINQPen.attach(web, 'DNS', { colour: 'red' }), /does not take "colour"/)
+assert.throws(() => WINQPen.attach(web, 'DNS', { sources: 'one' }), /"sources" must be a list/)
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })

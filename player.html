@@ -29,6 +29,9 @@
   .card p { margin: 0 0 10px; } .card .none { color: var(--mute); } .card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--mute); }
   .card ul a { color: var(--mute); word-break: break-all; } .card .deeper { display: inline-block; margin: 2px 0 12px; font-weight: 600; text-decoration: none; }
   .card .x { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--mute); font-size: 20px; cursor: pointer; } .card .x:hover { color: var(--fg); background: #ffffff14; }
+  .card form { display: flex; gap: 6px; margin: 12px 0 0; } .card input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  .card form button { font: 600 13px system-ui, sans-serif; padding: 0 12px; border-radius: 8px; border: 0; background: var(--hot); color: #10141b; cursor: pointer; }
+  .card .status { margin: 8px 0 0; font-size: 13px; color: var(--mute); }
   .card small { display: block; margin: 0 0 4px; color: var(--mute); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
   /* the control bar: the seek line on top, the buttons under it, as video players have it */
   .controls { padding: 6px 10px 8px; border-top: 1px solid var(--line); }
@@ -194,8 +197,33 @@ fetch(file).then((r) => r.json()).then((story) => {
       $('cardBody').innerHTML = `<small>${esc(clock(show.time))} · paused</small><h2>${esc(k.label)}</h2>`
         + (k.about ? `<p>${esc(k.about)}</p>` : '<p class="none">Nothing is attached to this yet.</p>')
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
-        + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '');
-      $('card').hidden = false;
+        + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
+        + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[k.label] || '')}</p>`;
+      $('card').hidden = false; cardFor = { hit, e };
+      $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(k.label, text, hit.part); };
+    }
+    // ASKING (ASK.md): the question goes to the local server, an agent answers it in a file, and the answer is drawn here:
+    // what the thing means on its card, and a few beats on a fresh board of this story
+    let cardFor = null; const waiting = {};
+    const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && (cardFor.hit.thing || { label: cardFor.hit.s }).label === label) $('askStatus').textContent = text; };
+    const fromRoot = (p) => '../'.repeat(base.split('/').filter(Boolean).length) + p;      // a path from the served folder's root -> from this story's folder
+    function ask(label, text, part) {
+      status(label, 'Asking…');
+      fetch('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
+        .then((r) => (r.ok ? r.json() : r.json().then((x) => { throw new Error(x.error || r.status); }, () => { throw new Error('asking needs the local server (npm start)'); })))
+        .then((got) => { status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
+        .catch((err) => status(label, 'Could not ask: ' + err.message));
+    }
+    function poll(got, label, text, since) {
+      fetch(got.answer, { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
+        if (!ans) { if (Date.now() - since < 15 * 60e3) setTimeout(() => poll(got, label, text, since), 1500); else status(label, 'No answer came.'); return; }
+        const knows = { about: ans.about, more: ans.more, sources: ans.sources };
+        if (ans.about || ans.more || ans.sources) { try { show.know(label, knows); } catch (e) { /* the thing is a word the beats do not name: its card shows what came instead */ } }
+        if (!ans.story) { status(label, 'Answered.'); if (cardFor && !$('card').hidden) openCard(Object.assign({}, cardFor.hit, { thing: Object.assign({ label, more: null, sources: [] }, (cardFor.hit.thing || {}), JSON.parse(JSON.stringify(knows))) }), cardFor.e); $('save').hidden = false; return; }
+        const st = Object.assign({}, ans.story); if (st.audio) st.audio = fromRoot(st.audio);
+        status(label, 'Answered: drawing it now.');
+        show.append({ to: label, q: text, story: st }).then(() => { $('save').hidden = false; closeCard(); go(); show.play(); }, (err) => status(label, 'The answer could not be drawn: ' + err.message));
+      });
     }
     $('cardX').onclick = closeCard;
     $('c').onclick = (e) => {
