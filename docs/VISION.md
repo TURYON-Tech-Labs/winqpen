@@ -38,12 +38,19 @@ These came from using the pen inside WINQPad, its first host, from 2026-11-06 to
 
 ## Two directions
 
-A video player moves in one direction: along its timeline. Its connection is a buffer, which streams the next
-stretch of the same thing. WINQPen moves in two: along the story's time, and down into any thing it draws, as deep as
-the viewer wants to go. Its connection is an intelligence engine, which streams new answers, drawn as more of the same
-sheet. A WINQPen player therefore says what its connection lets it do (connected, thinking, no engine, offline), as a
-video player shows buffering; with no engine it still plays, and shows what is kept with the story. The engine is
-outside the library (rule 6): the contract between them is `ASK.md`.
+A video player's buffer brings in the next stretch of a fixed timeline. WINQPen also moves in a second direction:
+down into what the story draws. The viewer can select a drawn thing and ask about it. The intelligence engine
+supplies the next story in the direction the viewer chose. The player draws and speaks that story on the same
+sheet, and the viewer can ask about something in the answer and keep going. Asking aloud is part of that vision.
+
+The story format makes this repeatable. Each beat pairs a spoken line with a drawing, and the things it draws can
+be named and selected. The engine returns a story in that same structure, linked to the thing that prompted it.
+That gives the player enough information to play the answer, offer its things for further exploration, and replay
+the path the viewer took.
+
+The player shows what its connection lets it do (connected, thinking, no engine, offline), much as a video player
+shows buffering. With no engine, it still plays and shows what is kept with the story. The engine lives outside
+the library (rule 6), and `ASK.md` defines how the player and engine communicate.
 
 ## What must stay true
 

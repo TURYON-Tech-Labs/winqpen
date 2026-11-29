@@ -134,6 +134,49 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
 - **Richer pictures.** Real charts, trees and graphs, code, one thing visibly turning into another, two things in one
   box (the hash-collision story could not show that).
 
+## Enhanced features (opt-in, beyond the core)
+
+Features a host turns on when it needs them. Every story still plays without them. Background:
+`docs/reflections/from_simons.md`, which argues that models now draw well enough for the thirteen forms to hold
+them back.
+
+### Security levels, and pictures
+
+**The idea.** A story may ask for more than the strict format: pictures first, and other kinds later. The host
+decides how much it allows, the way a phone app asks for permissions.
+
+| level | a story may carry | default for |
+|---|---|---|
+| 0 · strict | beats, pen commands, its own symbols as pen data | shared links, feeds, the TV |
+| 1 · pictures | SVG (and later PNG) drawn as images; no scripts run | your own gallery |
+| 2 · remote | pictures fetched from other addresses | a feed you trust |
+| 3 · code | JavaScript stories (as today) | only your own machine |
+
+**Decided.**
+- The host sets the level, never the story (rule 6). A story declares what it needs, and the player decides.
+- Every story plays at level 0. Each picture names a fallback (a symbol, or a box with its label). A player below
+  the level draws the fallback and says so.
+- Assets load before play, never during it (rules 1 to 3). A missing one falls back.
+- An SVG is always loaded as an image, never inline: then a browser runs no script in it and fetches nothing it
+  names.
+
+**Tried 2026-11-29**, in `made/experiments/svg-pictures/` (its README has the results). Loading, checks, fallback
+and the hostile-SVG probe all held. What it found: a picture on the host's own layer hides any mark the pen draws
+on it later, so a picture has to be part of the compiled drawing. Placement also had to be guessed, because the
+library does not report a thing's drawn rectangle.
+
+**In order.**
+1. The library reports each thing's drawn rectangle (needed by any picture, and by better overlap checks).
+2. `tools/svg2pen.mjs`: an SVG (written by the model, or exported from Inkscape or Figma) becomes pen commands, a
+   story-local symbol drawn by the pen at level 0, in any style. No library change.
+3. Level 1 in the library: a thing's picture, a story's `needs`, the host's level, and the picture compiled into
+   the drawing order (a textured quad). This is a format change: `FORMAT.md`, `winqpen-rs`, and the 2020 TV.
+4. Levels 2 and 3, only when a real story needs them.
+
+**Done when:** a story names an SVG for a thing. At level 0 it plays with its fallback and no picture is fetched.
+At level 1 the picture is drawn in time with its line, under any later mark on that thing, and a hostile SVG runs
+nothing in Chromium 69, Safari and the Rust player.
+
 ## Decisions that are the owner's
 
 - **The licence.** There is none, so nobody else may use this yet.
@@ -147,3 +190,30 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
 2. Read the "Growing stories" section above, then `FORMAT.md` sections 4 to 6 and the `play` function at the end of
    `winqpen.js`.
 3. Begin with step 1: add `about`, `more`, `sources` to `THING`, write the lookup, and make the player show them.
+
+## From the morning brief (opened 2026-11-29)
+
+**The idea.** The hosted TURYON Signals morning brief draws its EXPLAINS leaf with WINQPen every day from 2026-11-30:
+about thirty beats a morning, on a recorded human voice, about real tech news. That makes it the pen's daily test.
+The aim, in the person's words: in a month the pen has every kind of illustration a tech story needs.
+
+**Where the work comes from.** Each morning's story file lists what the pen could not draw (`gaps`), and one command
+adds them up across the briefs with how often each form was used:
+
+```bash
+cd ~/work/tooling/curiosity-studio && ./scripts/studio pen --usage
+```
+
+Take the gap that came up on the most mornings. A gap seen once is a note; seen three times it is a form, a symbol or
+a field. The first morning (2026-11-29, 33 drawings: 9 `flow`, 6 `scene`, 4 `change`, 4 `compare`) wrote down nine:
+a file's layout with a tail, a funnel, a value that is a range, two things proved equal, a gate with three outcomes,
+missing symbols (agent, model, terminal, real marks), a visual before and after, small labels inside `zoom` and
+`territory`, and a wide sheet (the brief's leaf is 2.5 to 1; a board is 1340 x 806).
+
+**How we will know.** Flow's share of the drawings falls (27% on day one: a flow is often boxes of words), and a
+week of briefs writes down no gap that an earlier week already had. Review on 2026-12-29.
+
+The requirements behind these, with what was seen and why, are in `requirements_input.md` at the top of this repo
+(R1, the person's: a library of objects the pen can draw).
+
+Where this sits in the order above is the person's call; it was appended, not ranked.

@@ -21,3 +21,6 @@ The rules that are easy to break:
 - Your own stories go in `made/`, not `gallery/`. `gallery/` is what the front page shows and what the tests draw:
   each story's JSON, its voice and the picture it makes, side by side.
 - To make a story from a concept, use the skill in `skills/winqpen/SKILL.md`.
+- `winqpen-rs/` is the Rust port and the native Mac player (GPUI). A change to the renderer or strategies in
+  `winqpen.js` is ported there in the same change, with its `VERSION` bumped to match; `cd winqpen-rs && cargo test`
+  holds the two together over the whole gallery. See [winqpen-rs/README.md](winqpen-rs/README.md).

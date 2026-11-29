@@ -58,8 +58,15 @@ Every change to `winqpen.js` bumps `WINQPen.VERSION` (and `package.json`) and ad
 the version is 0.x: a minor bump may change what a story draws or the API, a patch bump changes neither. A release
 is a commit and `git tag -a v<VERSION>`.
 
+## The Rust port
+
+`winqpen-rs/` draws the same stories natively (a GPUI player on this Mac). `cd winqpen-rs && cargo test` runs
+`winqpen.js` beside it over every gallery story and fails when the two draw differently or claim different versions.
+A change to the renderer or the strategies is ported there in the same change. See [winqpen-rs/README.md](../winqpen-rs/README.md).
+
 ## Before you send a change
 
-- `npm test` passes, and `npm run test:visual` if you touched drawing, the player or a page.
+- `npm test` passes, and `npm run test:visual` if you touched drawing, the player or a page; `cargo test` in
+  `winqpen-rs/` if you touched `winqpen.js`.
 - You looked at it: open the gallery and the stories you changed. Numbers cannot judge how a story looks.
 - Anything that changes the cost of a frame was tried on old hardware, or says that it was not.
