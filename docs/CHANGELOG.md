@@ -8,6 +8,42 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.0 (2026-11-29)
+
+Twenty-one objects, from every morning brief with a script (29 scripts, 2026-10-09 to 11-29). Each is a noun two
+briefs or more named and the library could not draw. Briefs naming it, by a keyword count over the scripts (rough:
+a keyword can match an unrelated word):
+
+| object | briefs | stands for |
+|---|---|---|
+| `editor` | many | an IDE (JetBrains, VS Code, Cursor, GoLand) |
+| `search` | 20 | search, scan, query, review |
+| `coin` | 19 | a price, a cost, a payment, a wallet |
+| `check` | 17 | a verifier, a test that passes, a checker |
+| `package` | 16 | a library, a dependency, a release |
+| `api` | 15 | an API, MCP, a protocol, an endpoint |
+| `board` | 14 | a device, firmware, an SoC, a controller |
+| `bug` | 13 | a vulnerability, a CVE, an exploit |
+| `certificate` | 11 | a certificate, a proof certificate |
+| `sandbox` | 10 | a sandbox, a microVM, a jail |
+| `robot` | 10 | a robot arm, a humanoid |
+| `gpu` | 10 | a graphics card, an accelerator |
+| `router` | 9 | a model router, a fallback chain, routing |
+| `clock` | 9 | a deadline, a timer, a disclosure clock |
+| `globe` | 8 | the web, websites, a domain |
+| `power` | 7 | electricity, the grid, a battery |
+| `badge` | 6 | an identity, a credential, a service account |
+| `browser` | 6 | a browser, an extension, a page |
+| `shield` | 5 | a guard, a guardrail, a shield |
+| `plug` | 3 | an adapter, a plug-in |
+| `molecule` | 3 | a molecule, a protein, a drug |
+
+- Left out: a kernel and a queue (layers and lines, which `stack` and `multiples` draw), a camera (said, rarely meant),
+  a car and a factory (one brief each).
+- `winqpen-rs` keeps its objects as a JSON copy of `OBJECTS`, and `cargo test` fails when they differ or when any
+  object draws differently in Rust.
+- The gallery page's objects section shows all 40.
+
 ## 0.12.0 (2026-11-29)
 
 Objects: a thing in a tech story is drawn as itself (R1 in `requirements_input.md`, from the first morning brief,

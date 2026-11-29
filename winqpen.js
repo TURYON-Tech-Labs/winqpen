@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.12.0';
+const VERSION = '0.13.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -330,6 +330,28 @@ const OBJECTS = {
   repo: { o: [[30, 18, 8], [30, 82, 8], [72, 34, 8]], d: 'M30 26 V74 M72 42 Q72 64 30 66' },
   window: { d: 'M6 12 H94 V88 H6 Z M6 28 H94', dim: 'M16 42 H50 M16 54 H84 M16 66 H72 M16 78 H60' },
   binary: { d: 'M14 10 H86 V90 H14 Z M28 25 L32 22 V40 M64 25 L68 22 V40 M46 60 L50 57 V75', o: [[50, 31, 7], [32, 66, 7], [68, 66, 7]] },
+  // from the morning briefs 2026-10-09 to 11-29: each named in two briefs or more (counts in docs/CHANGELOG.md, 0.13.0)
+  sandbox: { d: 'M32 34 H68 V66 H32 Z', dim: 'M6 10 L15 10 M21 10 L30 10 M36 10 L45 10 M51 10 L60 10 M66 10 L75 10 M81 10 L90 10 M94 10 L94 19 M94 25 L94 34 M94 40 L94 49 M94 55 L94 64 M94 70 L94 79 M94 85 L94 90 M94 90 L85 90 M79 90 L70 90 M64 90 L55 90 M49 90 L40 90 M34 90 L25 90 M19 90 L10 90 M6 90 L6 81 M6 75 L6 66 M6 60 L6 51 M6 45 L6 36 M6 30 L6 21 M6 15 L6 10', hot: 'M42 50 H58' },
+  robot: { d: 'M18 92 H62 M28 92 V84 H52 V92 M40 76 L28 44 M28 44 L64 24 M71 20 L86 12 L93 19 M71 28 L86 36 L93 29', o: [[40, 76, 8], [28, 44, 7], [64, 24, 7]] },
+  gpu: { d: 'M6 28 H94 V74 H6 Z M16 74 V84 M28 74 V84 M40 74 V84 M52 74 V84', o: [[30, 51, 14], [70, 51, 14]], hot: 'M30 51 V40 M70 51 V40' },
+  browser: { d: 'M6 12 H94 V88 H6 Z M6 30 H94', dim: 'M30 16 H88 V25 H30 Z M18 44 H82 M18 56 H82 M18 68 H60', hot: 'M18 21 L12 21 M15 17 L11 21 L15 25' },
+  shield: { d: 'M50 6 L88 20 V48 Q88 80 50 96 Q12 80 12 48 V20 Z', dim: 'M50 18 V84' },
+  check: { o: [[50, 50, 40]], hot: 'M30 52 L44 66 L72 36' },
+  certificate: { d: 'M6 14 H94 V70 H6 Z', dim: 'M18 28 H82 M18 40 H70 M18 52 H48', o: [[72, 64, 12, 'hot']], hot: 'M64 74 L60 94 L70 88 L80 94 L78 74' },
+  badge: { d: 'M8 22 H92 V84 H8 Z M40 22 V12 H60 V22 M16 74 Q30 56 44 74', o: [[30, 46, 10]], dim: 'M54 42 H84 M54 54 H84 M54 66 H74' },
+  coin: { o: [[50, 50, 42]], hot: 'M62 36 Q50 28 40 36 Q34 44 50 50 Q66 56 60 64 Q50 72 38 64 M50 22 V78' },
+  bug: { d: 'M50 30 Q74 30 74 60 Q74 92 50 92 Q26 92 26 60 Q26 30 50 30 Z M26 50 L10 42 M26 62 L8 62 M28 76 L12 86 M74 50 L90 42 M74 62 L92 62 M72 76 L88 86 M45 14 L38 4 M55 14 L62 4', o: [[50, 21, 9]], dim: 'M50 30 V92' },
+  board: { d: 'M6 18 H94 V82 H6 Z M38 34 H62 V58 H38 Z', dim: 'M62 46 H84 M16 46 H38 M50 58 V72 M14 74 H20 M26 74 H32 M68 74 H74 M80 74 H86', hot: 'M80 28 H86' },
+  router: { o: [[34, 50, 12]], d: 'M4 50 H22 M45 45 L84 20 M46 50 H86 M45 55 L84 80 M75 18 L86 19 L81 29 M78 44 L88 50 L78 56 M75 82 L86 81 L81 71' },
+  power: { d: 'M58 4 L22 56 H48 L40 96 L78 40 H52 Z' },
+  clock: { o: [[50, 56, 38]], d: 'M50 56 V32 M50 56 L66 66 M42 8 H58 M50 8 V18', dim: 'M50 24 V28 M82 56 H78 M50 88 V84 M18 56 H22' },
+  search: { o: [[42, 42, 28]], d: 'M62 62 L90 90', dim: 'M28 36 Q32 26 42 24' },
+  package: { d: 'M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92', dim: 'M30 18 L70 38' },
+  plug: { d: 'M28 40 H72 V64 Q72 82 50 82 Q28 82 28 64 Z M40 40 V18 M60 40 V18 M50 82 V98' },
+  editor: { d: 'M6 12 H94 V88 H6 Z M6 26 H94 M28 26 V88', dim: 'M12 38 H22 M12 48 H22 M12 58 H22 M36 40 H62 M42 50 H78 M42 60 H70 M36 70 H56', hot: 'M64 66 V78' },
+  api: { d: 'M36 12 Q24 12 24 24 V40 Q24 50 12 50 Q24 50 24 60 V76 Q24 88 36 88 M64 12 Q76 12 76 24 V40 Q76 50 88 50 Q76 50 76 60 V76 Q76 88 64 88', hot: 'M40 50 H60 M53 43 L60 50 L53 57' },
+  globe: { o: [[50, 50, 42]], d: 'M8 50 H92 M50 8 Q20 50 50 92 Q80 50 50 8', dim: 'M16 30 H84 M16 70 H84' },
+  molecule: { o: [[28, 28, 11, 'hot'], [72, 32, 11], [48, 70, 11], [84, 80, 9]], d: 'M39 29 L61 31 M33 38 L44 60 M66 42 L54 61 M59 72 L75 77' },
 };
 // the symbols drawn by code in layout (SYMBOLS), named here so lint can tell a known name from a typo
 const SYMBOL_NAMES = ['db', 'page', 'person', 'server', 'cloud', 'lock', 'chip', 'meter', 'phone', 'laptop', 'key', 'packet'];

@@ -131,7 +131,7 @@ fetch('gallery/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.ma
       const tile = document.createElement(s.object ? 'div' : 'a'); tile.className = 'tile'; if (!s.object) tile.href = 'player.html?s=' + encodeURIComponent(s.id);
       const c = document.createElement('canvas'); c.width = TW; c.height = TH; s.ctx = c.getContext('2d'); tile.append(c); tile.story = s;
       document.getElementById(s.object ? 'objects' : s.beats ? 'beats' : 'cmds').append(tile);
-      if (s.object && !s.err) { tile.insertAdjacentHTML('beforeend', `<p><code>"sym": "${s.object}"</code><small>${WINQPen.OBJECTS[s.object] ? 'object · data, new in 0.12' : 'symbol · drawn by code'}</small></p>`); stories.push(s); watch.observe(tile); }
+      if (s.object && !s.err) { tile.insertAdjacentHTML('beforeend', `<p><code>"sym": "${s.object}"</code><small>${WINQPen.OBJECTS[s.object] ? 'object · data' : 'symbol · drawn by code'}</small></p>`); stories.push(s); watch.observe(tile); }
       else if (!s.err) {      // a story that cannot be drawn stays in the gallery, red, with why
         tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.beats ? s.beats.map((b) => b.form).filter((f, i, a) => a.indexOf(f) === i).join(' · ') : s.why}</small></p>`);
         stories.push(s); watch.observe(tile);

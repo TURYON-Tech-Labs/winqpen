@@ -134,8 +134,9 @@ The forms, by the question the line answers:
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
 `{ id, label, sym, hot, on, c, value, show, at, when, about, more, sources, is }`.
 - `sym` draws an object instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
-  `laptop` `key` `packet`, and (0.12) `agent` `model` `file` `terminal` `repo` `window` `binary`, or one the story
-  brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
+  `laptop` `key` `packet`; (0.12) `agent` `model` `file` `terminal` `repo` `window` `binary`; (0.13) `sandbox`
+  `robot` `gpu` `browser` `shield` `check` `certificate` `badge` `coin` `bug` `board` `router` `power` `clock`
+  `search` `package` `plug` `editor` `api` `globe` `molecule`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
 - `hot` draws it in the `hot` ink: the point of the beat.
 - `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a

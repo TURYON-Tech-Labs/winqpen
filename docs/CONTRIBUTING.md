@@ -40,7 +40,7 @@ Your own stories that are not test cases go in `made/`, which git ignores.
 to pen commands) and the player (WebGL).
 
 - **A new object** is one entry in `OBJECTS` (path data in a 100 x 100 box; FORMAT.md section 4, "Objects"), the
-  same entry in `library()` in `winqpen-rs/src/strategy.rs`, and its name in FORMAT.md's list. Try it first as a
+  same entry in `OBJECTS` in `winqpen-rs/src/strategy.rs` (a JSON copy; `cargo test` fails when they differ), and its name in FORMAT.md's list. Try it first as a
   story's own `objects`; it joins the library when a second story needs it. Look at it drawn small: circles under
   about 8 units come out as blobs. The twelve older symbols are functions in `SYMBOLS`; new ones are data.
 - **A new form** is one function in `S`, its default size and height in `SIZE` and `HEIGHT`, and its fields in
