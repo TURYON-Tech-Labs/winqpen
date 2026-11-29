@@ -18,6 +18,7 @@
   .tile:hover, .tile:focus-visible { border-color: var(--hot); outline: none; }
   .tile canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; transform: scaleY(-1); }      /* WebGL's pixels come out bottom row first */
   .tile p { margin: 0; padding: 8px 12px 10px; } .tile b { font-weight: 600; } .tile small { color: var(--mute); display: block; }
+  .objects { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); } .objects .tile p { text-align: center; } .objects .tile b { font: 700 20px Kalam, cursive; }
   .tile.err { border-color: #c0392b; } .tile.err small { color: #ff8a7a; }
   .note { max-width: 68ch; margin: 18px 0 6px; padding: 4px 0 4px 16px; border-left: 3px solid var(--hot); color: var(--mute); }
   .note p { font-size: 15px; }
@@ -47,6 +48,8 @@
 </header>
 <h2>Written as meaning: the pen chose the layout</h2>
 <div class="grid" id="beats"></div>
+<h2>Objects: what a thing's <code>sym</code> can name, drawn by the pen</h2>
+<div class="grid objects" id="objects"></div>
 <h2>Written as pen commands: aired on WINQPad</h2>
 <div class="grid" id="cmds"></div>
 <footer>Make your own: <code>/winqpen &lt;concept&gt;</code> in Claude Code, <code>$winqpen &lt;concept&gt;</code> in Codex, or write a story file and run <code>npm run play -- made/&lt;id&gt;.json</code>.</footer>
@@ -97,14 +100,24 @@ function compileShared(s, style) {
 function build(list, style) {
   list.forEach((s) => { if (s.r) player.unload(s.r); s.r = null; }); pages.forEach((pg) => pg.tex && gl.deleteTexture(pg.tex));
   page = WINQPen.newPage(2048, 2048); pages = [page];
-  list.forEach((s) => { try { s.r = player.load(compileShared(s, style)); } catch (err) { s.err = err; } });
+  list.forEach((s) => { try { const d = compileShared(s, style); if (s.object) s.cam = framing(d); s.r = player.load(d); } catch (err) { s.err = err; } });
   player.uploadPage(page);      // the last page, once every story is on one
 }
+// An object's tile: a one-thing story, and a camera that fills the tile with the object and its name. The bounds are
+// what was drawn (strokes and words), less the progress rule along the bottom.
+function framing(d) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const add = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  d.tracks.forEach((k) => { if (k.pts.every((p) => p[1] < 770)) k.pts.forEach((p) => add(p[0], p[1])); });
+  d.hits.forEach((h) => { add(h.x, h.y); add(h.x + h.w, h.y + h.h); });
+  const s = Math.min(W * .7 / (x1 - x0), H * .62 / (y1 - y0));
+  return { x: W / 2 - (x0 + x1) / 2 * s, y: H * .54 - (y0 + y1) / 2 * s, s };
+}
+const objects = WINQPen.SYMBOLS.map((k) => ({ id: 'object-' + k, object: k, v: 2, beats: [{ say: k, form: 'scene', things: [{ label: k, sym: k }] }] }));
 function frame(now) {
   const span = Math.max(1, ...stories.map((s) => s.r.dur)) + 3, t = ((now - t0) / 1000 * 2) % span;      // twice as fast as spoken: it is a silent preview
   stories.forEach((s) => {
     if (!s.seen || !s.r) return;      // only the tiles on screen are drawn
-    gl.clear(gl.COLOR_BUFFER_BIT); player.draw(s.r, Math.min(t, s.r.dur), 0, 0, 1, 'never');
+    gl.clear(gl.COLOR_BUFFER_BIT); player.draw(s.r, Math.min(t, s.r.dur), 0, 0, 1, 'never', s.cam ? { cam: s.cam, hud: false } : undefined);
     gl.readPixels(0, 0, TW, TH, gl.RGBA, gl.UNSIGNED_BYTE, bytes); s.ctx.putImageData(image, 0, 0);
   });
   requestAnimationFrame(frame);
@@ -112,12 +125,14 @@ function frame(now) {
 fetch('gallery/index.json').then((r) => r.json()).then((ix) => Promise.all(ix.map((x) => fetch(`gallery/${encodeURIComponent(x.id)}.json`).then((r) => r.json()).then((s) => ({ ...x, ...s })))))
   .then((list) => document.fonts.load('400 36px Kalam').then(() => {
     const watch = new IntersectionObserver((es) => es.forEach((e) => { e.target.story.seen = e.isIntersecting; }));
+    list = list.concat(objects);
     build(list, STYLES.plain);
     list.forEach((s) => {
-      const tile = document.createElement('a'); tile.className = 'tile'; tile.href = 'player.html?s=' + encodeURIComponent(s.id);
+      const tile = document.createElement(s.object ? 'div' : 'a'); tile.className = 'tile'; if (!s.object) tile.href = 'player.html?s=' + encodeURIComponent(s.id);
       const c = document.createElement('canvas'); c.width = TW; c.height = TH; s.ctx = c.getContext('2d'); tile.append(c); tile.story = s;
-      document.getElementById(s.beats ? 'beats' : 'cmds').append(tile);
-      if (!s.err) {      // a story that cannot be drawn stays in the gallery, red, with why
+      document.getElementById(s.object ? 'objects' : s.beats ? 'beats' : 'cmds').append(tile);
+      if (s.object && !s.err) { tile.insertAdjacentHTML('beforeend', `<p><code>"sym": "${s.object}"</code><small>${WINQPen.OBJECTS[s.object] ? 'object · data, new in 0.12' : 'symbol · drawn by code'}</small></p>`); stories.push(s); watch.observe(tile); }
+      else if (!s.err) {      // a story that cannot be drawn stays in the gallery, red, with why
         tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.beats ? s.beats.map((b) => b.form).filter((f, i, a) => a.indexOf(f) === i).join(' · ') : s.why}</small></p>`);
         stories.push(s); watch.observe(tile);
       } else { tile.classList.add('err'); tile.insertAdjacentHTML('beforeend', `<p><b>${name(s.id)}</b><small>${s.err.message}</small></p>`); }
