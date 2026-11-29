@@ -219,6 +219,27 @@ assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'flow', steps: [{
 assert.match(WINQPen.lint({ ...web, asks: [{ at: 1, to: 'DNS', parent: 'nobody', story: { id: 'z', cmds: [] } }] }).map((x) => x.says).join(), /parent "nobody" is not an answer asked before it/)
 }
 
+// 14. objects (R1): a thing is drawn as itself, from data; a story may bring its own; a name nobody knows is a box
+{
+const one = (sym, extra) => ({ v: 2, id: 'o', ...extra, beats: [{ say: 'a b c d e f', form: 'scene', things: [{ label: 'it', sym }, 'other'] }] })
+const draw = (s) => WINQPen.layout(s).filter((c) => c[0] === 'line' || c[0] === 'curve')
+assert.equal(new Set(WINQPen.SYMBOLS).size, WINQPen.SYMBOLS.length, 'two objects share a name')
+for (const k of WINQPen.SYMBOLS) assert.ok(draw(one(k)).length > draw(one('nothing-by-this-name')).length, `"${k}" draws nothing more than a box`)
+assert.deepEqual(draw(one('agnt')), draw(one(undefined)), 'a name nobody knows is not drawn as a box')
+assert.match(WINQPen.lint(one('agnt')).map((x) => x.says).join(), /no object is called "agnt"/)
+assert.equal(WINQPen.lint(one('agent')).length, 0)
+const gpu = { d: 'M6 30 H94 V76 H6 Z', o: [[30, 53, 13]] }
+assert.notDeepEqual(draw(one('gpu', { objects: { gpu } })), draw(one('gpu')), "a story's own object is not drawn")
+assert.notDeepEqual(draw(one('chip', { objects: { chip: gpu } })), draw(one('chip')), "a story's own object does not win over the library's")
+assert.equal(WINQPen.lint(one('gpu', { objects: { gpu } })).length, 0)
+assert.match(WINQPen.lint(one('gpu', { objects: { gpu: { d: 'M0 0 A 5 5 0 0 1 10 10' } } })).map((x) => x.says).join(), /"A" is not a path command/)
+assert.throws(() => WINQPen.layout(one('gpu', { objects: { gpu: { d: 'L 4 4' } } })), /"L" before M/)
+assert.throws(() => WINQPen.layout(one('gpu', { objects: { gpu: { fill: 'red' } } })), /"fill" is not one of/)
+assert.equal(draw(one('constructor')).length, draw(one(undefined)).length, 'a name from Object.prototype is an object')
+// relative commands and a cubic land where the absolute ones do
+assert.deepEqual(draw(one('x', { objects: { x: { d: 'm10 10 l20 0 v20 h-20 z c0 10 20 10 20 0' } } })), draw(one('x', { objects: { x: { d: 'M10 10 L30 10 V30 H10 Z C10 20 30 20 30 10' } } })))
+}
+
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })

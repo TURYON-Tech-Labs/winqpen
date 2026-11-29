@@ -30,6 +30,7 @@ A story is one JSON object. Nothing in it runs: a player reads data and draws.
 | `land` | Format 3: `false` keeps the camera on the last board instead of pulling back to the whole sheet. |
 | `asks` | The answers the story grew while it played (section 7). |
 | `sources` | Where the story's claims come from: a list of addresses or citations. |
+| `objects` | With `beats`: objects of its own, by name, that a thing's `sym` may name (section 4, "Objects"). |
 | `from`, `why`, `title` | Notes for people: where the story came from, why it is in a gallery, a title. |
 | anything else | Ignored by a player, so an old story stays valid; `WINQPen.lint` warns about it, since it is usually a typo. |
 
@@ -132,8 +133,9 @@ The forms, by the question the line answers:
 
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
 `{ id, label, sym, hot, on, c, value, show, at, when, about, more, sources, is }`.
-- `sym` draws a known shape instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
-  `laptop` `key` `packet`.
+- `sym` draws an object instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
+  `laptop` `key` `packet`, and (0.12) `agent` `model` `file` `terminal` `repo` `window` `binary`, or one the story
+  brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
 - `hot` draws it in the `hot` ink: the point of the beat.
 - `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a
@@ -157,6 +159,22 @@ a mark that points back at a thing on an earlier board (`fail.at`) is drawn ther
 
 **Mistakes are refused.** An unknown form, a field that nothing reads, a name that points at nothing, an `on` whose
 words are not in `say`: each is refused with the beat's number and what was expected. A player never guesses.
+
+**Objects.** An object is data, drawn by the pen like everything else, in a 100 x 100 box (y down):
+
+```json
+"objects": { "gpu": { "d": "M6 30 H94 V76 H6 Z", "o": [[30, 53, 13], [70, 53, 13]], "hot": "M30 53 L30 44" } }
+```
+
+- `d`, `dim`, `hot`: SVG path data drawn in the thing's own ink, in `dim` and in `hot`. Commands `M L H V Q C Z`,
+  absolute or relative; no arcs. A cubic (`C`) is drawn as one quadratic curve.
+- `o`: circles, `[cx, cy, r]` or `[cx, cy, r, "dim" | "hot"]`.
+- Drawn in that order: `d`, `o`, `dim`, `hot`. A story's own object wins over the library's of the same name.
+- No object may look like a company's mark. Real marks are pictures with owners, not objects (see the backlog's
+  "Security levels, and pictures").
+
+`WINQPen.SYMBOLS` lists every name the library knows and `WINQPen.OBJECTS` holds the library's objects as data. An
+object a story keeps needing joins the library when a second story needs it.
 
 ## 5. `on`: a part on its words
 

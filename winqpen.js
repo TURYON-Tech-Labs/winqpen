@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.11.0';
+const VERSION = '0.12.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -315,6 +315,72 @@ const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'w
 // what a thing carries that is not drawn: silent until someone points at it (thing())
 const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
 
+// OBJECTS: drawn things that are data, not code, so the library grows without touching layout. An object is drawn in
+// a 100 x 100 box: `d` is SVG path data in the thing's own ink, `dim` and `hot` path data in those inks, and `o` its
+// circles, [cx, cy, r] or [cx, cy, r, 'dim' | 'hot']. Drawn in that order: d, o, dim, hot. A story may bring its own
+// (`objects`, by name), which win over these. Generic: none may look like a company's mark.
+// ponytail: paths take M L H V Q C Z (absolute or relative) and no arcs (a circle is `o`); a cubic is drawn as one
+// quadratic, the only curve the pen has. Enough for hand-drawn objects; an SVG with arcs needs converting first.
+const OBJECTS = {
+  agent: { d: 'M18 34 H82 V84 H18 Z M50 34 V18 M10 50 V68 M90 50 V68', o: [[50, 13, 5], [37, 55, 7, 'hot'], [63, 55, 7, 'hot']], dim: 'M38 72 H62' },
+  model: { o: [[14, 20, 9], [14, 50, 9], [14, 80, 9], [50, 20, 9], [50, 50, 9], [50, 80, 9], [86, 34, 9], [86, 66, 9]],
+    dim: 'M23 20 L41 20 M23 20 L41 50 M23 20 L41 80 M23 50 L41 20 M23 50 L41 50 M23 50 L41 80 M23 80 L41 20 M23 80 L41 50 M23 80 L41 80 M59 20 L77 34 M59 50 L77 34 M59 80 L77 34 M59 20 L77 66 M59 50 L77 66 M59 80 L77 66' },
+  file: { d: 'M22 6 H62 L80 24 V94 H22 Z M62 6 V24 H80', dim: 'M32 36 H66 M32 46 H66', hot: 'M12 60 H60 V80 H12 Z' },
+  terminal: { d: 'M6 16 H94 V84 H6 Z M6 30 H94', hot: 'M18 44 L30 54 L18 64', dim: 'M38 64 H58' },
+  repo: { o: [[30, 18, 8], [30, 82, 8], [72, 34, 8]], d: 'M30 26 V74 M72 42 Q72 64 30 66' },
+  window: { d: 'M6 12 H94 V88 H6 Z M6 28 H94', dim: 'M16 42 H50 M16 54 H84 M16 66 H72 M16 78 H60' },
+  binary: { d: 'M14 10 H86 V90 H14 Z M28 25 L32 22 V40 M64 25 L68 22 V40 M46 60 L50 57 V75', o: [[50, 31, 7], [32, 66, 7], [68, 66, 7]] },
+};
+// the symbols drawn by code in layout (SYMBOLS), named here so lint can tell a known name from a typo
+const SYMBOL_NAMES = ['db', 'page', 'person', 'server', 'cloud', 'lock', 'chip', 'meter', 'phone', 'laptop', 'key', 'packet'];
+const hasOwn = (o, k) => !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
+// path data -> pen moves in the 100 x 100 box: ['line', [[x, y], ...]] or ['curve', a, k, b]. Throws on what it cannot read.
+function pathMoves(d, name) {
+  const fail = (why) => { throw new Error(`object "${name}": ${why}`); };
+  if (typeof d !== 'string') fail('path data is a string');
+  const re = /[A-Za-z]|-?\d*\.?\d+/g, tok = d.match(re) || [];
+  if (d.replace(re, '').replace(/[\s,]/g, '')) fail(`path data has something that is not a command or a number: "${d.replace(re, '').replace(/[\s,]/g, '')}"`);
+  const out = [], isCmd = (v) => /^[A-Za-z]$/.test(v);
+  let i = 0, cmd = '', x = 0, y = 0, x0 = 0, y0 = 0, run = null, moved = false;
+  const n = () => { const v = tok[i]; if (v === undefined || isCmd(v)) fail(`"${cmd}" needs more numbers`); i++; return +v; };
+  const flush = () => { if (run && run.length > 1) out.push(['line', run]); run = null; };
+  while (i < tok.length) {
+    if (isCmd(tok[i])) cmd = tok[i++]; else if (!cmd) fail('path data starts with M');
+    const C = cmd.toUpperCase(), bx = cmd === C ? 0 : x, by = cmd === C ? 0 : y;
+    if (C === 'M') { flush(); x = bx + n(); y = by + n(); x0 = x; y0 = y; run = [[x, y]]; moved = true; cmd = cmd === C ? 'L' : 'l'; continue; }
+    if (C === 'Z') { if (run) run.push([x0, y0]); x = x0; y = y0; flush(); cmd = ''; continue; }
+    if (!moved) fail(`"${cmd}" before M`);
+    if (!run) run = [[x, y]];      // after Z, the next stroke starts where the last one closed
+    if (C === 'L') { x = bx + n(); y = by + n(); run.push([x, y]); }
+    else if (C === 'H') { x = bx + n(); run.push([x, y]); }
+    else if (C === 'V') { y = by + n(); run.push([x, y]); }
+    else if (C === 'Q' || C === 'C') {
+      let kx = bx + n(), ky = by + n();
+      if (C === 'C') { const k2x = bx + n(), k2y = by + n(), ex = bx + n(), ey = by + n(); kx = (3 * (kx + k2x) - x - ex) / 4; ky = (3 * (ky + k2y) - y - ey) / 4; flush(); out.push(['curve', [x, y], [kx, ky], [ex, ey]]); x = ex; y = ey; }
+      else { const ex = bx + n(), ey = by + n(); flush(); out.push(['curve', [x, y], [kx, ky], [ex, ey]]); x = ex; y = ey; }
+      run = [[x, y]];
+    } else fail(`"${cmd}" is not a path command this pen draws (M L H V Q C Z)`);
+  }
+  flush();
+  return out;
+}
+// an object -> [ink, move] in drawing order; ink null is the thing's own. ['ring', cx, cy, r] is a circle.
+function objectMoves(o, name) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error(`object "${name}": { d, o, dim, hot }`);
+  const bad = Object.keys(o).find((k) => ['d', 'o', 'dim', 'hot'].indexOf(k) < 0); if (bad) throw new Error(`object "${name}": "${bad}" is not one of d, o, dim, hot`);
+  const out = [], path = (k, ink) => { if (o[k] !== undefined) pathMoves(o[k], name).forEach((m) => out.push([ink, m])); };
+  path('d', null);
+  if (o.o !== undefined) {
+    if (!Array.isArray(o.o)) throw new Error(`object "${name}": o is a list of circles`);
+    o.o.forEach((r) => {
+      if (!Array.isArray(r) || r.length < 3 || r.length > 4 || !r.slice(0, 3).every((v) => typeof v === 'number' && isFinite(v)) || (r.length === 4 && r[3] !== 'dim' && r[3] !== 'hot')) throw new Error(`object "${name}": a circle is [cx, cy, r] or [cx, cy, r, 'dim' | 'hot']`);
+      out.push([r[3] || null, ['ring', r[0], r[1], r[2]]]);
+    });
+  }
+  path('dim', 'dim'); path('hot', 'hot');
+  return out;
+}
+
 function layout(story) {
   const beats = story && story.beats;
   if (!Array.isArray(beats) || !beats.length) throw new Error('a beat story needs beats: [...]');
@@ -406,14 +472,24 @@ function layout(story) {
     key(sx, sy, w, h, c) { const r = Math.min(w, h) * .22, cy = sy + h / 2; circle(sx + r + 2, cy, r, c); line([[sx + 2 * r + 4, cy], [sx + w, cy]], c); line([[sx + w * .72, cy], [sx + w * .72, cy + h * .2]], c); line([[sx + w * .9, cy], [sx + w * .9, cy + h * .26]], c); },
     packet(sx, sy, w, h, c) { const ph = Math.min(h, w * .7), py = sy + (h - ph) / 2; line([[sx, py], [sx + w, py], [sx + w, py + ph], [sx, py + ph], [sx, py - 4]], c); line([[sx, py], [sx + w / 2, py + ph * .5], [sx + w, py]], c, 3); },
   };
+  // a story's own objects win over the library's; a name nobody knows is drawn as a box with its label (lint says so)
+  const mine = story.objects;
+  if (mine !== undefined && (!mine || typeof mine !== 'object' || Array.isArray(mine))) throw new Error('objects: { name: { d, o, dim, hot } }');
+  const known = (k) => typeof k === 'string' && (hasOwn(mine, k) || hasOwn(SYMBOLS, k) || hasOwn(OBJECTS, k));
   function symbol(kind, sx, sy, w, h, c) {
-    const f = SYMBOLS[kind]; if (!f) throw new Error(`unknown symbol "${kind}" (one of ${Object.keys(SYMBOLS).join(', ')})`);
-    f(sx, sy, w, h, c);
+    if (!hasOwn(mine, kind) && hasOwn(SYMBOLS, kind)) { SYMBOLS[kind](sx, sy, w, h, c); return; }
+    const at = (p) => [sx + p[0] * w / 100, sy + p[1] * h / 100];
+    objectMoves(hasOwn(mine, kind) ? mine[kind] : OBJECTS[kind], kind).forEach(([ink, m]) => {
+      const col = ink || c;
+      if (m[0] === 'line') line(m[1].map(at), col);
+      else if (m[0] === 'curve') curve(at(m[1]), at(m[2]), at(m[3]), col);
+      else { const p = at([m[1], m[2]]); circle(p[0], p[1], m[3] * w / 100, col); }
+    });
   }
   // one thing: a symbol with its label under it, or a box with its label inside. Returns where it sits (for links).
   function thing(t, cx, cy, bw, bh, c) {
     cue(t); t = item(t); const col = t.hot ? 'hot' : (t.c || (t.is ? 'dim' : c)), label = words(t.label);      // `is`: seen before, so drawn quieter
-    if (t.sym) {
+    if (known(t.sym)) {
       const s = Math.min(bw, bh - 30), sx = cx - s / 2, sy = cy - bh / 2;
       symbol(t.sym, sx, sy, s, s, col); say(label, cx, sy + s + 22, 22, col, bw + 30);
       return keep(t.id || label, { x: sx, y: sy, w: s, h: s });
@@ -426,7 +502,7 @@ function layout(story) {
   const S = {
     flow(b, R) {      // how does it get from A to B: steps in reading order, joined by arrows
       const steps = list(b.steps, 'flow.steps'), n = steps.length, via = b.via || [], gap = via.some(Boolean) ? 110 : 76;
-      const bw = Math.min(230, (R.w - (n - 1) * gap) / n), bh = Math.min(steps.some((s) => item(s).sym) ? 120 : 78, R.h - 10), cy = R.y + R.h / 2;
+      const bw = Math.min(230, (R.w - (n - 1) * gap) / n), bh = Math.min(steps.some((s) => known(item(s).sym)) ? 120 : 78, R.h - 10), cy = R.y + R.h / 2;
       const x0 = R.x + (R.w - (n * bw + (n - 1) * gap)) / 2, at = [];
       steps.forEach((s, i) => {
         const t = thing(s, x0 + i * (bw + gap) + bw / 2, cy, bw, bh, b.c);
@@ -495,7 +571,7 @@ function layout(story) {
         line([[rx, R.y], [rx + rw, R.y], [rx + rw, R.y + R.h], [rx, R.y + R.h], [rx, R.y - 4]], col, 2.5);
         sayLeft(rg.label, rx + 14, R.y + 22, 22, rg.hot ? 'hot' : 'meta', rw - 28);
         const items = rg.items || [], m = items.length, iw = Math.min(150, (rw - 40) / Math.max(1, m) - 20);
-        items.forEach((t, i) => thing(t, rx + (rw / m) * (i + .5), R.y + 44 + (R.h - 54) / 2, iw, Math.min(item(t).sym ? 110 : 64, R.h - 70), b.c));
+        items.forEach((t, i) => thing(t, rx + (rw / m) * (i + .5), R.y + 44 + (R.h - 54) / 2, iw, Math.min(known(item(t).sym) ? 110 : 64, R.h - 70), b.c));
         keep(rg.id || rg.label, { x: rx, y: R.y, w: rw, h: R.h });
       });
       (b.cross ? [].concat(b.cross) : []).forEach((x) => { cue(x); const a = things[x.from], z = things[x.to]; if (!a || !z) throw new Error(`territory.cross: no thing "${a ? x.to : x.from}"`); link(a, z, x.c || 'hot', x.label, x.c || 'hot', x.over ? 70 : 0); });
@@ -569,7 +645,7 @@ function layout(story) {
     },
     scene(b, R) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
       const ts = list(b.things, 'scene.things').map(item), n = ts.length, cw = R.w / n, s = Math.min(110, R.h - 40, cw - 60);
-      ts.forEach((t, i) => thing(t.sym ? t : Object.assign({}, t), R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, t.sym ? s + 30 : Math.min(200, cw - 70), t.sym ? s + 30 : 70, b.c));
+      ts.forEach((t, i) => thing(t, R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, known(t.sym) ? s + 30 : Math.min(200, cw - 70), known(t.sym) ? s + 30 : 70, b.c));
       (b.links || []).forEach((l) => { cue(l); const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta'); });
     },
     multiples(b, R) {      // which one, among many alike: one shape repeated, the odd ones hot
@@ -578,7 +654,7 @@ function layout(story) {
       const sz = cell * .7, x0 = R.x + (R.w - perRow * cell) / 2;
       for (let i = 0; i < n; i++) {
         const cx = x0 + (i % perRow + .5) * cell, cy = R.y + (Math.floor(i / perRow) + .5) * cell, col = odd.has(i) ? 'hot' : 'dim';
-        if (b.shape && b.shape !== 'box') symbol(b.shape, cx - sz / 2, cy - sz / 2, sz, sz, col);
+        if (known(b.shape)) symbol(b.shape, cx - sz / 2, cy - sz / 2, sz, sz, col);
         else box(cx - sz / 2, cy - sz / 2, sz, sz, col, odd.has(i) ? 6 : 3);
         if (labels[i] !== undefined) say(labels[i], cx, cy, 22, odd.has(i) ? 'hot' : 'ink', sz - 8);
         keep(`${b.id || 'copy'}${i + 1}`, { x: cx - sz / 2, y: cy - sz / 2, w: sz, h: sz });
@@ -662,7 +738,7 @@ function things(story) {
 // stays valid); lint(story) says what an author or an agent should fix: [{ level: 'error' | 'warn', where, says }].
 // An error is a story that will mislead (a voice that does not match its beats, an answer that will not replay);
 // a warning is one that will read worse than it could. Tools and tests run it; it never stops a story playing.
-const STORY = ['v', 'id', 'kicker', 'beats', 'cmds', 'laidOut', 'voice', 'audio', 'land', 'asks', 'sources', 'from', 'why', 'title'];
+const STORY = ['v', 'id', 'kicker', 'beats', 'cmds', 'laidOut', 'voice', 'audio', 'land', 'asks', 'sources', 'from', 'why', 'title', 'objects'];
 function lint(story) {
   const out = [], err = (where, says) => out.push({ level: 'error', where, says }), warn = (where, says) => out.push({ level: 'warn', where, says });
   if (!story || typeof story !== 'object') { err('story', 'not a story object'); return out; }
@@ -697,6 +773,20 @@ function lint(story) {
     }
     beats.forEach((b, i) => walk(b, false, 'beat ' + (i + 1)));
     beats.forEach((b, i) => { if (b && b.form === 'quantity' && Array.isArray(b.items) && b.items.length < 2) warn('beat ' + (i + 1), 'a quantity with one bar compares nothing: give it two or more, or make it a note'); });
+    // an object nobody knows is drawn as a box with its label: the story plays, and reads worse than it could
+    const known = (k) => hasOwn(story.objects, k) || SYMBOL_NAMES.indexOf(k) >= 0 || hasOwn(OBJECTS, k);
+    function syms(v, at) {
+      if (Array.isArray(v)) { v.forEach((x) => syms(x, at)); return; }
+      if (!v || typeof v !== 'object') return;
+      const k = v.sym !== undefined ? v.sym : (v.form === 'multiples' && v.shape !== 'box' ? v.shape : undefined);
+      if (k !== undefined && !known(k)) warn(at, `no object is called "${k}", so it is drawn as a box with its label (objects: ${SYMBOL_NAMES.concat(Object.keys(OBJECTS)).join(', ')}; or bring it in the story's "objects")`);
+      Object.keys(v).forEach((x) => { if (x !== 'say') syms(v[x], at); });
+    }
+    beats.forEach((b, i) => syms(b, 'beat ' + (i + 1)));
+  }
+  if (story.objects !== undefined) {
+    if (!story.objects || typeof story.objects !== 'object' || Array.isArray(story.objects)) err('objects', 'objects: { name: { d, o, dim, hot } }');
+    else Object.keys(story.objects).forEach((k) => { try { objectMoves(story.objects[k], k); } catch (e) { err('objects', e.message); } });
   }
   (story.asks || []).forEach((a, i) => {
     const where = 'asks ' + (i + 1);
@@ -801,7 +891,7 @@ function answer(main, drawn, ask) {
   const local = ask.slot === undefined;      // 0.11: laid out on its own board; the player places it on the sheet (tree)
   if (!local && (!(ask.slot >= 1) || Math.floor(ask.slot) !== ask.slot)) throw new Error('an answer needs a free board (slot 1 or more)');
   const named = thing(main, ask.to), label = named ? named.label : ask.to;      // `to` may be the thing's id: it is drawn by its label
-  const own = { v: 2, beats: st.beats, voice: st.voice, kicker: ask.q ? 'you asked: ' + ask.q : 'more on ' + label };
+  const own = { v: 2, beats: st.beats, objects: st.objects, voice: st.voice, kicker: ask.q ? 'you asked: ' + ask.q : 'more on ' + label };
   let cmds;
   try { cmds = layout(own); } catch (e) { throw new Error('the answer "' + st.id + '": ' + e.message.replace('does not fit one screen', 'does not fit one board')); }
   if (local) return { v: 2, id: st.id, kicker: own.kicker, beats: st.beats, cmds, laidOut: WINQPen.VERSION, voice: st.voice, audio: st.audio };
@@ -821,7 +911,7 @@ function answer(main, drawn, ask) {
   function r1(v) { return Math.round(v * 10) / 10; }
 }
 
-Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, tree, link, FORMS: Object.keys(SIZE) });
+Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, tree, link, FORMS: Object.keys(SIZE), OBJECTS, SYMBOLS: SYMBOL_NAMES.concat(Object.keys(OBJECTS)) });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame

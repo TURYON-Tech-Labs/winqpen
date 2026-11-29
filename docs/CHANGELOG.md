@@ -8,6 +8,21 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.12.0 (2026-11-29)
+
+Objects: a thing in a tech story is drawn as itself (R1 in `requirements_input.md`, from the first morning brief,
+where `chip` stood in for a coding agent). Every gallery story draws as before.
+
+- An object is data, not code: SVG path data in a 100 x 100 box (`d` in the thing's ink, `dim`, `hot`) and circles
+  (`o`). Paths take M L H V Q C Z, absolute or relative; no arcs. `WINQPen.OBJECTS` holds the library's,
+  `WINQPen.SYMBOLS` every name a `sym` may take.
+- Seven new objects, the first morning's cast: `agent`, `model`, `file` (a file with a type), `terminal`, `repo`,
+  `window`, `binary`.
+- A story may bring its own (`"objects": { "gpu": { "d": "..." } }`), drawn by the pen like the rest; they win over
+  the library's. A noun joins the library when a second story needs it.
+- A `sym` (or a `multiples` shape) nobody knows is drawn as a box with its label, and `lint` says so. It used to stop
+  the story.
+
 ## 0.11.0 (2026-11-28)
 
 Exploring makes a map. Answers go where they belong, linked without crossing a drawing, numbered in the order asked;

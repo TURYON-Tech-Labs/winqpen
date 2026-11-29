@@ -216,4 +216,11 @@ week of briefs writes down no gap that an earlier week already had. Review on 20
 The requirements behind these, with what was seen and why, are in `requirements_input.md` at the top of this repo
 (R1, the person's: a library of objects the pen can draw).
 
+**R1, first step done in 0.12.0.** Objects are data (SVG path data in a 100 x 100 box, drawn by the pen), the first
+morning's cast is in the library (`agent` `model` `file` `terminal` `repo` `window` `binary`), a story may bring its
+own (`objects`), and a name nobody knows is a box plus a `lint` warning instead of a refused story. Still open from
+R1: real marks (Hugging Face, GitHub, Ollama) are pictures, so they wait for "Security levels, and pictures" level 1;
+the studio's `pictures-lib.js` icons share the path language but use arcs, so bringing them over needs
+`tools/svg2pen.mjs` (arcs to quadratics), which is item 2 of that same list.
+
 Where this sits in the order above is the person's call; it was appended, not ranked.

@@ -78,5 +78,9 @@
  {
   "id": "how-dns-finds-a-website",
   "why": "the deeper story behind a thing: \"DNS\" in how-a-web-page-loads opens it (`more`)"
+ },
+ {
+  "id": "an-agent-runs-a-model",
+  "why": "objects (0.12): the new cast drawn as itself (agent, repo, terminal, file, binary, model, window), and a story's own object (gpu)"
  }
 ]

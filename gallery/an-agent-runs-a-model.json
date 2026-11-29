@@ -1,0 +1,166 @@
+{
+ "v": 2,
+ "id": "an-agent-runs-a-model",
+ "kicker": "objects · a coding agent runs a local model",
+ "objects": {
+  "gpu": {
+   "d": "M6 30 H94 V76 H6 Z M16 76 V86 M28 76 V86 M40 76 V86",
+   "o": [
+    [
+     30,
+     53,
+     13
+    ],
+    [
+     70,
+     53,
+     13
+    ]
+   ],
+   "hot": "M30 53 L30 44 M70 53 L70 44"
+  }
+ },
+ "beats": [
+  {
+   "say": "A coding agent reads a repo, then types a command into a terminal.",
+   "form": "scene",
+   "things": [
+    {
+     "label": "repo",
+     "sym": "repo",
+     "on": "a repo"
+    },
+    {
+     "label": "coding agent",
+     "sym": "agent",
+     "hot": true,
+     "on": "coding agent"
+    },
+    {
+     "label": "terminal",
+     "sym": "terminal",
+     "on": "a terminal"
+    }
+   ],
+   "links": [
+    {
+     "from": "repo",
+     "to": "coding agent",
+     "label": "reads",
+     "on": "reads"
+    },
+    {
+     "from": "coding agent",
+     "to": "terminal",
+     "label": "types",
+     "on": "types",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "The command starts a binary, which loads a model file and runs the model inside it.",
+   "form": "scene",
+   "things": [
+    {
+     "label": "model file",
+     "sym": "file",
+     "on": "a model file"
+    },
+    {
+     "label": "binary",
+     "sym": "binary",
+     "on": "a binary"
+    },
+    {
+     "label": "model",
+     "sym": "model",
+     "hot": true,
+     "on": "runs the model"
+    }
+   ],
+   "links": [
+    {
+     "from": "model file",
+     "to": "binary",
+     "label": "loads"
+    },
+    {
+     "from": "binary",
+     "to": "model",
+     "label": "runs",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "The work happens on a graphics card, and the answer appears in an app window.",
+   "form": "scene",
+   "things": [
+    {
+     "label": "GPU",
+     "sym": "gpu",
+     "on": "a graphics card"
+    },
+    {
+     "label": "answer",
+     "on": "the answer"
+    },
+    {
+     "label": "app window",
+     "sym": "window",
+     "on": "an app window"
+    }
+   ],
+   "links": [
+    {
+     "from": "GPU",
+     "to": "answer"
+    },
+    {
+     "from": "answer",
+     "to": "app window",
+     "label": "appears"
+    }
+   ]
+  }
+ ],
+ "audio": "an-agent-runs-a-model.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.972,
+    "text": "A coding agent reads a repo, then types a command into a terminal.",
+    "cues": {
+     "a repo": 1.604,
+     "coding agent": 0.478,
+     "a terminal": 3.84,
+     "reads": 1.196,
+     "types": 2.259
+    }
+   },
+   {
+    "start": 5.272,
+    "end": 10.819,
+    "text": "The command starts a binary, which loads a model file and runs the model inside it.",
+    "cues": {
+     "a model file": 2.468,
+     "a binary": 1.178,
+     "runs the model": 3.602
+    }
+   },
+   {
+    "start": 11.119,
+    "end": 15.812,
+    "text": "The work happens on a graphics card, and the answer appears in an app window.",
+    "cues": {
+     "a graphics card": 1.224,
+     "the answer": 2.401,
+     "an app window": 3.709
+    }
+   }
+  ]
+ }
+}

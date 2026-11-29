@@ -15,6 +15,84 @@ const EVERY: [&str; 9] = ["say", "form", "size", "h", "hold", "on", "id", "c", "
 const THING: [&str; 14] = ["id", "label", "sym", "hot", "on", "c", "value", "show", "at", "when", "about", "more", "sources", "is"];
 const SYMS: [&str; 12] = ["db", "page", "person", "server", "cloud", "lock", "chip", "meter", "phone", "laptop", "key", "packet"];
 
+// OBJECTS: drawn things that are data, as in winqpen.js. SVG path data in a 100 x 100 box (`d` in the thing's ink,
+// `dim`, `hot`) and circles (`o`); a story's own `objects` win over these.
+fn library(name: &str) -> Option<Value> {
+    Some(match name {
+        "agent" => json!({ "d": "M18 34 H82 V84 H18 Z M50 34 V18 M10 50 V68 M90 50 V68", "o": [[50, 13, 5], [37, 55, 7, "hot"], [63, 55, 7, "hot"]], "dim": "M38 72 H62" }),
+        "model" => json!({ "o": [[14, 20, 9], [14, 50, 9], [14, 80, 9], [50, 20, 9], [50, 50, 9], [50, 80, 9], [86, 34, 9], [86, 66, 9]],
+            "dim": "M23 20 L41 20 M23 20 L41 50 M23 20 L41 80 M23 50 L41 20 M23 50 L41 50 M23 50 L41 80 M23 80 L41 20 M23 80 L41 50 M23 80 L41 80 M59 20 L77 34 M59 50 L77 34 M59 80 L77 34 M59 20 L77 66 M59 50 L77 66 M59 80 L77 66" }),
+        "file" => json!({ "d": "M22 6 H62 L80 24 V94 H22 Z M62 6 V24 H80", "dim": "M32 36 H66 M32 46 H66", "hot": "M12 60 H60 V80 H12 Z" }),
+        "terminal" => json!({ "d": "M6 16 H94 V84 H6 Z M6 30 H94", "hot": "M18 44 L30 54 L18 64", "dim": "M38 64 H58" }),
+        "repo" => json!({ "o": [[30, 18, 8], [30, 82, 8], [72, 34, 8]], "d": "M30 26 V74 M72 42 Q72 64 30 66" }),
+        "window" => json!({ "d": "M6 12 H94 V88 H6 Z M6 28 H94", "dim": "M16 42 H50 M16 54 H84 M16 66 H72 M16 78 H60" }),
+        "binary" => json!({ "d": "M14 10 H86 V90 H14 Z M28 25 L32 22 V40 M64 25 L68 22 V40 M46 60 L50 57 V75", "o": [[50, 31, 7], [32, 66, 7], [68, 66, 7]] }),
+        _ => return None,
+    })
+}
+pub enum Move { Line(Vec<[f64; 2]>), Curve([f64; 2], [f64; 2], [f64; 2]), Ring(f64, f64, f64) }
+/// path data -> pen moves in the 100 x 100 box (M L H V Q C Z, absolute or relative; a cubic as one quadratic)
+pub fn path_moves(d: &Value, name: &str) -> R<Vec<Move>> {
+    let fail = |why: String| -> R<Vec<Move>> { Err(format!("object \"{name}\": {why}")) };
+    let Some(d) = d.as_str() else { return fail("path data is a string".into()) };
+    // tokens as winqpen.js reads them: /[A-Za-z]|-?\d*\.?\d+/g; anything else but spaces and commas is refused
+    let ch: Vec<char> = d.chars().collect(); let (mut tok, mut junk, mut i) = (Vec::<String>::new(), String::new(), 0);
+    while i < ch.len() {
+        let c = ch[i];
+        if c.is_ascii_alphabetic() { tok.push(c.to_string()); i += 1; continue; }
+        let st = i; let mut j = i; if ch[j] == '-' { j += 1; }
+        let ds = j; while j < ch.len() && ch[j].is_ascii_digit() { j += 1; }
+        let int_end = j;
+        if j + 1 < ch.len() && ch[j] == '.' && ch[j + 1].is_ascii_digit() { j += 1; while j < ch.len() && ch[j].is_ascii_digit() { j += 1; } }
+        if j > int_end || int_end > ds { tok.push(ch[st..j].iter().collect()); i = j; continue; }
+        if !(c.is_whitespace() || c == ',') { junk.push(c); } i += 1;
+    }
+    if !junk.is_empty() { return fail(format!("path data has something that is not a command or a number: \"{junk}\"")); }
+    let is_cmd = |v: &str| v.len() == 1 && v.chars().all(|c| c.is_ascii_alphabetic());
+    let (mut out, mut k, mut cmd) = (Vec::new(), 0usize, String::new());
+    let (mut x, mut y, mut x0, mut y0, mut moved) = (0.0f64, 0.0f64, 0.0f64, 0.0f64, false); let mut run: Option<Vec<[f64; 2]>> = None;
+    fn flush(out: &mut Vec<Move>, run: &mut Option<Vec<[f64; 2]>>) { if let Some(r) = run.take() { if r.len() > 1 { out.push(Move::Line(r)); } } }
+    macro_rules! n { () => {{ match tok.get(k) { Some(v) if !is_cmd(v) => { k += 1; v.parse::<f64>().unwrap() } _ => return fail(format!("\"{cmd}\" needs more numbers")) } }} }
+    while k < tok.len() {
+        if is_cmd(&tok[k]) { cmd = tok[k].clone(); k += 1; } else if cmd.is_empty() { return fail("path data starts with M".into()); }
+        let up = cmd.to_uppercase(); let abs = cmd == up; let (bx, by) = if abs { (0.0, 0.0) } else { (x, y) };
+        if up == "M" { flush(&mut out, &mut run); x = bx + n!(); y = by + n!(); x0 = x; y0 = y; run = Some(vec![[x, y]]); moved = true; cmd = if abs { "L".into() } else { "l".into() }; continue; }
+        if up == "Z" { if let Some(r) = run.as_mut() { r.push([x0, y0]); } x = x0; y = y0; flush(&mut out, &mut run); cmd.clear(); continue; }
+        if !moved { return fail(format!("\"{cmd}\" before M")); }
+        if run.is_none() { run = Some(vec![[x, y]]); }
+        match up.as_str() {
+            "L" => { x = bx + n!(); y = by + n!(); run.as_mut().unwrap().push([x, y]); }
+            "H" => { x = bx + n!(); run.as_mut().unwrap().push([x, y]); }
+            "V" => { y = by + n!(); run.as_mut().unwrap().push([x, y]); }
+            "Q" | "C" => {
+                let (mut kx, mut ky) = (bx + n!(), by + n!());
+                let (ex, ey) = if up == "C" { let (k2x, k2y, ex, ey) = (bx + n!(), by + n!(), bx + n!(), by + n!()); kx = (3.0 * (kx + k2x) - x - ex) / 4.0; ky = (3.0 * (ky + k2y) - y - ey) / 4.0; (ex, ey) } else { (bx + n!(), by + n!()) };
+                flush(&mut out, &mut run); out.push(Move::Curve([x, y], [kx, ky], [ex, ey])); x = ex; y = ey; run = Some(vec![[x, y]]);
+            }
+            _ => return fail(format!("\"{cmd}\" is not a path command this pen draws (M L H V Q C Z)")),
+        }
+    }
+    flush(&mut out, &mut run);
+    Ok(out)
+}
+/// an object -> (ink, move) in drawing order: d, o, dim, hot; ink "" is the thing's own
+pub fn object_moves(o: &Value, name: &str) -> R<Vec<(String, Move)>> {
+    let Some(m) = o.as_object() else { return Err(format!("object \"{name}\": {{ d, o, dim, hot }}")) };
+    if let Some(bad) = m.keys().find(|k| !["d", "o", "dim", "hot"].contains(&k.as_str())) { return Err(format!("object \"{name}\": \"{bad}\" is not one of d, o, dim, hot")); }
+    let mut out = Vec::new();
+    if let Some(d) = m.get("d") { for mv in path_moves(d, name)? { out.push((String::new(), mv)); } }
+    if let Some(rs) = m.get("o") {
+        let Some(rs) = rs.as_array() else { return Err(format!("object \"{name}\": o is a list of circles")) };
+        for r in rs {
+            let ok = r.as_array().filter(|a| (3..=4).contains(&a.len()) && a[..3].iter().all(|v| v.as_f64().map_or(false, f64::is_finite)) && (a.len() == 3 || a[3] == "dim" || a[3] == "hot"));
+            let Some(a) = ok else { return Err(format!("object \"{name}\": a circle is [cx, cy, r] or [cx, cy, r, 'dim' | 'hot']")) };
+            out.push((a.get(3).and_then(|v| v.as_str()).unwrap_or("").to_string(), Move::Ring(a[0].as_f64().unwrap(), a[1].as_f64().unwrap(), a[2].as_f64().unwrap())));
+        }
+    }
+    for k in ["dim", "hot"] { if let Some(d) = m.get(k) { for mv in path_moves(d, name)? { out.push((k.to_string(), mv)); } } }
+    Ok(out)
+}
+
 fn width_of(size: &str) -> Option<f64> {
     match size { "full" => Some(W), "half" => Some((W - GAP) / 2.0), "third" => Some((W - 2.0 * GAP) / 3.0), "twothirds" => Some(W - (W - 2.0 * GAP) / 3.0 - GAP), _ => None }
 }
@@ -137,8 +215,24 @@ impl<'s> L<'s> {
     }
 
     // ---- symbols: a known shape reads faster than a word in a box. Each fits a w x h box at (sx, sy).
+    /// a story's own objects win over the library's; a name nobody knows is drawn as a box (`known`)
+    fn mine(&self, k: &str) -> Option<&'s Value> { self.story.get("objects").and_then(|o| o.as_object()).and_then(|o| o.get(k)) }
+    fn known(&self, k: Option<&Value>) -> bool { k.and_then(|v| v.as_str()).map_or(false, |k| self.mine(k).is_some() || SYMS.contains(&k) || library(k).is_some()) }
     fn symbol(&mut self, kind: &str, sx: f64, sy: f64, w: f64, h: f64, c: &str) -> R {
         let cx = sx + w / 2.0;
+        if self.mine(kind).is_some() || !SYMS.contains(&kind) {
+            let o = match self.mine(kind) { Some(o) => o.clone(), None => library(kind).ok_or_else(|| format!("unknown object \"{kind}\""))? };
+            let at = |p: [f64; 2]| [sx + p[0] * w / 100.0, sy + p[1] * h / 100.0];
+            for (ink, m) in object_moves(&o, kind)? {
+                let col = if ink.is_empty() { c } else { ink.as_str() };
+                match m {
+                    Move::Line(pts) => { let p: Vec<[f64; 2]> = pts.into_iter().map(at).collect(); self.line(&p, col, 0.0); }
+                    Move::Curve(a, k, b) => self.curve(at(a), at(k), at(b), col, 0.0),
+                    Move::Ring(x, y, r) => { let p = at([x, y]); self.circle(p[0], p[1], r * w / 100.0, col, 0.0); }
+                }
+            }
+            return Ok(());
+        }
         match kind {
             "db" => { let e = h * 0.14; self.curve([sx, sy + e], [cx, sy - e], [sx + w, sy + e], c, 0.0); self.curve([sx, sy + e], [cx, sy + 3.0 * e], [sx + w, sy + e], c, 0.0); self.line(&[[sx, sy + e], [sx, sy + h - e]], c, 0.0); self.line(&[[sx + w, sy + e], [sx + w, sy + h - e]], c, 0.0); self.curve([sx, sy + h - e], [cx, sy + h + e], [sx + w, sy + h - e], c, 0.0); }
             "page" => { let f = min(w, h) * 0.25; self.line(&[[sx, sy], [sx + w - f, sy], [sx + w, sy + f], [sx + w, sy + h], [sx, sy + h], [sx, sy - 4.0]], c, 0.0); self.line(&[[sx + w - f, sy], [sx + w - f, sy + f], [sx + w, sy + f]], c, 0.0); for (i, k) in [0.42, 0.6, 0.78].into_iter().enumerate() { self.line(&[[sx + w * 0.18, sy + h * k], [sx + w * if i == 2 { 0.6 } else { 0.82 }, sy + h * k]], "dim", 3.0); } }
@@ -161,7 +255,7 @@ impl<'s> L<'s> {
         self.cue(t)?; let t = self.item(t)?;
         let col = if truthy(g(&t, "hot")) { "hot".to_string() } else if truthy(g(&t, "c")) { words(g(&t, "c")) } else if truthy(g(&t, "is")) { "dim".into() } else { c.to_string() };
         let label = words(g(&t, "label")); let id = if truthy(g(&t, "id")) { words(g(&t, "id")) } else { label.clone() };
-        if truthy(g(&t, "sym")) {
+        if self.known(g(&t, "sym")) {
             let s = min(bw, bh - 30.0); let (sx, sy) = (cx - s / 2.0, cy - bh / 2.0);
             self.symbol(&words(g(&t, "sym")), sx, sy, s, s, &col)?; self.say(&label, cx, sy + s + 22.0, 22.0, &col, bw + 30.0);
             return Ok(self.keep(&id, rect(sx, sy, s, s)));
@@ -173,7 +267,7 @@ impl<'s> L<'s> {
     // ---- the strategies: each draws one beat in its region
     fn flow(&mut self, steps: &[Value], via: &[Value], hot_edges: bool, c: &str, r: Rect) -> R {
         let n = steps.len() as f64; let gap = if via.iter().any(|v| truthy(Some(v))) { 110.0 } else { 76.0 };
-        let mut sym = false; for s in steps { if truthy(g(&self.item(s)?, "sym")) { sym = true; } }
+        let mut sym = false; for s in steps { if self.known(g(&self.item(s)?, "sym")) { sym = true; } }
         let bw = min(230.0, (r.w - (n - 1.0) * gap) / n); let bh = min(if sym { 120.0 } else { 78.0 }, r.h - 10.0); let cy = r.y + r.h / 2.0;
         let x0 = r.x + (r.w - (n * bw + (n - 1.0) * gap)) / 2.0; let mut at: Vec<Rect> = vec![];
         for (i, s) in steps.iter().enumerate() {
@@ -272,7 +366,7 @@ impl<'s> L<'s> {
             let none = vec![]; let items = g(rg, "items").and_then(|v| v.as_array()).unwrap_or(&none); let m = items.len() as f64;
             let iw = min(150.0, (rw - 40.0) / max(1.0, m) - 20.0);
             for (i, t) in items.iter().enumerate() {
-                let sym = truthy(g(&self.item(t)?, "sym"));
+                let sym = self.known(g(&self.item(t)?, "sym"));
                 self.thing(t, rx + (rw / m) * (i as f64 + 0.5), r.y + 44.0 + (r.h - 54.0) / 2.0, iw, min(if sym { 110.0 } else { 64.0 }, r.h - 70.0), &c)?;
             }
             let id = if truthy(g(rg, "id")) { words(g(rg, "id")) } else if g(rg, "label").is_some() { tmpl(g(rg, "label")) } else { String::new() };
@@ -396,7 +490,7 @@ impl<'s> L<'s> {
         let ts: Vec<Value> = self.list(g(b, "things"), "scene.things")?.iter().map(|v| self.item(v)).collect::<R<_>>()?; let n = ts.len() as f64;
         let cw = r.w / n; let s = min(110.0, min(r.h - 40.0, cw - 60.0)); let c = words(g(b, "c"));
         for (i, t) in ts.iter().enumerate() {
-            let sym = truthy(g(t, "sym"));
+            let sym = self.known(g(t, "sym"));
             self.thing(t, r.x + cw * (i as f64 + 0.5), r.y + (r.h - 30.0) / 2.0 + 4.0, if sym { s + 30.0 } else { min(200.0, cw - 70.0) }, if sym { s + 30.0 } else { 70.0 }, &c)?;
         }
         let none = vec![];
@@ -418,10 +512,10 @@ impl<'s> L<'s> {
         let cap_h = if truthy(g(b, "label")) { 34.0 } else { 0.0 }; let odd_label = truthy(g(b, "oddLabel"));
         let cell = min(110.0, min(r.w / per_row as f64, (r.h - cap_h - if odd_label { 30.0 } else { 0.0 }) / rows));
         let sz = cell * 0.7; let x0 = r.x + (r.w - per_row as f64 * cell) / 2.0;
-        let shape = words(g(b, "shape")); let base = either(g(b, "id"), Some(&json!("copy")));
+        let shape = words(g(b, "shape")); let shaped = self.known(g(b, "shape")); let base = either(g(b, "id"), Some(&json!("copy")));
         for i in 0..n {
             let cx = x0 + ((i % per_row) as f64 + 0.5) * cell; let cy = r.y + ((i / per_row) as f64 + 0.5) * cell; let col = if is_odd(i) { "hot" } else { "dim" };
-            if !shape.is_empty() && shape != "box" { self.symbol(&shape, cx - sz / 2.0, cy - sz / 2.0, sz, sz, col)?; }
+            if shaped { self.symbol(&shape, cx - sz / 2.0, cy - sz / 2.0, sz, sz, col)?; }
             else { self.bx(cx - sz / 2.0, cy - sz / 2.0, sz, sz, col, if is_odd(i) { 6.0 } else { 3.0 }); }
             if let Some(l) = labels.get(i) { self.say(&words(Some(l)), cx, cy, 22.0, if is_odd(i) { "hot" } else { "ink" }, sz - 8.0); }
             self.keep(&format!("{base}{}", i + 1), rect(cx - sz / 2.0, cy - sz / 2.0, sz, sz));
@@ -469,6 +563,7 @@ pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
     let beats = match story.get("beats") { Some(Value::Array(b)) if !b.is_empty() => b, _ => return Err("a beat story needs beats: [...]".into()) };
     let mut l = L { story, cmds: vec![], things: vec![], x: LEFT, y: TOP, row_h: 0.0, boards: js::num(story.get("v")) >= 3.0, board: 0, bx: 0.0, by: 0.0,
         saying: String::new(), beat_no: 0, cues: None, line_dur: 0.0, cued: false, placed: vec![], bad: false };
+    if story.get("objects").map_or(false, |o| !o.is_object()) { return Err("objects: { name: { d, o, dim, hot } }".into()); }
     for (i, b) in beats.iter().enumerate() {
         let form = b.get("form").and_then(|f| f.as_str()).filter(|f| FORMS.contains(f)).ok_or_else(|| format!("beat {}: form must be one of {}", i + 1, FORMS.join(", ")))?;
         if let Some(bad) = b.as_object().unwrap().keys().find(|k| !EVERY.contains(&k.as_str()) && !fields(form).contains(&k.as_str())) {
