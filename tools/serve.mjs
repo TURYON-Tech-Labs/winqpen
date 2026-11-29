@@ -61,8 +61,17 @@ function ask(q, r) {
   })
 }
 const POSTS = { '/ask': ask, '/want': want, '/log': log }
+// what a player can do here (ASK.md section 6): asking works (this server), and whether an agent is listening (it
+// marked made/asks/listening.json within the last two minutes), with how many questions wait
+function status(q, r) {
+  let listening = false, open = { questions: 0, background: 0 }
+  try { listening = Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(ASKS, 'listening.json'), 'utf8')).at) < 120e3 } catch {}
+  try { fs.readdirSync(ASKS).filter((f) => /^[qw]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(path.join(ASKS, f.replace(/\.json$/, '.answer.json')))).forEach((f) => { open[f[0] === 'q' ? 'questions' : 'background']++ }) } catch {}
+  json(r, 200, { asking: true, listening, open })
+}
 
 http.createServer((q, r) => {
+  if (q.method === 'GET' && q.url.split('?')[0] === '/status') return status(q, r)
   if (q.method === 'POST') return POSTS[q.url] ? POSTS[q.url](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want and /log' })
   const rel = decodeURIComponent(q.url.split(/[?#]/)[0]), f = path.join(here, rel === '/' ? '/index.html' : rel)
   if (/^\/made\/(asks\/[qw]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again

@@ -101,7 +101,26 @@ Each line carries the visit (`sid`), the story and the time in it. The server ap
 `node tools/report.mjs` turns them into what to fix: stories left early, clicks that hit nothing, things opened that
 knew nothing, how long answers took, errors. Logs stay on this machine, in `made/`, which git ignores.
 
-## 6. What stays true
+## 6. The connection: an intelligence engine, not a buffer
+
+A video player's connection is its buffer: it streams the next stretch of the same timeline. This player's
+connection is an intelligence engine (the agent of section 4): it streams new answers, in depth. So a player says
+what its connection lets it do, as a video player shows buffering. `GET /status` answers
+`{ "asking": true, "listening": <an engine marked made/asks/listening.json in the last two minutes>, "open": { "questions", "background" } }`:
+
+| state | when | what the viewer can do | shown |
+|---|---|---|---|
+| **connected** | `listening` | explore freely: ask, draw any thing, go as deep as they like | nothing (or a dot, if chosen) |
+| **thinking** | connected, and a viewer's question is open | as connected; the answer is coming | a pulsing dot, as buffering is shown |
+| **no engine** | the server answers, `listening` is false | everything kept; questions wait, and are drawn when an engine connects | "No engine · questions wait" |
+| **offline** | no `/status` (a static host, no server) | play, and read what is kept with the story; no asking | "Offline · showing what is kept" |
+
+The card follows the state: offline it offers only what is kept; with no engine it says a question will wait. An
+engine marks itself as listening only while it loops (`asks.mjs wait` with no timeout, or one of a minute or more)
+or answers: a quick look at the queue is not listening. Whether the state shows when connected is the viewer's
+choice (`?status=always|issues|never`, remembered).
+
+## 7. What stays true
 
 - **Answers are data.** The surface draws beats and shows text; nothing an agent sends runs.
 - **The record replays.** "Save session" keeps the story with its answers (`asks`) and what things learned; played

@@ -36,6 +36,15 @@ These came from using the pen inside WINQPad, its first host, from 2026-11-06 to
 - **Strict stories:** a story as JSON, nine commands and nothing that runs, played a free demo with no server and no
   agent. That is what makes a stranger's story safe to play.
 
+## Two directions
+
+A video player moves in one direction: along its timeline. Its connection is a buffer, which streams the next
+stretch of the same thing. WINQPen moves in two: along the story's time, and down into any thing it draws, as deep as
+the viewer wants to go. Its connection is an intelligence engine, which streams new answers, drawn as more of the same
+sheet. A WINQPen player therefore says what its connection lets it do (connected, thinking, no engine, offline), as a
+video player shows buffering; with no engine it still plays, and shows what is kept with the story. The engine is
+outside the library (rule 6): the contract between them is `ASK.md`.
+
 ## What must stay true
 
 1. **The same script draws the same drawing.** The hand's wobble is seeded. A change that moves a single pixel of an

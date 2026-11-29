@@ -41,6 +41,8 @@
   .row button:hover, .row button:focus-visible { background: #ffffff14; outline: none; } .row button:disabled { opacity: .4; cursor: default; }
   .row svg { width: 20px; height: 20px; } .row .txt { width: auto; padding: 0 8px; font: 600 13px system-ui, sans-serif; }
   .row button[aria-pressed=false] { color: var(--mute); }
+  .row .conn { display: flex; align-items: center; gap: 6px; color: var(--mute); font-weight: 500; } .row .conn[hidden] { display: none; }
+  .conn i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); } .conn.live i { background: #6fcf8f; } .conn.waiting i { background: #e8b64c; } .conn.thinking i { background: #6fcf8f; animation: think 1s ease-in-out infinite alternate; } @keyframes think { to { opacity: .25; } } .conn.offline i { background: #e0675a; }
   #vol { width: 80px; accent-color: var(--fg); }
   output { margin: 0 8px; color: var(--mute); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
   .grow { flex: 1; }
@@ -79,6 +81,7 @@
         <input id="vol" class="audio" hidden type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
         <output id="at">0:00 / 0:00</output>
         <span class="grow"></span>
+        <button id="conn" class="txt conn" hidden></button>
         <button id="save" class="txt" hidden title="Save this story with its answers, to replay it">Save session</button>
         <button id="speed" class="txt audio" hidden title="Playback speed">1×</button>
         <button id="cc" class="txt" title="Captions (c)" aria-pressed="true">CC</button>
@@ -90,7 +93,8 @@
     <summary>The script behind this drawing</summary>
     <div class="opts"><span id="scriptNote"></span>
       <label>Pen <select id="pen" title="When the pen shows"><option value="calm">calm</option><option value="jump">no glide</option><option value="always">always</option><option value="never">hidden</option></select></label>
-      <label>Another story <select id="pick"></select></label></div>
+      <label>Another story <select id="pick"></select></label>
+      <label>Connection <select id="connShow" title="When the player shows whether it can ask"><option value="issues">shown when it cannot explore, or is thinking</option><option value="always">always shown</option><option value="never">never shown</option></select></label></div>
     <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span>Click a drawn thing to see what it means.</span><span><kbd>Esc</kbd> closes it</span></div>
     <pre id="script"></pre>
   </details>
@@ -132,6 +136,32 @@ function voiceOf(url) {
 // sent in batches to the local server (made/logs/<day>.jsonl) so the player and the stories can be improved from use.
 // tools/report.mjs reads them. On a static host the sends fail quietly and nothing else changes.
 let show = null;
+// THE CONNECTION (ASK.md section 6). A video player's connection is its buffer: the next stretch of the same timeline.
+// This player's connection is an intelligence engine: new answers, in depth. From GET /status: live (an engine is
+// connected: explore freely; "thinking" while it answers a question, as a video player shows buffering), waiting (the
+// local server takes questions, but no engine is connected: they wait, and are drawn when one comes), offline (no
+// server: it plays, and shows what is kept with the story). Shown when it cannot explore freely, or as chosen.
+let cap = { state: 'checking', open: null };
+const CONN = {
+  live: ['Engine connected', 'An intelligence engine is connected: ask anything, draw any thing, go as deep as you like.'],
+  thinking: ['Engine thinking', 'The engine is answering: what it draws appears here as soon as it is ready, as a video player fills its buffer.'],
+  waiting: ['No engine · questions wait', 'The local server takes questions, but no intelligence engine is connected. Questions wait, and are drawn here when one connects. In Claude Code, run /loop /winqpen answer.'],
+  offline: ['Offline · showing what is kept', 'This copy has no connection to an engine: it plays the story and shows what is kept with it. To explore in depth, run npm start in the WINQPen folder and open the story from http://localhost:8000.'],
+};
+const connShow = () => q.get('status') || localStorage.getItem('winqpen.status') || 'issues';
+function showConn() {
+  const el = document.getElementById('conn'), thinking = cap.state === 'live' && cap.open && cap.open.questions > 0, key = thinking ? 'thinking' : cap.state, c = CONN[key], mode = connShow(); if (!c) return;
+  el.className = 'txt conn ' + (thinking ? 'thinking' : cap.state); el.innerHTML = '<i></i>' + c[0] + (cap.state !== 'offline' && cap.open && cap.open.questions ? ` · ${cap.open.questions}` : '');
+  el.title = c[1]; el.hidden = mode === 'never' || (mode === 'issues' && cap.state === 'live' && !thinking);      // thinking shows, as buffering does
+}
+function checkConn() {
+  return fetch('status', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null).then((x) => {
+    const st = !x || !x.asking ? 'offline' : x.listening ? 'live' : 'waiting';
+    if (st !== cap.state && cap.state !== 'checking') L('status', { state: st });
+    cap = { state: st, open: x && x.open }; showConn();
+  });
+}
+if (!still) { checkConn(); setInterval(() => { if (!document.hidden) checkConn(); }, 8000); }
 const SID = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), LOG = [], opened = performance.now();
 let farthest = 0;
 function L(e, d) { if (!still) LOG.push(Object.assign({ e, sid: SID, story: file, ts: Date.now(), at: show ? Math.round(show.time * 100) / 100 : 0 }, d || {})); }
@@ -199,6 +229,8 @@ fetch(file).then((r) => r.json()).then((story) => {
     $('seek').oninput = () => { go(); show.seek($('seek').value); };
     $('seek').onchange = () => L('seek', { to: Math.round(+$('seek').value * 10) / 10 });
     $('full').onclick = full; $('cc').onclick = cc;
+    $('connShow').value = connShow(); $('connShow').onchange = () => { localStorage.setItem('winqpen.status', $('connShow').value); showConn(); };
+    $('conn').onclick = () => { const c = CONN[cap.state === 'live' && cap.open && cap.open.questions ? 'thinking' : cap.state]; if (!c) return; L('status-opened', { state: cap.state }); show.pause(); $('card').classList.remove('left'); $('cardBody').innerHTML = `<small>what this player can do</small><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p>` + (cap.open ? `<p class="none">${cap.open.questions} questions and ${cap.open.background} asked-ahead things are waiting.</p>` : ''); $('card').hidden = false; cardFor = null; };
     $('pen').onchange = () => { show.pen = $('pen').value; show.redraw(); };
     if (audio) {
       document.querySelectorAll('.audio').forEach((el) => { el.hidden = false; });
@@ -218,11 +250,13 @@ fetch(file).then((r) => r.json()).then((story) => {
       const looking = !k.about && !d && wanted[key] ? 'Being looked up in the background…' : '';
       $('cardBody').innerHTML = `<small>${esc(clock(show.time))} · paused</small><h2>${esc(k.label)}</h2>`
         + (k.about ? `<p>${esc(k.about)}</p>` : `<p class="none">${looking || 'Nothing is attached to this yet.'}</p>`)
-        // the way into the thing's own story: drawn at once when its picture is made, asked for when it is not
-        + (d && shown[d.id] ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : 'Draw it for me →'}</button><br>`)
+        // the way into the thing's own story: drawn at once when its picture is made, asked for when it is not (only
+        // where this player can ask)
+        + (d && shown[d.id] || !d && cap.state === 'offline' ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : cap.state === 'waiting' ? 'Draw it for me (when an agent comes) →' : 'Draw it for me →'}</button><br>`)
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
-        + `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || '')}</p>`;
+        + (cap.state === 'offline' ? '<p class="status">Asking needs the local server: this copy shows what is kept with the story.</p>'
+          : `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || (cap.state === 'waiting' ? 'No agent is answering right now: a question waits until one comes.' : ''))}</p>`);
       $('card').hidden = false; cardFor = { hit, e }; L('card', { thing: k.label, part: hit.part || null, about: !!k.about, deeper: !!d, more: !!k.more });
       if ($('showMe')) $('showMe').onclick = () => {
         if (d) { L('deeper', { thing: name, id: d.id }); return draw(name, d.q, d, hit.part); }
@@ -230,7 +264,7 @@ fetch(file).then((r) => r.json()).then((story) => {
         ask(name, `Draw how ${k.label} works here, as a short story.`, hit.part);      // a viewer's question: answered before the background ones, and drawn when it comes
       };
       const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = () => L('more', { thing: k.label, to: k.more });
-      $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
+      if ($('askForm')) $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
     }
     // ASKING (ASK.md): the question goes to the local server, an agent answers it in a file, and the answer is drawn here:
     // what the thing means on its card, and a few beats on a fresh board of this story
@@ -238,9 +272,9 @@ fetch(file).then((r) => r.json()).then((story) => {
     // ASKING AHEAD: what each thing of the story (and of each answer drawn) means is asked for in the background, and
     // kept with its story (made/knows/<id>.json): a card fills in while the story plays, and opens at once next time
     const parts = [{ id: story.id, path: file, depth: 1 }];
-    function want(p, json, above) {      // above: names the story it answers already asks about
-      if (still) return; const skip = (above || []).map((t) => t.label.toLowerCase());
-      const names = WINQPen.things(json).filter((t) => !t.about && !deep[p.id + '|' + t.id.toLowerCase()] && skip.indexOf(t.label.toLowerCase()) < 0).map((t) => t.id);
+    function want(p, json) {
+      if (still) return;
+      const names = WINQPen.things(json).filter((t) => !t.about && !deep[p.id + '|' + t.id.toLowerCase()]).map((t) => t.id);
       names.forEach((n) => { wanted[p.id + '|' + n.toLowerCase()] = 1; });
       if (names.length) fetch('want', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: p.path, things: names, depth: p.depth }) })
         .then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) L('want', { part: p.id, things: names.length, filed: x.filed }); }, () => {});
@@ -263,7 +297,7 @@ fetch(file).then((r) => r.json()).then((story) => {
       const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = fromRoot(st.audio);
       return show.append({ to: label, q, story: st, parent: parent || undefined }).then((rec) => {
         shown[d.id] = 1; L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
-        const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2, json: rec.story }; parts.push(p); learn(p).then(() => want(p, rec.story, WINQPen.things(story)));
+        const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2, json: rec.story }; parts.push(p); learn(p);      // its own things are asked ahead by tools/asks.mjs when it answers: only what the answer marks, once under the first story
       }, (err) => { L('error', { message: 'drawing ' + d.id + ': ' + err.message }); status(label, 'The answer could not be drawn: ' + err.message); });
     }
     const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };

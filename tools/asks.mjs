@@ -41,9 +41,9 @@ if (cmd === 'list') { open().forEach((a) => console.log(`${a.qid}  ${a.story}  "
 // anyone will answer
 const listening = () => { fs.mkdirSync(asks, { recursive: true }); write(asks + 'listening.json', { at: new Date().toISOString(), pid: process.pid }) }
 if (cmd === 'wait') {
-  const until = opt('--timeout') ? Date.now() + +opt('--timeout') * 1000 : Infinity
+  const until = opt('--timeout') ? Date.now() + +opt('--timeout') * 1000 : Infinity, loop = !opt('--timeout') || +opt('--timeout') >= 60      // a quick look (a short timeout) is not listening
   for (;;) {
-    listening()
+    if (loop) listening()
     const a = open()[0]
     if (a) { console.log(JSON.stringify(brief(a), null, 1)); process.exit(0) }
     if (Date.now() > until) { console.error('no question'); process.exit(2) }
