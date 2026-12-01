@@ -8,6 +8,14 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.2 (2026-12-01)
+
+The pen moves smoothly on a Samsung TV. The voice is still the clock, but a TV (Tizen 5.5) moves an `<audio>`'s
+`currentTime` only every 100 to 120 ms, so the drawing advanced about 9 times a second while the screen refreshed 50.
+Between the voice's moves the time now runs on from the last one heard (at most 0.25 s ahead of it, never backwards).
+A browser that moves `currentTime` every frame draws as before. The Rust player reads `AVAudioPlayer`, which is
+continuous, and changes only its version.
+
 ## 0.13.1 (2026-12-01)
 
 The voice plays on a Samsung TV. `WINQPen.voice(url)` is the one voice loader (`WINQPen.play`, answers' voices and

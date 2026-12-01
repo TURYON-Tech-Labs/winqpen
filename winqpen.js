@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.1';
+const VERSION = '0.13.2';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -1115,7 +1115,7 @@ function play(canvas, json, o) {
     build();
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; if (o.onlost && !closed) o.onlost(); });      // preventDefault: we want it back
     canvas.addEventListener('webglcontextrestored', () => { if (closed) return; build(); lost = false; t0 = performance.now() - t * 1000; draw(); if (o.onrestored) o.onrestored(); });
-    let t = 0, playing = false, t0 = 0, raf = 0, closed = false, sounding = null;
+    let t = 0, playing = false, t0 = 0, raf = 0, closed = false, sounding = null, heard = NaN, heardAt = 0;
     const voiced = (p, e) => !!p.audio && e >= 0 && e < p.audio.duration;
     const own = (p, w) => w.local - (p.lead || 0);      // a part's own time: an answer starts drawing once the camera is there
     const ease = (f) => { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
@@ -1172,8 +1172,13 @@ function play(canvas, json, o) {
     function frame(now) {
       raf = 0; if (!playing || closed) return;
       const w = tl.where(t), p = parts[w.i];
-      if (sounding && !sounding.paused && sounding === p.audio) t = (w.i ? tl.G[w.i - 1] + (p.lead || 0) : w.off) + sounding.currentTime;      // the voice is the clock
-      else t = (now - t0) / 1000;
+      // the voice is the clock. A Samsung TV moves an <audio>'s currentTime only every 100 ms or so, which would draw at
+      // 10 fps: between its moves the time runs on from the last one heard (at most 0.25 s), and never runs back
+      if (sounding && !sounding.paused && sounding === p.audio) {
+        const v = (w.i ? tl.G[w.i - 1] + (p.lead || 0) : w.off) + sounding.currentTime;
+        if (v !== heard) { heard = v; heardAt = now; }
+        t = Math.max(t, heard + Math.min(now - heardAt, 250) / 1000 * sounding.playbackRate);
+      } else t = (now - t0) / 1000;
       t0 = now - t * 1000;
       if (t >= tl.total) { t = tl.total; playing = false; }
       const want = wanted(); if (tl.where(t).i !== w.i || !playing || want !== sounding || (want && want.paused)) sound();
@@ -1189,11 +1194,11 @@ function play(canvas, json, o) {
       get time() { return t; }, get duration() { return tl.total; }, get playing() { return playing; },
       play() {      // call it from a click or a key press, so the browser lets the voice start
         if (closed || playing) return; if (t >= tl.total) t = 0;
-        playing = true; t0 = performance.now() - t * 1000; sound();
+        playing = true; heard = NaN; t0 = performance.now() - t * 1000; sound();
         if (!raf) raf = requestAnimationFrame(frame);
       },
       pause() { playing = false; sound(); draw(); },
-      seek(s) { t = Math.max(0, Math.min(tl.total, +s || 0)); t0 = performance.now() - t * 1000; sounding = null; sound(); draw(); },
+      seek(s) { t = Math.max(0, Math.min(tl.total, +s || 0)); heard = NaN; t0 = performance.now() - t * 1000; sounding = null; sound(); draw(); },
       line() { const w = tl.where(t), p = parts[w.i], e = own(p, w), ls = p.json.voice && p.json.voice.lines || []; let said = ''; for (let i = 0; i < ls.length; i++) if (ls[i].start <= e) said = ls[i].text || ''; return said; },
       at(e) {      // what is under a click or touch: the drawn word or box, the thing it names in the beats, and the answer it is in (null: the main story)
         const r = canvas.getBoundingClientRect(), w = tl.where(t), c = parts.length > 1 ? camAt(t) : WINQPen.camera(parts[0].story, w.m);
