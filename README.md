@@ -107,14 +107,12 @@ your computer, use [Tailscale](targets/README.md).
 
 ## How it works
 
-The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen-architecture.json)). It draws four parts, in this order:
+The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen-architecture.json)). It draws four parts:
 
-| Part | What it shows |
-|---|---|
-| **1. The big picture** | A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (13 forms) lay out each line, the renderer draws, the player plays. |
-| **2. Drawing** | Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture. |
-| **3. Where it plays** | A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively. |
-| **4. Going deeper** | Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board. |
+1. **The big picture.** A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (13 forms) lay out each line, the renderer draws, the player plays.
+2. **Drawing.** Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture.
+3. **Where it plays.** A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively.
+4. **Going deeper.** Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board.
 
 The tests check this story against the code in every version, so the picture stays true.
 
@@ -124,14 +122,12 @@ The tests check this story against the code in every version, so the picture sta
 
 <sub>How WINQPen draws on the GPU, drawn by WINQPen (silent, 3× speed). **[Watch it with its voice ▶](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-internals)**</sub>
 
-| Step | What happens |
-|---|---|
-| **Build, once** | Each pen line is sampled into even points; each point becomes two vertices, one on each side. A vertex is six floats: `x`, `y`, the time the pen passes it, its side, half the line width, and its ink. |
-| **One draw call** | Zero-area triangles join every stroke to the next, so all of a story's ink is a single `TRIANGLE_STRIP`. |
-| **Shaders** | The vertex shader hides each vertex until the clock passes its time, so lines draw themselves. The fragment shader softens edges itself; the WebGL 1 context runs with `antialias: false`. |
-| **Words** | Drawn once with the hand font onto a 2D canvas, uploaded as one texture. Each word is a quad that wipes in from left to right while it is spoken. |
-| **Each frame** | Clear, set the time, and three draw calls: ink, words, pen. The camera is just an offset and a scale passed to the shaders, so moving it rebuilds nothing. The pen's JavaScript takes about 1.4 ms a frame on a 2020 TV. |
-| **A click** | Mapped back through the camera and checked against boxes saved while building, on the CPU. Nothing is read back from the GPU. |
+- **Build, once.** Each pen line is sampled into even points; each point becomes two vertices, one on each side. A vertex is six floats: `x`, `y`, the time the pen passes it, its side, half the line width, and its ink.
+- **One draw call.** Zero-area triangles join every stroke to the next, so all of a story's ink is a single `TRIANGLE_STRIP`.
+- **Shaders.** The vertex shader hides each vertex until the clock passes its time, so lines draw themselves. The fragment shader softens edges itself; the WebGL 1 context runs with `antialias: false`.
+- **Words.** Drawn once with the hand font onto a 2D canvas, uploaded as one texture. Each word is a quad that wipes in from left to right while it is spoken.
+- **Each frame.** Clear, set the time, and three draw calls: ink, words, pen. The camera is just an offset and a scale passed to the shaders, so moving it rebuilds nothing. The pen's JavaScript takes about 1.4 ms a frame on a 2020 TV.
+- **A click.** Mapped back through the camera and checked against boxes saved while building, on the CPU. Nothing is read back from the GPU.
 
 ## How the player talks to an agent
 
@@ -275,3 +271,9 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 [Apache License 2.0](LICENSE), © 2026 TURYON Tech Labs. See [NOTICE](NOTICE). The hand font, Kalam, is under the
 SIL Open Font License ([fonts/OFL-Kalam.txt](fonts/OFL-Kalam.txt)).
+
+---
+
+> Will be glad to receive any contributions and suggestions.
+>
+> — Prabhanjana Kumar, Builder, Founder
