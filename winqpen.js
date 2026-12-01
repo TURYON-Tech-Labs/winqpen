@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.4';
+const VERSION = '0.13.5';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -406,7 +406,7 @@ function objectMoves(o, name) {
 function layout(story) {
   const beats = story && story.beats;
   if (!Array.isArray(beats) || !beats.length) throw new Error('a beat story needs beats: [...]');
-  const cmds = [], things = {};
+  const cmds = [], things = Object.create(null);      // names come from the story: no built-in keys (__proto__, constructor) to collide with
   let x = LEFT, y = TOP, rowH = 0;
   // BOARDS (format 3). The sheet is boards of one screen each, two across, then down. A story starts on the first; when
   // it is full, or a beat asks (`"board": true`), the story turns to the next and the camera follows. Nothing is erased.
@@ -853,7 +853,7 @@ function attach(story, name, knows) {
 // it grows, so a saved session is placed the same way.
 const BOARD_GAP = 260, ROW_GAP = 120;
 function tree(main, asks, heights) {
-  const kids = {}, out = asks.map(() => null); let row = 0;
+  const kids = Object.create(null), out = asks.map(() => null); let row = 0;
   asks.forEach((a, k) => { if (a && a.slot === undefined) { const p = a.parent || ''; (kids[p] = kids[p] || []).push(k); } });
   const ids = asks.map((a) => a && a.story && a.story.id);
   (function place(parent, depth) {
@@ -1049,7 +1049,8 @@ WINQPen.player = player;
 // drawn word or box under a click or touch, with .thing: what it knows, or null), story (the compiled drawing), lost,
 // close(). A story grows while it plays: append(ask) draws an answer about a thing on a fresh board, where the story
 // stands, and the story plays on through it; record() is the story with its answers (`asks`), which plays back the
-// same way. o.base is the folder an answer's voice (story.audio) is fetched from, unless it is a full URL.
+// same way. o.base is the folder an answer's voice (story.audio) is fetched from; a full URL is used as it is when the
+// host passes it to append, never when it comes from a story's own asks.
 // A browser may drop a WebGL context at any time (its graphics process restarts, memory runs short). The show asks
 // for it back and, when it comes, builds everything again and carries on from the same moment. close() gives the
 // context up at once: a page that opens many shows, or is left, does not leave them for the browser to collect.
@@ -1075,8 +1076,11 @@ WINQPen.voice = voice;
 function play(canvas, json, o) {
   o = o || {}; json = Object.assign({}, json, { asks: (json.asks || []).slice() });
   const fonts = root.document && root.document.fonts, ready = fonts ? fonts.load('400 36px Kalam').then(null, () => null) : Promise.resolve();
-  const base = o.base || '', askAudio = (a) => (a.story.audio ? voice(/^[a-z]+:/i.test(a.story.audio) ? a.story.audio : base + a.story.audio) : Promise.resolve(null));      // a full URL is used as it is
-  return Promise.all([ready, voice(o.audio)].concat(json.asks.map(askAudio))).then((got) => {
+  // an answer's voice: a full URL only when the host passes it (append); from the story's own data (asks), only a path
+  // beside the story, so a stranger's story cannot make the browser call an address of its choosing
+  const external = (p) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(p)
+  const base = o.base || '', askAudio = (a, host) => (!a.story.audio || !host && external(a.story.audio) ? Promise.resolve(null) : voice(external(a.story.audio) ? a.story.audio : base + a.story.audio));      // a full URL is used as it is
+  return Promise.all([ready, voice(o.audio)].concat(json.asks.map((a) => askAudio(a, false)))).then((got) => {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
     if (!gl) throw new Error('WINQPen.play needs WebGL');
     const paper = o.paper || DARK.paper; let pl, lost = false;
@@ -1092,7 +1096,7 @@ function play(canvas, json, o) {
       // how tall an answer's drawing is: its lowest stroke or word, and a margin
       const tall = (r) => { let y = 0; r.tracks.forEach((k) => k.pts.forEach((q) => { if (q[1] > y) y = q[1]; })); r.hits.forEach((h) => { if (h.y + h.h > y) y = h.y + h.h; }); return Math.min(806, Math.ceil(y + 50)); };
       parts.slice(1).forEach((p) => { p.h = placed(p) ? tall(p.story) : p.story.sheet.h; });
-      const main = parts[0].story, at = WINQPen.tree(main.sheet, json.asks, parts.slice(1).map((p) => p.h)), byId = {};
+      const main = parts[0].story, at = WINQPen.tree(main.sheet, json.asks, parts.slice(1).map((p) => p.h)), byId = Object.create(null);
       parts.slice(1).forEach((p, k) => { const q = at[k]; p.x = q ? q.x : 0; p.y = q ? q.y : 0; p.lead = q ? GL_IN : 0; p.D = p.story.dur + 2 * p.lead; byId[p.json.id] = p; });
       if (linkPage) { parts.forEach((p) => { if (p.link) { pl.unload(p.link); p.link = null; } }); gl.deleteTexture(linkPage.tex); }
       linkPage = WINQPen.newPage(1024, 256); let n = 0;
@@ -1221,7 +1225,7 @@ function play(canvas, json, o) {
         rec.story = WINQPen.answer(json, parts[0].story, Object.assign({}, rec, { story: ask.story }));
         hold++; sound();
         const done = (x) => { hold--; return x; };
-        return askAudio(rec).then(done, (err) => { done(); throw err; }).then((audio) => {
+        return askAudio(rec, true).then(done, (err) => { done(); throw err; }).then((audio) => {
           const p = { json: rec.story, ask: rec, audio }; compileOne(p);
           parts.push(p); json.asks.push(rec); place(); clock(); sounding = null; sound(); draw();
           return rec;

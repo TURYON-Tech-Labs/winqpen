@@ -262,3 +262,10 @@ for (const f of ['player.html', 'remote.html', 'targets/tizen/tv.js']) {
   for (const js of f.endsWith('.js') ? [src] : [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]))
     assert.doesNotThrow(() => new vm.Script(js), `${f}: its script does not parse`)
 }
+
+// a stranger's story may name its things after JavaScript's built-in keys: nothing breaks (0.13.5)
+{
+  const hostile = { v: 2, id: 'hostile', beats: [{ say: 'one two three', form: 'flow', steps: [{ id: '__proto__', label: 'proto' }, { id: 'constructor', label: 'ctor' }] }, { say: 'it breaks here', form: 'fail', at: 'constructor', label: 'boom' }] }
+  assert.doesNotThrow(() => WINQPen.layout(hostile), 'a thing named __proto__ or constructor breaks the layout')
+  assert.doesNotThrow(() => WINQPen.tree({ w: 1340, h: 806 }, [{ parent: 'constructor', story: {} }, { parent: '__proto__', story: {} }], [100, 100]), 'an answer whose parent is named constructor breaks the tree')
+}

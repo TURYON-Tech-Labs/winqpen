@@ -8,6 +8,14 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.5 (2026-12-01)
+
+Safer with a stranger's story. An answer's voice that comes from a story's own data (`asks`) is now only fetched as
+a path beside the story, never from a full URL, so a story cannot make the browser call an address of its choosing.
+A full URL still works when the host passes it to `append` (the TV does). The lookup tables built from a story's
+names have no built-in keys, so a thing named `__proto__` or `constructor` cannot confuse them. Nothing draws
+differently.
+
 ## 0.13.4 (2026-12-01)
 
 An answer's voice (`story.audio` in `append` and `asks`) may be a full URL, which is used as it is instead of under

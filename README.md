@@ -30,7 +30,7 @@ WINQPen comes two ways. Take the one you need.
 `winqpen.js` is one file with no dependencies. Load it from the CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/winqpen.js"></script>
 ```
 
 Then play a story with one call (see [Use it in your own page](#use-it-in-your-own-page)).
@@ -124,12 +124,12 @@ plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-a
 Save this as an `.html` file and open it. It loads everything from the CDN:
 
 ```html
-<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/fonts/Kalam-Bold.ttf); }</style>
+<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/fonts/Kalam-Bold.ttf); }</style>
 <canvas id="c" width="1340" height="806" style="width: 100%"></canvas>
 <button id="go">Play</button>
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/winqpen.js"></script>
 <script>
-  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/gallery/';
+  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/gallery/';
   fetch(at + 'why-caches-are-fast.json').then((r) => r.json()).then((story) =>
     WINQPen.play(document.getElementById('c'), story, { audio: at + 'why-caches-are-fast.m4a', paused: true }))
     .then((show) => { document.getElementById('go').onclick = () => show.play(); });
@@ -190,6 +190,17 @@ your machine and keep their own licenses.
 | [FFmpeg](https://ffmpeg.org) | FFmpeg developers | LGPL 2.1+ | joining the lines into one track |
 | [uv](https://github.com/astral-sh/uv) | Astral | MIT or Apache 2.0 | running the Python side |
 
+## Security
+
+`winqpen.js` is built so a story from anyone is safe to play in a browser:
+
+- **A story can't run code.** It is only data, and every word is drawn as text, never as HTML.
+- **A story can't make your browser call an address of its choosing.** Only the voice your page gives it, and paths
+  beside the story, are fetched.
+- **Not yet:** an independent security review, and size limits (a huge story can slow a tab).
+
+Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
+
 ## Requirements
 
 | To | You need |
@@ -222,7 +233,7 @@ your machine and keep their own licenses.
 
 ## Versions
 
-- **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.4`). While it is 0.x, a new minor version may
+- **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.5`). While it is 0.x, a new minor version may
   lay a story out differently. To keep a shared story's look, freeze it: `npm run play -- <story> --freeze`.
 - **The story format** has its own number (`"v"` in a story, 3 today). Old stories stay valid.
 
