@@ -22,31 +22,41 @@ is paused, any element on screen can be clicked, and the next story on that topi
 
 ## Install
 
-WINQPen comes two ways. Take the one you need.
+### Use the library
 
-### The library: a player for your own page
-
-`winqpen.js` is one file with no dependencies. Load it from the CDN:
+Add one script tag. It loads `winqpen.js` from the jsDelivr CDN:
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/winqpen.js"></script>
 ```
 
-Then play a story with one call (see [Use it in your own page](#use-it-in-your-own-page)).
+Then [play a story with one call](#use-it-in-your-own-page).
 
-### The skill: let your coding agent make stories
+### Use the skill
+
+Clone the repository and run setup. It links the skill into Claude Code and Codex:
 
 ```bash
-git clone https://github.com/TURYON-Tech-Labs/winqpen && cd winqpen
-npm run setup               # checks what you have, links the skill into Claude Code and Codex
-npm run setup -- --voice    # optional: downloads the local voice model (~350 MB)
-npm start                   # the gallery and your stories, at http://localhost:8000
+git clone https://github.com/TURYON-Tech-Labs/winqpen
+cd winqpen
+npm run setup
 ```
 
-Then ask: `/winqpen how TCP survives packet loss` in Claude Code, or `$winqpen …` in Codex.
+Or, install just the skill with [skills](https://github.com/vercel-labs/skills). It sets up the rest on first use:
 
-Or install just the skill with [`npx skills add TURYON-Tech-Labs/winqpen`](https://github.com/vercel-labs/skills). On
-first use it sets up the rest in `~/.winqpen`.
+```bash
+npx skills add TURYON-Tech-Labs/winqpen
+```
+
+Then ask your agent for a story (in Codex, type `$winqpen`):
+
+```text
+/winqpen how TCP survives packet loss
+```
+
+> [!TIP]
+> Stories play silently until you add a voice. To download the free local voice model (~350 MB), run
+> `npm run setup -- --voice`. To see the gallery on your computer, run `npm start` and open http://localhost:8000.
 
 ## Try it now
 
