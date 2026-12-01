@@ -53,10 +53,12 @@ other is written down in [ASK.md](../ASK.md).
 ## What comes next
 
 1. **Wikis as stories.** Point it at a wiki or a folder of docs, and explore it by picking what you see.
-2. **More symbols,** added as real stories ask for them.
-3. **Every screen.** The same story should look good on a phone, a tablet and a TV.
-4. **Feeds.** A folder of stories at a web address, shared under its author's name.
-5. **Export to video,** last of all. The live player is the real product.
+2. **A standard way to talk to agents.** Today the player and an agent pass small files to each other. Next, the
+   same thing over MCP and an OpenAPI description, so any AI tool or app can plug in.
+3. **More symbols,** added as real stories ask for them.
+4. **Every screen.** The same story should look good on a phone, a tablet and a TV.
+5. **Feeds.** A folder of stories at a web address, shared under its author's name.
+6. **Export to video,** last of all. The live player is the real product.
 
 The full list is in [BACKLOG.md](BACKLOG.md).
 

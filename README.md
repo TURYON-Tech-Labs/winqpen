@@ -43,6 +43,16 @@ phone. The phone plays, pauses and skips, lists the things on screen (tap one to
 story from any topic you type. A Samsung TV can also run it as an app: [targets/tizen](targets/tizen/README.md). If
 the phone cannot reach the computer on your Wi-Fi, use Tailscale ([targets/README.md](targets/README.md)).
 
+## How the player talks to an agent
+
+The player never calls an AI itself. When you pick something, the question is written as a small JSON file, an agent
+answers with another file, and the player draws the answer. The local server (`npm start`) passes them along.
+[ASK.md](ASK.md) is the whole contract, so any agent that can read and write files can take part. Today, Claude Code
+and Codex do it with the skill: `/loop /winqpen answer`.
+
+**Coming next: standard MCP and OpenAPI interfaces,** so any MCP client (Claude Desktop, Cursor, Codex and others) or
+any app can plug in without being taught the loop. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-and-openapi).
+
 ## What it needs
 
 | To | You need | Notes |

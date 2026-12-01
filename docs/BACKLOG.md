@@ -110,11 +110,32 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
   `[[links]]` resolve (path, file name, title, alias), front matter fields, and which sections hold the summary, the
   "what" and the "how". Follow the same rules in a small tool under `tools/`, so both agree on what a wiki is.
   WINQPen must not import WINQPad.
-- **First wiki to try:** `~/second-brain` (83 pages, 81 linked, no front matter). Its stories go in `made/`, which git
-  ignores: they are personal notes.
+- **First wiki to try:** a personal notes wiki of about 80 linked pages with no front matter. Its stories go in
+  `made/`, which git ignores, because they are personal notes.
 - **Cautions.** Many pages are lists with no thread: allow a one-beat card instead of forcing six beats. Record which
   version of a page a story was made from, so stale stories can be found.
 - **Needs step 1 above** (there is nowhere to put `about` and `more` until then).
+
+## Soon: a standard agent interface (MCP and OpenAPI)
+
+**Today.** The player and the agent talk through small JSON files in `made/asks/`, with the local server in between
+([ASK.md](../ASK.md)). It is simple, and any agent that can read and write files can answer. But each agent has to be
+taught the loop: in Claude Code and Codex that is the `/winqpen answer` skill running in a loop.
+
+**Next.** Speak the standards, so any agent or app can plug in without being taught:
+
+- **MCP.** A small MCP server (`tools/mcp.mjs`, over stdio) with a handful of tools: wait for the next question,
+  answer it, make a new story, see what is on a screen, and play a story on it. Any MCP client (Claude Code, Claude
+  Desktop, Codex, Cursor and others) then connects with one line of config, with no skill and no loop to start.
+- **OpenAPI.** An `openapi.yaml` that describes the local server's HTTP calls (`/ask`, `/new`, `/status`, `/tv/state`,
+  `/tv/cmd`, the token), so other apps can call it, and clients can be generated in any language.
+
+**What stays the same.** The files in `made/asks/` stay the meeting point underneath, so today's skill keeps working.
+The library still never calls a model (VISION.md, promise 6). Both new pieces are tools next to the library, not
+inside it.
+
+**Done when** an MCP client answers a pick made on the TV with no skill installed, and a test checks that
+`openapi.yaml` and `tools/serve.mjs` describe the same calls.
 
 ## Then
 
@@ -122,8 +143,8 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
   can check a story before it plays. This decides whether an AI-drawn explanation can be relied on.
 - **Boards that use their room.** Boards in `gallery/how-a-web-page-loads` are half empty. Spread or enlarge a
   board's content, and let an arrow run from a thing on one board to a thing on the next.
-- **The 2020 TV.** Nothing since 0.1.0 has run on it: the strategies draw more strokes, and the landing shows words at
-  half size. Measure frames a second and judge the landing by eye.
+- **The 2020 TV.** Done for 0.13: it plays at the TV's 50 Hz with its voice (`targets/tizen`). Still open: about four
+  small stutters a second while a story plays, and the landing's words at half size.
 - **The bench in Safari.** `test/bench.html` still copies tiles with `drawImage`, which Safari gets wrong; the gallery
   was moved to reading pixels from WebGL. Do the same in the bench.
 - **Real word timing.** `on` uses cues measured by speaking a sentence up to the phrase. A voice that reports word
