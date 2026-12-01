@@ -60,6 +60,12 @@ Every change to `winqpen.js` bumps `WINQPen.VERSION` (and `package.json`) and ad
 the version is 0.x: a minor bump may change what a story draws or the API, a patch bump changes neither. A release
 is a commit and `git tag -a v<VERSION>`.
 
+**The architecture story follows the version.** `gallery/winqpen-architecture.json` is WINQPen drawn by itself; the
+`a` key in the player (and in the Mac player) opens it in place of whatever is loaded. Its `from` names the version
+it describes, and `npm test` fails when that is not `WINQPen.VERSION`. On a bump: read the story against the change,
+edit the beats and the `about` of each thing that no longer holds, run `node tools/play.mjs gallery/winqpen-architecture.json`
+(it voices only the lines that changed), accept its hash and picture, then set `from`.
+
 ## The Rust port
 
 `winqpen-rs/` draws the same stories natively (a GPUI player on this Mac). `cd winqpen-rs && cargo test` runs

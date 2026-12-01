@@ -16,6 +16,13 @@ const here = new URL('..', import.meta.url).pathname, GAP = .3
 const openai = process.argv.includes('--openai'), engine = openai ? 'gpt-4o-mini-tts-fable' : 'kokoro-am_michael-0.95'
 const cache = (process.env.WINQPEN_VOICE_CACHE || os.homedir() + '/.cache/winqpen/voice') + '/'
 fs.mkdirSync(cache, { recursive: true })
+// what the voice needs, checked first, so a missing piece is one sentence and not a stack trace (README: "What it needs")
+{
+  const has = (c) => { try { execFileSync('which', [c], { stdio: 'ignore' }); return true } catch { return false } }
+  const model = process.env.WINQPEN_KOKORO_DIR || os.homedir() + '/.cache/winqpen/kokoro'
+  const missing = [!(has('ffmpeg') && has('ffprobe')) && 'ffmpeg', !openai && !has('uv') && 'uv', !openai && !fs.existsSync(model + '/kokoro-v1.0.onnx') && 'the Kokoro model (npm run setup -- --voice)', openai && !process.env.OPENAI_API_KEY && 'OPENAI_API_KEY'].filter(Boolean)
+  if (missing.length) { console.error(`the voice needs ${missing.join(', ')}: npm run setup says how to get each`); process.exit(1) }
+}
 const clip = (t) => cache + crypto.createHash('sha1').update(engine + '\n' + t).digest('hex').slice(0, 16) + '.wav'
 const seconds = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' })
 const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a])

@@ -4,6 +4,8 @@
 //   wait [--timeout <s>]   waits for the next question with no answer (a viewer's first, then the background ones,
 //                          shallowest first), prints it with what the story says, and exits (2 when the time runs out)
 //   list                   the questions with no answer yet
+//   answer <qid> --story made/<id>.json   answers a request for a new story (n-*, the phone's "New story") with the
+//                          story written for it (skill sections 1-4, played once with tools/play.mjs so it has its voice)
 //   answer <qid> <file>    publishes the answer in <file>: { "about", "more", "sources", "beats" } (any of them). Beats
 //                          are laid out (one board, refused with the reason when they do not fit) and voiced (Kokoro;
 //                          --no-voice skips it, --openai is billed), then the answer appears as made/asks/<qid>.answer.json
@@ -21,12 +23,14 @@ const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpe
 const [cmd, ...rest] = process.argv.slice(2), flag = (f) => rest.includes(f), opt = (f) => { const i = rest.indexOf(f); return i >= 0 ? rest[i + 1] : null }
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const rank = (a) => (a.kind === 'explain' ? 1 : 0)
-const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^[qw]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f))
+const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f))
   .sort((a, b) => rank(a) - rank(b) || (a.depth || 0) - (b.depth || 0) || (a.asked < b.asked ? -1 : 1))
 const write = (f, o) => { fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(f + '.tmp', f) }      // whole, or not at all: the player may read it at any moment
 
 // a question, and what the agent needs to answer it: the story's sentences, and what the thing already knows
 function brief(a) {
+  if (a.kind === 'story') return { qid: a.qid, kind: 'story', topic: a.topic, open: open().length,
+    then: `a viewer wants a new story about "${a.topic}": write it as /winqpen <concept> does (made/<id>.json, then node tools/play.mjs made/<id>.json --no-open until it is right), and run: node tools/asks.mjs answer ${a.qid} --story made/<id>.json` }
   const s = fs.existsSync(here + a.story) ? read(here + a.story) : null, beats = s && s.beats || []
   const named = (b) => JSON.stringify(b).toLowerCase().includes(JSON.stringify(a.to.toLowerCase()).slice(1, -1))
   return { qid: a.qid, kind: a.kind || 'question', depth: a.depth || null, q: a.q, to: a.to, at: a.at, story: a.story, kicker: s && s.kicker, knows: s ? WINQPen.thing(s, a.to) : null,
@@ -36,7 +40,7 @@ function brief(a) {
       : `a viewer is waiting: write { "about", "sources", "beats" } and run: node tools/asks.mjs answer ${a.qid} <file>` }
 }
 
-if (cmd === 'list') { open().forEach((a) => console.log(`${a.qid}  ${a.story}  "${a.to}": ${a.q}`)); process.exit(0) }
+if (cmd === 'list') { open().forEach((a) => console.log(a.kind === 'story' ? `${a.qid}  new story: ${a.topic}` : `${a.qid}  ${a.story}  "${a.to}": ${a.q}`)); process.exit(0) }
 // an agent that is waiting says so (made/asks/listening.json, every second), so the player can tell a viewer whether
 // anyone will answer
 const listening = () => { fs.mkdirSync(asks, { recursive: true }); write(asks + 'listening.json', { at: new Date().toISOString(), pid: process.pid }) }
@@ -49,6 +53,16 @@ if (cmd === 'wait') {
     if (Date.now() > until) { console.error('no question'); process.exit(2) }
     await new Promise((ok) => setTimeout(ok, 1000))
   }
+}
+if (cmd === 'answer' && opt('--story')) {      // a new story: the answer is the story's file, ready to play
+  const qid = rest[0], f = opt('--story')
+  if (!/^n-[\w-]+$/.test(qid || '') || !fs.existsSync(asks + qid + '.json')) { console.error(`no request for a story ${qid} in made/asks/`); process.exit(1) }
+  if (!/^made\/[\w-]+\.json$/.test(f) || !fs.existsSync(here + f)) { console.error('--story: a story file in made/, as made/<id>.json'); process.exit(1) }
+  const st = read(here + f)
+  try { WINQPen.layout(st) } catch (e) { console.error(`${f} cannot be drawn: ${e.message}`); process.exit(1) }
+  if (!st.voice) console.error(`note: ${f} has no voice, so it plays silently (node tools/play.mjs ${f} --no-open voices it)`)
+  listening(); write(asks + qid + '.answer.json', { qid, topic: read(asks + qid + '.json').topic, story: f })
+  console.log(`answered ${qid}: ${f}`); process.exit(0)
 }
 if (cmd === 'answer') {
   const [qid, file] = rest.filter((x) => !x.startsWith('--'))
@@ -120,4 +134,4 @@ if (cmd === 'answer') {
   console.log(`answered ${qid}: ${['about', 'more', 'sources'].filter((k) => out[k]).join(', ')}${out.story ? (out.about ? ', ' : '') + out.story.beats.length + ' beats' + (out.story.audio ? ', voiced' : '') : ''}`)
   process.exit(0)
 }
-console.error('node tools/asks.mjs <wait [--timeout s] | list | answer <qid> <file> [--no-voice] [--openai]>'); process.exit(1)
+console.error('node tools/asks.mjs <wait [--timeout s] | list | answer <qid> <file> [--no-voice] [--openai] | answer <n-qid> --story made/<id>.json>'); process.exit(1)

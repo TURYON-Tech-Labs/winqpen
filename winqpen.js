@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.3';
+const VERSION = '0.13.4';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -1049,7 +1049,7 @@ WINQPen.player = player;
 // drawn word or box under a click or touch, with .thing: what it knows, or null), story (the compiled drawing), lost,
 // close(). A story grows while it plays: append(ask) draws an answer about a thing on a fresh board, where the story
 // stands, and the story plays on through it; record() is the story with its answers (`asks`), which plays back the
-// same way. o.base is the folder an answer's voice (story.audio) is fetched from.
+// same way. o.base is the folder an answer's voice (story.audio) is fetched from, unless it is a full URL.
 // A browser may drop a WebGL context at any time (its graphics process restarts, memory runs short). The show asks
 // for it back and, when it comes, builds everything again and carries on from the same moment. close() gives the
 // context up at once: a page that opens many shows, or is left, does not leave them for the browser to collect.
@@ -1075,7 +1075,7 @@ WINQPen.voice = voice;
 function play(canvas, json, o) {
   o = o || {}; json = Object.assign({}, json, { asks: (json.asks || []).slice() });
   const fonts = root.document && root.document.fonts, ready = fonts ? fonts.load('400 36px Kalam').then(null, () => null) : Promise.resolve();
-  const base = o.base || '', askAudio = (a) => (a.story.audio ? voice(base + a.story.audio) : Promise.resolve(null));
+  const base = o.base || '', askAudio = (a) => (a.story.audio ? voice(/^[a-z]+:/i.test(a.story.audio) ? a.story.audio : base + a.story.audio) : Promise.resolve(null));      // a full URL is used as it is
   return Promise.all([ready, voice(o.audio)].concat(json.asks.map(askAudio))).then((got) => {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
     if (!gl) throw new Error('WINQPen.play needs WebGL');
@@ -1116,7 +1116,7 @@ function play(canvas, json, o) {
     build();
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; if (o.onlost && !closed) o.onlost(); });      // preventDefault: we want it back
     canvas.addEventListener('webglcontextrestored', () => { if (closed) return; build(); lost = false; t0 = performance.now() - t * 1000; draw(); if (o.onrestored) o.onrestored(); });
-    let t = 0, playing = false, t0 = 0, raf = 0, closed = false, sounding = null, heard = NaN, heardAt = 0;
+    let t = 0, playing = false, t0 = 0, raf = 0, closed = false, sounding = null, heard = NaN, heardAt = 0, hold = 0;
     const voiced = (p, e) => !!p.audio && e >= 0 && e < p.audio.duration;
     const own = (p, w) => w.local - (p.lead || 0);      // a part's own time: an answer starts drawing once the camera is there
     const ease = (f) => { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
@@ -1160,7 +1160,9 @@ function play(canvas, json, o) {
       if (o.ondraw) o.ondraw(t);
     }
     // the voice of the part that plays at t, and only that one, sounds from the right moment
-    function wanted() { const w = tl.where(t), p = parts[w.i]; return playing && voiced(p, own(p, w)) ? p.audio : null; }
+    // hold: a voice is loading. A Samsung TV (Tizen 5.5) loads no second <audio> while one plays, so every voice waits,
+    // paused, until it has; the drawing keeps time on the page's clock meanwhile, and the right voice picks up from there
+    function wanted() { const w = tl.where(t), p = parts[w.i]; return playing && !hold && voiced(p, own(p, w)) ? p.audio : null; }
     function sound() {
       const w = tl.where(t), p = parts[w.i], want = wanted();
       parts.forEach((q) => { if (q.audio && q.audio !== want && !q.audio.paused) q.audio.pause(); });
@@ -1217,7 +1219,9 @@ function play(canvas, json, o) {
         const w = tl.where(t), rec = { at: Math.round(w.m * 1000) / 1000, to: ask.to, q: ask.q };
         if (ask.parent) { if (!parts.some((p) => p.ask && p.json.id === ask.parent)) throw new Error(`no answer "${ask.parent}" to answer inside`); rec.parent = ask.parent; }
         rec.story = WINQPen.answer(json, parts[0].story, Object.assign({}, rec, { story: ask.story }));
-        return askAudio(rec).then((audio) => {
+        hold++; sound();
+        const done = (x) => { hold--; return x; };
+        return askAudio(rec).then(done, (err) => { done(); throw err; }).then((audio) => {
           const p = { json: rec.story, ask: rec, audio }; compileOne(p);
           parts.push(p); json.asks.push(rec); place(); clock(); sounding = null; sound(); draw();
           return rec;

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10141b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2310141b%22/%3E%3Cpath d=%22M7 22c4-9 7-12 9-6s5 3 9-8%22 fill=%22none%22 stroke=%22%23f08a55%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>WINQPen remote</title>
+<style>
+  :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.4 system-ui, -apple-system, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brand { font: 700 26px/1 Kalam, cursive; } .brand span { color: var(--hot); }
+  #conn { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--mute); } #conn i { width: 9px; height: 9px; border-radius: 50%; background: #e0675a; } #conn.on i { background: #6fcf8f; }
+  .now small { display: block; color: var(--hot); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .now h1 { margin: 4px 0 14px; font-size: 24px; line-height: 1.2; font-weight: 650; }
+  .bar { height: 6px; border-radius: 3px; background: #ffffff26; overflow: hidden; } .bar b { display: block; height: 100%; width: 0; background: var(--hot); }
+  .times { display: flex; justify-content: space-between; margin-top: 6px; color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .keys { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 18px 0 26px; }
+  .keys button { border: 0; background: none; color: var(--fg); padding: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+  .keys button:active { background: #ffffff1a; } .keys svg { width: 30px; height: 30px; }
+  .keys #toggle { width: 76px; height: 76px; background: var(--fg); color: var(--bg); } .keys #toggle svg { width: 36px; height: 36px; }
+  h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .list button { text-align: left; font: inherit; font-size: 19px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .list button:active { background: #fff; color: var(--bg); } .list .none { color: var(--mute); font-size: 15px; margin: 0; }
+  #busy { display: flex; align-items: center; gap: 14px; margin: -8px 0 22px; padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--hot); }
+  #busy[hidden] { display: none; } #busy i { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff3; border-top-color: #fff; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+  #busy.done i { display: none; } #busy b { display: block; color: var(--hot); } #busy p { margin: 2px 0 0; font-size: 14px; color: var(--mute); } #busy button { margin-left: auto; flex: none; font: inherit; font-size: 14px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  details summary { cursor: pointer; color: var(--mute); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin-bottom: 10px; }
+  .off { opacity: .45; pointer-events: none; }
+  #make { display: flex; gap: 8px; margin-bottom: 12px; } #topic { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  #make button { flex: none; font: inherit; font-weight: 650; color: var(--bg); background: var(--hot); border: 0; border-radius: 12px; padding: 0 18px; } #make button:disabled { opacity: .5; }
+  #making { margin: 0 0 14px; font-size: 15px; color: var(--mute); } #making:empty { display: none; } .sub { margin: 4px 0 8px; font-size: 13px; color: var(--mute); }
+</style></head>
+<body><main>
+  <header><div class="brand">WINQ<span>Pen</span></div><div id="conn"><i></i><span>Looking for the TV…</span></div></header>
+  <div id="ui" class="off">
+    <section class="now"><small>Playing on the TV</small><h1 id="name">—</h1>
+      <div class="bar"><b id="fill"></b></div><div class="times"><span id="t">0:00</span><span id="dur">0:00</span></div></section>
+    <div class="keys">
+      <button id="back" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="700">10</text></svg></button>
+      <button id="toggle" aria-label="Play or pause"></button>
+      <button id="fwd" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5" font-size="7" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="700">10</text></svg></button>
+    </div>
+    <div id="busy" hidden><i></i><div><b id="busyName"></b><p id="busyText"></p></div><button id="stop">Close</button></div>
+    <h2>On screen</h2><div class="list" id="things"></div>
+    <h2>Another story</h2>
+    <form id="make"><input id="topic" maxlength="200" placeholder="Type any topic: how Wi-Fi works…" aria-label="A topic for a new story" enterkeyhint="go"><button>Make</button></form>
+    <p id="making"></p>
+    <p class="sub">Or play one of these now:</p><div class="list" id="stories"></div>
+  </div>
+</main>
+<script>
+'use strict';
+// The phone remote for a TV playing WINQPen. It is served by the Mac's server (npm start -- --lan, which prints this
+// page's address with its token), reads what the TV shows (GET /tv/state) and asks things of it (POST /tv/cmd). A thing
+// tapped here is drawn on the TV, as the TV's own list draws it: asked of an agent when no story is kept for it.
+const $ = (id) => document.getElementById(id), T = new URLSearchParams(location.search).get('t') || '';
+const api = (p) => p + (p.indexOf('?') < 0 ? '?' : '&') + 't=' + encodeURIComponent(T);
+new FontFace('Kalam', `url(${api('fonts/Kalam-Bold.ttf')})`).load().then((f) => document.fonts.add(f), () => {});      // with the token, as everything here
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON = { play: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' };
+const send = (cmd) => fetch(api('tv/cmd'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) }).then(() => setTimeout(read, 250), () => {});
+$('toggle').onclick = () => send({ do: 'toggle' }); $('back').onclick = () => send({ do: 'skip', by: -10 }); $('fwd').onclick = () => send({ do: 'skip', by: 10 });
+$('stop').onclick = () => send({ do: 'back' });
+$('things').onclick = (e) => { const b = e.target.closest('button'); if (b) send({ do: 'pick', key: b.dataset.key }); };
+$('stories').onclick = (e) => { const b = e.target.closest('button'); if (b) send({ do: 'story', id: b.dataset.id }); };
+// a new story: the Mac's agent writes it (POST /new, ASK.md section 7); the TV shows it being made, and plays it when ready
+$('make').onsubmit = (e) => {
+  e.preventDefault(); const topic = $('topic').value.trim(); if (!topic) return; $('topic').blur(); $('make').querySelector('button').disabled = true;
+  fetch(api('new'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic }) }).then((r) => r.json()).then((got) => {
+    if (!got.answer) throw new Error(got.error || 'not filed');
+    send({ do: 'making', topic }); $('topic').value = ''; making(topic, got.answer, Date.now());
+  }).catch((err) => { $('making').textContent = 'Could not ask for it: ' + err.message; $('make').querySelector('button').disabled = false; });
+};
+function making(topic, answer, since) {
+  fetch(api(answer), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
+    if (ans && ans.story) { $('making').textContent = `Ready: playing "${topic}" on the TV.`; $('make').querySelector('button').disabled = false; return send({ do: 'story', f: ans.story }); }
+    const mins = Math.floor((Date.now() - since) / 60e3);
+    fetch(api('made/asks/listening.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((x) => {
+      const on = !!x && Date.now() - Date.parse(x.at) < 90e3;
+      $('making').textContent = on ? `Making "${topic}"… an agent is writing and voicing it (a few minutes${mins ? `, ${mins} so far` : ''}).` : `"${topic}" is waiting: no agent is answering right now. In Claude Code on the Mac: /loop /winqpen answer.`;
+    });
+    setTimeout(() => making(topic, answer, since), 3000);
+  });
+}
+fetch(api('gallery/index.json')).then((r) => r.json()).then((ix) => {
+  $('stories').innerHTML = ix.map((x) => `<button data-id="${esc(x.id)}">${esc(x.id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()))}</button>`).join('');
+}, () => {});
+let shown = '';
+function read() {
+  fetch(api('tv/state'), { cache: 'no-store' }).then((r) => r.json()).then((s) => {
+    const live = s.at && Date.now() - s.at < 5000;
+    $('conn').className = live ? 'on' : ''; $('conn').querySelector('span').textContent = live ? 'TV connected' : 'TV not connected';
+    $('ui').classList.toggle('off', !live); if (!s.id) return;
+    $('name').textContent = s.name; $('t').textContent = clock(s.t); $('dur').textContent = clock(s.dur);
+    $('fill').style.width = (s.dur ? s.t / s.dur * 100 : 0) + '%'; $('toggle').innerHTML = s.playing ? ICON.pause : ICON.play;
+    const list = JSON.stringify(s.things);      // rebuilt only when it changes, so a tap is never lost under the finger
+    if (list !== shown) { shown = list; $('things').innerHTML = s.things.length ? s.things.map((x) => `<button data-key="${esc(x.key)}">${esc(x.label)}</button>`).join('') : '<p class="none">Things appear here as they are drawn.</p>'; }
+    $('busy').hidden = !s.busy; if (s.busy) { $('busyName').textContent = s.busy.label; $('busyText').textContent = s.busy.text; $('busy').classList.toggle('done', !!s.busy.done); }
+  }, () => { $('conn').className = ''; $('conn').querySelector('span').textContent = 'Cannot reach the Mac'; $('ui').classList.add('off'); });
+}
+read(); setInterval(read, 1000);
+</script></body></html>

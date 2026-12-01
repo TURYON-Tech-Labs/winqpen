@@ -44,7 +44,10 @@ warn.forEach((w) => console.log('warn: ' + w))
 const ons = (o, out = []) => { if (Array.isArray(o)) o.forEach((x) => ons(x, out)); else if (o && typeof o === 'object') { if (typeof o.on === 'string') out.push(o.on.toLowerCase()); Object.values(o).forEach((x) => ons(x, out)) } return out }
 const said = s.beats.map((b) => b.say), voiced = s.voice && s.audio && fs.existsSync(dir + s.audio) && JSON.stringify(s.voice.lines.map((l) => l.text)) === JSON.stringify(said)
   && s.beats.every((b, i) => ons(b).every((ph) => s.voice.lines[i].cues && ph in s.voice.lines[i].cues))      // and every `on` phrase has its measured time
-if (!args.includes('--no-voice') && !voiced) execFileSync('node', [here + 'tools/voice.mjs', file, ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' })
+if (!args.includes('--no-voice') && !voiced) {
+  try { execFileSync('node', [here + 'tools/voice.mjs', file, ...(args.includes('--openai') ? ['--openai'] : [])], { stdio: 'inherit' }) }
+  catch { console.error('no voice: the story is drawn and plays silently. npm run setup says what the voice still needs.') }      // a first story should never stop here
+}
 
 // 4. the player, on a local server that serves this folder
 const mine = fs.readFileSync(here + 'winqpen.js', 'utf8')
@@ -90,5 +93,5 @@ if (measured) {
   const ink = ([s, x, y, w, h]) => ({ s, x0: x + 2, x1: x + w - 2, y0: y + h * .3, y1: y + h * .82 }), ws = (measured.words || []).map(ink)
   ws.forEach((a, i) => ws.slice(i + 1).forEach((b) => { if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) console.log(`warn: "${a.s}" and "${b.s}" are drawn on top of each other: move or drop one (a "label", "oddLabel" or "fail" label)`) }))
 } else r.overflow.forEach((o) => console.log(`warn: "${o.s}" may run past its ${o.over} by about ${o.by} px (estimated: no browser measured it)`))
-console.log(fs.existsSync(png) ? `frame: ${path.relative(here, png)}` : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
+console.log(fs.existsSync(png) ? `frame: ${path.relative(here, png)}` : browser ? 'frame: none (the browser failed: see the warning above)' : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
 if (!args.includes('--no-open')) execFileSync('open', [url])

@@ -24,7 +24,7 @@ VOICE, SPEED = "am_michael", 0.95
 
 jobs = json.loads(Path(sys.argv[1]).read_text())
 if not (MODEL / "kokoro-v1.0.onnx").exists():
-    raise SystemExit(f"no Kokoro model in {MODEL}: download kokoro-v1.0.onnx and voices-v1.0.bin from "
+    raise SystemExit(f"no Kokoro model in {MODEL}: run npm run setup -- --voice, or download kokoro-v1.0.onnx and voices-v1.0.bin from "
                      "github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0")
 k = Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))
 for text, out in jobs:

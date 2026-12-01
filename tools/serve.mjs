@@ -1,7 +1,8 @@
 // node tools/serve.mjs [port]: serve this folder for the bench and the player, the way Safari needs it as much as Chrome:
 // the right type for every file (python's http.server calls an .m4a "audio/mp4a-latm", which Safari will not play),
 // no caching (a page always gets the library as it is now, not one from before your last change), and byte ranges
-// (Safari reads media in ranges). Local only: it listens on 127.0.0.1 and serves nothing outside this folder.
+// (Safari reads media in ranges). Local only: it listens on 127.0.0.1 and serves nothing outside this folder (with
+// --lan, see below, it also takes a TV and a phone on this network, each with a token).
 // It takes three writes, all into made/ and all small (ASK.md): POST /ask, a viewer's question about a drawn thing
 // (made/asks/q-*.json); POST /want, the things of an open story that know nothing yet, for an agent to explain in the
 // background (made/asks/w-*.json, one per story and thing, never twice); POST /log, what the viewer did, appended to
@@ -10,8 +11,15 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import os from 'node:os'
 
-const here = path.dirname(path.dirname(new URL(import.meta.url).pathname)), port = +(process.argv[2] || 8000)
+const here = path.dirname(path.dirname(new URL(import.meta.url).pathname)), port = +(process.argv.slice(2).find((a) => /^\d+$/.test(a)) || 8000)
+// --lan: also take requests from this network (a TV, a phone), each with the token from made/lan-token (made once, kept
+// out of git with the rest of made/). From the network only what a player and the phone remote need is served:
+// stories, answers, what things know, the asking calls and the TV's channel. Without --lan, nothing changes.
+const LAN = process.argv.includes('--lan'), TOKEN_FILE = path.join(here, 'made', 'lan-token')
+const TOKEN = LAN ? (fs.existsSync(TOKEN_FILE) ? fs.readFileSync(TOKEN_FILE, 'utf8').trim() : (fs.mkdirSync(path.dirname(TOKEN_FILE), { recursive: true }), fs.writeFileSync(TOKEN_FILE, crypto.randomBytes(16).toString('hex') + '\n'), fs.readFileSync(TOKEN_FILE, 'utf8').trim())) : null
+const FROM_LAN = /^\/(status|ask|want|new|log|tv\/(state|cmd)|remote\.html|player\.html|winqpen\.js|fonts\/[\w.-]+|gallery\/[\w.-]+|made\/[\w-]+\.(json|m4a)|made\/(answers|knows)\/[\w.-]+|made\/asks\/([qwn]-[\w-]+\.answer|listening)\.json)$/
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.ttf': 'font/ttf', '.m4a': 'audio/mp4', '.png': 'image/png', '.css': 'text/css; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' }
 
@@ -60,21 +68,58 @@ function ask(q, r) {
     json(r, 200, { qid, answer: `made/asks/${qid}.answer.json` })
   })
 }
-const POSTS = { '/ask': ask, '/want': want, '/log': log }
+// THE TV'S CHANNEL (targets/README.md): a TV player says what it shows (POST /tv/state, about once a second) and takes
+// what the phone asks of it (GET /tv/cmd?since=<n>); the phone (remote.html) reads the first and adds to the second.
+// Kept in memory: one screen, the last 50 commands.
+const room = { screens: {}, n: Date.now(), cmds: [] }      // n from the clock: a restarted server never reuses a number a TV has already seen
+// each screen (a TV app, a browser in ?tv) reports on its own; the phone is shown the one opened last of those still reporting
+function tvState(q, r) { body(q, r, 65536, (a) => { room.screens[String(a.sid || '')] = Object.assign({}, a, { at: Date.now() }); json(r, 200, { ok: true }) }) }
+const screen = () => Object.values(room.screens).filter((s) => Date.now() - s.at < 5000).sort((a, b) => (b.opened || 0) - (a.opened || 0))[0] || {}
+function tvCmd(q, r) {
+  body(q, r, 4096, (a) => {
+    if (!['toggle', 'skip', 'pick', 'story', 'making', 'back'].includes(a.do)) return json(r, 400, { error: 'do: toggle, skip, pick, story, making or back' })
+    room.cmds.push(Object.assign({}, a, { n: ++room.n })); room.cmds = room.cmds.slice(-50); json(r, 200, { n: room.n })
+  })
+}
+// a new story, asked for by its topic (the phone's "New story"): filed as made/asks/n-*.json for an agent to write as a
+// whole story (made/<id>.json); its answer names that file, and the phone then has the TV play it (ASK.md section 7)
+function newStory(q, r) {
+  body(q, r, 4096, (a) => {
+    if (!text(a.topic, 200)) return json(r, 400, { error: 'topic: what the story is about, 200 characters at most' })
+    const qid = 'n-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)
+    fs.mkdirSync(ASKS, { recursive: true })
+    fs.writeFileSync(path.join(ASKS, qid + '.json'), JSON.stringify({ qid, kind: 'story', topic: a.topic.trim(), asked: new Date().toISOString() }, null, 1) + '\n')
+    json(r, 200, { qid, answer: `made/asks/${qid}.answer.json` })
+  })
+}
+const POSTS = { '/ask': ask, '/want': want, '/new': newStory, '/log': log, '/tv/state': tvState, '/tv/cmd': tvCmd }
 // what a player can do here (ASK.md section 6): asking works (this server), and whether an agent is listening (it
 // marked made/asks/listening.json within the last two minutes), with how many questions wait
 function status(q, r) {
   let listening = false, open = { questions: 0, background: 0 }
   try { listening = Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(ASKS, 'listening.json'), 'utf8')).at) < 120e3 } catch {}
-  try { fs.readdirSync(ASKS).filter((f) => /^[qw]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(path.join(ASKS, f.replace(/\.json$/, '.answer.json')))).forEach((f) => { open[f[0] === 'q' ? 'questions' : 'background']++ }) } catch {}
+  try { fs.readdirSync(ASKS).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(path.join(ASKS, f.replace(/\.json$/, '.answer.json')))).forEach((f) => { open[f[0] === 'w' ? 'background' : 'questions']++ }) } catch {}
   json(r, 200, { asking: true, listening, open })
 }
 
 http.createServer((q, r) => {
-  if (q.method === 'GET' && q.url.split('?')[0] === '/status') return status(q, r)
-  if (q.method === 'POST') return POSTS[q.url] ? POSTS[q.url](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want and /log' })
-  const rel = decodeURIComponent(q.url.split(/[?#]/)[0]), f = path.join(here, rel === '/' ? '/index.html' : rel)
-  if (/^\/made\/(asks\/[qw]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
+  const url = new URL(q.url, 'http://x'), route = url.pathname
+  if (!/^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(q.socket.remoteAddress)) {      // from the network (only with --lan)
+    let rel = route; try { rel = decodeURIComponent(route) } catch { rel = '' }
+    // the token comes in the link (?t=), and is then kept in a cookie, so a TV or tablet browser that opened
+    // player.html?tv&t=… also gets the page's own files (the script, the font, the stories), which carry no token
+    const given = url.searchParams.get('t'), kept = (/(?:^|;\s*)winqpen_t=([0-9a-f]+)/.exec(q.headers.cookie || '') || [])[1]
+    if (!TOKEN || (given !== TOKEN && kept !== TOKEN) || !FROM_LAN.test(rel)) { r.writeHead(403, { 'Content-Type': 'text/plain' }); return r.end('forbidden') }
+    if (given === TOKEN && kept !== TOKEN) r.setHeader('Set-Cookie', `winqpen_t=${TOKEN}; Path=/; SameSite=Lax; HttpOnly; Max-Age=31536000`)
+    r.setHeader('Access-Control-Allow-Origin', '*'); r.setHeader('Access-Control-Allow-Headers', 'Content-Type')      // the TV app's page is a file:// one
+    if (q.method === 'OPTIONS') { r.writeHead(204); return r.end() }
+  }
+  if (q.method === 'GET' && route === '/status') return status(q, r)
+  if (q.method === 'GET' && route === '/tv/state') return json(r, 200, screen())
+  if (q.method === 'GET' && route === '/tv/cmd') { const since = +url.searchParams.get('since'); return json(r, 200, { n: room.n, cmds: since < 0 ? [] : room.cmds.filter((c) => c.n > since) }) }
+  if (q.method === 'POST') return POSTS[route] ? POSTS[route](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want, /new, /log, /tv/state and /tv/cmd' })
+  const rel = decodeURIComponent(route), f = path.join(here, rel === '/' ? '/index.html' : rel)
+  if (/^\/made\/(asks\/[qwn]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
   if (!f.startsWith(here + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': 'text/plain' }); return r.end('not found') }
   const size = fs.statSync(f).size, head = { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' }
   const m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.range || '')
@@ -84,4 +129,12 @@ http.createServer((q, r) => {
     r.writeHead(206, { ...head, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': b - a + 1 }); return fs.createReadStream(f, { start: a, end: b }).pipe(r)
   }
   r.writeHead(200, { ...head, 'Content-Length': size }); fs.createReadStream(f).pipe(r)
-}).listen(port, '127.0.0.1', () => console.log(`WINQPen: http://localhost:${port}/  (the gallery) · /player.html?s=<id> · /test/bench.html`))
+}).listen(port, LAN ? '::' : '127.0.0.1', () => {      // '::' takes IPv4 and IPv6 (Tailscale gives both)
+  console.log(`WINQPen: http://localhost:${port}/  (the gallery) · /player.html?s=<id> · /test/bench.html`)
+  if (!LAN) return
+  const ip = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal && !/^100\./.test(i.address)).map((i) => i.address)[0]      // the Wi-Fi address, not Tailscale's
+  console.log(`On this network (${ip}):
+  the screen: open http://${ip}:${port}/player.html?tv&t=${TOKEN}  on a TV's browser, a tablet, or a laptop on the TV
+  the remote: open http://${ip}:${port}/remote.html?t=${TOKEN}  on your phone
+  (a Samsung TV app built now with targets/tizen/build.sh reaches http://${ip}:${port} with this token)`)
+})

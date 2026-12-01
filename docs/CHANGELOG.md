@@ -8,6 +8,16 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.4 (2026-12-01)
+
+An answer's voice (`story.audio` in `append` and `asks`) may be a full URL, which is used as it is instead of under
+`o.base`. A TV draws the answers this Mac's agent writes, and fetches their voices from the Mac. Nothing draws
+differently.
+
+While an answer's voice loads, every voice holds, paused, and the drawing keeps time on the page's clock; the right
+voice picks up when it has loaded. A Samsung TV (Tizen 5.5) loads no second `<audio>` while one plays, so an answer
+asked for during a story never finished loading there, and the TV stayed on "Drawing…".
+
 ## 0.13.3 (2026-12-01)
 
 The progress rule is optional. `WINQPen.play` takes `hud: false` and then draws no rule along the bottom of the

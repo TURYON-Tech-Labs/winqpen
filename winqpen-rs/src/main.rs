@@ -3,7 +3,7 @@
 // The library (src/render.rs, src/strategy.rs) freezes a story into strokes and words that each carry the time they
 // are drawn; a frame is "draw at t". The voice is the clock. A story that grew (asks) plays its answers where they
 // were asked, on the sheet the tree gives them. Keys: space/k play, ←/→ 5 s, c captions, p pen, f full screen,
-// [ / ] the gallery's previous / next story, esc closes a card. --at <seconds> opens it paused at that moment.
+// [ / ] the gallery's previous / next story, a WINQPen's own architecture, esc closes a card. --at <seconds> opens it paused at that moment.
 mod voice;
 
 use gpui::{
@@ -202,6 +202,7 @@ impl Player {
             "escape" => self.card = None,
             "[" => self.step_gallery(-1),
             "]" => self.step_gallery(1),
+            "a" => self.open(gallery().join("winqpen-architecture.json")),      // the pen's own architecture, as in player.html
             _ => return,
         }
         window.set_window_title(&format!("{} · WINQPen", self.title()));

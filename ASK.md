@@ -24,7 +24,10 @@ The player sends `POST /ask` to the local server (`npm start`), which files it a
 | `part` | `null` when the thing is in the story; the id of an earlier answer when it is in one. |
 
 The server takes nothing else: small JSON bodies, only on 127.0.0.1, only into `made/` (`/ask` and `/want` into
-`made/asks/`, `/log` into `made/logs/`).
+`made/asks/`, `/log` into `made/logs/`). With `npm start -- --lan` it also takes a TV and a phone on the same network.
+Each request needs the token from `made/lan-token`. From the network only stories, answers, what things know, these
+calls and the TV's channel are served (`POST /tv/state` and `GET /tv/state`, `POST /tv/cmd` and `GET /tv/cmd`; see
+`targets/README.md`). The channel is kept in memory, never in `made/`.
 
 ## 2. The answer (agent → surface)
 
@@ -96,7 +99,7 @@ the beats with Kokoro (`--no-voice` skips it; `--openai` is billed), and writes 
 The player sends what happens to `POST /log`, in batches: `open`, `ready` (how long it took), `play`, `pause`,
 `seek`, `skip`, `end`, `click` (where, and the thing hit or nothing), `card` (and whether the thing knew anything or had
 a picture), `ask`, `draw-asked` ("Draw it for me"), `answered` (how long the answer took), `drawn`, `deeper`, `more`, `learned`, `want`, `save`,
-`speed`, `mute`, `captions`, `fullscreen`, `error`, `lost`, `leave` (how long the viewer stayed and how far they got).
+`speed`, `mute`, `captions`, `fullscreen`, `strip` (a key or a button of the strip under the bar, and which), `error`, `lost`, `leave` (how long the viewer stayed and how far they got).
 Each line carries the visit (`sid`), the story and the time in it. The server appends them to `made/logs/<day>.jsonl`;
 `node tools/report.mjs` turns them into what to fix: stories left early, clicks that hit nothing, things opened that
 knew nothing, how long answers took, errors. Logs stay on this machine, in `made/`, which git ignores.
@@ -120,7 +123,22 @@ engine marks itself as listening only while it loops (`asks.mjs wait` with no ti
 or answers: a quick look at the queue is not listening. Whether the state shows when connected is the viewer's
 choice (`?status=always|issues|never`, remembered).
 
-## 7. What stays true
+## 7. A new story (surface → agent → surface)
+
+A viewer can ask for a whole new story by its topic; the phone remote's "New story" does it. `POST /new` with
+`{ "topic": "how Wi-Fi works" }` files `made/asks/n-<id>.json`:
+
+```json
+{ "qid": "n-mx4m2a1b-k3p9", "kind": "story", "topic": "how Wi-Fi works", "asked": "2026-12-01T11:30:00.000Z" }
+```
+
+A viewer is waiting, so `tools/asks.mjs wait` hands it out before the background questions. The agent writes the story
+as `/winqpen <concept>` does (`made/<id>.json`, played once with `tools/play.mjs` so it has its voice). Then it runs
+`node tools/asks.mjs answer <qid> --story made/<id>.json`, which writes `made/asks/<qid>.answer.json`:
+`{ "qid", "topic", "story": "made/<id>.json" }`. The surface that asked plays that story from its start. On the TV,
+the phone tells the TV to show it being made (`making`), and then to play it (`story` with `f`).
+
+## 8. What stays true
 
 - **Answers are data.** The surface draws beats and shows text; nothing an agent sends runs.
 - **The record replays.** "Save session" keeps the story with its answers (`asks`) and what things learned; played

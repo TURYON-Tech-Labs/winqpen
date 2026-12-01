@@ -9,7 +9,8 @@ import fs from 'node:fs'
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1] }
 const EVAL = opt('--eval', ''), IDLE = args.includes('--idle') && args.splice(args.indexOf('--idle'), 1)      // an experiment run on the TV page before playing; --idle: measure without playing
-const TV = opt('--tv', process.env.WINQPEN_TV || '<tv-ip>:26101'), SECS = +opt('--secs', 20), APP = 'WINQPenPly.Player'
+const TV = opt('--tv', process.env.WINQPEN_TV), SECS = +opt('--secs', 20), APP = 'WINQPenPly.Player'
+if (!TV) { console.error('the TV: --tv <ip>:26101, or set WINQPEN_TV'); process.exit(1) }
 const SDB = (process.env.TIZEN_TOOLS || process.env.HOME + '/.tizen-extension-platform/server/sdktools/data/tools') + '/sdb'
 const root = new URL('../../', import.meta.url).pathname
 const stories = args.length ? args : JSON.parse(fs.readFileSync(root + 'gallery/index.json', 'utf8')).map((x) => x.id)

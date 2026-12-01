@@ -82,5 +82,9 @@
  {
   "id": "an-agent-runs-a-model",
   "why": "objects (0.12): the new cast drawn as itself (agent, repo, terminal, file, binary, model, window), and a story's own object (gpu)"
+ },
+ {
+  "id": "winqpen-architecture",
+  "why": "the pen draws its own architecture; the a key in the player opens it, and npm test holds it to the version"
  }
 ]

@@ -1,0 +1,465 @@
+{
+ "v": 3,
+ "id": "winqpen-architecture",
+ "kicker": "how it works · WINQPen itself",
+ "from": "winqpen.js 0.13.4",
+ "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
+ "sources": [
+  "winqpen.js",
+  "FORMAT.md",
+  "ASK.md",
+  "docs/VISION.md",
+  "winqpen-rs/README.md"
+ ],
+ "beats": [
+  {
+   "say": "A story is a small file of data and a voice track. One script, winqpen dot J S, turns them into a drawing on a canvas.",
+   "form": "scene",
+   "h": 170,
+   "things": [
+    {
+     "id": "story",
+     "sym": "file",
+     "label": "story.json",
+     "on": "a small file of data",
+     "about": "One JSON object: beats (one spoken sentence each, and what it means) or pen commands. Nothing in it runs, so a stranger's story is safe to play.",
+     "sources": [
+      "FORMAT.md section 1",
+      "docs/VISION.md"
+     ]
+    },
+    {
+     "id": "lib",
+     "sym": "package",
+     "label": "winqpen.js",
+     "hot": true,
+     "on": "One script",
+     "about": "The whole library in one classic script: no build step, no dependencies, plain enough for a 2020 TV's browser (Chromium 69). It loads as window.WINQPen.",
+     "sources": [
+      "winqpen.js lines 1 to 15",
+      "docs/CONTRIBUTING.md"
+     ]
+    },
+    {
+     "id": "canvas",
+     "sym": "window",
+     "label": "the canvas",
+     "on": "a canvas",
+     "about": "A WebGL 1 canvas, 1340 by 806 story pixels. player.html puts the video controls around it.",
+     "sources": [
+      "player.html",
+      "winqpen.js: play()"
+     ]
+    },
+    {
+     "id": "track",
+     "sym": "clock",
+     "label": "voice track",
+     "on": "a voice track",
+     "about": "The spoken lines as audio, with each line's start and end in seconds stored in the story as `voice`. The drawing is fitted to these times, never the other way round.",
+     "sources": [
+      "FORMAT.md section 1: voice",
+      "tools/voice.mjs"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "story",
+     "to": "lib"
+    },
+    {
+     "from": "lib",
+     "to": "canvas",
+     "hot": true
+    },
+    {
+     "from": "track",
+     "to": "canvas",
+     "label": "the clock",
+     "on": "a voice track"
+    }
+   ]
+  },
+  {
+   "say": "Inside that script three parts run in order: the strategies, the renderer and the player.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    "beats",
+    {
+     "id": "strategy",
+     "label": "strategies",
+     "on": "the strategies",
+     "about": "WINQ Strategy: beats in, pen commands out. Each beat's form picks one layout function, which takes the next free region of the screen. No randomness, and nothing in a beat runs.",
+     "sources": [
+      "winqpen.js: layout()",
+      "FORMAT.md section 4"
+     ]
+    },
+    {
+     "id": "renderer",
+     "label": "renderer",
+     "on": "the renderer",
+     "about": "WINQ Renderer: pen commands in, one frozen drawing out. It needs no graphics card and no network, so the same code runs in Node for the tests.",
+     "sources": [
+      "winqpen.js: compile()",
+      "test/check.mjs"
+     ]
+    },
+    {
+     "id": "player",
+     "label": "player",
+     "hot": true,
+     "on": "the player",
+     "about": "WINQ Player: draws the frozen drawing on WebGL 1. WINQPen.play is the one call that wires all three parts to a canvas and a voice.",
+     "sources": [
+      "winqpen.js: player(), play()"
+     ]
+    }
+   ],
+   "via": [
+    "",
+    "pen commands",
+    "frozen drawing"
+   ]
+  },
+  {
+   "say": "A beat is one sentence and its meaning. It names one of thirteen forms, and that form's strategy lays it out with no coordinates from the author.",
+   "form": "multiples",
+   "h": 130,
+   "n": 13,
+   "id": "form",
+   "labels": [
+    "flow",
+    "change",
+    "quantity",
+    "timeline",
+    "territory",
+    "compare",
+    "zoom",
+    "fail",
+    "loop",
+    "stack",
+    "scene",
+    "multiples",
+    "note"
+   ],
+   "label": "thirteen forms"
+  },
+  {
+   "board": true,
+   "say": "The renderer draws each command once, by hand. Every stroke and every word is stamped with the second it appears.",
+   "form": "change",
+   "h": 190,
+   "op": "mesh once",
+   "before": {
+    "label": "eleven pen commands",
+    "items": [
+     "box",
+     "arrow",
+     "text"
+    ]
+   },
+   "after": {
+    "label": "the frozen drawing",
+    "on": "Every stroke and every word",
+    "items": [
+     {
+      "id": "strokes",
+      "label": "strokes + time",
+      "hot": true,
+      "about": "One triangle strip: six numbers a vertex (x, y, the time it is drawn, side, half width, ink).",
+      "sources": [
+       "winqpen.js: compile() returns strokes"
+      ]
+     },
+     {
+      "id": "words",
+      "label": "words + time",
+      "hot": true,
+      "about": "Words are packed once into a text atlas and drawn as triangles, eight numbers a vertex, each with the time it starts and ends being written.",
+      "sources": [
+       "winqpen.js: newPage(), place(), compile() returns texts"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "It runs twice. A dry pass prices each line's drawing, and the real pass stretches it to fit the spoken sentence. The hand's wobble is seeded.",
+   "form": "flow",
+   "h": 120,
+   "steps": [
+    {
+     "id": "dry",
+     "label": "dry pass: price",
+     "on": "A dry pass",
+     "about": "With a voice, compile first runs the script without drawing, to learn how long each spoken line's drawing takes at the hand's own speed.",
+     "sources": [
+      "winqpen.js: compile(), `dry`"
+     ]
+    },
+    {
+     "id": "real",
+     "label": "real pass: fit",
+     "on": "the real pass",
+     "about": "The second run stretches or squeezes each line's drawing (between 0.4 and 2.6 times) to fill 94% of its sentence.",
+     "sources": [
+      "FORMAT.md section 3: Time"
+     ]
+    },
+    {
+     "id": "seed",
+     "label": "same every time",
+     "hot": true,
+     "on": "seeded",
+     "about": "The wobble comes from a fixed seed, so one story compiles to the same numbers every time. test/hashes.json holds each gallery story to that.",
+     "sources": [
+      "winqpen.js: compile(), `rnd`",
+      "test/hashes.json"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The player keeps those two buffers on the graphics card. The voice is the clock, and every frame is one draw at its time.",
+   "form": "scene",
+   "h": 170,
+   "things": [
+    {
+     "id": "clock",
+     "sym": "clock",
+     "label": "the voice",
+     "on": "The voice is the clock",
+     "about": "The audio element's current time is the story's time. With no voice, the page's own clock runs it.",
+     "sources": [
+      "winqpen.js: play()",
+      "FORMAT.md section 8"
+     ]
+    },
+    {
+     "id": "gpu",
+     "sym": "gpu",
+     "label": "two buffers",
+     "on": "two buffers",
+     "about": "The strokes and the words, uploaded once. The shader shows a vertex only when its time is at or before the frame's time, so nothing is rebuilt per frame.",
+     "sources": [
+      "winqpen.js: player()"
+     ]
+    },
+    {
+     "id": "frame",
+     "sym": "window",
+     "label": "one frame",
+     "hot": true,
+     "on": "one draw at its time",
+     "about": "One draw call for strokes and one for words, with the time as a uniform. The camera and the pen tip are worked out from the same time.",
+     "sources": [
+      "winqpen.js: player().draw, camera(), tip()"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "clock",
+     "to": "gpu",
+     "label": "time t"
+    },
+    {
+     "from": "gpu",
+     "to": "frame",
+     "label": "draw at t",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "board": true,
+   "say": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
+   "form": "loop",
+   "steps": [
+    {
+     "id": "click",
+     "label": "click a thing",
+     "on": "Click a drawn thing",
+     "about": "Every drawn word and labelled box is a click target once it has finished drawing. A click is mapped back through the camera to the sheet.",
+     "sources": [
+      "winqpen.js: hitAt(), toSheet()"
+     ]
+    },
+    {
+     "id": "ask",
+     "label": "question file",
+     "on": "the question leaves as a file",
+     "about": "The local server writes the question to made/asks. No model is called from the page.",
+     "sources": [
+      "ASK.md",
+      "tools/serve.mjs"
+     ]
+    },
+    {
+     "id": "agent",
+     "label": "agent answers",
+     "on": "an agent answers",
+     "about": "An agent waiting on the questions writes the answer as two or three beats, checked and frozen before it goes back.",
+     "sources": [
+      "tools/asks.mjs",
+      "skills/winqpen/SKILL.md section 6"
+     ]
+    },
+    {
+     "id": "board",
+     "label": "fresh board",
+     "hot": true,
+     "on": "a fresh board",
+     "about": "The answer is a small story of its own, placed in a tree to the right of what it answers and linked to the thing. The story records it under `asks`.",
+     "sources": [
+      "winqpen.js: answer(), tree(), link()",
+      "FORMAT.md section 7"
+     ]
+    }
+   ],
+   "label": "asks"
+  },
+  {
+   "say": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
+   "form": "scene",
+   "size": "half",
+   "h": 250,
+   "things": [
+    {
+     "id": "js",
+     "sym": "browser",
+     "label": "JavaScript",
+     "about": "winqpen.js, in any browser back to Chromium 69.",
+     "sources": [
+      "winqpen.js"
+     ]
+    },
+    {
+     "id": "same",
+     "sym": "check",
+     "label": "same drawing",
+     "hot": true,
+     "on": "cannot drift apart",
+     "about": "cargo test runs winqpen.js beside the port over every gallery story and fails when they draw differently or claim different versions.",
+     "sources": [
+      "winqpen-rs/tests/parity.rs"
+     ]
+    },
+    {
+     "id": "rs",
+     "sym": "laptop",
+     "label": "Rust, native",
+     "on": "A Rust port",
+     "about": "winqpen-rs: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
+     "sources": [
+      "winqpen-rs/README.md"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "same"
+    },
+    {
+     "from": "rs",
+     "to": "same"
+    }
+   ]
+  },
+  {
+   "say": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock.",
+   "form": "note",
+   "text": "data in, drawing out",
+   "c": "hot"
+  }
+ ],
+ "audio": "winqpen-architecture.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.601,
+    "text": "A story is a small file of data and a voice track. One script, winqpen dot J S, turns them into a drawing on a canvas.",
+    "cues": {
+     "a small file of data": 1.054,
+     "one script": 3.496,
+     "a canvas": 8.314,
+     "a voice track": 2.515
+    }
+   },
+   {
+    "start": 9.901,
+    "end": 16.109,
+    "text": "Inside that script three parts run in order: the strategies, the renderer and the player.",
+    "cues": {
+     "the strategies": 2.75,
+     "the renderer": 4.149,
+     "the player": 5.085
+    }
+   },
+   {
+    "start": 16.409,
+    "end": 26.201,
+    "text": "A beat is one sentence and its meaning. It names one of thirteen forms, and that form's strategy lays it out with no coordinates from the author."
+   },
+   {
+    "start": 26.501,
+    "end": 34.011,
+    "text": "The renderer draws each command once, by hand. Every stroke and every word is stamped with the second it appears.",
+    "cues": {
+     "every stroke and every word": 2.879
+    }
+   },
+   {
+    "start": 34.311,
+    "end": 44.615,
+    "text": "It runs twice. A dry pass prices each line's drawing, and the real pass stretches it to fit the spoken sentence. The hand's wobble is seeded.",
+    "cues": {
+     "a dry pass": 1.184,
+     "the real pass": 4.175,
+     "seeded": 9.708
+    }
+   },
+   {
+    "start": 44.915,
+    "end": 53.021,
+    "text": "The player keeps those two buffers on the graphics card. The voice is the clock, and every frame is one draw at its time.",
+    "cues": {
+     "the voice is the clock": 2.818,
+     "two buffers": 1.408,
+     "one draw at its time": 6.32
+    }
+   },
+   {
+    "start": 53.321,
+    "end": 63.561,
+    "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
+    "cues": {
+     "click a drawn thing": 1.313,
+     "the question leaves as a file": 3.22,
+     "an agent answers": 5.438,
+     "a fresh board": 8.945
+    }
+   },
+   {
+    "start": 63.861,
+    "end": 72.203,
+    "text": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
+    "cues": {
+     "cannot drift apart": 6.799,
+     "a rust port": 0
+    }
+   },
+   {
+    "start": 72.503,
+    "end": 81.057,
+    "text": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock."
+   }
+  ]
+ }
+}

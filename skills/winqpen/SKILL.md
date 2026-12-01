@@ -98,7 +98,12 @@ drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in
 4. `node tools/asks.mjs answer <qid> <file>`. It refuses beats that cannot be drawn and says why: fix and run again.
 5. Go back to 1. Stop when the user says so.
 
-Questions come in two kinds (the `kind` that `wait` prints):
+Questions come in three kinds (the `kind` that `wait` prints):
+
+- `story`: a viewer asked for a whole new story by its `topic` (the phone's "New story"). Make it as sections 1 to 4
+  say (`made/<id>.json`, `node tools/play.mjs made/<id>.json --no-open` until it is right, look at the picture), then
+  `node tools/asks.mjs answer <qid> --story made/<id>.json`. The TV plays it as soon as it is answered. Do not run
+  `play.mjs` without `--no-open` here: the viewer is watching the TV, not this Mac's browser.
 
 - `question`: a viewer typed it and is waiting. Answer it first, and fully: `about`, `sources` and two or three
   `beats` when a picture helps. "Draw how X works here" is the card's "Draw it for me": it always needs `beats`.

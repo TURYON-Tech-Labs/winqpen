@@ -240,6 +240,13 @@ assert.equal(draw(one('constructor')).length, draw(one(undefined)).length, 'a na
 assert.deepEqual(draw(one('x', { objects: { x: { d: 'm10 10 l20 0 v20 h-20 z c0 10 20 10 20 0' } } })), draw(one('x', { objects: { x: { d: 'M10 10 L30 10 V30 H10 Z C10 20 30 20 30 10' } } })))
 }
 
+// 8a. the pen draws its own architecture (the player's a key): gallery/winqpen-architecture.json says which version it
+// describes, so every bump makes someone read it against the code again. It names the forms, so those are held too.
+{
+  const arch = JSON.parse(fs.readFileSync(here + 'gallery/winqpen-architecture.json', 'utf8'))
+  assert.equal(arch.from, 'winqpen.js ' + WINQPen.VERSION, `gallery/winqpen-architecture.json describes ${arch.from}: read it against winqpen.js ${WINQPen.VERSION}, change what no longer holds (node tools/play.mjs voices it again), then set its "from"`)
+  assert.equal(String(arch.beats.find((b) => b.form === 'multiples').labels), String(WINQPen.FORMS), 'gallery/winqpen-architecture.json does not name the forms winqpen.js has')
+}
 // 8. versioned: winqpen.js is exactly what its version's tag (v<VERSION>) holds, so a host that pins
 // a version gets what was tested. Changed it? Bump WINQPen.VERSION and add it to docs/CHANGELOG.md; tag it when it is released.
 const tag = 'v' + WINQPen.VERSION, git = (...a) => execFileSync('git', ['-C', here, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
@@ -247,3 +254,11 @@ assert.match(fs.readFileSync(here + 'docs/CHANGELOG.md', 'utf8'), new RegExp(`^#
 let tagged = true; try { git('rev-parse', '--verify', '--quiet', tag + '^{commit}') } catch { tagged = false }
 if (tagged) for (const f of ['winqpen.js'].filter((f) => { try { git('cat-file', '-e', `${tag}:${f}`); return true } catch { return false } }))
   assert.equal(git('show', `${tag}:${f}`), fs.readFileSync(here + f, 'utf8'), `${f} differs from ${tag}: bump WINQPen.VERSION in winqpen.js and add it to docs/CHANGELOG.md`)
+
+// the pages' own scripts parse: player.html and the TV's tv.js run in every browser and on the TV, where one stray
+// comment stops the player from loading at all (2026-12-01)
+for (const f of ['player.html', 'remote.html', 'targets/tizen/tv.js']) {
+  const src = fs.readFileSync(here + f, 'utf8')
+  for (const js of f.endsWith('.js') ? [src] : [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]))
+    assert.doesNotThrow(() => new vm.Script(js), `${f}: its script does not parse`)
+}

@@ -9,7 +9,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
   /* the stage fits the window: the drawing, its controls and its caption are all on screen at once */
-  main { width: min(100% - 32px, (100vh - 250px) * 1340 / 806, 1340px); min-width: min(100% - 32px, 560px); margin: 0 auto; padding: 18px 0 40px; }
+  main { width: min(100% - 32px, (100vh - 292px) * 1340 / 806, 1340px); min-width: min(100% - 32px, 560px); margin: 0 auto; padding: 18px 0 40px; }
   a { color: var(--hot); }
   header { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin: 0 0 14px; }
   .brand { font: 700 28px/1 Kalam, cursive; color: var(--fg); text-decoration: none; } .brand span { color: var(--hot); }
@@ -19,8 +19,8 @@
   .player { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
   .stage { position: relative; }
   canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; cursor: pointer; }
-  .big { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--hot); color: #10141b; cursor: pointer; box-shadow: 0 8px 30px #0008; display: grid; place-items: center; transition: transform .15s; }
-  .big:hover { transform: scale(1.06); } .big[hidden] { display: none; } .big svg { width: 34px; height: 34px; margin-left: 5px; }
+  .big { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fffd; background: #0009; color: #fff; cursor: pointer; box-shadow: 0 8px 30px #0008; display: grid; place-items: center; transition: transform .15s; }
+  .big:hover { transform: scale(1.06); background: var(--hot); border-color: var(--hot); color: #10141b; } .big[hidden] { display: none; } .big svg { width: 34px; height: 34px; margin-left: 5px; }
   #said { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: 86%; margin: 0; padding: 6px 14px; border-radius: 8px; background: #000b; color: #fff; font-size: 17px; line-height: 1.45; text-align: center; pointer-events: none; }
   #said:empty, .nocc #said { display: none; }
   /* what a clicked thing knows: a card over the drawing */
@@ -44,19 +44,68 @@
   .row .conn { display: flex; align-items: center; gap: 6px; color: var(--mute); font-weight: 500; } .row .conn[hidden] { display: none; }
   .conn i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); } .conn.live i { background: #6fcf8f; } .conn.waiting i { background: #e8b64c; } .conn.thinking i { background: #6fcf8f; animation: think 1s ease-in-out infinite alternate; } @keyframes think { to { opacity: .25; } } .conn.offline i { background: #e0675a; }
   #vol { width: 80px; accent-color: var(--fg); }
+  /* the strip under the bar: every key that does something now. Left: what this scene offers (the things on screen, or
+     the questions for the thing that is open); right: the keys that are always there */
+  .strip { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-top: 7px; border-top: 1px solid var(--line); min-height: 34px; }
+  .strip > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; } .strip .fixed { flex: none; }
+  .strip .scene { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; } .strip .scene::-webkit-scrollbar { display: none; }
+  .strip small { flex: none; max-width: 190px; overflow: hidden; text-overflow: ellipsis; margin-right: 2px; color: var(--mute); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .strip button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 3px; border: 1px solid var(--line); border-radius: 7px; background: none; color: var(--fg); font: 500 13px system-ui, sans-serif; cursor: pointer; }
+  .strip button:hover, .strip button:focus-visible { background: #ffffff14; border-color: var(--mute); outline: none; } .strip button:disabled { opacity: .4; cursor: default; }
+  .strip button span { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+  .strip kbd { min-width: 20px; padding: 1px 5px; border: 0; border-radius: 5px; background: #ffffff14; color: var(--hot); font-weight: 700; text-align: center; }
+  .strip .fixed { gap: 0; } .strip .fixed button { border-color: transparent; color: var(--mute); } .strip .fixed kbd { color: var(--fg); }
+  .strip.tight .fixed button { padding-right: 3px; } .strip.tight .fixed span { display: none; }      /* the scene needs the room: the fixed keys keep only their caps */
   output { margin: 0 8px; color: var(--mute); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
   .grow { flex: 1; }
   .audio[hidden] { display: none; }
   .player:fullscreen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; background: #000; }
   .player:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; background: #000; }
-  .player:fullscreen canvas { width: min(100vw, (100vh - 80px) * 1340 / 806); margin: 0 auto; }
-  .player:-webkit-full-screen canvas { width: min(100vw, (100vh - 80px) * 1340 / 806); margin: 0 auto; }
+  .player:fullscreen canvas { width: min(100vw, (100vh - 122px) * 1340 / 806); margin: 0 auto; }
+  .player:-webkit-full-screen canvas { width: min(100vw, (100vh - 122px) * 1340 / 806); margin: 0 auto; }
   details { margin: 26px 0 0; border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute); }
   summary { cursor: pointer; font-size: 14px; } summary:hover { color: var(--fg); }
   .opts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 10px 0; font-size: 13px; }
   select { font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
   kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
   pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; max-height: 60vh; font: 12.5px/1.5 ui-monospace, monospace; white-space: pre-wrap; color: var(--fg); }
+  /* LEAN-BACK (the TV, and full screen): the drawing fills the screen, the title and the controls lie over it and fade
+     after 4 s without input while it plays; a key, a move or a touch brings them back. Chromium 69 (the 2020 TV) has
+     no min(), aspect-ratio or inset, so none are used here. */
+  body.lean main { width: auto; min-width: 0; margin: 0; padding: 0; } body.lean header, body.lean details { display: none; }
+  body.lean .player { position: relative; height: 100vh; border: 0; border-radius: 0; background: #000; }
+  body.lean .stage { height: 100vh; display: flex; align-items: center; justify-content: center; }
+  body.lean canvas { width: calc(100vh * 1340 / 806); max-width: 100vw; height: auto; margin: 0 auto; }
+  body.lean .title { display: none; } #leanName { display: none; color: #fffb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body.lean #leanName { display: block; }      /* the story draws its own heading: its name goes by the time */
+  body.lean .controls { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 10vh 4vw 3vh; border: 0; background: linear-gradient(#0000, #000d); transition: opacity .4s; }
+  body.lean.idle .controls { opacity: 0; pointer-events: none; } body.lean.idle { cursor: none; }
+  body.lean #said { bottom: 4vh; transition: bottom .4s; } body.lean:not(.idle) #said { bottom: 19vh; }
+  body.lean #seek { -webkit-appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--hot) var(--p, 0%), #ffffff4d var(--p, 0%)); }
+  body.lean #seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 0; }
+  body.lean .strip { border-top: 0; }
+  #hint { display: none; color: #fffa; }
+  /* the TV: ten feet away. Only what the remote reaches: play state, the time, the bar, and the keys to press. The
+     strip of things on screen shows on ▲. */
+  body.tv { font-size: 24px; } body.tv .title small { font-size: 22px; } body.tv .title h1 { font-size: 44px; }
+  body.tv .big { width: 140px; height: 140px; border-width: 4px; } body.tv .big svg { width: 60px; height: 60px; margin-left: 9px; }
+  body.tv #seek { height: 10px; border-radius: 5px; } body.tv #seek::-webkit-slider-thumb { width: 30px; height: 30px; }
+  body.tv .row { margin-top: 18px; gap: 20px; } body.tv .row button { width: 64px; height: 64px; } body.tv .row svg { width: 44px; height: 44px; }
+  body.tv output { margin: 0; font-size: 30px; color: #fff; } body.tv #leanName { font-size: 28px; margin-left: 8px; }
+  body.tv #back, body.tv #fwd, body.tv .audio, body.tv #save, body.tv #conn, body.tv #cc, body.tv #full, body.tv #vol { display: none !important; }
+  body.tv #hint { display: block; font-size: 24px; } body.tv #hint b { color: #fff; font-weight: 600; margin: 0 4px 0 22px; }
+  body.tv .strip { display: none; }
+  /* the TV's list of things on screen (▲), and the player's loading ring while a thing's story is asked for and drawn */
+  #list { position: absolute; z-index: 3; right: 4vw; bottom: 15vh; width: 560px; max-height: 64vh; overflow: auto; padding: 16px 14px 14px; border-radius: 16px; background: #0f1319f5; border: 1px solid var(--line); box-shadow: 0 -10px 40px #0009; animation: rise .18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }      /* it grows out of the bar, as a video player's thumbnails do */
+  body.open #said { display: none; }
+  #list[hidden], #busy[hidden] { display: none; } #list small { display: block; margin: 0 0 12px 6px; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  #list .item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border-radius: 10px; font-size: 30px; }
+  #list .item.on { background: #fff; color: #10141b; }
+  #list .none { margin: 6px; font-size: 24px; color: var(--mute); }
+  #busy { position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000a; }
+  #busy i { width: 96px; height: 96px; margin-bottom: 28px; border-radius: 50%; border: 8px solid #fff3; border-top-color: #fff; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+  #busy.failed i { display: none; } #busy h3 { margin: 0 0 10px; font: 700 48px/1.2 Kalam, cursive; color: var(--hot); } #busy p { margin: 0; max-width: 60%; font-size: 26px; text-align: center; color: #fffc; }
+  body.tv #said { font-size: 34px; max-width: 80%; } body.tv .card { font-size: 22px; width: 560px; } body.tv .card h2 { font-size: 40px; }
   /* ?frame=end: only the finished drawing, edge to edge, for a still (tools/play.mjs takes it so the author can look at it) */
   body.frame main { width: auto; min-width: 0; max-width: none; margin: 0; padding: 0; } body.frame main > :not(.player), body.frame .big, body.frame .controls, body.frame #said { display: none; }
   body.frame .player { border: 0; border-radius: 0; } body.frame canvas { width: 100vw; }
@@ -69,6 +118,7 @@
       <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas>
       <button class="big" id="big" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg></button>
       <p id="said"></p>
+      <div id="list" hidden></div><div id="busy" hidden><i></i><h3></h3><p></p></div>
       <aside class="card" id="card" hidden aria-live="polite"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></aside>
     </div>
     <div class="controls">
@@ -79,23 +129,28 @@
         <button id="fwd" title="Forward 5 s (→)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5" font-size="7.5" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="700">5</text></svg></button>
         <span class="audio" hidden><button id="mute" title="Mute (m)"></button></span>
         <input id="vol" class="audio" hidden type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-        <output id="at">0:00 / 0:00</output>
+        <output id="at">0:00 / 0:00</output><span id="leanName"></span>
         <span class="grow"></span>
+        <span id="hint"><b>OK</b>play, pause<b>◀ ▶</b>10 s<b>▲</b>things on screen<b>Back</b>hide</span>
         <button id="conn" class="txt conn" hidden></button>
         <button id="save" class="txt" hidden title="Save this story with its answers, to replay it">Save session</button>
         <button id="speed" class="txt audio" hidden title="Playback speed">1×</button>
         <button id="cc" class="txt" title="Captions (c)" aria-pressed="true">CC</button>
         <button id="full" title="Full screen (f)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
+      <div class="strip" id="strip">
+        <span class="scene" id="scene"></span>
+        <span class="fixed"><button data-key=" " title="Play or pause"><kbd>Space</kbd><span id="kPlay">Play</span></button><button data-key="j" title="Back 10 s"><kbd>J</kbd><span>−10 s</span></button><button data-key="l" title="Forward 10 s"><kbd>L</kbd><span>+10 s</span></button><button data-key="0" title="Back to the start"><kbd>0</kbd><span>Start</span></button><button data-key="a" title="How WINQPen itself works, drawn here"><kbd>A</kbd><span>How it works</span></button></span>
+      </div>
     </div>
   </div>
   <details id="more">
     <summary>The script behind this drawing</summary>
     <div class="opts"><span id="scriptNote"></span>
-      <label>Pen <select id="pen" title="When the pen shows"><option value="calm">calm</option><option value="jump">no glide</option><option value="always">always</option><option value="never">hidden</option></select></label>
+      <label>Pen <select id="pen" title="When the pen shows"><option value="calm">calm</option><option value="jump">no glide</option><option value="always">always</option><option value="never" selected>hidden</option></select></label>
       <label>Another story <select id="pick"></select></label>
       <label>Connection <select id="connShow" title="When the player shows whether it can ask"><option value="issues">shown when it cannot explore, or is thinking</option><option value="always">always shown</option><option value="never">never shown</option></select></label></div>
-    <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span>Click a drawn thing to see what it means.</span><span><kbd>Esc</kbd> closes it</span></div>
+    <div class="opts">Keys: <span><kbd>Space</kbd> / <kbd>k</kbd> play, pause</span><span><kbd>←</kbd> <kbd>→</kbd> 5 s</span><span><kbd>m</kbd> mute</span><span><kbd>c</kbd> captions</span><span><kbd>f</kbd> full screen</span><span><kbd>a</kbd> how WINQPen itself works, drawn here</span><span><kbd>1</kbd>–<kbd>9</kbd> open a thing on screen (or click it); the strip under the bar shows what its keys ask</span><span><kbd>Esc</kbd> closes it</span></div>
     <pre id="script"></pre>
   </details>
 </main>
@@ -108,14 +163,19 @@
 // Before it plays, the page shows the finished drawing with a play button; play starts it from the beginning.
 // The page makes the voice's <audio> itself (fetched whole, as WINQPen.play would) so the bar can set its volume and speed.
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+// THE SERVER: the page's own (npm start), or, in a TV app, this Mac's over the network (WINQPEN_SERVER and its token,
+// written by targets/tizen/build.sh). api(path) is where every asking call and every answer goes.
+const API = window.WINQPEN_SERVER || '', api = (p) => (API ? `${API}/${p}${p.indexOf('?') < 0 ? '?' : '&'}t=${window.WINQPEN_TOKEN}` : p);
+const src = (p) => (API && /^made\//.test(p) ? api(p) : p);      // a story made on the Mac (made/<id>.json) and its voice come from there
 const file = q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), still = q.get('frame') === 'end';
 const id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, ''), name = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
 const svg = (d) => `<svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg>`;
 const ICON = { play: svg('M7 4l13 8-13 8z'), pause: svg('M6 4h4v16H6zM14 4h4v16h-4z'), replay: svg('M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z'),
   sound: svg('M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7v-2a2.5 2.5 0 0 0 0-3zM16 4.5a8.5 8.5 0 0 1 0 15v-2a6.5 6.5 0 0 0 0-11z'), muted: svg('M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1L23 9.4l-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z') };
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+if (window.WINQPEN_TV || q.has('tv')) document.body.classList.add('lean', 'tv');      // the TV layout (targets/tizen/tv.js sets WINQPEN_TV; ?tv previews it)
 if (WINQPen.PEN[q.get('pen')] || q.get('pen') === 'never') $('pen').value = q.get('pen');
-$('name').textContent = name(id); document.title = name(id) + ' · WINQPen'; $('play').innerHTML = ICON.play; $('mute').innerHTML = ICON.sound;
+$('name').textContent = $('leanName').textContent = name(id); document.title = name(id) + ' · WINQPen'; $('play').innerHTML = ICON.play; $('mute').innerHTML = ICON.sound;
 
 fetch('gallery/index.json').then((r) => r.json()).then((ix) => {
   const here = ix.find((x) => `gallery/${x.id}.json` === file);
@@ -149,27 +209,30 @@ function showConn() {
   el.title = c[1]; el.hidden = mode === 'never' || (mode === 'issues' && cap.state === 'live' && !thinking);      // thinking shows, as buffering does
 }
 function checkConn() {
-  return fetch('status', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null).then((x) => {
+  return fetch(api('status'), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null), () => null).then((x) => {
     const st = !x || !x.asking ? 'offline' : x.listening ? 'live' : 'waiting';
     if (st !== cap.state && cap.state !== 'checking') L('status', { state: st });
     cap = { state: st, open: x && x.open }; showConn();
   });
 }
-if (!still) { checkConn(); setInterval(() => { if (!document.hidden) checkConn(); }, 8000); }
+// with no server at all (a static host such as GitHub Pages) it stops asking: nothing there will ever answer
+const conn0 = still ? Promise.resolve() : checkConn();      // the first look; what follows waits for it
+if (!still) { const cc = setInterval(() => { if (cap.state === 'offline' && !API) return clearInterval(cc); if (!document.hidden) checkConn(); }, 8000); }
 const SID = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), LOG = [], opened = performance.now();
 let farthest = 0;
 function L(e, d) { if (!still) LOG.push(Object.assign({ e, sid: SID, story: file, ts: Date.now(), at: show ? Math.round(show.time * 100) / 100 : 0 }, d || {})); }
 function flush(beacon) {
+  if (cap.state === 'offline') { LOG.length = 0; return; }      // no server: nothing to send to
   if (!LOG.length) return; const events = LOG.splice(0, LOG.length), body = JSON.stringify({ events });
-  if (beacon && navigator.sendBeacon) navigator.sendBeacon('log', new Blob([body], { type: 'application/json' }));
-  else fetch('log', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+  if (beacon && navigator.sendBeacon) navigator.sendBeacon(api('log'), new Blob([body], { type: 'application/json' }));
+  else fetch(api('log'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
 }
 setInterval(flush, 5000);
 addEventListener('pagehide', () => { L('leave', { stayed: Math.round(performance.now() - opened), farthest: Math.round(farthest * 10) / 10 }); flush(true); });
 addEventListener('error', (e) => L('error', { message: String(e.message).slice(0, 300) }));
 L('open', { w: innerWidth, h: innerHeight, ua: navigator.userAgent.replace(/^.*\) /, '').slice(0, 80) });
 
-fetch(file).then((r) => r.json()).then((story) => {
+fetch(src(file)).then((r) => r.json()).then((story) => {
   $('kicker').textContent = story.kicker || '';
   // the script as written (the beats, or the commands), without the measured voice timing
   const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
@@ -177,18 +240,20 @@ fetch(file).then((r) => r.json()).then((story) => {
   $('scriptNote').textContent = `Format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB of JSON`;
   let started = false, note = '', wasPlaying = false;      // note: a message shown in place of the caption until the next play
 
-  return voiceOf(story.audio && !still ? base + story.audio : null).then((audio) => WINQPen.play($('c'), story, {
+  return voiceOf(story.audio && !still ? src(base + story.audio) : null).then((audio) => WINQPen.play($('c'), story, {
     audio, base, pen: $('pen').value, paused: true, hud: still,      // the page has its own seek bar; a still keeps the rule
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
     onlost() { L('lost'); note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
     onrestored() { L('restored'); note = ''; },
     ondraw(t) {
       if (show) $('seek').max = show.duration; $('seek').value = t; if (!show) return;
+      $('seek').style.setProperty('--p', (t / show.duration * 100) + '%'); if (document.body.classList.contains('playing') !== show.playing) document.body.classList.toggle('playing', show.playing);
       const end = !show.playing && t >= show.duration; farthest = Math.max(farthest, t);
       if (end && wasPlaying) L('end', { dur: Math.round(show.duration * 10) / 10 }); wasPlaying = show.playing;
       $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
       $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
       $('play').title = show.playing ? 'Pause (k)' : end && started ? 'Play again' : 'Play (k)';
+      $('kPlay').textContent = show.playing ? 'Pause' : end && started ? 'Play again' : 'Play';
       // at the end of a story that grew: the way the viewer went, numbered as on the sheet
       const trail = end && started && !note && show.trail ? show.trail() : [];
       $('said').textContent = note || (trail.length ? 'Your path: ' + trail.map((x) => x.n + ' ' + x.to).join('  →  ') : started ? show.line() : '');
@@ -237,7 +302,7 @@ fetch(file).then((r) => r.json()).then((story) => {
     // a click on the drawing: a drawn thing pauses there and shows what it knows; anywhere else plays or pauses
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const link = (more) => (/\.json$/.test(more) ? 'player.html?f=' + encodeURIComponent(more) : 'player.html?s=' + encodeURIComponent(more));
-    const closeCard = () => { $('card').hidden = true; };
+    const closeCard = () => { $('card').hidden = true; strip(); }, storyName = name;      // openCard has a `name` of its own: the thing's
     function openCard(hit, e) {      // on the half of the drawing away from the click, so the thing stays in view
       const r = $('c').getBoundingClientRect(); $('card').classList.toggle('left', e.clientX > r.left + r.width / 2);
       const k = hit.thing || { label: hit.s, about: null, more: null, sources: [] }, name = k.id || k.label, key = (hit.part || story.id) + '|' + name.toLowerCase(), d = deep[key];
@@ -247,7 +312,7 @@ fetch(file).then((r) => r.json()).then((story) => {
         // the way into the thing's own story: drawn at once when its picture is made, asked for when it is not (only
         // where this player can ask)
         + (d && shown[d.id] || !d && cap.state === 'offline' ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : cap.state === 'waiting' ? 'Draw it for me (when an agent comes) →' : 'Draw it for me →'}</button><br>`)
-        + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(name(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
+        + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(storyName(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
         + (cap.state === 'offline' ? '<p class="status">Asking needs the local server: this copy shows what is kept with the story.</p>'
           : `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || (cap.state === 'waiting' ? 'No agent is answering right now: a question waits until one comes.' : ''))}</p>`);
@@ -259,23 +324,65 @@ fetch(file).then((r) => r.json()).then((story) => {
       };
       const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = () => L('more', { thing: k.label, to: k.more });
       if ($('askForm')) $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
+      strip();
     }
+    // THE STRIP: the keys that do something now, as buttons under the bar. With no card open, the things on screen, 1 to
+    // 9 in the order they were drawn: a key opens the thing's card, as a click on it does. With a card open, the
+    // questions every thing can be asked, and what this thing's card offers (its picture, its deeper story). A key works
+    // only while its button shows.
+    const QUESTIONS = [['w', 'What is it?', (x) => `What is ${x} here?`], ['y', 'Why here?', (x) => `Why is ${x} here? What would be missing without it?`],
+      ['h', 'How?', (x) => `How does ${x} work here?`], ['e', 'Example', (x) => `Give one concrete example of ${x} here.`]];
+    let sceneKeys = {}, seen = [], stripSig = null, fit = 9, scannedAt = -1;
+    // ponytail: the things on screen are found by asking show.at at a grid of points (20 px of the drawing apart), which
+    // follows the camera and the answers for free; a thing smaller than a cell can be missed. If that shows, have the
+    // show list what is in view.
+    function scan() {
+      const r = $('c').getBoundingClientRect(), now = {}, W = 67, H = 40;
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const fx = (i + .5) / W, fy = (j + .5) / H, h = show.at({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height }); if (!h || !h.thing) continue;
+        const key = (h.part || '') + '|' + h.thing.id; if (!now[key]) now[key] = { key, label: h.thing.label, fx, fy };
+      }
+      seen = seen.filter((s) => now[s.key]).map((s) => now[s.key]); Object.keys(now).forEach((k) => { if (!seen.some((s) => s.key === k)) seen.push(now[k]); });
+    }
+    const pick = (s) => { const r = $('c').getBoundingClientRect(), e = { clientX: r.left + s.fx * r.width, clientY: r.top + s.fy * r.height }, h = show.at(e); if (!h) return; go(); show.pause(); openCard(h, e); };
+    function strip() {
+      if (still) return; if (show.time !== scannedAt) { scannedAt = show.time; scan(); }
+      const cf = !$('card').hidden && cardFor, sc = $('scene'), over = () => sc.scrollWidth > sc.clientWidth; let keys;
+      const chip = (k, label, fn, off, tip) => { if (!off) keys[k] = fn; return `<button data-key="${k}"${off ? ' disabled' : ''}${off || tip ? ` title="${esc(off || tip)}"` : ''}><kbd>${k === 'escape' ? 'Esc' : k.toUpperCase()}</kbd><span>${esc(label)}</span></button>`; };
+      const build = (n) => {      // n: how many things fit (the newest ones)
+        keys = {};
+        if (!cf) return seen.length ? '<small>On screen</small>' + seen.slice(-n).map((s, i) => chip(String(i + 1), s.label, () => pick(s))).join('') : '<small>Things appear here as they are drawn</small>';
+        const k = cf.hit.thing || { label: cf.hit.s }, nm = k.id || k.label, off = $('askForm') ? '' : 'Asking needs the local server: npm start', sm = $('showMe'), more = $('cardBody').querySelector('a.deeper');
+        return `<small>${esc(k.label)}</small>` + QUESTIONS.filter((x) => x[0] !== 'w' || !k.about).map((x) => chip(x[0], x[1], () => ask(nm, x[2](k.label), cf.hit.part), off, 'Ask: ' + x[2](k.label))).join('')
+          + (sm ? chip('d', sm.textContent.replace(/\s*→$/, ''), () => sm.click(), sm.disabled && 'Already asked for') : '') + (more ? chip('g', 'Go deeper', () => more.click(), '', more.textContent) : '')
+          + (off ? '' : chip('/', 'Ask', () => $('askQ').focus(), '', 'Type your own question')) + chip('escape', 'Back', closeCard, '', 'Close the card');
+      };
+      const all = build(9), sig = all + '|' + $('strip').clientWidth;
+      if (sig !== stripSig) {      // fit it: first the fixed keys give up their words, then the oldest things go
+        stripSig = sig; fit = 9; $('strip').classList.remove('tight'); sc.innerHTML = all;
+        if (over()) $('strip').classList.add('tight');
+        while (!cf && fit > 1 && over()) sc.innerHTML = build(--fit);
+      } else if (fit < 9) build(fit);
+      sceneKeys = keys;
+    }
+    if (!still) setInterval(() => { if (!document.hidden) strip(); }, 250);
     // ASKING (ASK.md): the question goes to the local server, an agent answers it in a file, and the answer is drawn here:
     // what the thing means on its card, and a few beats on a fresh board of this story
-    let cardFor = null; const waiting = {}, deep = {}, wanted = {}, shown = {}, learned = {};
+    let cardFor = null, busyFor = null; const waiting = {}, deep = {}, wanted = {}, shown = {}, learned = {};
     // ASKING AHEAD: what each thing of the story (and of each answer drawn) means is asked for in the background, and
     // kept with its story (made/knows/<id>.json): a card fills in while the story plays, and opens at once next time
     const parts = [{ id: story.id, path: file, depth: 1 }];
     function want(p, json) {
-      if (still) return;
+      if (still || cap.state === 'offline') return;
       const names = WINQPen.things(json).filter((t) => !t.about && !deep[p.id + '|' + t.id.toLowerCase()]).map((t) => t.id);
       names.forEach((n) => { wanted[p.id + '|' + n.toLowerCase()] = 1; });
-      if (names.length) fetch('want', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: p.path, things: names, depth: p.depth }) })
+      if (names.length) fetch(api('want'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: p.path, things: names, depth: p.depth }) })
         .then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) L('want', { part: p.id, things: names.length, filed: x.filed }); }, () => {});
     }
     function learn(p) {
-      if (!/^[\w.-]+$/.test(p.id || '')) return Promise.resolve();
-      return fetch(fromRoot('made/knows/' + p.id + '.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((store) => {
+      if (!/^[\w.-]+$/.test(p.id || '') || cap.state === 'offline' && !API) return Promise.resolve();      // no server: nothing is kept anywhere but in the story
+      // from the page, base + the path from the story's folder: an HTTP server forgave a bare ../, a TV app's file:// does not
+      return fetch(API ? api('made/knows/' + p.id + '.json') : base + fromRoot('made/knows/' + p.id + '.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((store) => {
         if (!store || !store.things) return; let n = 0;
         Object.keys(store.things).forEach((label) => {
           const k = store.things[label], named = WINQPen.thing(p.json || story, label), key = p.id + '|' + (named ? named.id : label).toLowerCase(); if (learned[key] === k.at) return;
@@ -288,26 +395,26 @@ fetch(file).then((r) => r.json()).then((story) => {
     }
     // a deeper picture, drawn here as more of this story; its own things are then asked about in turn
     function draw(label, q, d, parent) {      // parent: the answer the thing is in (none: the main story)
-      const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = fromRoot(st.audio);
+      const st = Object.assign({}, d); delete st.q; if (st.audio) st.audio = API ? api(st.audio) : fromRoot(st.audio);
       return show.append({ to: label, q, story: st, parent: parent || undefined }).then((rec) => {
-        shown[d.id] = 1; L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
+        shown[d.id] = 1; unbusy(); L('drawn', { thing: label, id: d.id }); $('save').hidden = false; closeCard(); go(); show.play();
         const p = { id: rec.story.id, path: 'made/answers/' + rec.story.id + '.json', depth: 2, json: rec.story }; parts.push(p); learn(p);      // its own things are asked ahead by tools/asks.mjs when it answers: only what the answer marks, once under the first story
       }, (err) => { L('error', { message: 'drawing ' + d.id + ': ' + err.message }); status(label, 'The answer could not be drawn: ' + err.message); });
     }
-    const status = (label, text) => { waiting[label] = text; if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };
+    const status = (label, text) => { waiting[label] = text; if (busyFor && busyFor.name === label) busyText(text); if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };
     const fromRoot = (p) => '../'.repeat(base.split('/').filter(Boolean).length) + p;      // a path from the served folder's root -> from this story's folder
-    if (!still) { learn(parts[0]).then(() => want(parts[0], story)); setInterval(() => { if (!document.hidden) parts.forEach(learn); }, 4000); }
+    if (!still) { conn0.then(() => learn(parts[0])).then(() => want(parts[0], story)); setInterval(() => { if (!document.hidden && cap.state !== 'offline') parts.forEach(learn); }, 4000); }
     function ask(label, text, part) {
       status(label, 'Asking…'); L('ask', { thing: label, q: text.slice(0, 500), part: part || null }); const t0 = Date.now();
-      fetch('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
+      fetch(api('ask'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
         .then((r) => (r.ok ? r.json() : r.json().then((x) => { throw new Error(x.error || r.status); }, () => { throw new Error('asking needs the local server (npm start)'); })))
         .then((got) => { got.t0 = t0; got.part = part; L('asked', { qid: got.qid }); status(label, 'Asked. Waiting for an agent to answer… (node tools/asks.mjs wait)'); poll(got, label, text, Date.now()); })
         .catch((err) => status(label, 'Could not ask: ' + err.message));
     }
     // is an agent listening? It says so every second while it waits for questions (tools/asks.mjs)
-    const heard = () => fetch('made/asks/listening.json', { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((x) => !!x && Date.now() - Date.parse(x.at) < 90e3);
+    const heard = () => fetch(api('made/asks/listening.json'), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((x) => !!x && Date.now() - Date.parse(x.at) < 90e3);
     function poll(got, label, text, since) {
-      fetch(got.answer, { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
+      fetch(api(got.answer), { cache: 'no-store' }).then((r) => (r.status === 200 ? r.json() : null), () => null).then((ans) => {
         if (!ans) {
           got.n = (got.n || 0) + 1; if (got.n % 8 === 1) heard().then((on) => status(label, on ? 'Asked. An agent is answering it…' : 'Asked, but no agent is answering right now. In Claude Code run /winqpen answer; it will be drawn here when it comes.'));
           if (Date.now() - since < 60 * 60e3) setTimeout(() => poll(got, label, text, since), 1500); else status(label, 'No answer came.'); return;
@@ -315,6 +422,7 @@ fetch(file).then((r) => r.json()).then((story) => {
         L('answered', { qid: got.qid, thing: label, ms: Date.now() - got.t0, beats: ans.story ? ans.story.beats.length : 0, about: !!ans.about });
         const knows = { about: ans.about, more: ans.more, sources: ans.sources };
         if (ans.about || ans.more || ans.sources) { try { show.know(label, knows); } catch (e) { /* the thing is a word the beats do not name: its card shows what came instead */ } }
+        if (!ans.story && busyFor && busyFor.name === label) { const b = busyFor; unbusy(); openCard(Object.assign({}, b.h, { thing: Object.assign({ label, more: null, sources: [] }, b.h.thing || {}, JSON.parse(JSON.stringify(knows))) }), b.e); }
         if (!ans.story) { status(label, 'Answered.'); if (cardFor && !$('card').hidden) openCard(Object.assign({}, cardFor.hit, { thing: Object.assign({ label, more: null, sources: [] }, (cardFor.hit.thing || {}), JSON.parse(JSON.stringify(knows))) }), cardFor.e); $('save').hidden = false; return; }
         status(label, 'Answered: drawing it now.'); draw(label, text, ans.story, got.part);
       });
@@ -326,21 +434,95 @@ fetch(file).then((r) => r.json()).then((story) => {
       if (!hit) { closeCard(); return toggle(); }
       show.pause(); openCard(hit, e);
     };
+    const KEYS = { ' ': toggle, k: toggle, arrowleft: () => skip(-5), arrowright: () => skip(5), j: () => skip(-10), l: () => skip(10),
+      m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9), escape: closeCard };
+    // LEAN-BACK: the TV always, a browser in full screen. The controls hide after 4 s without input while it plays; the
+    // first OK or Space only brings them back. On the TV, ◀ ▶ are 10 s, OK plays and pauses, ▲ shows the strip.
+    const body = document.body, tv = body.classList.contains('tv'); let lastInput = performance.now();
+    const wake = () => { body.classList.remove('idle'); lastInput = performance.now(); };
+    setInterval(() => { if (body.classList.contains('lean') && show.playing && $('card').hidden && performance.now() - lastInput > 4000) body.classList.add('idle'); }, 500);
+    ['mousemove', 'touchstart', 'click'].forEach((k) => addEventListener(k, wake, { passive: true }));
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((k) => document.addEventListener(k, () => { body.classList.toggle('lean', tv || !!(document.fullscreenElement || document.webkitFullscreenElement)); wake(); }));
+    addEventListener('keydown', (e) => {
+      if (!body.classList.contains('lean')) return; const k = e.key.toLowerCase(), was = body.classList.contains('idle'); wake();
+      if (!$('list').hidden) {      // the list has the keys while it is open
+        e.preventDefault(); e.stopPropagation();
+        if (k === 'arrowup') { listAt = Math.min(seen.length - 1, listAt + 1); renderList(); }
+        else if (k === 'arrowdown') { if (listAt <= 0) hideList(); else { listAt--; renderList(); } }      // down from the first thing: back to the bar
+        else if (k === 'enter' || k === ' ') { if (seen[listAt]) choose(seen[listAt]); } else if (k === 'escape') hideList();
+        return;
+      }
+      if (!$('busy').hidden && k === 'escape') { e.stopPropagation(); unbusy(); return; }      // stop waiting: the answer is still drawn when it comes
+      if (was && (k === ' ' || k === 'enter')) { e.preventDefault(); e.stopPropagation(); }      // hidden: the first press only shows them
+      else if (k === 'escape' && $('card').hidden && show.playing) { e.stopPropagation(); body.classList.add('idle'); }
+    }, true);
+    if (tv) Object.assign(KEYS, { enter: toggle, arrowleft: () => skip(-10), arrowright: () => skip(10),
+      arrowup: showList });
+    // THE TV'S LIST: ▲ lists the things on screen, ▲ ▼ move, OK picks one, and the picked thing's own story is drawn
+    // here: at once when one is kept, as another story when it links one, asked of an agent when neither (with the
+    // player's loading ring while it comes), or, when nothing can draw it, what it is in the same place. Back closes. The desktop keeps the
+    // strip and clicks on the drawing.
+    let listAt = 0;
+    const hitOf = (s) => { const r = $('c').getBoundingClientRect(), e = { clientX: r.left + s.fx * r.width, clientY: r.top + s.fy * r.height }; return { h: show.at(e), e }; };
+    const keyOf = (h) => { const k = h.thing || { label: h.s }, name = k.id || k.label; return { k, name, d: deep[(h.part || story.id) + '|' + name.toLowerCase()] }; };
+    function renderList() {
+      $('list').innerHTML = '<small>On screen</small>' + (seen.length ? seen.map((s, i) => `<div class="item${i === listAt ? ' on' : ''}"><span>${esc(s.label)}</span></div>`).reverse().join('') : '<p class="none">Nothing is on screen yet.</p>');      // the first thing sits nearest the bar
+      const on = $('list').querySelector('.on'); if (!listAt) $('list').scrollTop = 1e6; else if (on) on.scrollIntoView({ block: 'nearest' });      // the first things, by the bar, show in full
+    }
+    function showList() { scan(); show.pause(); closeCard(); listAt = 0; renderList(); $('list').hidden = false; body.classList.add('open'); L('list', { things: seen.length }); }
+    function hideList() { $('list').hidden = true; body.classList.toggle('open', !$('busy').hidden); }
+    function busyText(text) { $('busy').querySelector('p').textContent = text; $('busy').classList.toggle('failed', /^(Could not|No answer|The answer could not)/.test(text)); }
+    function busy(h, e, label, text, done) { busyFor = { name: keyOf(h).name, h, e }; $('busy').querySelector('h3').textContent = label; busyText(text); if (done) $('busy').classList.add('failed'); $('busy').hidden = false; body.classList.add('open'); }
+    function unbusy() { busyFor = null; $('busy').hidden = true; body.classList.toggle('open', !$('list').hidden); }
+    function choose(s) {
+      const got = hitOf(s), h = got.h; hideList(); if (!h) return; const x = keyOf(h); L('list-pick', { thing: x.k.label });
+      if (x.d) { busy(h, got.e, x.k.label, 'Drawing…'); draw(x.name, x.d.q, x.d, h.part); }
+      else if (x.k.more) { busy(h, got.e, x.k.label, 'Opening its story…'); location.href = link(x.k.more); }
+      else if (cap.state !== 'offline') { busy(h, got.e, x.k.label, 'Asking…'); ask(x.name, `Draw how ${x.k.label} works here, as a short story.`, h.part); }
+      else busy(h, got.e, x.k.label, x.k.about || 'Not drawn yet. Drawing it needs an agent, and this player cannot reach one.', true);      // nothing can draw it here: say what it is
+    }
+    // THE PHONE (remote.html): while the server is reachable, the TV says what it shows, and does what the phone asks of
+    // it, through the server's channel (tools/serve.mjs, POST /tv/state, GET /tv/cmd). A pick is the list's OK.
+    if (tv && !still) {
+      let cmdAt = -1;
+      const run = (c) => {
+        wake(); L('phone', { do: c.do });
+        if (c.do === 'toggle') toggle(); else if (c.do === 'skip') skip(+c.by || 0);
+        else if (c.do === 'pick') { const s = seen.filter((x) => x.key === c.key)[0]; if (s) { hideList(); choose(s); } }
+        else if (c.do === 'story' && /^[\w-]+$/.test(c.id || '')) location.search = '?s=' + c.id + '&play' + (q.has('tv') ? '&tv' : '');      // sent from the phone: it plays at once
+        else if (c.do === 'story' && /^made\/[\w-]+\.json$/.test(c.f || '')) location.search = '?f=' + c.f + '&play' + (q.has('tv') ? '&tv' : '');      // a new story, made on the Mac
+        else if (c.do === 'making') { show.pause(); hideList(); closeCard(); busyFor = { name: '' }; $('busy').querySelector('h3').textContent = String(c.topic || '').slice(0, 80); busyText('Making a new story…'); $('busy').hidden = false; body.classList.add('open'); }
+        else if (c.do === 'back') { if (!$('busy').hidden) unbusy(); else { hideList(); closeCard(); } }
+      };
+      setInterval(() => {
+        if (cap.state === 'offline' || cap.state === 'checking') return;
+        fetch(api('tv/state'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: SID, opened: Date.now() - Math.round(performance.now() - opened), id, name: name(id), t: show.time, dur: show.duration, playing: show.playing,
+          things: seen.map((x) => ({ key: x.key, label: x.label })), busy: $('busy').hidden ? null : { label: $('busy').querySelector('h3').textContent, text: $('busy').querySelector('p').textContent, done: $('busy').classList.contains('failed') } }) }).catch(() => {});
+        fetch(api('tv/cmd?since=' + cmdAt)).then((r) => r.json()).then((x) => { if (cmdAt < 0) cmdAt = x.n; else x.cmds.forEach((c) => { cmdAt = Math.max(cmdAt, c.n); run(c); }); }, () => {});
+      }, 700);
+    }
     addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
-      const k = e.key.toLowerCase(), act = { ' ': toggle, k: toggle, arrowleft: () => skip(-5), arrowright: () => skip(5), j: () => skip(-10), l: () => skip(10),
-        m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9), escape: () => { $('card').hidden = true; } }[k];
+      const k = e.key.toLowerCase(), act = sceneKeys[k] || KEYS[k];
       if (!act || k === ' ' && e.target.tagName === 'BUTTON') return;      // a focused button takes Space as its own click
-      e.preventDefault(); act();
+      e.preventDefault(); if (sceneKeys[k]) L('strip', { key: k, by: 'key' }); act(); strip();
     });
+    $('strip').onclick = (e) => { const b = e.target.closest('button'), k = b && b.dataset.key; if (!b) return; L('strip', { key: k, by: 'click' }); (sceneKeys[k] || (k === 'a' ? arch : KEYS[k]))(); strip(); };
     show.seek(show.duration);      // the finished drawing is the poster; play starts from the beginning
     if (still) {      // the finished drawing, and what this browser measured, for tools/play.mjs
       document.body.classList.add('frame');
       document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
         words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
-    } else $('big').hidden = false;
+    } else if (tv && q.has('play')) toggle(); else $('big').hidden = false;      // ?play (a story the phone chose): no cover, it starts
   }));
 }).catch((err) => { $('said').textContent = 'Cannot play ' + file + ': ' + err.message; });
+// a: WINQPen's own architecture, as a story (gallery/winqpen-architecture.json), in place of whatever is loaded. Bound
+// here, apart from the show's keys, so it also works when the story asked for could not be played.
+addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() !== 'a' || e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
+  arch();
+});
+function arch() { L('architecture'); flush(true); location.search = '?s=winqpen-architecture'; }
 // leaving the page gives the WebGL context back at once; a page revived from the back button starts afresh
 addEventListener('pagehide', () => { if (show) show.close(); });
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });

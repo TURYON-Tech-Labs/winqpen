@@ -106,8 +106,7 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
   the page drawn with the pages it links to; each link's `about` is that page's summary and its `more` is that page's
   story; "Reference" links become sources). Then the skill, given a page instead of a concept, writes the full story
   when a card is not enough. Neither goes inside `winqpen.js`.
-- **Reuse the rules, not the code.** WINQPad already reads these wikis into cards
-  (`curiosity-studio/signals/winqpad/import_wiki.py`): which files are pages and which are the wiki's machinery, how
+- **Reuse the rules, not the code.** WINQPad already reads these wikis into cards (its wiki importer): which files are pages and which are the wiki's machinery, how
   `[[links]]` resolve (path, file name, title, alias), front matter fields, and which sections hold the summary, the
   "what" and the "how". Follow the same rules in a small tool under `tools/`, so both agree on what a wiki is.
   WINQPen must not import WINQPad.
@@ -193,16 +192,12 @@ nothing in Chromium 69, Safari and the Rust player.
 
 ## From the morning brief (opened 2026-11-29)
 
-**The idea.** The hosted TURYON Signals morning brief draws its EXPLAINS leaf with WINQPen every day from 2026-11-30:
+**The idea.** A hosted daily tech-news brief draws its EXPLAINS leaf with WINQPen every day from 2026-11-30:
 about thirty beats a morning, on a recorded human voice, about real tech news. That makes it the pen's daily test.
 The aim, in the person's words: in a month the pen has every kind of illustration a tech story needs.
 
-**Where the work comes from.** Each morning's story file lists what the pen could not draw (`gaps`), and one command
-adds them up across the briefs with how often each form was used:
-
-```bash
-cd ~/work/tooling/curiosity-studio && ./scripts/studio pen --usage
-```
+**Where the work comes from.** Each morning's story file lists what the pen could not draw (`gaps`), and the brief's
+own tooling adds them up across the briefs with how often each form was used.
 
 Take the gap that came up on the most mornings. A gap seen once is a note; seen three times it is a form, a symbol or
 a field. The first morning (2026-11-29, 33 drawings: 9 `flow`, 6 `scene`, 4 `change`, 4 `compare`) wrote down nine:
@@ -213,7 +208,7 @@ missing symbols (agent, model, terminal, real marks), a visual before and after,
 **How we will know.** Flow's share of the drawings falls (27% on day one: a flow is often boxes of words), and a
 week of briefs writes down no gap that an earlier week already had. Review on 2026-12-29.
 
-The requirements behind these, with what was seen and why, are in `requirements_input.md` at the top of this repo
+The requirements behind these, with what was seen and why, are kept in the maintainers' own notes
 (R1, the person's: a library of objects the pen can draw).
 
 **R1, first step done in 0.12.0.** Objects are data (SVG path data in a 100 x 100 box, drawn by the pen), the first

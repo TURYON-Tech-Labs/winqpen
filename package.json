@@ -1,6 +1,6 @@
 {
   "name": "winqpen",
-  "version": "0.13.3",
+  "version": "0.13.4",
   "private": true,
   "description": "A pen for explanations: a story is a small script of what the pen draws, in time with a voice. One file, no build step, no dependencies.",
   "main": "winqpen.js",
@@ -10,7 +10,8 @@
     "test": "node test/check.mjs",
     "test:visual": "node test/visual.cjs",
     "play": "node tools/play.mjs",
-    "voice": "node tools/voice.mjs"
+    "voice": "node tools/voice.mjs",
+    "setup": "node tools/setup.mjs"
   },
   "files": [
     "winqpen.js",
@@ -18,5 +19,14 @@
     "FORMAT.md",
     "README.md",
     "docs/CHANGELOG.md"
-  ]
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/turyon-tech-labs/winqpen"
+  },
+  "homepage": "https://turyon-tech-labs.github.io/winqpen/",
+  "engines": {
+    "node": ">=22"
+  }
 }

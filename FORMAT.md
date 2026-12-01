@@ -237,6 +237,6 @@ that does not know `asks` draws the main story alone.
 - **The voice is the clock.** The drawing is fitted to the voice, never the other way round.
 - **It refuses what it cannot draw**, with the reason, instead of drawing something else.
 
-`gallery/` is the test set: twelve format 1 stories, six format 2 beat stories that use every form and one format 3 story on three boards, each with the
+`gallery/` is the test set: twelve format 1 stories, six format 2 beat stories that use every form and two format 3 stories on three boards each, each with the
 picture `winqpen.js` draws from it (`<id>.png`, its finished frame); `test/hashes.json` holds what each compiles to. Exact pixels belong to that
 implementation's hand; times, click targets and the refusals are the format's.

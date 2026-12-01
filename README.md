@@ -10,11 +10,52 @@ the story by hand, in time with a voice, and what it drew stays clickable.
   gallery/why-caches-are-fast.json          gallery/why-caches-are-fast.png, at its last moment
 ```
 
-See them all being drawn:
+## Try it
+
+Three ways, from no install to the whole loop:
+
+**1. In your browser, nothing to install.** Open **https://turyon-tech-labs.github.io/winqpen/**: every story in the
+gallery draws itself, with its voice. Press play on one, click any drawn thing to see what it means, and try
+[the TV layout](https://turyon-tech-labs.github.io/winqpen/player.html?s=how-dns-finds-a-website&tv).
+
+**2. In your coding agent: `/winqpen <anything>`.** Clone, set up, ask:
 
 ```bash
-npm start          # then open http://localhost:8000
+git clone https://github.com/turyon-tech-labs/winqpen && cd winqpen
+npm run setup                  # checks what is missing, links the skill into Claude Code and Codex
+npm run setup -- --voice       # once: downloads the local voice model (~350 MB)
+npm start                      # the gallery and your stories, at http://localhost:8000
 ```
+
+Then, in Claude Code, `/winqpen how TCP survives packet loss`, or in Codex, `$winqpen how TCP survives packet loss`.
+The agent checks its facts, writes the beats, voices them, looks at its own drawing, fixes it and opens the player.
+While a story plays, pause and click a thing: an agent running `/loop /winqpen answer` draws the answer on the same
+sheet, and the story plays on.
+
+**3. On a TV, steered from your phone.** On the same Wi-Fi:
+
+```bash
+npm start -- --lan             # prints two links: the screen and the remote
+```
+
+Open the screen link on the TV's browser (or a tablet, or a laptop plugged into the TV) and the remote link on your
+phone. The phone plays, pauses and skips, lists the things on screen (tap one to have it drawn), and makes a whole new
+story from any topic you type. A Samsung TV can also run it as an app: [targets/tizen](targets/tizen/README.md). If
+the phone cannot reach the computer on your Wi-Fi, use Tailscale ([targets/README.md](targets/README.md)).
+
+## What it needs
+
+| To | You need | Notes |
+|---|---|---|
+| play stories | a browser with WebGL 1 | Chrome, Safari, Firefox, Edge; a 2020 TV's browser is enough. |
+| run it locally | Node.js 22 or newer | No npm packages: `npm install` has nothing to do. |
+| make stories | an agent: Claude Code or Codex | Or write the JSON yourself ([FORMAT.md](FORMAT.md)). |
+| give them a voice | `ffmpeg`, `uv`, the Kokoro model | Local and free. `uv` fetches Python and `kokoro-onnx` itself; `npm run setup -- --voice` downloads the model (~350 MB) into `~/.cache/winqpen/kokoro`. Without them, stories play silently. `--openai` uses OpenAI's voice instead (needs `OPENAI_API_KEY`, billed). |
+| see the picture an agent made | a Chrome-family browser | Chrome, Chromium, Edge or Brave (`WINQPEN_BROWSER` picks one). |
+| the Samsung TV app | Samsung's Tizen tools, a Samsung certificate, the TV in Developer Mode | Optional: any TV browser works without it. [targets/tizen](targets/tizen/README.md). |
+| the native Mac player | Rust | Optional: [winqpen-rs](winqpen-rs/README.md). |
+
+`npm run setup` checks each of these and prints how to get what is missing.
 
 ## Use it
 
@@ -71,14 +112,10 @@ npm run play -- made/my-story.json --freeze     # also keeps the layout in the f
 
 It stops with the beat to fix when a story cannot be drawn (too tall for the screen, a mistyped field, a name that
 points at nothing), and warns where a story reads as words instead of a picture. The voice is Kokoro, local and free
-(it needs `uv`, `ffmpeg`, and the model in `~/.cache/winqpen/kokoro`); `--openai` uses OpenAI's and is billed.
+(see "What it needs"); `--no-voice` makes a silent story, and `--openai` uses OpenAI's voice and is billed.
 
-Or let an agent write it. `skills/winqpen/` is an agent skill in the common `SKILL.md` format; link it once:
-
-```bash
-ln -s "$PWD/skills/winqpen" ~/.claude/skills/winqpen     # Claude Code:  /winqpen how DNS finds a website
-ln -s "$PWD/skills/winqpen" ~/.codex/skills/winqpen      # Codex:        $winqpen how DNS finds a website
-```
+Or let an agent write it. `skills/winqpen/` is an agent skill in the common `SKILL.md` format; `npm run setup` links
+it into Claude Code (`/winqpen how DNS finds a website`) and Codex (`$winqpen how DNS finds a website`).
 
 It checks its facts, writes the beats, voices them, looks at its own drawing, fixes it, and opens the player.
 
@@ -87,14 +124,17 @@ It checks its facts, writes the beats, voices them, looks at its own drawing, fi
 | | |
 |---|---|
 | `winqpen.js` | The library. |
-| `gallery/` | Nineteen stories: for each, the JSON that goes in, its voice, and the picture that comes out. |
+| `gallery/` | Twenty-one stories: for each, the JSON that goes in, its voice, and the picture that comes out. |
 | `index.html` | The gallery page: every story being drawn. |
 | `player.html` | One story with its voice and its script: `player.html?s=<id>`, or `?f=<path to a story file>`. |
 | `FORMAT.md` | The story format. |
 | `made/` | A place for your own stories. Git ignores what you put there. |
-| `tools/` | `play` (check, voice and open a story), `voice`, `serve` (a local server Safari is happy with). |
+| `tools/` | `setup`, `play` (check, voice and open a story), `voice`, `serve` (the local server; `--lan` for a TV and a phone), `asks` (the agent's side of asking). |
+| `remote.html` | The phone remote. |
+| `targets/` | The player on other screens: a Samsung TV app, and how the TV, the phone and the agent connect. |
 | `test/` | `npm test`, the visual check, and a bench to inspect one story closely. |
 | `skills/winqpen/` | The agent skill. |
+| `winqpen-rs/` | The Rust port and a native Mac player. |
 | `docs/` | `CONTRIBUTING.md`, `CHANGELOG.md`, `VISION.md`, and `BACKLOG.md`: what is next. |
 | `fonts/` | Kalam, the hand (SIL Open Font License). |
 
@@ -115,6 +155,11 @@ Two numbers, on purpose.
 - [docs/BACKLOG.md](docs/BACKLOG.md) says what is next: stories that grow when you ask.
 - [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) says how to change the library; [docs/VISION.md](docs/VISION.md) says
   what must stay true. WINQPad, the app the pen came out of, is its first user.
+
+## License
+
+Apache License 2.0, © 2026 TURYON Tech Labs ([LICENSE](LICENSE), [NOTICE](NOTICE)). The hand font, Kalam, is under the SIL Open Font License
+([fonts/OFL-Kalam.txt](fonts/OFL-Kalam.txt)).
 
 ## Not yet
 
