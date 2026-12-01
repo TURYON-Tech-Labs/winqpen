@@ -4,3 +4,4 @@ node_modules/
 made/*
 !made/README.md
 gallery/*.now.png
+dist/
