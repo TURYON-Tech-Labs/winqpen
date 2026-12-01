@@ -27,7 +27,7 @@ is paused, any element on screen can be clicked, and the next story on that topi
 Add one script tag. It loads `winqpen.js` from the jsDelivr CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/winqpen.js"></script>
 ```
 
 Then [play a story with one call](#use-it-in-your-own-page).
@@ -148,12 +148,12 @@ plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-a
 Save this as an `.html` file and open it. It loads everything from the CDN:
 
 ```html
-<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/fonts/Kalam-Bold.ttf); }</style>
+<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/fonts/Kalam-Bold.ttf); }</style>
 <canvas id="c" width="1340" height="806" style="width: 100%"></canvas>
 <button id="go">Play</button>
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/winqpen.js"></script>
 <script>
-  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.5/gallery/';
+  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/gallery/';
   fetch(at + 'why-caches-are-fast.json').then((r) => r.json()).then((story) =>
     WINQPen.play(document.getElementById('c'), story, { audio: at + 'why-caches-are-fast.m4a', paused: true }))
     .then((show) => { document.getElementById('go').onclick = () => show.play(); });
@@ -261,7 +261,7 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 ## Versions
 
-- **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.5`). While it is 0.x, a new minor version may
+- **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.6`). While it is 0.x, a new minor version may
   lay a story out differently. To keep a shared story's look, freeze it: `npm run play -- <story> --freeze`.
 - **On the CDN,** each link names a version, and old versions stay available, so a page never changes under you.
   To upgrade, change the version in the link.

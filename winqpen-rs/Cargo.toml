@@ -1,6 +1,7 @@
 [package]
 name = "winqpen"
 version = "0.13.0"
+license = "Apache-2.0"
 edition = "2021"
 description = "WINQPen in Rust: the renderer and strategies of winqpen.js, and a native Mac player on GPUI (Metal)."
 publish = false

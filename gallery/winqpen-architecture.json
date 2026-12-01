@@ -2,7 +2,7 @@
  "v": 3,
  "id": "winqpen-architecture",
  "kicker": "how it works · WINQPen itself",
- "from": "winqpen.js 0.13.5",
+ "from": "winqpen.js 0.13.6",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
   "ASK.md",

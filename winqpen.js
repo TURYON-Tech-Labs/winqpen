@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 TURYON Tech Labs
+// SPDX-License-Identifier: Apache-2.0
+// WINQPen · https://github.com/TURYON-Tech-Labs/winqpen
 // winqpen.js: the whole library in one classic script. Three parts, in load order: the WINQ Renderer (a script ->
 // one frozen drawing), WINQ Strategy (beats -> pen commands) and the WINQ Player (draws the frozen drawing on WebGL 1).
 // Loads as window.WINQPen in a browser, globalThis.WINQPen in Node. No build step: this file is the source.
@@ -12,7 +15,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.5';
+const VERSION = '0.13.6';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.

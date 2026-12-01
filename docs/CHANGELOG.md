@@ -8,6 +8,12 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.6 (2026-12-01)
+
+`winqpen.js` carries its license at the top (SPDX: Apache-2.0, TURYON Tech Labs, and where it comes from), so the
+file keeps it when it travels alone, from the CDN or copied into another project. The rest of the repository is
+covered by `LICENSE`. The Rust crate states its license too. Nothing draws differently.
+
 ## 0.13.5 (2026-12-01)
 
 Safer with a stranger's story. An answer's voice that comes from a story's own data (`asks`) is now only fetched as
