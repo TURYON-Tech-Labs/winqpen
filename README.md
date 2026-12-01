@@ -3,6 +3,10 @@
 **A pen for explanations.** A story is a few kilobytes of JSON that says what each spoken line means. WINQPen draws
 it by hand, in time with a voice. Everything it draws stays clickable.
 
+[![WINQPen explaining how WINQPen works, drawing itself line by line](gallery/winqpen-architecture.gif)](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture)
+
+<sub>WINQPen explaining itself, drawn by WINQPen (silent, 3× speed). **[Watch it with its voice ▶](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture)**</sub>
+
 > Hi. This is a fast JavaScript player that draws a story from compatible JSON. The interesting part is that each
 > laid-out item is clickable: wherever the story is frozen, an item opens up another drawable story, or an interactive
 > storyboard, on the same canvas.
@@ -17,7 +21,33 @@ it by hand, in time with a voice. Everything it draws stays clickable.
 >
 > — Prabhanjana Kumar, the author
 
-![Why caches are fast: a stack of memory levels, a bar chart of fetch times, and a stale answer, drawn by WINQPen](gallery/why-caches-are-fast.png)
+## Install
+
+WINQPen comes two ways. Take the one you need.
+
+### The library: a player for your own page
+
+`winqpen.js` is one file with no dependencies. Load it from the CDN:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/winqpen.js"></script>
+```
+
+Then play a story with one call (see [Use it in your own page](#use-it-in-your-own-page)).
+
+### The skill: let your coding agent make stories
+
+```bash
+git clone https://github.com/TURYON-Tech-Labs/winqpen && cd winqpen
+npm run setup               # checks what you have, links the skill into Claude Code and Codex
+npm run setup -- --voice    # optional: downloads the local voice model (~350 MB)
+npm start                   # the gallery and your stories, at http://localhost:8000
+```
+
+Then ask: `/winqpen how TCP survives packet loss` in Claude Code, or `$winqpen …` in Codex.
+
+Or install just the skill with [`npx skills add TURYON-Tech-Labs/winqpen`](https://github.com/vercel-labs/skills). On
+first use it sets up the rest in `~/.winqpen`.
 
 ## Try it now
 
@@ -26,18 +56,6 @@ Open **[turyon-tech-labs.github.io/winqpen](https://turyon-tech-labs.github.io/w
 - Press play on any story. The drawing follows the voice.
 - Click anything drawn to see what it means.
 - See it [the way a TV shows it](https://turyon-tech-labs.github.io/winqpen/player.html?s=how-dns-finds-a-website&tv).
-
-## Quick start
-
-```bash
-git clone https://github.com/TURYON-Tech-Labs/winqpen && cd winqpen
-npm run setup               # checks what you have, links the skill into Claude Code and Codex
-npm run setup -- --voice    # optional: downloads the local voice model (~350 MB)
-npm start                   # opens the gallery at http://localhost:8000
-```
-
-Then ask your coding agent for a story: `/winqpen how TCP survives packet loss` in Claude Code, or
-`$winqpen how TCP survives packet loss` in Codex.
 
 ## Ways to use it
 
@@ -76,18 +94,14 @@ your computer, use [Tailscale](targets/README.md).
 
 ## How it works
 
-Drawn by WINQPen itself, from [gallery/winqpen-architecture.json](gallery/winqpen-architecture.json).
-[Play it with its voice](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture), or press `A`
-in any player.
-
-![WINQPen's architecture, drawn by WINQPen, in four parts: the big picture, drawing, where it plays, and going deeper](gallery/winqpen-architecture.png)
+The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen-architecture.json)). It draws four parts, in this order:
 
 | Part | What it shows |
 |---|---|
-| **The big picture** (top left) | A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (13 forms) lay out each line, the renderer draws, the player plays. |
-| **Drawing** (top right) | Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture. |
-| **Where it plays** (bottom left) | A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively. |
-| **Going deeper** (bottom right) | Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board. |
+| **1. The big picture** | A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (13 forms) lay out each line, the renderer draws, the player plays. |
+| **2. Drawing** | Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture. |
+| **3. Where it plays** | A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively. |
+| **4. Going deeper** | Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board. |
 
 The tests check this story against the code in every version, so the picture stays true.
 
@@ -107,21 +121,27 @@ plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-a
 
 ## Use it in your own page
 
+Save this as an `.html` file and open it. It loads everything from the CDN:
+
 ```html
-<canvas id="c" width="1340" height="806"></canvas>
-<script src="winqpen.js"></script>
+<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/fonts/Kalam-Bold.ttf); }</style>
+<canvas id="c" width="1340" height="806" style="width: 100%"></canvas>
+<button id="go">Play</button>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/winqpen.js"></script>
 <script>
-  fetch('gallery/why-caches-are-fast.json').then((r) => r.json()).then((story) =>
-    WINQPen.play(document.getElementById('c'), story, { audio: 'gallery/why-caches-are-fast.m4a' }))
+  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.4/gallery/';
+  fetch(at + 'why-caches-are-fast.json').then((r) => r.json()).then((story) =>
+    WINQPen.play(document.getElementById('c'), story, { audio: at + 'why-caches-are-fast.m4a', paused: true }))
+    .then((show) => { document.getElementById('go').onclick = () => show.play(); });
 </script>
 ```
 
 - **One file, one call.** No build step, no dependencies.
-- **The handle** you get back has `play()`, `pause()`, `seek(seconds)`, `line()` (the sentence being said) and
+- **The handle** `play` gives back has `play()`, `pause()`, `seek(seconds)`, `line()` (the sentence being said) and
   `at(event)` (what is under a click).
-- **The font.** Add the hand font to the page: `@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf) }`.
+- **Sound needs a click** in most browsers, hence the button.
 
-[`player.html`](player.html) is this call plus the buttons.
+[`player.html`](player.html) is this call plus the full set of controls.
 
 ## A story
 
@@ -193,7 +213,7 @@ your machine and keep their own licenses.
 | `gallery/` | 21 stories, each with its JSON, voice track and picture |
 | `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
 | `skills/winqpen/` | the agent skill behind `/winqpen` |
-| `tools/` | setup, play, voice, the local server, and the agent's side of asking |
+| `tools/` | setup, play, voice, the local server, the agent's side of asking, and `gif` (the picture at the top) |
 | `targets/` | the player on other screens (the Samsung TV app) |
 | `winqpen-rs/` | the Rust port and native Mac player |
 | `test/` | `npm test` and the visual checks |

@@ -7,7 +7,11 @@ description: Turn a tech concept into a WINQPen story, a hand-drawn diagram that
 
 This skill lives inside the WINQPen repo, at `skills/winqpen/`, so it always matches the beat format of the version
 there. The library folder is `$WINQPEN_DIR` if that is set; otherwise it is two folders up from this file's real
-location (the skill is usually linked into an agent's skills folder: follow the link). Every path and command below
+location (the skill is usually linked into an agent's skills folder: follow the link). If neither has `winqpen.js`,
+the skill was installed on its own (for example with `npx skills add TURYON-Tech-Labs/winqpen`), without the tools it
+needs. Then use `~/.winqpen`: when it is missing, make it once with
+`git clone --depth 1 https://github.com/TURYON-Tech-Labs/winqpen ~/.winqpen && cd ~/.winqpen && npm run setup`, and
+tell the user it was set up there (`git -C ~/.winqpen pull` updates it). Every path and command below
 is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
 For a worked example, open `gallery/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back

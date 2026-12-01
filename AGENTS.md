@@ -19,7 +19,8 @@ The rules that are easy to break:
   `node test/check.mjs --update`, and say which stories moved.
 - The pen draws its own architecture: `gallery/winqpen-architecture.json`, opened by the `a` key in both players. A
   version bump means reading it against the code, changing what no longer holds, and setting its `from` to the new
-  version; `npm test` fails until then.
+  version; `npm test` fails until then. When the story changes, remake the README's animation with
+  `node tools/gif.mjs winqpen-architecture`.
 - `winqpen.js` runs on Chromium 69: no optional chaining, no modules, no build step, no dependencies.
 - Your own stories go in `made/`, not `gallery/`. `gallery/` is what the front page shows and what the tests draw:
   each story's JSON, its voice and the picture it makes, side by side.
