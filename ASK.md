@@ -3,7 +3,7 @@
 A story can be asked about while it plays. The viewer pauses, points at a drawn thing and asks; an agent answers; the
 answer is drawn on the same sheet and spoken, and the story plays on. This file is the whole contract between the
 surface (a player) and the agent, so any agent in any harness can drive it. The library knows nothing of agents
-(VISION.md, rule 6): the files below are the meeting point.
+(VISION.md, promise 6): the files below are the meeting point.
 
 ## 1. The question (surface → agent)
 

@@ -1,67 +1,79 @@
-# WINQPen: vision
+# WINQPen: the vision
 
-**A pen that draws an explanation while it is being said.** A story is a few kilobytes of data: what each spoken
-line means. WINQPen draws it by hand in time with the voice, and everything it draws stays clickable.
+WINQPen draws an explanation while you listen to it.
 
-## Why
+You hear a sentence, and the picture for that sentence appears, drawn by hand, right as it is said. When the story
+ends, everything on the screen is still alive. Tap any part of it and ask what it means.
 
-A video of an explanation is heavy and frozen. The same explanation as a script is small, in step with its voice,
-checkable line by line, and clickable after it is drawn. An agent can write one from checked facts in a minute.
-The person watching can stop, point at any drawn thing and ask about it, and the answer is drawn on the same sheet.
+## Why we built it
 
-## Two directions
+Most explanations online are videos. Videos are heavy, and once they are made, they never change. You can't stop one
+and ask about the thing in the corner.
 
-A video player only moves forward in time. WINQPen also moves *down*: pick a thing, an agent answers with a short
-story about it, and you can pick again inside the answer, as deep as you like. [ASK.md](../ASK.md) is how a player
-and an agent talk. The library itself never calls a model.
+A WINQPen story is different. It is a small text file, a few kilobytes, that says what each sentence means. The
+library turns it into a drawing. Because it is just text, an AI agent can write a new one in about a minute, and you
+can check every line of it.
 
-## What must stay true
+## Going deeper
 
-1. **Same story, same drawing.** The hand's wobble is seeded. A change that moves one pixel of an existing story is
-   made on purpose.
-2. **The voice is the clock.** The drawing fits the sentence, never the other way round.
-3. **A frame is a draw at time t.** All the work is done once, before playing. Play, pause and seek are one operation.
-4. **A story is data.** Nothing in it runs, so a stranger's story is safe to play.
-5. **The script says what, the style says how.** Colours, paper and pen belong to the style, not the story.
-6. **The host owns the room.** The library draws, times and finds what is under a click. The page, the keys, the
-   audio and any agent belong to the app around it.
-7. **Old hardware is the bar.** WebGL 1, a 2020 TV's browser. A fast laptop proves nothing.
-8. **Readable from the sofa.** One idea per screen, words big enough at ten feet.
-9. **Small and plain.** One file, no build step, no dependencies. Something is added when a real story needs it.
-10. **The author decides what the picture is.** The library gives tools (forms, symbols, checks), not templates.
+A normal video only moves forward. WINQPen can also go deeper.
 
-## Proven so far
+Pause on anything in the drawing and pick it. An agent writes a short story about that one thing, and it is drawn
+right next to what you were watching. Then you can pick something inside that answer, and go deeper again, for as
+long as you are curious.
 
-- **On a 2020 Samsung TV:** smooth at the TV's own 50 Hz, the voice in step, steered from a phone.
-- **With agents:** Claude Code and Codex write stories with `/winqpen`, and answer a viewer's pick in about thirty
-  seconds.
-- **Pictures over words:** a symbol, a number or a before-and-after reads at a glance; a box with words is the last
-  resort.
+The library itself never talks to an AI. It only draws. How a player and an agent pass questions and answers to each
+other is written down in [ASK.md](../ASK.md).
 
-## Next
+## Promises we keep
 
-In the order it pays (details in [BACKLOG.md](BACKLOG.md)):
+1. **The same story always draws the same picture.** Even the shaky lines of the hand are the same every time.
+2. **The voice sets the pace.** The drawing waits for the words, never the other way round.
+3. **Playing, pausing and jumping are instant.** All the hard work happens once, before the story starts.
+4. **A story can't run code.** It is only data, so a story from a stranger is safe to open.
+5. **The story says what to draw. The style says how it looks.** Colours and pens can change without touching the
+   story.
+6. **The library only draws.** The page around it, the buttons, the sound and any AI belong to the app that uses it.
+7. **It has to work on old hardware.** If it plays smoothly on a 2020 TV, it will play anywhere.
+8. **You should be able to read it from your sofa.** One idea per screen, with words big enough to see from across
+   the room.
+9. **It stays small.** One file, nothing to build, nothing else to install. We add something only when a real story
+   needs it.
+10. **The author decides what the picture is.** The library gives you tools, not templates.
 
-1. **Wikis as stories:** a wiki or a docs folder, explored by picking what is on screen.
-2. **More symbols,** as real stories need them.
-3. **Any screen:** one story drawn well on a phone, a tablet and a TV.
-4. **Feeds:** a folder of stories at a web address, shown under its author's name.
-5. **Export** to video or a still, last, because the live player is the product.
+## What we've learned so far
+
+- **It works on a TV.** On a 2020 Samsung TV it plays smoothly, the voice stays in step, and you can steer it from
+  your phone.
+- **AI agents are good at it.** In Claude Code or Codex, `/winqpen` makes a new story. When you pick something on
+  screen, the answer is drawn in about thirty seconds.
+- **Pictures beat words.** A symbol, a number or a before-and-after is understood at a glance. A box with words in it
+  is our last resort.
+
+## What comes next
+
+1. **Wikis as stories.** Point it at a wiki or a folder of docs, and explore it by picking what you see.
+2. **More symbols,** added as real stories ask for them.
+3. **Every screen.** The same story should look good on a phone, a tablet and a TV.
+4. **Feeds.** A folder of stories at a web address, shared under its author's name.
+5. **Export to video,** last of all. The live player is the real product.
+
+The full list is in [BACKLOG.md](BACKLOG.md).
 
 ## What it is not
 
-- Not slides: nothing appears that was not just said.
-- Not a video editor: there is no timeline to drag; the voice is the timeline.
-- No AI inside: agents write stories outside the library.
-- Not tied to one app: WINQPad, where the pen began, is its first host, not its owner.
+- **It is not a slide tool.** Nothing appears on screen unless it was just said.
+- **It is not a video editor.** There is no timeline to drag. The voice is the timeline.
+- **There is no AI inside it.** Agents write stories, but the library never calls them.
+- **It doesn't belong to one app.** It started inside WINQPad, but WINQPad is just its first user.
 
-## How a change is judged
+## How we check a change
 
-`npm test` holds the library's promises. The TV holds the speed. Your eyes judge how a story looks and lands;
-numbers cannot.
+The tests (`npm test`) make sure the library keeps its promises. The old TV tells us if it is still fast. And our own
+eyes tell us whether a story looks right and makes sense, because no number can measure that.
 
 ## Where it came from
 
-The pen began on 2026-11-06 as a lab inside WINQPad: one WebGL canvas drawing the morning's tech stories on a TV, each
-a small script with its own voice. On 2026-11-27 it moved into its own repo, unchanged, and on 2026-12-01 it was
-published under the Apache License 2.0 by TURYON Tech Labs.
+WINQPen started on 6 November 2026 as an experiment inside WINQPad: one screen drawing the morning's tech stories on
+a TV, each story with its own voice. On 27 November it moved into its own project. On 1 December 2026 TURYON Tech
+Labs published it as open source, under the Apache License 2.0.
