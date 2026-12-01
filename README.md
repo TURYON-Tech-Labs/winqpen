@@ -3,12 +3,53 @@
 A pen for explanations. You give it a story, a few kilobytes of JSON that says what each spoken line means. It draws
 the story by hand, in time with a voice, and what it drew stays clickable.
 
+> Hi. This is a fast JavaScript player that draws a story from compatible JSON. The interesting part is that each
+> laid-out item is clickable: wherever the story is frozen, an item opens up another drawable story, or an interactive
+> storyboard, on the same canvas.
+>
+> I first wanted to check whether I could generate movie-like HTML files and play them on a Samsung TV through Tizen
+> devtools, at no less than 30 fps and targeting 60 fps. I experimented with a couple of formats, arrived at this
+> player, and soon found it is good even for reading news and exploring topics on the computer. I have enhanced it
+> from there.
+>
+> I now use it every day: to generate tech stories I want to understand, and to read the day's developer and tech
+> news, drawn, with my take on it.
+>
+> — Prabhanjana Kumar, the author
+
 ![A finished story: why caches are fast, drawn as a stack, a log-scale bar chart, a before and after, ten requests and a stale answer](gallery/why-caches-are-fast.png)
 
 ```
   a story (JSON)   ──►   winqpen.js   ──►   a drawing that plays
   gallery/why-caches-are-fast.json          gallery/why-caches-are-fast.png, at its last moment
 ```
+
+## Ways to use it
+
+In Claude Code type `/winqpen` and say what you want explained; in Codex it is `$winqpen`. The agent reads what you
+point it at, checks its facts, and makes a story you can watch and click through.
+
+| You want to | Say |
+|---|---|
+| understand a concept | `/winqpen how DNS finds a website` |
+| understand some code | `/winqpen explain src/cache.ts` |
+| see how a whole project fits together | `/winqpen how this repo is built` |
+| understand a change | `/winqpen what this pull request changes` |
+| see why something broke | `/winqpen why this error happens` (paste the error or point at the log) |
+| turn a long document into a picture | `/winqpen explain docs/ARCHITECTURE.md` |
+| catch up on news | `/winqpen what this article says: <link>` |
+
+And while any story plays:
+
+- **Go deeper.** Pause, click anything drawn, and ask. An agent running `/loop /winqpen answer` draws the answer on the
+  same sheet, and you can keep going deeper.
+- **Watch it on a TV.** Steer it from your phone: play, pause, pick a thing to have it drawn, or type a new topic.
+- **Put it in your own page.** One file and one call: `WINQPen.play(canvas, story)` (see "Use it" below).
+
+The gallery has examples: a concept ([how a web page loads](https://turyon-tech-labs.github.io/winqpen/player.html?s=how-a-web-page-loads)), a project's
+architecture ([WINQPen itself](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture)), a security fix in an open-source tool
+([uBlock Origin's element picker](https://turyon-tech-labs.github.io/winqpen/player.html?s=ublocks-element-picker)), and two bugs a proof found in real firmware
+code ([Griotte](https://turyon-tech-labs.github.io/winqpen/player.html?s=griottes-two-bugs)). Each link plays it.
 
 ## Try it
 

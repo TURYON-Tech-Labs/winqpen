@@ -15,6 +15,10 @@ at one) or another of the six `how it works` stories there; each has its picture
 
 ## 1. Facts first
 
+The concept can be any of the things an engineer asks about: a topic ("how DNS works"), a file or folder of code, a
+whole repo, a diff or pull request, an error or a log, a document, a news item. When it points at something real,
+read that first and draw what is actually there, with file and line (or the link) in `sources`.
+
 Write only what you can stand behind. Check numbers, dates and names you are not sure of (search when needed).
 A rough number is said as "about" and shown as `~`. If the concept is ambiguous, pick the reading a working engineer
 would mean and say which in the report; ask only if the two readings would make different stories.
