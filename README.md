@@ -199,6 +199,8 @@ your machine and keep their own licenses.
   beside the story, are fetched.
 - **Not yet:** an independent security review, and size limits (a huge story can slow a tab).
 
+This holds from version 0.13.5. If you load the library from the CDN, use `@v0.13.5` or later.
+
 Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 ## Requirements
@@ -221,8 +223,10 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 |---|---|
 | `winqpen.js` | the library |
 | `index.html`, `player.html`, `remote.html` | the gallery page, the player, the phone remote |
-| `gallery/` | 21 stories, each with its JSON, voice track and picture |
+| `gallery/` | 22 stories, each with its JSON and picture, and all but one with a voice track |
 | `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
+| `SECURITY.md` | what is safe today, what is not checked yet, and how to report a problem |
+| `LICENSE`, `NOTICE` | Apache 2.0, and the credits for the font and the voice tracks |
 | `skills/winqpen/` | the agent skill behind `/winqpen` |
 | `tools/` | setup, play, voice, the local server, the agent's side of asking, and `gif` (the picture at the top) |
 | `targets/` | the player on other screens (the Samsung TV app) |
@@ -235,6 +239,8 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 - **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.5`). While it is 0.x, a new minor version may
   lay a story out differently. To keep a shared story's look, freeze it: `npm run play -- <story> --freeze`.
+- **On the CDN,** each link names a version, and old versions stay available, so a page never changes under you.
+  To upgrade, change the version in the link.
 - **The story format** has its own number (`"v"` in a story, 3 today). Old stories stay valid.
 
 ## License
