@@ -7,11 +7,15 @@
   :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
-  header { max-width: 1500px; margin: 0 auto; padding: 40px 20px 8px; }
+  header { max-width: 1500px; margin: 0 auto; padding: 30px 20px 8px; }
   h1 { font: 700 54px/1 Kalam, cursive; margin: 0 0 10px; } h1 span { color: var(--hot); }
   header p { max-width: 68ch; margin: 0 0 10px; font-size: 17px; }
-  header nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; }
-  a { color: var(--hot); } nav a { color: var(--mute); }
+  /* the links, in a slim bar across the top */
+  .bar { border-bottom: 1px solid var(--line); } .bar .in { max-width: 1500px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+  .bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; } .bar nav a { color: var(--mute); text-decoration: none; font-size: 14px; } .bar nav a:hover { color: var(--fg); }
+  .bar nav a.gh { color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; } .bar nav a.gh:hover { border-color: var(--hot); }
+  #ver { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+  a { color: var(--hot); }
   h2 { max-width: 1500px; margin: 26px auto 0; padding: 0 20px; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
   .grid { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px; padding: 12px 20px 28px; }
   .tile { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
@@ -31,6 +35,9 @@
   code { font: 13px ui-monospace, monospace; background: var(--card); padding: 1px 5px; border-radius: 4px; }
 </style></head>
 <body>
+<div class="bar"><div class="in"><span id="ver"></span><nav>
+  <a href="player.html?s=how-dns-finds-a-website&amp;tv">Watch as on a TV</a><a href="https://github.com/TURYON-Tech-Labs/winqpen#readme">README</a><a href="https://github.com/TURYON-Tech-Labs/winqpen/blob/main/FORMAT.md">Story format</a><a href="https://github.com/TURYON-Tech-Labs/winqpen/blob/main/docs/CHANGELOG.md">Changelog</a><a href="https://github.com/TURYON-Tech-Labs/winqpen/blob/main/docs/VISION.md">Vision</a><a href="https://github.com/TURYON-Tech-Labs/winqpen/blob/main/docs/CONTRIBUTING.md">Contributing</a><a href="test/bench.html">Test bench</a><a class="gh" href="https://github.com/TURYON-Tech-Labs/winqpen">GitHub</a>
+</nav></div></div>
 <header>
   <h1>WINQ<span>Pen</span></h1>
   <p>A few kilobytes of JSON, drawn by hand in time with a voice. Everything it draws stays clickable. Pick one and press play.</p>
@@ -40,7 +47,6 @@
     <p>I now use it every day: to generate tech stories I want to understand, and to read the day's developer and tech news, drawn, with my take on it.</p>
   </section>
   <button class="more" id="more" aria-controls="note" aria-expanded="false">More of the story</button>
-  <nav><a href="player.html?s=how-dns-finds-a-website&amp;tv">as on a TV</a><a href="https://github.com/turyon-tech-labs/winqpen">GitHub</a><a href="README.md">README</a><a href="FORMAT.md">the story format</a><a href="docs/CONTRIBUTING.md">contributing</a><a href="docs/CHANGELOG.md">changelog</a><a href="docs/VISION.md">vision</a><a href="test/bench.html">the test bench</a><span id="ver"></span></nav>
   <div class="pens">
     <label>Inks <select id="inks"><option>chalkboard</option><option>paper</option><option>blueprint</option><option>neon</option><option>mono</option></select></label>
     <label>Pen <select id="style"><option>plain</option><option>fine and steady</option><option>marker</option><option>shaky hand</option><option>ruler</option></select></label>
@@ -80,7 +86,7 @@ const STYLES = { plain: { width: 1, jitter: 1 }, 'fine and steady': { width: .6,
 function setInks(name) { const k = INKS[name]; player.setInks(k.inks); gl.clearColor(k.paper[0], k.paper[1], k.paper[2], 1); }
 setInks('chalkboard');
 document.getElementById('more').onclick = (e) => { const open = document.getElementById('note').classList.toggle('open'); e.target.textContent = open ? 'Less' : 'More of the story'; e.target.setAttribute('aria-expanded', open); };
-document.getElementById('ver').textContent = `version ${WINQPen.VERSION} · format ${WINQPen.FORMAT}`;
+document.getElementById('ver').textContent = `WINQPen ${WINQPen.VERSION} · story format ${WINQPen.FORMAT}`;
 const name = (id) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
 let stories = [], t0 = 0;
 // A browser may drop the WebGL context. Ask for it back, and start the page afresh when it comes; say so meanwhile.
