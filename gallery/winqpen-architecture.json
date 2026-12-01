@@ -5,11 +5,16 @@
  "from": "winqpen.js 0.13.4",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
-  "winqpen.js",
-  "FORMAT.md",
   "ASK.md",
+  "FORMAT.md",
+  "docs/BACKLOG.md",
   "docs/VISION.md",
-  "winqpen-rs/README.md"
+  "player.html",
+  "remote.html",
+  "targets/README.md",
+  "tools/serve.mjs",
+  "winqpen-rs/README.md",
+  "winqpen.js"
  ],
  "beats": [
   {
@@ -276,6 +281,120 @@
   },
   {
    "board": true,
+   "say": "It plays wherever there is a browser: a laptop, a TV, or your own app. Your phone can steer the TV through a small local server.",
+   "form": "scene",
+   "h": 230,
+   "things": [
+    {
+     "id": "laptop-screen",
+     "sym": "laptop",
+     "label": "a laptop",
+     "on": "a laptop",
+     "about": "Any browser with WebGL 1 plays a story: the gallery page, the player, or a page of your own.",
+     "sources": [
+      "player.html",
+      "index.html"
+     ]
+    },
+    {
+     "id": "phone-remote",
+     "sym": "phone",
+     "label": "your phone",
+     "on": "Your phone",
+     "about": "remote.html: play, pause, skip, pick a thing on screen to have it drawn, or type a topic for a new story.",
+     "sources": [
+      "remote.html",
+      "targets/README.md"
+     ]
+    },
+    {
+     "id": "local-server",
+     "sym": "server",
+     "label": "local server",
+     "hot": true,
+     "on": "a small local server",
+     "about": "npm start -- --lan: it passes commands from the phone to the screen, and questions to the agent, with a token on every request.",
+     "sources": [
+      "tools/serve.mjs",
+      "ASK.md"
+     ]
+    },
+    {
+     "id": "tv",
+     "sym": "window",
+     "label": "a TV",
+     "on": "a TV",
+     "about": "A TV's browser, or the Samsung TV app in targets/tizen, plays the same player in its lean-back layout.",
+     "sources": [
+      "targets/tizen/README.md",
+      "player.html"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "phone-remote",
+     "to": "local-server",
+     "label": "picks",
+     "on": "steer"
+    },
+    {
+     "from": "local-server",
+     "to": "tv",
+     "label": "plays",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
+   "form": "scene",
+   "h": 200,
+   "things": [
+    {
+     "id": "js",
+     "sym": "browser",
+     "label": "JavaScript",
+     "about": "winqpen.js, in any browser back to Chromium 69.",
+     "sources": [
+      "winqpen.js"
+     ]
+    },
+    {
+     "id": "same",
+     "sym": "check",
+     "label": "same drawing",
+     "hot": true,
+     "on": "cannot drift apart",
+     "about": "cargo test runs winqpen.js beside the port over every gallery story and fails when they draw differently or claim different versions.",
+     "sources": [
+      "winqpen-rs/tests/parity.rs"
+     ]
+    },
+    {
+     "id": "rs",
+     "sym": "laptop",
+     "label": "Rust, native",
+     "on": "A Rust port",
+     "about": "winqpen-rs: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
+     "sources": [
+      "winqpen-rs/README.md"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "js",
+     "to": "same"
+    },
+    {
+     "from": "rs",
+     "to": "same"
+    }
+   ]
+  },
+  {
+   "board": true,
    "say": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
    "form": "loop",
    "steps": [
@@ -323,52 +442,41 @@
    "label": "asks"
   },
   {
-   "say": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
-   "form": "scene",
-   "size": "half",
-   "h": 250,
-   "things": [
-    {
-     "id": "js",
-     "sym": "browser",
-     "label": "JavaScript",
-     "about": "winqpen.js, in any browser back to Chromium 69.",
-     "sources": [
-      "winqpen.js"
-     ]
-    },
-    {
-     "id": "same",
-     "sym": "check",
-     "label": "same drawing",
-     "hot": true,
-     "on": "cannot drift apart",
-     "about": "cargo test runs winqpen.js beside the port over every gallery story and fails when they draw differently or claim different versions.",
-     "sources": [
-      "winqpen-rs/tests/parity.rs"
-     ]
-    },
-    {
-     "id": "rs",
-     "sym": "laptop",
-     "label": "Rust, native",
-     "on": "A Rust port",
-     "about": "winqpen-rs: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
-     "sources": [
-      "winqpen-rs/README.md"
-     ]
-    }
-   ],
-   "links": [
-    {
-     "from": "js",
-     "to": "same"
-    },
-    {
-     "from": "rs",
-     "to": "same"
-    }
-   ]
+   "say": "Today the player and the agent pass small files to each other. Next, the same conversation over MCP and an OpenAPI description, so any AI tool can join.",
+   "form": "change",
+   "h": 190,
+   "op": "next",
+   "before": {
+    "label": "today",
+    "on": "Today",
+    "items": [
+     "question file",
+     "answer file"
+    ]
+   },
+   "after": {
+    "label": "next",
+    "on": "Next",
+    "items": [
+     {
+      "id": "mcp",
+      "label": "MCP tools",
+      "about": "Planned: a small MCP server with tools to wait for a question, answer it, make a story and play it on a screen, so any MCP client can join without a skill.",
+      "sources": [
+       "docs/BACKLOG.md: a standard agent interface"
+      ]
+     },
+     {
+      "id": "openapi",
+      "label": "OpenAPI",
+      "hot": true,
+      "about": "Planned: openapi.yaml describing the local server's calls and its token, so any app can call it.",
+      "sources": [
+       "docs/BACKLOG.md: a standard agent interface"
+      ]
+     }
+    ]
+   }
   },
   {
    "say": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock.",
@@ -437,7 +545,28 @@
    },
    {
     "start": 53.321,
-    "end": 63.561,
+    "end": 62.964,
+    "text": "It plays wherever there is a browser: a laptop, a TV, or your own app. Your phone can steer the TV through a small local server.",
+    "cues": {
+     "a laptop": 2.022,
+     "a tv": 3.014,
+     "your phone": 5.012,
+     "a small local server": 7.683,
+     "steer": 6.079
+    }
+   },
+   {
+    "start": 63.264,
+    "end": 71.605,
+    "text": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
+    "cues": {
+     "cannot drift apart": 6.799,
+     "a rust port": 0
+    }
+   },
+   {
+    "start": 71.905,
+    "end": 82.145,
     "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
     "cues": {
      "click a drawn thing": 1.313,
@@ -447,17 +576,17 @@
     }
    },
    {
-    "start": 63.861,
-    "end": 72.203,
-    "text": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
+    "start": 82.445,
+    "end": 95.053,
+    "text": "Today the player and the agent pass small files to each other. Next, the same conversation over MCP and an OpenAPI description, so any AI tool can join.",
     "cues": {
-     "cannot drift apart": 6.799,
-     "a rust port": 0
+     "today": 0,
+     "next": 3.428
     }
    },
    {
-    "start": 72.503,
-    "end": 81.057,
+    "start": 95.353,
+    "end": 103.908,
     "text": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock."
    }
   ]

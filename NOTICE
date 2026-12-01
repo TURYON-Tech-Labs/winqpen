@@ -3,8 +3,8 @@ Copyright 2026 TURYON Tech Labs
 
 This product includes the Kalam font by Indian Type Foundry, under the SIL Open Font License 1.1 (fonts/OFL-Kalam.txt).
 
-The voice tracks in gallery/ (*.m4a) are AI-generated: twenty with the Kokoro-82M model by hexgrad (Apache License
-2.0, https://huggingface.co/hexgrad/Kokoro-82M), voice am_michael, and one (ublocks-element-picker.m4a) with
-OpenAI's gpt-4o-mini-tts, voice fable. The tools that make new voice tracks (Kokoro, kokoro-onnx, espeak-ng, ONNX
-Runtime, FFmpeg, uv) are not included in this repository; they are fetched separately and keep their own licenses
-(README.md, "The voice: what it uses, and credits").
+The voice tracks in gallery/ (*.m4a) were made with text-to-speech: twenty with the Kokoro-82M model by hexgrad
+(Apache License 2.0, https://huggingface.co/hexgrad/Kokoro-82M), voice am_michael, and one (ublocks-element-picker.m4a)
+with OpenAI's gpt-4o-mini-tts, voice fable. WINQPen itself plays any voice track. The included voice tool's
+dependencies (Kokoro, kokoro-onnx, espeak-ng, ONNX Runtime, FFmpeg, uv) are not part of this repository; they are
+downloaded separately and keep their own licenses (README.md, "The voice").
