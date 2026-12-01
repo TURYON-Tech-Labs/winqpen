@@ -84,6 +84,30 @@ phone. The phone plays, pauses and skips, lists the things on screen (tap one to
 story from any topic you type. A Samsung TV can also run it as an app: [targets/tizen](targets/tizen/README.md). If
 the phone cannot reach the computer on your Wi-Fi, use Tailscale ([targets/README.md](targets/README.md)).
 
+## WINQPen, drawn by WINQPen
+
+How WINQPen works, explained by WINQPen itself. This is the last moment of a real story,
+[gallery/winqpen-architecture.json](gallery/winqpen-architecture.json), when the camera pulls back to the whole
+sheet. **[Play it with its voice](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-architecture)**, or press `A` in any player.
+
+![WINQPen's own architecture, drawn by WINQPen: a story file and a voice track go into winqpen.js, which draws on a canvas; inside, beats go through strategies, the renderer and the player; the renderer meshes eleven pen commands once into a frozen drawing; the voice is the clock and each frame is one draw at time t; asking is a loop of click, question file, agent answer and fresh board; JavaScript and the Rust port draw the same picture.](gallery/winqpen-architecture.png)
+
+Reading it from the top left:
+
+- **The whole idea.** A story file and a voice track go into one script, `winqpen.js`, and come out as a drawing on a
+  canvas. The voice is the clock. Inside the script, three parts run in order: the strategies (thirteen forms, from
+  `flow` to `note`, lay out each beat), the renderer and the player.
+- **The renderer** (top right). It draws each of its eleven pen commands once, by hand, and stamps every stroke with
+  the second it appears. It runs twice: a dry pass to price each line's drawing, and a real pass to fit it to the
+  spoken sentence. So the same story draws the same way every time.
+- **The player** (right, below the renderer). The voice gives the time `t`, and each frame is a single draw at `t` from two buffers kept on the
+  graphics card.
+- **Asking** (bottom left). Click a thing, a question file goes out, an agent answers, and the answer is drawn on a
+  fresh board. **Two implementations** (beside it): JavaScript in the browser and a Rust port for a native Mac
+  player draw the same picture, and the tests hold them together.
+
+The story is checked against the code with every version (`npm test`), so this picture stays true.
+
 ## How the player talks to an agent
 
 The player never calls an AI itself. When you pick something, the question is written as a small JSON file, an agent
