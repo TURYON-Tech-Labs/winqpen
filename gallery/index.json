@@ -90,5 +90,9 @@
  {
   "id": "winqpen-on-a-tv",
   "why": "the pen explains its own TV setup (the screen, the phone remote, the local server, Tailscale); its GIF sits in the README's TV section"
+ },
+ {
+  "id": "winqpen-internals",
+  "why": "the pen draws its own internals (strokes as one triangle strip, the shaders, the word atlas, a frame, a click); its GIF sits in the README's under-the-hood section"
  }
 ]

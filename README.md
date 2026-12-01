@@ -118,6 +118,21 @@ The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen
 
 The tests check this story against the code in every version, so the picture stays true.
 
+## Under the hood
+
+[![WINQPen's internals, drawn by WINQPen: strokes become one triangle strip, shaders reveal them in time, words come from one texture, and each frame is three draw calls](gallery/winqpen-internals.gif)](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-internals)
+
+<sub>How WINQPen draws on the GPU, drawn by WINQPen (silent, 3× speed). **[Watch it with its voice ▶](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-internals)**</sub>
+
+| Step | What happens |
+|---|---|
+| **Build, once** | Each pen line is sampled into even points; each point becomes two vertices, one on each side. A vertex is six floats: `x`, `y`, the time the pen passes it, its side, half the line width, and its ink. |
+| **One draw call** | Zero-area triangles join every stroke to the next, so all of a story's ink is a single `TRIANGLE_STRIP`. |
+| **Shaders** | The vertex shader hides each vertex until the clock passes its time, so lines draw themselves. The fragment shader softens edges itself; the WebGL 1 context runs with `antialias: false`. |
+| **Words** | Drawn once with the hand font onto a 2D canvas, uploaded as one texture. Each word is a quad that wipes in from left to right while it is spoken. |
+| **Each frame** | Clear, set the time, and three draw calls: ink, words, pen. The camera is just an offset and a scale passed to the shaders, so moving it rebuilds nothing. The pen's JavaScript takes about 1.4 ms a frame on a 2020 TV. |
+| **A click** | Mapped back through the camera and checked against boxes saved while building, on the CPU. Nothing is read back from the GPU. |
+
 ## How the player talks to an agent
 
 The player never calls an AI itself.
@@ -236,7 +251,7 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 |---|---|
 | `winqpen.js` | the library |
 | `index.html`, `player.html`, `remote.html` | the gallery page, the player, the phone remote |
-| `gallery/` | 23 stories, each with its JSON and picture, and all but one with a voice track |
+| `gallery/` | 24 stories, each with its JSON and picture, and all but one with a voice track |
 | `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
 | `SECURITY.md` | what is safe today, what is not checked yet, and how to report a problem |
 | `LICENSE`, `NOTICE` | Apache 2.0, and the credits for the font and the voice tracks |

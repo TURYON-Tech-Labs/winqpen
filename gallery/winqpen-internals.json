@@ -1,0 +1,333 @@
+{
+ "v": 3,
+ "id": "winqpen-internals",
+ "kicker": "under the hood · WINQPen on the GPU",
+ "sources": [
+  "winqpen.js: compile(), emit(), player()",
+  "FORMAT.md section 3",
+  "winqpen-internal analysis: the 2020 TV, 1.4 ms of JavaScript a frame"
+ ],
+ "beats": [
+  {
+   "say": "Every pen line is sampled into evenly spaced points, and each point becomes two vertices, one on each side of the line.",
+   "form": "change",
+   "h": 190,
+   "op": "mesh once",
+   "before": {
+    "label": "a pen line",
+    "on": "Every pen line",
+    "items": [
+     {
+      "id": "polyline",
+      "label": "even points",
+      "about": "The renderer samples each line, curve and arrow into points a few pixels apart, with the hand's seeded wobble applied.",
+      "sources": [
+       "winqpen.js: sample(), emit()"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "label": "a triangle strip",
+    "on": "two vertices",
+    "items": [
+     {
+      "id": "vertices",
+      "label": "2 vertices a point",
+      "hot": true,
+      "about": "Each point is pushed out along the line's normal by half its width plus one pixel, once to each side: two vertices, so the line becomes a strip of triangles.",
+      "sources": [
+       "winqpen.js: emit()"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "A vertex carries six numbers: where it is, the second the pen passes it, its side of the line, the line's half width and its ink.",
+   "form": "zoom",
+   "h": 210,
+   "whole": {
+    "label": "one vertex",
+    "parts": [
+     "x, y",
+     {
+      "id": "vertex-time",
+      "label": "time",
+      "hot": true
+     },
+     "side",
+     "half width",
+     "ink"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "its time",
+    "items": [
+     "when the pen passes",
+     {
+      "id": "reveal",
+      "label": "hidden until then",
+      "hot": true,
+      "about": "The vertex shader compares this time with the clock, so a stroke draws itself from end to end as time passes.",
+      "sources": [
+       "winqpen.js: the stroke shader"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "Zero-area triangles join every stroke to the next, so all the ink in a story is one triangle strip, drawn in a single call.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    "stroke",
+    {
+     "id": "join",
+     "label": "zero-area join",
+     "on": "Zero-area triangles",
+     "about": "The last two vertices of one stroke and the first two of the next are repeated, which makes triangles with no area: nothing is drawn between strokes, and the strip never breaks.",
+     "sources": [
+      "winqpen.js: emit()"
+     ]
+    },
+    "stroke",
+    {
+     "id": "one-call",
+     "label": "one draw call",
+     "hot": true,
+     "on": "a single call"
+    }
+   ],
+   "via": [
+    "",
+    "",
+    "the whole story"
+   ]
+  },
+  {
+   "board": true,
+   "say": "On the graphics card, the vertex shader hides each vertex until the clock passes its time, and the fragment shader softens every edge itself.",
+   "form": "stack",
+   "h": 260,
+   "top": "per pixel",
+   "bottom": "built once",
+   "layers": [
+    {
+     "id": "fragment",
+     "label": "fragment shader: soft edges",
+     "on": "the fragment shader",
+     "about": "It fades each pixel by its distance from the line's middle, so edges are smooth with the context's own antialiasing turned off, which is cheaper on old GPUs.",
+     "sources": [
+      "winqpen.js: the stroke shader"
+     ]
+    },
+    {
+     "id": "vertex-shader",
+     "label": "vertex shader: wait",
+     "hot": true,
+     "on": "the vertex shader"
+    },
+    {
+     "id": "strip",
+     "label": "one triangle strip",
+     "on": "each vertex"
+    },
+    {
+     "id": "webgl1",
+     "label": "WebGL 1",
+     "about": "Plain WebGL 1 with no extensions: it runs on a 2020 TV's browser.",
+     "sources": [
+      "winqpen.js: play()"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Words are drawn once with the hand font into a texture, and each word is a rectangle that wipes in from left to right as it is spoken.",
+   "form": "change",
+   "h": 190,
+   "op": "upload once",
+   "before": {
+    "label": "a 2D canvas",
+    "items": [
+     "Kalam font",
+     "each word once"
+    ]
+   },
+   "after": {
+    "label": "one texture",
+    "items": [
+     {
+      "id": "atlas",
+      "label": "the word atlas",
+      "about": "Every word of the story drawn once on a page, uploaded to the GPU as a one-channel texture, then dropped from memory.",
+      "sources": [
+       "winqpen.js: text(), uploadPage()"
+      ]
+     },
+     {
+      "id": "quad",
+      "label": "a quad a word",
+      "hot": true,
+      "on": "a rectangle that wipes in",
+      "about": "Two triangles per word, each corner carrying the word's start and end time, so the shader wipes it in from left to right.",
+      "sources": [
+       "winqpen.js: the word shader"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "board": true,
+   "say": "Each frame does very little: clear the screen, set the time, and draw the ink, the words and the pen in three calls.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    "clear",
+    {
+     "id": "set-time",
+     "label": "set time t",
+     "on": "set the time"
+    },
+    {
+     "id": "three-calls",
+     "label": "3 draw calls",
+     "hot": true,
+     "on": "three calls"
+    }
+   ],
+   "via": [
+    "",
+    "camera: offset, scale"
+   ]
+  },
+  {
+   "say": "So the pen's own JavaScript takes about one and a half milliseconds a frame, even on a 2020 TV, where a frame lasts twenty.",
+   "form": "quantity",
+   "h": 160,
+   "label": "one frame, 2020 TV",
+   "items": [
+    {
+     "label": "the pen's JavaScript",
+     "value": 1.4,
+     "show": "~1.4 ms",
+     "hot": true,
+     "on": "one and a half milliseconds"
+    },
+    {
+     "label": "frame at 50 Hz",
+     "value": 20,
+     "show": "20 ms",
+     "on": "a frame lasts twenty"
+    }
+   ]
+  },
+  {
+   "say": "A click never reads the graphics card. It is mapped back through the camera and checked against boxes saved when the story was built.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    "your click",
+    {
+     "id": "unproject",
+     "label": "back through camera",
+     "on": "mapped back through the camera"
+    },
+    {
+     "id": "hit-boxes",
+     "label": "saved boxes",
+     "hot": true,
+     "on": "boxes saved",
+     "about": "While it builds the story, the renderer records where each word and box sits and when it is finished, so a click is a quick search on the CPU.",
+     "sources": [
+      "winqpen.js: hitAt(), toSheet()"
+     ]
+    },
+    "the thing"
+   ],
+   "via": [
+    "x, y",
+    "on the sheet",
+    "found"
+   ]
+  }
+ ],
+ "audio": "winqpen-internals.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.919,
+    "text": "Every pen line is sampled into evenly spaced points, and each point becomes two vertices, one on each side of the line.",
+    "cues": {
+     "every pen line": 0,
+     "two vertices": 5.205
+    }
+   },
+   {
+    "start": 9.219,
+    "end": 17.773,
+    "text": "A vertex carries six numbers: where it is, the second the pen passes it, its side of the line, the line's half width and its ink."
+   },
+   {
+    "start": 18.073,
+    "end": 27.353,
+    "text": "Zero-area triangles join every stroke to the next, so all the ink in a story is one triangle strip, drawn in a single call.",
+    "cues": {
+     "zero-area triangles": 0,
+     "a single call": 7.917
+    }
+   },
+   {
+    "start": 27.653,
+    "end": 37.189,
+    "text": "On the graphics card, the vertex shader hides each vertex until the clock passes its time, and the fragment shader softens every edge itself.",
+    "cues": {
+     "the fragment shader": 6.327,
+     "the vertex shader": 1.294,
+     "each vertex": 2.82
+    }
+   },
+   {
+    "start": 37.489,
+    "end": 46.535,
+    "text": "Words are drawn once with the hand font into a texture, and each word is a rectangle that wipes in from left to right as it is spoken.",
+    "cues": {
+     "a rectangle that wipes in": 4.697
+    }
+   },
+   {
+    "start": 46.835,
+    "end": 54.429,
+    "text": "Each frame does very little: clear the screen, set the time, and draw the ink, the words and the pen in three calls.",
+    "cues": {
+     "set the time": 2.852,
+     "three calls": 6.541
+    }
+   },
+   {
+    "start": 54.729,
+    "end": 64.713,
+    "text": "So the pen's own JavaScript takes about one and a half milliseconds a frame, even on a 2020 TV, where a frame lasts twenty.",
+    "cues": {
+     "one and a half milliseconds": 2.458,
+     "a frame lasts twenty": 8.27
+    }
+   },
+   {
+    "start": 65.013,
+    "end": 73.397,
+    "text": "A click never reads the graphics card. It is mapped back through the camera and checked against boxes saved when the story was built.",
+    "cues": {
+     "mapped back through the camera": 2.915,
+     "boxes saved": 5.496
+    }
+   }
+  ]
+ }
+}
