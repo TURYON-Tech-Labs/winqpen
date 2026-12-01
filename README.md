@@ -101,12 +101,34 @@ any app can plug in without being taught the loop. See the [backlog](docs/BACKLO
 | play stories | a browser with WebGL 1 | Chrome, Safari, Firefox, Edge; a 2020 TV's browser is enough. |
 | run it locally | Node.js 22 or newer | No npm packages: `npm install` has nothing to do. |
 | make stories | an agent: Claude Code or Codex | Or write the JSON yourself ([FORMAT.md](FORMAT.md)). |
-| give them a voice | `ffmpeg`, `uv`, the Kokoro model | Local and free. `uv` fetches Python and `kokoro-onnx` itself; `npm run setup -- --voice` downloads the model (~350 MB) into `~/.cache/winqpen/kokoro`. Without them, stories play silently. `--openai` uses OpenAI's voice instead (needs `OPENAI_API_KEY`, billed). |
+| give them a voice | `ffmpeg`, `uv`, the Kokoro model | Local and free (credits and licenses: see "The voice" below). `uv` fetches Python and `kokoro-onnx` itself; `npm run setup -- --voice` downloads the model (~350 MB) into `~/.cache/winqpen/kokoro`. Without them, stories play silently. `--openai` uses OpenAI's voice instead (needs `OPENAI_API_KEY`, billed). |
 | see the picture an agent made | a Chrome-family browser | Chrome, Chromium, Edge or Brave (`WINQPEN_BROWSER` picks one). |
 | the Samsung TV app | Samsung's Tizen tools, a Samsung certificate, the TV in Developer Mode | Optional: any TV browser works without it. [targets/tizen](targets/tizen/README.md). |
 | the native Mac player | Rust | Optional: [winqpen-rs](winqpen-rs/README.md). |
 
 `npm run setup` checks each of these and prints how to get what is missing.
+
+## The voice: what it uses, and credits
+
+WINQPen's voice depends on other people's open work. None of it is part of WINQPen's code or included in this
+repository: `npm run setup` (and `uv`) fetch it on your machine, and each part keeps its own license.
+
+| Part | By | License | What it does here |
+|---|---|---|---|
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), v1.0 | hexgrad | Apache 2.0 (the model weights) | The voice itself: a small text-to-speech model that runs locally and free. WINQPen uses its voice `am_michael`, at 0.95 speed. |
+| [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | thewh1teagle | MIT | Runs Kokoro with ONNX Runtime; the model files `setup --voice` downloads come from its releases. |
+| [espeak-ng](https://github.com/espeak-ng/espeak-ng) | the eSpeak NG authors | GPL 3.0 | Turns words into the sounds Kokoro speaks (through `phonemizer-fork` and `espeakng-loader`). |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Microsoft | MIT | Runs the model. |
+| [FFmpeg](https://ffmpeg.org) | the FFmpeg developers | LGPL 2.1 or later (some builds GPL) | Joins the spoken lines into one track. |
+| [uv](https://github.com/astral-sh/uv) | Astral | MIT or Apache 2.0 | Installs and runs the Python side of the voice. |
+
+**Every voice in WINQPen is AI-generated.** Twenty of the gallery's voice tracks were made with Kokoro (`am_michael`);
+one, [uBlock Origin's element picker](gallery/ublocks-element-picker.json), was made with OpenAI's text-to-speech
+(`gpt-4o-mini-tts`, voice `fable`), which you can also choose with `--openai` (your own OpenAI account, under
+[OpenAI's terms](https://openai.com/policies/), billed). Kokoro's author says it was trained only on permissively
+licensed and public-domain audio ([model card](https://huggingface.co/hexgrad/Kokoro-82M)).
+
+Thank you to all of them.
 
 ## Use it
 
