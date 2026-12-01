@@ -93,6 +93,10 @@ Examples to watch: [how a web page loads](https://turyon-tech-labs.github.io/win
 
 ## On a TV, steered from your phone
 
+[![How WINQPen works on a TV with your phone, drawn by WINQPen](gallery/winqpen-on-a-tv.gif)](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-on-a-tv)
+
+<sub>How it works on a TV, drawn by WINQPen (silent, 3× speed). **[Watch it with its voice ▶](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-on-a-tv)**</sub>
+
 1. On your computer, run `npm start -- --lan`. It prints two links.
 2. Open the **screen** link on the TV's browser (or a tablet, or a laptop plugged into the TV).
 3. Open the **remote** link on your phone.
@@ -232,7 +236,7 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 |---|---|
 | `winqpen.js` | the library |
 | `index.html`, `player.html`, `remote.html` | the gallery page, the player, the phone remote |
-| `gallery/` | 22 stories, each with its JSON and picture, and all but one with a voice track |
+| `gallery/` | 23 stories, each with its JSON and picture, and all but one with a voice track |
 | `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
 | `SECURITY.md` | what is safe today, what is not checked yet, and how to report a problem |
 | `LICENSE`, `NOTICE` | Apache 2.0, and the credits for the font and the voice tracks |

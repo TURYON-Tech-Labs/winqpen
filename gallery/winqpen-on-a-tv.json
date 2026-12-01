@@ -1,0 +1,334 @@
+{
+ "v": 3,
+ "id": "winqpen-on-a-tv",
+ "kicker": "how it works · WINQPen on a TV",
+ "sources": [
+  "README.md: On a TV, steered from your phone",
+  "targets/README.md",
+  "tools/serve.mjs",
+  "remote.html",
+  "ASK.md section 7",
+  "SECURITY.md"
+ ],
+ "beats": [
+  {
+   "say": "On your computer, one command starts a small local server, and it prints two links: one for the screen and one for the remote.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    {
+     "id": "command",
+     "label": "npm start --lan",
+     "on": "one command",
+     "about": "npm start -- --lan: the local server, open to your home network, with a token made once in made/lan-token.",
+     "sources": [
+      "tools/serve.mjs",
+      "README.md"
+     ]
+    },
+    {
+     "id": "server",
+     "label": "local server",
+     "sym": "server",
+     "hot": true,
+     "on": "a small local server",
+     "about": "It passes commands from the phone to the screen, and questions to the agent. Every request from the network needs the token.",
+     "sources": [
+      "tools/serve.mjs",
+      "SECURITY.md"
+     ]
+    },
+    {
+     "id": "links",
+     "label": "two links",
+     "on": "two links",
+     "about": "The screen link (player.html?tv) for the TV's browser, and the remote link (remote.html) for your phone. Both carry the token.",
+     "sources": [
+      "tools/serve.mjs"
+     ]
+    }
+   ],
+   "via": [
+    "starts",
+    "prints"
+   ]
+  },
+  {
+   "say": "Open the first link on the TV and the second on your phone. The phone sends its taps to the server, and the server tells the TV what to do.",
+   "form": "scene",
+   "h": 230,
+   "things": [
+    {
+     "id": "phone",
+     "label": "your phone",
+     "sym": "phone",
+     "on": "the second on your phone",
+     "about": "remote.html: what is playing, play and pause, ten seconds back and forward, the things on screen, and a box to type a new topic.",
+     "sources": [
+      "remote.html"
+     ]
+    },
+    {
+     "id": "hub",
+     "label": "the server",
+     "sym": "server",
+     "on": "the server"
+    },
+    {
+     "id": "tv",
+     "label": "the TV",
+     "sym": "window",
+     "hot": true,
+     "on": "the TV",
+     "about": "The TV's browser with the screen link, or the Samsung TV app. It reports what it shows about once a second, and does what the phone asks.",
+     "sources": [
+      "player.html",
+      "targets/tizen/README.md"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "phone",
+     "to": "hub",
+     "label": "taps",
+     "on": "sends its taps"
+    },
+    {
+     "from": "hub",
+     "to": "tv",
+     "label": "what to do",
+     "hot": true,
+     "on": "tells the TV what to do"
+    }
+   ]
+  },
+  {
+   "board": true,
+   "say": "From the phone you can play and pause, pick anything on screen to have it drawn, or type a topic for a whole new story.",
+   "form": "change",
+   "h": 230,
+   "op": "steers",
+   "before": {
+    "label": "on the phone",
+    "items": [
+     "play, pause",
+     {
+      "id": "pick",
+      "label": "pick a thing",
+      "on": "pick anything on screen"
+     },
+     {
+      "id": "topic",
+      "label": "type a topic",
+      "on": "type a topic"
+     }
+    ]
+   },
+   "after": {
+    "label": "on the TV",
+    "items": [
+     "it plays",
+     {
+      "id": "drawn",
+      "label": "it is drawn",
+      "on": "to have it drawn",
+      "about": "The TV draws a kept story at once; otherwise it asks the agent and shows a loading ring until the answer comes.",
+      "sources": [
+       "player.html: choose()"
+      ]
+     },
+     {
+      "id": "new-story",
+      "label": "a new story",
+      "hot": true,
+      "on": "a whole new story",
+      "about": "The agent writes and voices a new story about the topic, then the TV plays it from the start. It takes a few minutes.",
+      "sources": [
+       "ASK.md section 7"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "A pick reaches the agent at once, the TV shows a loading ring, and the answer is drawn in about thirty seconds.",
+   "form": "timeline",
+   "h": 180,
+   "events": [
+    {
+     "label": "you pick",
+     "at": 0,
+     "when": "0 s"
+    },
+    {
+     "id": "ring",
+     "label": "loading ring",
+     "at": 3,
+     "when": "at once",
+     "on": "a loading ring"
+    },
+    {
+     "id": "answer",
+     "label": "answer drawn",
+     "at": 30,
+     "when": "~30 s",
+     "hot": true,
+     "on": "the answer is drawn"
+    }
+   ]
+  },
+  {
+   "board": true,
+   "say": "It all stays on your home Wi-Fi, with a token on every request. Away from home, Tailscale lets your phone reach it.",
+   "form": "territory",
+   "h": 230,
+   "regions": [
+    {
+     "id": "home",
+     "label": "home Wi-Fi",
+     "items": [
+      "computer",
+      "TV",
+      "phone"
+     ],
+     "on": "your home Wi-Fi",
+     "about": "The server takes requests from your network only with the token, and serves only stories, answers and the player's own calls.",
+     "sources": [
+      "SECURITY.md",
+      "tools/serve.mjs"
+     ]
+    },
+    {
+     "id": "away",
+     "label": "away",
+     "items": [
+      "your phone"
+     ]
+    }
+   ],
+   "cross": {
+    "from": "away",
+    "to": "home",
+    "label": "Tailscale",
+    "on": "Tailscale"
+   }
+  },
+  {
+   "say": "The screen can be any TV's browser, the Samsung TV app, or a laptop plugged into the TV.",
+   "form": "scene",
+   "h": 200,
+   "things": [
+    {
+     "id": "tv-browser",
+     "label": "TV browser",
+     "sym": "browser",
+     "on": "any TV's browser",
+     "about": "Open the screen link in the TV's own browser. Nothing to install.",
+     "sources": [
+      "README.md"
+     ]
+    },
+    {
+     "id": "tv-app",
+     "label": "Samsung app",
+     "sym": "window",
+     "hot": true,
+     "on": "the Samsung TV app",
+     "about": "targets/tizen packages the same player as a TV app, with the remote's own keys (needs Samsung's developer tools).",
+     "sources": [
+      "targets/tizen/README.md"
+     ]
+    },
+    {
+     "id": "tv-laptop",
+     "label": "laptop on HDMI",
+     "sym": "laptop",
+     "on": "a laptop plugged into the TV",
+     "about": "Any computer plugged into the TV, with the screen link open in full screen.",
+     "sources": [
+      "README.md"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "A TV in the room, your phone in your hand, and an agent drawing whatever you ask about.",
+   "form": "note",
+   "text": "watch, pick, go deeper",
+   "c": "hot"
+  }
+ ],
+ "audio": "winqpen-on-a-tv.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.599,
+    "text": "On your computer, one command starts a small local server, and it prints two links: one for the screen and one for the remote.",
+    "cues": {
+     "one command": 1.23,
+     "a small local server": 2.238,
+     "two links": 4.483
+    }
+   },
+   {
+    "start": 8.899,
+    "end": 18.669,
+    "text": "Open the first link on the TV and the second on your phone. The phone sends its taps to the server, and the server tells the TV what to do.",
+    "cues": {
+     "the second on your phone": 2.379,
+     "the server": 5.822,
+     "the tv": 1.509,
+     "sends its taps": 4.406,
+     "tells the tv what to do": 7.588
+    }
+   },
+   {
+    "start": 18.969,
+    "end": 27.012,
+    "text": "From the phone you can play and pause, pick anything on screen to have it drawn, or type a topic for a whole new story.",
+    "cues": {
+     "pick anything on screen": 2.036,
+     "type a topic": 4.81,
+     "to have it drawn": 3.546,
+     "a whole new story": 6.531
+    }
+   },
+   {
+    "start": 27.312,
+    "end": 35.461,
+    "text": "A pick reaches the agent at once, the TV shows a loading ring, and the answer is drawn in about thirty seconds.",
+    "cues": {
+     "a loading ring": 3.423,
+     "the answer is drawn": 4.735
+    }
+   },
+   {
+    "start": 35.761,
+    "end": 43.804,
+    "text": "It all stays on your home Wi-Fi, with a token on every request. Away from home, Tailscale lets your phone reach it.",
+    "cues": {
+     "your home wi-fi": 1.159,
+     "tailscale": 5.604
+    }
+   },
+   {
+    "start": 44.104,
+    "end": 51.101,
+    "text": "The screen can be any TV's browser, the Samsung TV app, or a laptop plugged into the TV.",
+    "cues": {
+     "any tv's browser": 1.014,
+     "the samsung tv app": 2.184,
+     "a laptop plugged into the tv": 4.297
+    }
+   },
+   {
+    "start": 51.401,
+    "end": 57.588,
+    "text": "A TV in the room, your phone in your hand, and an agent drawing whatever you ask about."
+   }
+  ]
+ }
+}
