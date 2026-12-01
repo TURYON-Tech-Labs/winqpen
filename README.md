@@ -274,6 +274,7 @@ SIL Open Font License ([fonts/OFL-Kalam.txt](fonts/OFL-Kalam.txt)).
 
 ---
 
-> Will be glad to receive any contributions and suggestions.
+> Hi, thank you for going through the README till the end. Will be very glad to receive any contributions and
+> suggestions.
 >
 > — Prabhanjana Kumar, Builder, Founder
