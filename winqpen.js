@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.0';
+const VERSION = '0.13.1';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -1054,14 +1054,28 @@ WINQPen.player = player;
 // context up at once: a page that opens many shows, or is left, does not leave them for the browser to collect.
 // An app that draws many stories or owns its own clock uses WINQPen.player and WINQPen.compile directly instead.
 const DARK = { paper: [.09, .11, .145], inks: [[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]] };
+// A voice as an <audio> element, ready to play (null: none, or it will not load). It is fetched whole and named
+// audio/mp4: a plain server may not serve byte ranges, or may name an .m4a something Safari will not play. A Samsung
+// TV (Tizen 5.5) never loads a blob: URL, with no error, so when the blob has not loaded in 3 s the file's own URL
+// is used instead.
+function voice(url) {
+  if (typeof url !== 'string') return Promise.resolve(url || null);
+  const meta = (src, wait) => new Promise((ok) => {
+    const el = new Audio(); el.addEventListener('loadedmetadata', () => ok(el)); el.addEventListener('error', () => ok(null));
+    if (wait) setTimeout(() => ok(null), wait); el.src = src;
+  });
+  return fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((a) => {
+    if (!a) return null; const blob = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }));
+    return meta(blob, 3000).then((el) => { if (el) return el; URL.revokeObjectURL(blob); return meta(url); });
+  }, () => null);
+}
+WINQPen.voice = voice;
+
 function play(canvas, json, o) {
   o = o || {}; json = Object.assign({}, json, { asks: (json.asks || []).slice() });
   const fonts = root.document && root.document.fonts, ready = fonts ? fonts.load('400 36px Kalam').then(null, () => null) : Promise.resolve();
-  // a voice is fetched whole and named audio/mp4: a plain server may not serve byte ranges, or may name an .m4a
-  // something Safari will not play
-  const load = (url) => (typeof url !== 'string' ? Promise.resolve(url || null) : fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((a) => { if (!a) return null; const el = new Audio(); el.src = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' })); return new Promise((ok) => { el.addEventListener('loadedmetadata', () => ok(el)); el.addEventListener('error', () => ok(null)); }); }, () => null));
-  const base = o.base || '', askAudio = (a) => (a.story.audio ? load(base + a.story.audio) : Promise.resolve(null));
-  return Promise.all([ready, load(o.audio)].concat(json.asks.map(askAudio))).then((got) => {
+  const base = o.base || '', askAudio = (a) => (a.story.audio ? voice(base + a.story.audio) : Promise.resolve(null));
+  return Promise.all([ready, voice(o.audio)].concat(json.asks.map(askAudio))).then((got) => {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
     if (!gl) throw new Error('WINQPen.play needs WebGL');
     const paper = o.paper || DARK.paper; let pl, lost = false;

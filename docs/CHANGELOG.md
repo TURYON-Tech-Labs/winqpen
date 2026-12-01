@@ -8,6 +8,13 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.1 (2026-12-01)
+
+The voice plays on a Samsung TV. `WINQPen.voice(url)` is the one voice loader (`WINQPen.play`, answers' voices and
+`player.html` all use it). It still fetches the voice whole into a `blob:` URL, but a Samsung TV (Tizen 5.5,
+Chromium 69) never loads a `blob:` URL in an `<audio>` and reports no error, so when the blob has not loaded in 3 s the
+file's own URL is used. Nothing draws differently. New: `targets/tizen/`, the player as a TV app (see its README).
+
 ## 0.13.0 (2026-11-29)
 
 Twenty-one objects, from every morning brief with a script (29 scripts, 2026-10-09 to 11-29). Each is a noun two

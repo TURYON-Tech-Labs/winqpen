@@ -43,12 +43,12 @@
   var meter = document.createElement('div'), last = 0, shown = performance.now(), n = 0, cpu = 0;
   meter.style.cssText = 'position:fixed;left:16px;top:12px;z-index:9;padding:4px 10px;border-radius:6px;background:#000c;color:#6fcf8f;font:600 20px/1.3 monospace;pointer-events:none';
   (function tick(now) {
-    if (last) { var g = now - last; METER.frames++; n++; if (g > 20) METER.slow++; if (g > METER.worst) METER.worst = g; if (METER.gaps.length < 4000) METER.gaps.push(g); }
+    if (last) { var g = now - last; METER.frames++; n++; if (g > 38) METER.slow++; if (g > METER.worst) METER.worst = g; if (METER.gaps.length < 4000) METER.gaps.push(g); }
     last = now;
     if (now - shown >= 1000) {
       METER.fps = n * 1000 / (now - shown);
-      meter.textContent = METER.fps.toFixed(0) + ' fps · draw ' + ((METER.cpu - cpu) / n).toFixed(1) + ' ms · worst ' + METER.worst.toFixed(0) + ' ms';
-      meter.style.color = METER.fps >= 55 ? '#6fcf8f' : METER.fps >= 30 ? '#e8b64c' : '#e0675a';
+      meter.textContent = METER.fps.toFixed(0) + ' fps · hitches ' + METER.slow + ' · draw ' + ((METER.cpu - cpu) / n).toFixed(1) + ' ms · worst ' + METER.worst.toFixed(0) + ' ms';
+      meter.style.color = METER.fps >= 48 ? '#6fcf8f' : METER.fps >= 30 ? '#e8b64c' : '#e0675a';
       shown = now; n = 0; cpu = METER.cpu;
     }
     raf(tick);

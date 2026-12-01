@@ -124,13 +124,7 @@ fetch('gallery/index.json').then((r) => r.json()).then((ix) => {
 $('pick').onchange = () => { location.search = '?s=' + $('pick').value; };
 
 // the voice as an <audio> element, or null when the story has none or it will not load
-function voiceOf(url) {
-  if (!url) return Promise.resolve(null);
-  return fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((a) => {
-    if (!a) return null; const el = new Audio(); el.src = URL.createObjectURL(new Blob([a], { type: 'audio/mp4' }));
-    return new Promise((ok) => { el.addEventListener('loadedmetadata', () => ok(el)); el.addEventListener('error', () => ok(null)); });
-  }, () => null);
-}
+const voiceOf = (url) => WINQPen.voice(url || null);
 
 // WHAT THE VIEWER DID (ASK.md section 5): every play, seek, click (and what it hit or missed), card, question and answer,
 // sent in batches to the local server (made/logs/<day>.jsonl) so the player and the stories can be improved from use.
