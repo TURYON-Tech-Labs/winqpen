@@ -12,7 +12,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.2';
+const VERSION = '0.13.3';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -1040,7 +1040,8 @@ WINQPen.player = player;
 // story is the story's JSON. o (all optional): audio (the voice track: a URL or an <audio> element), pen ('calm',
 // 'jump', 'always', 'never'), paused (true: draw the start and wait for show.play()), inks (seven [r, g, b], in
 // WINQPen.INKS order), paper ([r, g, b] behind the ink), ondraw (called with the time after every frame), onlost and
-// onrestored (the browser took the drawing surface away, and gave it back).
+// onrestored (the browser took the drawing surface away, and gave it back), hud (false: no progress rule drawn along
+// the bottom, for a page with its own seek bar; on by default, so a bare canvas still shows how far the story is).
 // It waits for the hand font (Kalam, which the page declares with @font-face), draws the story, and plays it with its
 // voice as the clock. Sound needs a click first in most browsers: when the voice is not allowed to start, the show
 // waits, paused, for show.play() from your button.
@@ -1148,7 +1149,7 @@ function play(canvas, json, o) {
       if (!lost && !closed) {
         gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT);
         const w = tl.where(t), c = parts.length > 1 ? camAt(t) : null;
-        pl.draw(parts[0].story, w.m, 0, 0, 1, w.i ? 'never' : show.pen, c ? { cam: c } : undefined);
+        pl.draw(parts[0].story, w.m, 0, 0, 1, w.i ? 'never' : show.pen, { cam: c, hud: o.hud !== false });
         for (let k = 1; k < parts.length; k++) {
           const p = parts[k]; if (t < tl.G[k - 1]) continue;
           const local = t - tl.G[k - 1];

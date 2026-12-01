@@ -8,6 +8,14 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.13.3 (2026-12-01)
+
+The progress rule is optional. `WINQPen.play` takes `hud: false` and then draws no rule along the bottom of the
+drawing. That is for a page that has its own seek bar, where the two showed the same progress twice. It stays on by
+default, so a bare canvas still shows how far the story is. `player.html` (and so the TV app) turns it off, except
+for a still (`?frame=end`). The Rust player has its own seek bar too, so it draws no rule. Stories and stills draw
+as before.
+
 ## 0.13.2 (2026-12-01)
 
 The pen moves smoothly on a Samsung TV. The voice is still the clock, but a TV (Tizen 5.5) moves an `<audio>`'s

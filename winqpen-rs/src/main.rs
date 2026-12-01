@@ -221,7 +221,7 @@ impl Player {
         let pen = if self.started { render::pen_rule(PENS[self.pen]) } else { None };
         let w = self.tl.at(t); let main = &self.parts[0];
         let c = if self.parts.len() > 1 { self.cam_at(t) } else { render::camera(&main.d, w.m, STILL) };
-        items.push(Item { d: main.d.clone(), t: w.m, cam: c, hud: true, pen: if w.i > 0 { None } else { pen } });
+        items.push(Item { d: main.d.clone(), t: w.m, cam: c, hud: false, pen: if w.i > 0 { None } else { pen } });      // its own seek bar: no progress rule
         for k in 1..self.parts.len() {
             if t < self.tl.g[k - 1] { continue; }
             let p = &self.parts[k]; let local = t - self.tl.g[k - 1];
