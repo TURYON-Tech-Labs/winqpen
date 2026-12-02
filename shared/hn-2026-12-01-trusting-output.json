@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-trusting-output",
+ "id": "hn-2026-12-01-trusting-output",
  "title": "Trusting what agents produce",
- "kicker": "Show HN · 2026-12-02 · Trusting what agents produce",
+ "kicker": "Show HN · 2026-12-01 · Trusting what agents produce",
  "beats": [
   {
    "say": "Agents now write more than we can read, so four related posts help check what they produce.",
@@ -164,7 +164,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Trusting what agents produce",
+   "Show HN · 2026-12-01 · Trusting what agents produce",
    {
     "size": 22,
     "c": "dim"
@@ -2827,7 +2827,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-trusting-output.m4a",
+ "audio": "hn-2026-12-01-trusting-output.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

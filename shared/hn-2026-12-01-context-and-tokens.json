@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-context-and-tokens",
+ "id": "hn-2026-12-01-context-and-tokens",
  "title": "Context, memory and tokens",
- "kicker": "Show HN · 2026-12-02 · Context, memory and tokens",
+ "kicker": "Show HN · 2026-12-01 · Context, memory and tokens",
  "beats": [
   {
    "say": "Four related posts work on the context window, and the tokens every turn costs.",
@@ -148,7 +148,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Context, memory and tokens",
+   "Show HN · 2026-12-01 · Context, memory and tokens",
    {
     "size": 22,
     "c": "dim"
@@ -1721,7 +1721,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-context-and-tokens.m4a",
+ "audio": "hn-2026-12-01-context-and-tokens.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

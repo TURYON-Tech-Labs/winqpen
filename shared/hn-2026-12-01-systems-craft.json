@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-systems-craft",
+ "id": "hn-2026-12-01-systems-craft",
  "title": "Systems craft",
- "kicker": "Show HN · 2026-12-02 · Systems craft",
+ "kicker": "Show HN · 2026-12-01 · Systems craft",
  "beats": [
   {
    "say": "Three posts of careful craft, each taking on an old, hard problem.",
@@ -105,7 +105,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Systems craft",
+   "Show HN · 2026-12-01 · Systems craft",
    {
     "size": 22,
     "c": "dim"
@@ -1528,7 +1528,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-systems-craft.m4a",
+ "audio": "hn-2026-12-01-systems-craft.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

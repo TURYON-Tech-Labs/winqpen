@@ -1,9 +1,9 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-few-votes",
+ "id": "hn-2026-12-01-few-votes",
  "title": "Seen by few, so far",
- "kicker": "Show HN · 2026-12-02 · votes as of 2 Dec, 08:22 UTC",
- "why": "For whoever reads every Show HN: the posts in today's themes that almost nobody has seen yet, by theme. Points and comments from hn.algolia.com at 08:22 UTC.",
+ "kicker": "Show HN · 2026-12-01 · votes as of 2 Dec, 08:22 UTC",
+ "why": "For whoever reads every Show HN: the posts in that day's themes that almost nobody has seen yet, by theme. Points and comments from hn.algolia.com at 08:22 UTC.",
  "sources": [
   "https://hn.algolia.com/api/v1/search?tags=show_hn"
  ],
@@ -97,54 +97,54 @@
      "label": "many agents",
      "value": 5,
      "show": "5 of 5",
-     "more": "shared/hn-2026-12-02-many-agents.json"
+     "more": "shared/hn-2026-12-01-many-agents.json"
     },
     {
      "label": "containing agents",
      "value": 5,
      "show": "5 of 6",
-     "more": "shared/hn-2026-12-02-containing-agents.json"
+     "more": "shared/hn-2026-12-01-containing-agents.json"
     },
     {
      "label": "learn by playing",
      "value": 5,
      "show": "5 of 5",
-     "more": "shared/hn-2026-12-02-learn-by-playing.json"
+     "more": "shared/hn-2026-12-01-learn-by-playing.json"
     },
     {
      "label": "context and tokens",
      "value": 4,
      "show": "4 of 4",
-     "more": "shared/hn-2026-12-02-context-and-tokens.json"
+     "more": "shared/hn-2026-12-01-context-and-tokens.json"
     },
     {
      "label": "models",
      "value": 4,
      "show": "4 of 5",
-     "more": "shared/hn-2026-12-02-models.json"
+     "more": "shared/hn-2026-12-01-models.json"
     },
     {
      "label": "trusting output",
      "value": 2,
      "show": "2 of 4",
-     "more": "shared/hn-2026-12-02-trusting-output.json"
+     "more": "shared/hn-2026-12-01-trusting-output.json"
     },
     {
      "label": "gateways",
      "value": 1,
      "show": "1 of 2",
-     "more": "shared/hn-2026-12-02-gateways.json"
+     "more": "shared/hn-2026-12-01-gateways.json"
     },
     {
      "label": "systems craft",
      "value": 1,
      "show": "1 of 3",
-     "more": "shared/hn-2026-12-02-systems-craft.json"
+     "more": "shared/hn-2026-12-01-systems-craft.json"
     }
    ]
   }
  ],
- "audio": "hn-2026-12-02-few-votes.m4a",
+ "audio": "hn-2026-12-01-few-votes.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

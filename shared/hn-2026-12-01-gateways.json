@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-gateways",
+ "id": "hn-2026-12-01-gateways",
  "title": "Gateways in front of models and tools",
- "kicker": "Show HN · 2026-12-02 · Gateways in front of models and tools",
+ "kicker": "Show HN · 2026-12-01 · Gateways in front of models and tools",
  "beats": [
   {
    "say": "Two related posts each put a gateway in the middle: one in front of the models, one in front of the tools.",
@@ -91,7 +91,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Gateways in front of models and tools",
+   "Show HN · 2026-12-01 · Gateways in front of models and tools",
    {
     "size": 22,
     "c": "dim"
@@ -3932,7 +3932,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-gateways.m4a",
+ "audio": "hn-2026-12-01-gateways.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

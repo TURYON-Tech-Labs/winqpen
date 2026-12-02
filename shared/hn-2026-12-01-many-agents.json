@@ -1,11 +1,11 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-many-agents",
+ "id": "hn-2026-12-01-many-agents",
  "title": "Running many coding agents",
- "kicker": "Show HN · 2026-12-02 · Running many coding agents",
+ "kicker": "Show HN · 2026-12-01 · Running many coding agents",
  "beats": [
   {
-   "say": "Twelve Show HN posts today are related: each helps one engineer run many coding agents at once, in its own way. Here are five of them.",
+   "say": "Twelve Show HN posts that day are related: each helps one engineer run many coding agents at once, in its own way. Here are five of them.",
    "form": "multiples",
    "n": 12,
    "shape": "agent",
@@ -172,7 +172,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Running many coding agents",
+   "Show HN · 2026-12-01 · Running many coding agents",
    {
     "size": 22,
     "c": "dim"
@@ -8414,14 +8414,14 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-many-agents.m4a",
+ "audio": "hn-2026-12-01-many-agents.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [
    {
     "start": 0.3,
     "end": 10.348,
-    "text": "Twelve Show HN posts today are related: each helps one engineer run many coding agents at once, in its own way. Here are five of them."
+    "text": "Twelve Show HN posts that day are related: each helps one engineer run many coding agents at once, in its own way. Here are five of them."
    },
    {
     "start": 10.648,

@@ -9,4 +9,4 @@ Unlike `gallery/`, nothing here is listed on the front page or drawn by the test
 
 | story | made for |
 |---|---|
-| [hn-2026-12-02](https://turyon-tech-labs.github.io/winqpen/player.html?f=shared/hn-2026-12-02.json) | the day's Show HN posts in eight themes; each theme opens its own story, and "seen by few" shows which posts had almost no votes |
+| [hn-2026-12-01](https://turyon-tech-labs.github.io/winqpen/player.html?f=shared/hn-2026-12-01.json) | the day's Show HN posts in eight themes; each theme opens its own story, and "seen by few" shows which posts had almost no votes |

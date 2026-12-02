@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-learn-by-playing",
+ "id": "hn-2026-12-01-learn-by-playing",
  "title": "Learn by playing with it",
- "kicker": "Show HN · 2026-12-02 · Learn by playing with it",
+ "kicker": "Show HN · 2026-12-01 · Learn by playing with it",
  "beats": [
   {
    "say": "Five related posts teach by letting you play with the thing itself, instead of reading about it.",
@@ -183,7 +183,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Learn by playing with it",
+   "Show HN · 2026-12-01 · Learn by playing with it",
    {
     "size": 22,
     "c": "dim"
@@ -3061,7 +3061,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-learn-by-playing.m4a",
+ "audio": "hn-2026-12-01-learn-by-playing.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

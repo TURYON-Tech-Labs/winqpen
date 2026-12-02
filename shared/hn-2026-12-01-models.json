@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-models",
+ "id": "hn-2026-12-01-models",
  "title": "Models and how they fit",
- "kicker": "Show HN · 2026-12-02 · Models and how they fit",
+ "kicker": "Show HN · 2026-12-01 · Models and how they fit",
  "beats": [
   {
    "say": "Five related posts are about models: what they are made of, and what they fit into.",
@@ -193,7 +193,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Models and how they fit",
+   "Show HN · 2026-12-01 · Models and how they fit",
    {
     "size": 22,
     "c": "dim"
@@ -7080,7 +7080,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-models.m4a",
+ "audio": "hn-2026-12-01-models.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [

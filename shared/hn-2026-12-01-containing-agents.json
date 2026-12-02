@@ -1,8 +1,8 @@
 {
  "v": 2,
- "id": "hn-2026-12-02-containing-agents",
+ "id": "hn-2026-12-01-containing-agents",
  "title": "Containing an agent you can't fully trust",
- "kicker": "Show HN · 2026-12-02 · Containing an agent you can't fully trust",
+ "kicker": "Show HN · 2026-12-01 · Containing an agent you can't fully trust",
  "beats": [
   {
    "say": "Six related posts look at one risk: an agent with tools may be hijacked. Each limits what it can reach, in its own way.",
@@ -222,7 +222,7 @@
    "text",
    50,
    55.7,
-   "Show HN · 2026-12-02 · Containing an agent you can't fully trust",
+   "Show HN · 2026-12-01 · Containing an agent you can't fully trust",
    {
     "size": 22,
     "c": "dim"
@@ -4069,7 +4069,7 @@
   ]
  ],
  "laidOut": "0.13.6",
- "audio": "hn-2026-12-02-containing-agents.m4a",
+ "audio": "hn-2026-12-01-containing-agents.m4a",
  "voice": {
   "engine": "kokoro-am_michael-0.95",
   "lines": [
