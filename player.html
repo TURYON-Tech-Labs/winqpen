@@ -11,13 +11,16 @@
   /* the stage fits the window: the drawing, its controls and its caption are all on screen at once */
   main { width: min(100% - 32px, (100vh - 292px) * 1340 / 806, 1340px); min-width: min(100% - 32px, 560px); margin: 0 auto; padding: 18px 0 40px; }
   a { color: var(--hot); }
-  header { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin: 0 0 14px; }
+  header { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin: 0 0 14px; } header .links { display: flex; gap: 18px; }
   .brand { font: 700 28px/1 Kalam, cursive; color: var(--fg); text-decoration: none; } .brand span { color: var(--hot); }
   .back { color: var(--mute); text-decoration: none; font-size: 14px; } .back:hover { color: var(--fg); }
-  .title { margin: 0 0 12px; } .title small { display: block; color: var(--hot); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  /* ?embed: inside playground.html, which has its own header */
+  body.embed header { display: none; } body.embed main { width: min(100% - 24px, (100vh - 236px) * 1340 / 806, 1340px); padding-top: 10px; }
+  .title { margin: 0 0 12px; } #crumbs { margin: 0 0 6px; font-size: 14px; color: var(--mute); } #crumbs a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--mute); } #crumbs a:hover { color: var(--hot); border-color: var(--hot); } #crumbs[hidden] { display: none; } .title small { display: block; color: var(--hot); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
   .title h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; font-weight: 650; }
   .player { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
   .stage { position: relative; }
+  #marks { position: absolute; pointer-events: none; overflow: visible; } #marks line { stroke: var(--hot); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; opacity: .85; }
   canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; cursor: pointer; }
   .big { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fffd; background: #0009; color: #fff; cursor: pointer; box-shadow: 0 8px 30px #0008; display: grid; place-items: center; transition: transform .15s; }
   .big:hover { transform: scale(1.06); background: var(--hot); border-color: var(--hot); color: #10141b; } .big[hidden] { display: none; } .big svg { width: 34px; height: 34px; margin-left: 5px; }
@@ -39,9 +42,11 @@
   .row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
   .row button { width: 36px; height: 36px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; }
   .row button:hover, .row button:focus-visible { background: #ffffff14; outline: none; } .row button:disabled { opacity: .4; cursor: default; }
+  .strip #up { flex: none; max-width: 260px; border-color: var(--hot); color: var(--hot); } .strip #up[hidden] { display: none; } .strip #up span { max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }      /* back to the story this one was opened from */
+  .row button[hidden] { display: none; }      /* hidden wins over the row's grid: Save session shows only once there is something to save */
   .row svg { width: 20px; height: 20px; } .row .txt { width: auto; padding: 0 8px; font: 600 13px system-ui, sans-serif; }
   .row button[aria-pressed=false] { color: var(--mute); }
-  .row .conn { display: flex; align-items: center; gap: 6px; color: var(--mute); font-weight: 500; } .row .conn[hidden] { display: none; }
+  .row .conn { display: flex; align-items: center; gap: 6px; color: var(--mute); font-weight: 500; flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; } .row .conn[hidden] { display: none; }
   .conn i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); } .conn.live i { background: #6fcf8f; } .conn.waiting i { background: #e8b64c; } .conn.thinking i { background: #6fcf8f; animation: think 1s ease-in-out infinite alternate; } @keyframes think { to { opacity: .25; } } .conn.offline i { background: #e0675a; }
   #vol { width: 80px; accent-color: var(--fg); }
   /* the strip under the bar: every key that does something now. Left: what this scene offers (the things on screen, or
@@ -111,11 +116,11 @@
   body.frame .player { border: 0; border-radius: 0; } body.frame canvas { width: 100vw; }
 </style></head>
 <body><main>
-  <header><a class="brand" href="index.html">WINQ<span>Pen</span></a><a class="back" href="index.html">← All stories</a></header>
-  <div class="title"><small id="kicker"></small><h1 id="name"></h1></div>
+  <header><a class="brand" href="index.html">WINQ<span>Pen</span></a><nav class="links"><a class="back" href="index.html">← All stories</a><a class="back" href="https://github.com/TURYON-Tech-Labs/winqpen" target="_blank" rel="noopener">GitHub ↗</a><a class="back" href="https://news.ycombinator.com/item?id=50715708" target="_blank" rel="noopener">Show HN ↗</a></nav></header>
+  <div class="title"><nav id="crumbs" hidden></nav><small id="kicker"></small><h1 id="name"></h1></div>
   <div class="player" id="player">
     <div class="stage">
-      <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas>
+      <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas><svg id="marks" viewBox="0 0 1340 806" preserveAspectRatio="none" aria-hidden="true"></svg>
       <button class="big" id="big" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg></button>
       <p id="said"></p>
       <div id="list" hidden></div><div id="busy" hidden><i></i><h3></h3><p></p></div>
@@ -139,7 +144,7 @@
         <button id="full" title="Full screen (f)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
       <div class="strip" id="strip">
-        <span class="scene" id="scene"></span>
+        <button id="up" data-key="b" hidden></button><span class="scene" id="scene"></span>
         <span class="fixed"><button data-key=" " title="Play or pause"><kbd>Space</kbd><span id="kPlay">Play</span></button><button data-key="j" title="Back 10 s"><kbd>J</kbd><span>−10 s</span></button><button data-key="l" title="Forward 10 s"><kbd>L</kbd><span>+10 s</span></button><button data-key="0" title="Back to the start"><kbd>0</kbd><span>Start</span></button><button data-key="a" title="How WINQPen itself works, drawn here"><kbd>A</kbd><span>How it works</span></button></span>
       </div>
     </div>
@@ -167,8 +172,15 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 // written by targets/tizen/build.sh). api(path) is where every asking call and every answer goes.
 const API = window.WINQPEN_SERVER || '', api = (p) => (API ? `${API}/${p}${p.indexOf('?') < 0 ? '?' : '&'}t=${window.WINQPEN_TOKEN}` : p);
 const src = (p) => (API && /^made\//.test(p) ? api(p) : p);      // a story made on the Mac (made/<id>.json) and its voice come from there
-const file = q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), still = q.get('frame') === 'end';
-const id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, ''), name = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
+//   #z<…>       a story carried in the link itself, deflated and base64url (playground.html makes these)
+//   ?embed      inside playground.html: no header; &at=<s> opens at that moment, &playing plays from there
+// A story from a link is known to no server, so it cannot be asked about: it plays, and shows what it carries.
+const inline = location.hash.slice(0, 2) === '#z', embed = q.has('embed');
+if (embed) document.body.classList.add('embed');
+const still = q.get('frame') === 'end';
+// file, base, id: the story playing now; a click on a thing with a story of its own swaps it in (start)
+let file = inline ? 'link.json' : q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '');
+const name = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
 const svg = (d) => `<svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg>`;
 const ICON = { play: svg('M7 4l13 8-13 8z'), pause: svg('M6 4h4v16H6zM14 4h4v16h-4z'), replay: svg('M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z'),
   sound: svg('M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7v-2a2.5 2.5 0 0 0 0-3zM16 4.5a8.5 8.5 0 0 1 0 15v-2a6.5 6.5 0 0 0 0-11z'), muted: svg('M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1L23 9.4l-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z') };
@@ -184,7 +196,14 @@ fetch('gallery/index.json').then((r) => r.json()).then((ix) => {
 $('pick').onchange = () => { location.search = '?s=' + $('pick').value; };
 
 // the voice as an <audio> element, or null when the story has none or it will not load
-const voiceOf = (url) => WINQPen.voice(url || null);
+const voiceEl = new Audio();
+const voiceOf = (url) => WINQPen.voice(url || null).then((el) => (!el || document.body.classList.contains('tv') ? el : new Promise((ok) => {
+  const old = voiceEl.src; voiceEl.onloadedmetadata = () => ok(voiceEl); voiceEl.onerror = () => ok(el); voiceEl.src = el.src;
+  if (/^blob:/.test(old)) URL.revokeObjectURL(old);
+})));
+const fromLink = (z) => new Response(new Blob([Uint8Array.from(atob(z.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))]).stream()
+  .pipeThrough(new DecompressionStream('deflate-raw'))).text().then(JSON.parse);
+const INLINE = 'This story came in a link, so no agent can read it. To ask about it, save it as made/<id>.json, run npm start and open it from there.';
 
 // WHAT THE VIEWER DID (ASK.md section 5): every play, seek, click (and what it hit or missed), card, question and answer,
 // sent in batches to the local server (made/logs/<day>.jsonl) so the player and the stories can be improved from use.
@@ -195,12 +214,12 @@ let show = null;
 // connected: explore freely; "thinking" while it answers a question, as a video player shows buffering), waiting (the
 // local server takes questions, but no engine is connected: they wait, and are drawn when one comes), offline (no
 // server: it plays, and shows what is kept with the story). Shown when it cannot explore freely, or as chosen.
-let cap = { state: 'checking', open: null };
+let cap = { state: inline ? 'offline' : 'checking', open: null };
 const CONN = {
   live: ['Engine connected', 'An intelligence engine is connected: ask anything, draw any thing, go as deep as you like.'],
   thinking: ['Engine thinking', 'The engine is answering: what it draws appears here as soon as it is ready, as a video player fills its buffer.'],
   waiting: ['No engine · questions wait', 'The local server takes questions, but no intelligence engine is connected. Questions wait, and are drawn here when one connects. In Claude Code, run /loop /winqpen answer.'],
-  offline: ['Offline · showing what is kept', 'This copy has no connection to an engine: it plays the story and shows what is kept with it. To explore in depth, run npm start in the WINQPen folder and open the story from http://localhost:8000.'],
+  offline: inline ? ['From a link · plays only', INLINE] : ['Offline · showing what is kept', 'This copy has no connection to an engine: it plays the story and shows what is kept with it. To explore in depth, run npm start in the WINQPen folder and open the story from http://localhost:8000.'],
 };
 const connShow = () => q.get('status') || localStorage.getItem('winqpen.status') || 'issues';
 function showConn() {
@@ -216,8 +235,8 @@ function checkConn() {
   });
 }
 // with no server at all (a static host such as GitHub Pages) it stops asking: nothing there will ever answer
-const conn0 = still ? Promise.resolve() : checkConn();      // the first look; what follows waits for it
-if (!still) { const cc = setInterval(() => { if (cap.state === 'offline' && !API) return clearInterval(cc); if (!document.hidden) checkConn(); }, 8000); }
+const conn0 = still || inline ? Promise.resolve(showConn()) : checkConn();      // the first look; what follows waits for it
+if (!still && !inline) { const cc = setInterval(() => { if (cap.state === 'offline' && !API) return clearInterval(cc); if (!document.hidden) checkConn(); }, 8000); }
 const SID = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), LOG = [], opened = performance.now();
 let farthest = 0;
 function L(e, d) { if (!still) LOG.push(Object.assign({ e, sid: SID, story: file, ts: Date.now(), at: show ? Math.round(show.time * 100) / 100 : 0 }, d || {})); }
@@ -232,8 +251,34 @@ addEventListener('pagehide', () => { L('leave', { stayed: Math.round(performance
 addEventListener('error', (e) => L('error', { message: String(e.message).slice(0, 300) }));
 L('open', { w: innerWidth, h: innerHeight, ua: navigator.userAgent.replace(/^.*\) /, '').slice(0, 80) });
 
-fetch(src(file)).then((r) => r.json()).then((story) => {
+// THE SESSION: one page, many stories. start() plays a story in place of the one playing: a thing's deeper story
+// (`more`) opens here, playing, and Back (the crumbs above the title, or the browser's) returns to the one before.
+let gen = 0, trail = [];      // trail: the stories this session came through, [{ f, label }]
+const moreFile = (more) => (/\.json$/.test(more) ? more : `gallery/${more}.json`);
+function crumbs() {
+  const c = $('crumbs'); c.hidden = !trail.length; c.textContent = '';
+  trail.forEach((x, i) => { const a = document.createElement('a'); a.href = '#'; a.textContent = x.label; a.onclick = (e) => { e.preventDefault(); history.go(i - trail.length); }; c.append(i ? ' › ' : '← ', a); });
+  if (trail.length) c.append(' › ' + $('name').textContent);
+  const up = $('up'), to = trail[trail.length - 1]; up.hidden = !to;      // in the player itself: back to the story this one was opened from
+  if (to) { up.innerHTML = '<kbd>B</kbd><span></span>'; up.lastChild.textContent = '↩ ' + to.label; up.title = 'Back to ' + to.label; }
+}
+addEventListener('popstate', (e) => { if (!e.state || !e.state.f) return location.reload(); trail = e.state.trail || []; start(e.state.f, {}); });
+if (!inline && !embed && !still) history.replaceState({ f: file, trail: [] }, '');
+function start(f, o) {
+  const me = ++gen; o = o || {};
+  const every = (fn, ms) => { const h = setInterval(() => { if (me !== gen) return clearInterval(h); fn(); }, ms); };
+  const on = (to, k, fn, opt) => { const g = (e) => { if (me !== gen) return to.removeEventListener(k, g, opt); fn(e); }; to.addEventListener(k, g, opt); };
+  if (show) { show.close(); show = null; const c = $('c'), n = c.cloneNode(false); c.replaceWith(n); }      // a closed show has given its canvas back
+  file = f; base = file.slice(0, file.lastIndexOf('/') + 1); id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '');
+  ['card', 'list', 'busy', 'big', 'save'].forEach((k) => { $(k).hidden = true; }); $('said').textContent = ''; document.body.classList.remove('open', 'playing');
+  $('name').textContent = $('leanName').textContent = name(id); document.title = name(id) + ' · WINQPen';
+return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file)).then((r) => { if (!r.ok) throw new Error(r.status === 404 ? "there is no such story here" : "the server answered " + r.status); return r.json(); })).then((story) => {
+  if (me !== gen) return;
   $('kicker').textContent = story.kicker || '';
+  if (story.title) { $('name').textContent = $('leanName').textContent = story.title; document.title = story.title + ' · WINQPen'; }
+  crumbs();
+  if (inline) { $('name').textContent = $('leanName').textContent = name(String(story.id || 'a story')); document.title = $('name').textContent + ' · WINQPen'; }
+  if (inline && !embed) document.querySelector('header .back').insertAdjacentHTML('afterend', `<a class="back" href="playground.html${location.hash}">Edit this story →</a>`);
   // the script as written (the beats, or the commands), without the measured voice timing
   const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
   $('script').textContent = JSON.stringify(shown, null, 1);
@@ -251,14 +296,16 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
       const end = !show.playing && t >= show.duration; farthest = Math.max(farthest, t);
       if (end && wasPlaying) L('end', { dur: Math.round(show.duration * 10) / 10 }); wasPlaying = show.playing;
       $('at').textContent = `${clock(t)} / ${clock(show.duration)}`;
-      $('play').innerHTML = show.playing ? ICON.pause : end && started ? ICON.replay : ICON.play;
+      const ic = show.playing ? 'pause' : end && started ? 'replay' : 'play';      // only on a change: a new icon under a press loses the click
+      if ($('play').dataset.ic !== ic) { $('play').dataset.ic = ic; $('play').innerHTML = ICON[ic]; }
       $('play').title = show.playing ? 'Pause (k)' : end && started ? 'Play again' : 'Play (k)';
       $('kPlay').textContent = show.playing ? 'Pause' : end && started ? 'Play again' : 'Play';
       // at the end of a story that grew: the way the viewer went, numbered as on the sheet
       const trail = end && started && !note && show.trail ? show.trail() : [];
-      $('said').textContent = note || (trail.length ? 'Your path: ' + trail.map((x) => x.n + ' ' + x.to).join('  →  ') : started ? show.line() : '');
+      $('said').textContent = note || (trail.length ? 'Your path: ' + trail.map((x) => x.n + ' ' + x.to).join('  →  ') : started && !end ? show.line() : end && started && trail.length ? `Press B to go back to ${trail[trail.length - 1].label}` : '');      // at the end the drawing is clear to click
     },
   }).then((s) => {
+    if (me !== gen) { s.close(); return; }      // another story was asked for while this one loaded
     show = s; $('seek').max = show.duration; $('play').disabled = false; L('ready', { ms: Math.round(performance.now() - opened), dur: Math.round(show.duration * 10) / 10, things: WINQPen.things(story).length });
     const go = () => { started = true; note = ''; $('big').hidden = true; };
     const toggle = () => { go(); if (show.playing) { show.pause(); L('pause'); } else { $('card').hidden = true; L('play'); show.play(); } };
@@ -301,7 +348,18 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
     }
     // a click on the drawing: a drawn thing pauses there and shows what it knows; anywhere else plays or pauses
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const link = (more) => (/\.json$/.test(more) ? 'player.html?f=' + encodeURIComponent(more) : 'player.html?s=' + encodeURIComponent(more));
+    const link = (more) => (/\.json$/.test(more) ? 'player.html?f=' + encodeURIComponent(more) : 'player.html?s=' + encodeURIComponent(more)) + '&play';      // it opens playing
+    // a thing with a story of its own opens that story, here, playing; Back returns to this one
+    const deeper = (k) => {
+      if (audio && !audio.muted) { const p = audio.play(); audio.pause(); if (p && p.catch) p.catch(() => {}); }      // this click lets the next voice start
+      const st = { f: moreFile(k.more), trail: trail.concat({ f: file, label: $('name').textContent }) };
+      history.pushState(st, '', link(k.more)); trail = st.trail; start(st.f, { play: true });
+    };
+    // a thing with a story of its own opens that story; any other thing opens its card
+    const follow = (h, e) => { go(); if (h.thing && h.thing.more) { L('more', { thing: h.thing.label, to: h.thing.more, by: 'click' }); show.pause(); deeper(h.thing); return; }
+      const to = h.thing && !h.thing.about && (h.thing.sources || []).filter((x) => /^https?:/.test(x))[0];      // a thing that is only a link: open it
+      if (to) { L('source', { thing: h.thing.label, to, by: 'click' }); show.pause(); open(to, '_blank', 'noopener'); return; }
+      show.pause(); openCard(h, e); };
     const closeCard = () => { $('card').hidden = true; strip(); }, storyName = name;      // openCard has a `name` of its own: the thing's
     function openCard(hit, e) {      // on the half of the drawing away from the click, so the thing stays in view
       const r = $('c').getBoundingClientRect(); $('card').classList.toggle('left', e.clientX > r.left + r.width / 2);
@@ -314,7 +372,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
         + (d && shown[d.id] || !d && cap.state === 'offline' ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : cap.state === 'waiting' ? 'Draw it for me (when an agent comes) →' : 'Draw it for me →'}</button><br>`)
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(storyName(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
-        + (cap.state === 'offline' ? '<p class="status">Asking needs the local server: this copy shows what is kept with the story.</p>'
+        + (cap.state === 'offline' ? `<p class="status">${inline ? esc(INLINE) : 'Asking needs the local server: this copy shows what is kept with the story.'}</p>`
           : `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || (cap.state === 'waiting' ? 'No agent is answering right now: a question waits until one comes.' : ''))}</p>`);
       $('card').hidden = false; cardFor = { hit, e }; L('card', { thing: k.label, part: hit.part || null, about: !!k.about, deeper: !!d, more: !!k.more });
       if ($('showMe')) $('showMe').onclick = () => {
@@ -322,7 +380,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
         L('draw-asked', { thing: name }); $('showMe').textContent = 'Drawing it…'; $('showMe').disabled = true;
         ask(name, `Draw how ${k.label} works here, as a short story.`, hit.part);      // a viewer's question: answered before the background ones, and drawn when it comes
       };
-      const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = () => L('more', { thing: k.label, to: k.more });
+      const more = $('cardBody').querySelector('a.deeper'); if (more) more.onclick = (e) => { e.preventDefault(); L('more', { thing: k.label, to: k.more }); deeper(k); };
       if ($('askForm')) $('askForm').onsubmit = (ev) => { ev.preventDefault(); const text = $('askQ').value.trim(); if (text) ask(name, text, hit.part); };
       strip();
     }
@@ -344,7 +402,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
       }
       seen = seen.filter((s) => now[s.key]).map((s) => now[s.key]); Object.keys(now).forEach((k) => { if (!seen.some((s) => s.key === k)) seen.push(now[k]); });
     }
-    const pick = (s) => { const r = $('c').getBoundingClientRect(), e = { clientX: r.left + s.fx * r.width, clientY: r.top + s.fy * r.height }, h = show.at(e); if (!h) return; go(); show.pause(); openCard(h, e); };
+    const pick = (s) => { const r = $('c').getBoundingClientRect(), e = { clientX: r.left + s.fx * r.width, clientY: r.top + s.fy * r.height }, h = show.at(e); if (h) follow(h, e); };
     function strip() {
       if (still) return; if (show.time !== scannedAt) { scannedAt = show.time; scan(); }
       const cf = !$('card').hidden && cardFor, sc = $('scene'), over = () => sc.scrollWidth > sc.clientWidth; let keys;
@@ -365,7 +423,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
       } else if (fit < 9) build(fit);
       sceneKeys = keys;
     }
-    if (!still) setInterval(() => { if (!document.hidden) strip(); }, 250);
+    if (!still) every(() => { if (!document.hidden) strip(); }, 250);
     // ASKING (ASK.md): the question goes to the local server, an agent answers it in a file, and the answer is drawn here:
     // what the thing means on its card, and a few beats on a fresh board of this story
     let cardFor = null, busyFor = null; const waiting = {}, deep = {}, wanted = {}, shown = {}, learned = {};
@@ -403,7 +461,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
     }
     const status = (label, text) => { waiting[label] = text; if (busyFor && busyFor.name === label) busyText(text); if (cardFor && $('askStatus') && ((cardFor.hit.thing && (cardFor.hit.thing.id || cardFor.hit.thing.label)) || cardFor.hit.s) === label) $('askStatus').textContent = text; };
     const fromRoot = (p) => '../'.repeat(base.split('/').filter(Boolean).length) + p;      // a path from the served folder's root -> from this story's folder
-    if (!still) { conn0.then(() => learn(parts[0])).then(() => want(parts[0], story)); setInterval(() => { if (!document.hidden && cap.state !== 'offline') parts.forEach(learn); }, 4000); }
+    if (!still) { conn0.then(() => learn(parts[0])).then(() => want(parts[0], story)); every(() => { if (!document.hidden && cap.state !== 'offline') parts.forEach(learn); }, 4000); }
     function ask(label, text, part) {
       status(label, 'Asking…'); L('ask', { thing: label, q: text.slice(0, 500), part: part || null }); const t0 = Date.now();
       fetch(api('ask'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: file, to: label, q: text, at: show.time, part }) })
@@ -429,21 +487,37 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
     }
     $('cardX').onclick = closeCard;
     $('c').onclick = (e) => {
-      const hit = started && show.at(e), r = $('c').getBoundingClientRect();
+      const hit = show.at(e), r = $('c').getBoundingClientRect();
       if (started) L('click', { x: Math.round((e.clientX - r.left) / r.width * 1000) / 1000, y: Math.round((e.clientY - r.top) / r.height * 1000) / 1000, hit: hit ? hit.s : null, part: hit && hit.part || null, about: !!(hit && hit.thing && hit.thing.about) });
       if (!hit) { closeCard(); return toggle(); }
-      show.pause(); openCard(hit, e);
+      follow(hit, e);
     };
+    $('c').onmousemove = (e) => { $('c').style.cursor = show.at(e) ? 'pointer' : ''; };
+    // while it stands still, a dotted line under every drawn name that a click does something with
+    // ponytail: the main story's names only; names inside an answer get the pointer but no line
+    let markSig = '';
+    function marks() {
+      const c = $('c'), m = $('marks'), sig = show.playing ? 'p' : [show.time, c.offsetLeft, c.offsetTop, c.offsetWidth, c.offsetHeight, cap.state].join();
+      if (sig === markSig) return; markSig = sig; m.innerHTML = '';
+      Object.assign(m.style, { left: c.offsetLeft + 'px', top: c.offsetTop + 'px', width: c.offsetWidth + 'px', height: c.offsetHeight + 'px' });
+      if (show.playing || show.trail().length) return;
+      const cam = WINQPen.camera(show.story, show.time);
+      m.innerHTML = show.story.hits.filter((h) => !h.box && h.t <= show.time).map((h) => {
+        const k = WINQPen.thing(story, h.s); if (!k || !(k.about || k.more || (k.sources || []).length || cap.state !== 'offline')) return '';
+        const y = (h.y + h.h + 3) * cam.s + cam.y; return `<line x1="${h.x * cam.s + cam.x}" y1="${y}" x2="${(h.x + h.w) * cam.s + cam.x}" y2="${y}"/>`;
+      }).join('');
+    }
+    every(marks, 200);
     const KEYS = { ' ': toggle, k: toggle, arrowleft: () => skip(-5), arrowright: () => skip(5), j: () => skip(-10), l: () => skip(10),
-      m: () => audio && $('mute').click(), c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9), escape: closeCard };
+      m: () => audio && $('mute').click(), b: () => { if (trail.length) history.back(); }, c: cc, f: full, home: () => skip(-1e9), 0: () => skip(-1e9), escape: closeCard };
     // LEAN-BACK: the TV always, a browser in full screen. The controls hide after 4 s without input while it plays; the
     // first OK or Space only brings them back. On the TV, ◀ ▶ are 10 s, OK plays and pauses, ▲ shows the strip.
     const body = document.body, tv = body.classList.contains('tv'); let lastInput = performance.now();
     const wake = () => { body.classList.remove('idle'); lastInput = performance.now(); };
-    setInterval(() => { if (body.classList.contains('lean') && show.playing && $('card').hidden && performance.now() - lastInput > 4000) body.classList.add('idle'); }, 500);
-    ['mousemove', 'touchstart', 'click'].forEach((k) => addEventListener(k, wake, { passive: true }));
-    ['fullscreenchange', 'webkitfullscreenchange'].forEach((k) => document.addEventListener(k, () => { body.classList.toggle('lean', tv || !!(document.fullscreenElement || document.webkitFullscreenElement)); wake(); }));
-    addEventListener('keydown', (e) => {
+    every(() => { if (body.classList.contains('lean') && show.playing && $('card').hidden && performance.now() - lastInput > 4000) body.classList.add('idle'); }, 500);
+    ['mousemove', 'touchstart', 'click'].forEach((k) => on(window, k, wake, { passive: true }));
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((k) => on(document, k, () => { body.classList.toggle('lean', tv || !!(document.fullscreenElement || document.webkitFullscreenElement)); wake(); }));
+    on(window, 'keydown', (e) => {
       if (!body.classList.contains('lean')) return; const k = e.key.toLowerCase(), was = body.classList.contains('idle'); wake();
       if (!$('list').hidden) {      // the list has the keys while it is open
         e.preventDefault(); e.stopPropagation();
@@ -477,7 +551,7 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
     function choose(s) {
       const got = hitOf(s), h = got.h; hideList(); if (!h) return; const x = keyOf(h); L('list-pick', { thing: x.k.label });
       if (x.d) { busy(h, got.e, x.k.label, 'Drawing…'); draw(x.name, x.d.q, x.d, h.part); }
-      else if (x.k.more) { busy(h, got.e, x.k.label, 'Opening its story…'); location.href = link(x.k.more); }
+      else if (x.k.more) { deeper(x.k); }
       else if (cap.state !== 'offline') { busy(h, got.e, x.k.label, 'Asking…'); ask(x.name, `Draw how ${x.k.label} works here, as a short story.`, h.part); }
       else busy(h, got.e, x.k.label, x.k.about || 'Not drawn yet. Drawing it needs an agent, and this player cannot reach one.', true);      // nothing can draw it here: say what it is
     }
@@ -494,14 +568,14 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
         else if (c.do === 'making') { show.pause(); hideList(); closeCard(); busyFor = { name: '' }; $('busy').querySelector('h3').textContent = String(c.topic || '').slice(0, 80); busyText('Making a new story…'); $('busy').hidden = false; body.classList.add('open'); }
         else if (c.do === 'back') { if (!$('busy').hidden) unbusy(); else { hideList(); closeCard(); } }
       };
-      setInterval(() => {
+      every(() => {
         if (cap.state === 'offline' || cap.state === 'checking') return;
         fetch(api('tv/state'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: SID, opened: Date.now() - Math.round(performance.now() - opened), id, name: name(id), t: show.time, dur: show.duration, playing: show.playing,
           things: seen.map((x) => ({ key: x.key, label: x.label })), busy: $('busy').hidden ? null : { label: $('busy').querySelector('h3').textContent, text: $('busy').querySelector('p').textContent, done: $('busy').classList.contains('failed') } }) }).catch(() => {});
         fetch(api('tv/cmd?since=' + cmdAt)).then((r) => r.json()).then((x) => { if (cmdAt < 0) cmdAt = x.n; else x.cmds.forEach((c) => { cmdAt = Math.max(cmdAt, c.n); run(c); }); }, () => {});
       }, 700);
     }
-    addEventListener('keydown', (e) => {
+    on(window, 'keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
       const k = e.key.toLowerCase(), act = sceneKeys[k] || KEYS[k];
       if (!act || k === ' ' && e.target.tagName === 'BUTTON') return;      // a focused button takes Space as its own click
@@ -513,9 +587,29 @@ fetch(src(file)).then((r) => r.json()).then((story) => {
       document.body.classList.add('frame');
       document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
         words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
-    } else if (tv && q.has('play')) toggle(); else $('big').hidden = false;      // ?play (a story the phone chose): no cover, it starts
+    } else if (me === 1 && q.has('at')) { go(); show.seek(+q.get('at') || 0); if (q.has('playing')) show.play(); }      // the playground keeps your place across an edit
+    else if (o.play) {      // opened from a click in another story: it starts as a new story
+      // a browser may refuse a new page's voice until it is clicked: then it plays muted, saying how to hear it; one
+      // that refuses even that waits at the start with its play button
+      const may = () => (audio ? Promise.resolve(audio.play()).then(() => { audio.pause(); return true; }, () => false) : Promise.resolve(true));
+      may().then((ok) => (ok ? 'sound' : (audio.muted = true, may().then((m) => (m ? 'muted' : (audio.muted = false, 'wait')))))).then((how) => {
+        if (how === 'wait') { show.seek(0); $('big').hidden = false; return; }
+        if (how === 'muted') {
+          $('mute').innerHTML = ICON.muted; $('vol').value = 0;
+          const say = 'Sound is off: this browser starts a new page silently. Press M or the speaker to hear it.';
+          setTimeout(() => { note = say; setTimeout(() => { if (note === say) note = ''; }, 6000); }, 0);
+        }
+        toggle();
+      });
+    }
+    else $('big').hidden = false;
+    if (embed) { window.winqpenShow = show; tell(null); }      // ?play (a story the phone chose): no cover, it starts
   }));
-}).catch((err) => { $('said').textContent = 'Cannot play ' + file + ': ' + err.message; });
+}).catch((err) => { $('said').textContent = 'Cannot play ' + (inline ? 'this story' : file) + ': ' + err.message; if (embed) tell(err); });
+}
+start(file, { play: q.has('play') });
+// the playground around this page (same site) hears when the story is drawn, or why it could not be
+function tell(err) { try { if (parent !== window && parent.onWinqpen) parent.onWinqpen(err); } catch (e) { /* another site's page: it is not told */ } }
 // a: WINQPen's own architecture, as a story (gallery/winqpen-architecture.json), in place of whatever is loaded. Bound
 // here, apart from the show's keys, so it also works when the story asked for could not be played.
 addEventListener('keydown', (e) => {

@@ -257,7 +257,7 @@ if (tagged) for (const f of ['winqpen.js'].filter((f) => { try { git('cat-file',
 
 // the pages' own scripts parse: player.html and the TV's tv.js run in every browser and on the TV, where one stray
 // comment stops the player from loading at all (2026-12-01)
-for (const f of ['player.html', 'remote.html', 'targets/tizen/tv.js']) {
+for (const f of ['player.html', 'playground.html', 'remote.html', 'targets/tizen/tv.js']) {
   const src = fs.readFileSync(here + f, 'utf8')
   for (const js of f.endsWith('.js') ? [src] : [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]))
     assert.doesNotThrow(() => new vm.Script(js), `${f}: its script does not parse`)

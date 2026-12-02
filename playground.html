@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINQPen playground</title>
+<style>
+  @font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); }
+  :root { --bg: #10141b; --card: #171c25; --line: #2c3340; --fg: #ece6d6; --mute: #a6a59b; --hot: #f08a55; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .bar h1 { font: 700 26px/1 Kalam, cursive; margin: 0 8px 0 0; } .bar h1 a { color: inherit; text-decoration: none; } .bar h1 span { color: var(--hot); }
+  .bar .gap { flex: 1; } .bar small { color: var(--mute); }
+  button, select { background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--hot); } button:disabled { opacity: .5; cursor: default; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(320px, 2fr) 3fr; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 40vh 80vh; } }
+  textarea { width: 100%; height: 100%; resize: none; border: 0; border-right: 1px solid var(--line); padding: 14px 16px; background: var(--card); color: var(--fg); font: 13px/1.5 ui-monospace, monospace; tab-size: 1; outline: none; }
+  .stage { display: flex; flex-direction: column; min-height: 0; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; }
+  #msgs { list-style: none; margin: 0; padding: 4px 16px 8px; font-size: 14px; max-height: 30%; overflow: auto; border-top: 1px solid var(--line); }
+  #msgs li { padding: 3px 0 3px 10px; border-left: 3px solid var(--line); margin: 4px 0; } #msgs .error { border-color: #c0392b; color: #ff8a7a; } #msgs .warn { border-color: #d4a017; } #msgs .ok { border-color: #4caf50; color: var(--mute); }
+  a { color: var(--hot); }
+</style></head>
+<body>
+<div class="bar">
+  <h1><a href="./">WINQ<span>Pen</span></a></h1><small>playground: write a story, watch it draw</small>
+  <span class="gap"></span>
+  <select id="example" aria-label="Start from a gallery story"><option value="">Start from…</option></select>
+  <button id="share" title="Copy a link that plays this story in the player">Copy player link</button>
+  <button id="video" title="Record the story drawing itself, silent">Download video</button>
+  <a href="https://github.com/TURYON-Tech-Labs/winqpen/blob/main/FORMAT.md" target="_blank" rel="noopener">Format</a>
+</div>
+<main>
+  <textarea id="src" spellcheck="false" aria-label="The story's JSON"></textarea>
+  <div class="stage">
+    <iframe id="player" title="The player"></iframe>
+    <ul id="msgs"></ul>
+  </div>
+</main>
+<script src="winqpen.js"></script>
+<script>
+'use strict';
+// A story's JSON on the left; on the right the real player (player.html?embed), with all its controls, playing it.
+// The story travels in the player's link, deflated, after #z: nothing is sent anywhere. This page's own address keeps
+// the same #z, so a reload keeps your work. A story here has no voice: it draws silently at the pen's own speed.
+const $ = (id) => document.getElementById(id), frame = $('player');
+let gen = 0, recording = false, place = null, began = 0, text = '', packed = '';      // place: where the player was, kept through an edit
+const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const shown = () => { try { return frame.contentWindow.winqpenShow || null; } catch (e) { return null; } };
+
+// the script as written: no voice (it would no longer match once edited) and no frozen layout
+function bare(s) { const o = Object.assign({}, s); delete o.voice; delete o.audio; delete o.laidOut; if (o.beats) delete o.cmds; return o; }
+
+function say(list) { $('msgs').innerHTML = ''; list.forEach((m) => { const li = document.createElement('li'); li.className = m.level; li.textContent = (m.where ? m.where + ': ' : '') + m.says; $('msgs').appendChild(li); }); }
+
+// the link: the story, deflated and base64url
+const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const pipe = (bytes, t) => new Response(new Blob([bytes]).stream().pipeThrough(t)).arrayBuffer().then((a) => new Uint8Array(a));
+const pack = (t) => pipe(new TextEncoder().encode(t), new CompressionStream('deflate-raw')).then(b64);
+const unpack = (s) => pipe(unb64(s), new DecompressionStream('deflate-raw')).then((b) => new TextDecoder().decode(b));
+
+// the player in the frame says when it has drawn the story, or why it could not (player.html, tell)
+let lintNotes = [];
+window.onWinqpen = (err) => {
+  const ms = Math.round(performance.now() - began), s = shown();
+  if (err) { say([{ level: 'error', where: 'story', says: err.message }].concat(lintNotes)); return; }
+  say(lintNotes.concat({ level: 'ok', says: `redrawn in ${ms} ms · ${clock(s.duration)} · ${(text.length / 1024).toFixed(1)} KB of JSON` }));
+};
+
+// draw the text in the box: the player opens on its cover, or, after an edit, at the moment it was on
+function render(o) {
+  o = o || {}; const mine = ++gen;
+  let story; try { story = JSON.parse($('src').value); } catch (e) { say([{ level: 'error', where: 'JSON', says: e.message }]); return Promise.resolve(); }
+  lintNotes = WINQPen.lint(story); text = JSON.stringify(story);
+  const s = shown(); if (s) place = { t: s.time, playing: s.playing };
+  const keep = o.fresh ? null : place; if (o.fresh) place = null;
+  return pack(text).then((z) => {
+    if (mine !== gen) return;
+    packed = z; history.replaceState(null, '', '#z' + z); began = performance.now();
+    frame.src = 'player.html?embed&n=' + mine + (keep ? '&at=' + keep.t.toFixed(2) + (keep.playing ? '&playing' : '') : '') + '#z' + z;
+  });
+}
+
+let typing; $('src').oninput = () => { clearTimeout(typing); typing = setTimeout(render, 500); };
+$('src').onkeydown = (e) => { if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, ' '); } };
+
+$('share').onclick = () => {
+  if (!packed) return;
+  const url = new URL('player.html#z' + packed, location.href).href;
+  navigator.clipboard.writeText(url).then(() => { $('share').textContent = 'Link copied'; setTimeout(() => { $('share').textContent = 'Copy player link'; }, 1500); },
+    () => say([{ level: 'warn', says: 'could not copy; the link is: ' + url }]));
+};
+
+// the video: the player's canvas as it draws, from the start, held a second on the finished drawing. Real time, silent.
+$('video').onclick = () => {
+  const s = shown(); if (recording || !s || typeof MediaRecorder === 'undefined') return;
+  const type = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+  if (!type) { say([{ level: 'error', says: 'this browser cannot record a canvas' }]); return; }
+  recording = true; $('video').disabled = true; $('video').textContent = 'Recording…';
+  const parts = [], rec = new MediaRecorder(frame.contentDocument.getElementById('c').captureStream(30), { mimeType: type, videoBitsPerSecond: 6e6 });
+  rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+  rec.onstop = () => {
+    let id = 'winqpen'; try { id = JSON.parse($('src').value).id || id; } catch (e) { /* keep the default name */ }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type })); a.download = id + (type.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+    recording = false; $('video').disabled = false; $('video').textContent = 'Download video';
+  };
+  const big = frame.contentDocument.getElementById('big'); if (big) big.hidden = true;
+  rec.start(); s.seek(0); s.play();
+  const watch = setInterval(() => { if (s.time >= s.duration || !s.playing) { clearInterval(watch); setTimeout(() => rec.stop(), 1000); } }, 100);
+};
+
+// examples: the gallery's stories, as they were written
+fetch('gallery/index.json').then((r) => r.json()).then((ix) => ix.forEach((x) => { const op = document.createElement('option'); op.value = x.id; op.textContent = x.id.replace(/-/g, ' '); $('example').appendChild(op); }), () => {});
+function load(id) { return fetch('gallery/' + encodeURIComponent(id) + '.json').then((r) => r.json()).then((s) => { $('src').value = JSON.stringify(bare(s), null, 1); return render({ fresh: true }); }); }
+$('example').onchange = () => { if ($('example').value) load($('example').value); $('example').value = ''; };
+
+// the start: the story in this page's link, or the hello story
+const h = location.hash.slice(0, 2) === '#z' ? location.hash.slice(2) : '';
+(h ? unpack(h).then((t) => { $('src').value = JSON.stringify(JSON.parse(t), null, 1); return render({ fresh: true }); }) : Promise.reject())
+  .catch(() => { if (h) say([{ level: 'error', says: 'this link does not hold a story' }]); return h ? null : load('hello'); });
+</script>
+</body></html>

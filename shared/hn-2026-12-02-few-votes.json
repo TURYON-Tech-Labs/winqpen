@@ -1,0 +1,168 @@
+{
+ "v": 2,
+ "id": "hn-2026-12-02-few-votes",
+ "title": "Seen by few, so far",
+ "kicker": "Show HN · 2026-12-02 · votes as of 2 Dec, 08:22 UTC",
+ "why": "For whoever reads every Show HN: the posts in today's themes that almost nobody has seen yet, by theme. Points and comments from hn.algolia.com at 08:22 UTC.",
+ "sources": [
+  "https://hn.algolia.com/api/v1/search?tags=show_hn"
+ ],
+ "beats": [
+  {
+   "say": "Of the thirty four posts drawn here, twenty seven had three points or fewer this morning, and almost none had a comment.",
+   "form": "multiples",
+   "n": 34,
+   "shape": "page",
+   "odd": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "label": "27 of 34: 3 points or fewer",
+   "h": 140
+  },
+  {
+   "say": "Three were seen: Draftmux with two hundred and five points, GoModel with sixty, and the Age of Empires port with fourteen. Most of the rest have one.",
+   "form": "quantity",
+   "size": "full",
+   "h": 170,
+   "scale": "log",
+   "unit": "points",
+   "items": [
+    {
+     "label": "Draftmux",
+     "value": 205,
+     "show": "205",
+     "hot": true,
+     "sources": [
+      "https://news.ycombinator.com/item?id=50713581"
+     ]
+    },
+    {
+     "label": "GoModel",
+     "value": 60,
+     "show": "60",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50715415"
+     ]
+    },
+    {
+     "label": "AoE2",
+     "value": 14,
+     "show": "14",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50713008"
+     ]
+    },
+    {
+     "label": "most others",
+     "value": 1,
+     "show": "1"
+    }
+   ]
+  },
+  {
+   "say": "Here is where the barely seen ones are. Click a theme to open it; every post in it links to its thread.",
+   "form": "quantity",
+   "size": "full",
+   "h": 300,
+   "label": "posts with 3 points or fewer",
+   "unit": "posts",
+   "items": [
+    {
+     "label": "many agents",
+     "value": 5,
+     "show": "5 of 5",
+     "more": "shared/hn-2026-12-02-many-agents.json"
+    },
+    {
+     "label": "containing agents",
+     "value": 5,
+     "show": "5 of 6",
+     "more": "shared/hn-2026-12-02-containing-agents.json"
+    },
+    {
+     "label": "learn by playing",
+     "value": 5,
+     "show": "5 of 5",
+     "more": "shared/hn-2026-12-02-learn-by-playing.json"
+    },
+    {
+     "label": "context and tokens",
+     "value": 4,
+     "show": "4 of 4",
+     "more": "shared/hn-2026-12-02-context-and-tokens.json"
+    },
+    {
+     "label": "models",
+     "value": 4,
+     "show": "4 of 5",
+     "more": "shared/hn-2026-12-02-models.json"
+    },
+    {
+     "label": "trusting output",
+     "value": 2,
+     "show": "2 of 4",
+     "more": "shared/hn-2026-12-02-trusting-output.json"
+    },
+    {
+     "label": "gateways",
+     "value": 1,
+     "show": "1 of 2",
+     "more": "shared/hn-2026-12-02-gateways.json"
+    },
+    {
+     "label": "systems craft",
+     "value": 1,
+     "show": "1 of 3",
+     "more": "shared/hn-2026-12-02-systems-craft.json"
+    }
+   ]
+  }
+ ],
+ "audio": "hn-2026-12-02-few-votes.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.236,
+    "text": "Of the thirty four posts drawn here, twenty seven had three points or fewer this morning, and almost none had a comment."
+   },
+   {
+    "start": 8.536,
+    "end": 19.245,
+    "text": "Three were seen: Draftmux with two hundred and five points, GoModel with sixty, and the Age of Empires port with fourteen. Most of the rest have one."
+   },
+   {
+    "start": 19.545,
+    "end": 26.585,
+    "text": "Here is where the barely seen ones are. Click a theme to open it; every post in it links to its thread."
+   }
+  ]
+ }
+}

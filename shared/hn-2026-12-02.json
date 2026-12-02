@@ -1,0 +1,123 @@
+{
+ "v": 2,
+ "id": "hn-2026-12-02",
+ "kicker": "Show HN · 2026-12-02 · the day in eight themes",
+ "title": "Show HN, 2 December 2026",
+ "why": "One picture of the day's Show HN posts; each theme opens its own story, and each post in it links to its thread.",
+ "beats": [
+  {
+   "say": "Two hundred and thirty two Show HN posts in a day. Forty one of them fall into eight themes of related work, and most of those were seen by few. Click any part to open it.",
+   "form": "flow",
+   "h": 150,
+   "steps": [
+    {
+     "label": "232 Show HN posts",
+     "sym": "page"
+    },
+    {
+     "label": "8 themes",
+     "sym": "board",
+     "hot": true
+    },
+    {
+     "label": "seen by few",
+     "sym": "search",
+     "about": "27 of the 34 posts drawn here had 3 points or fewer at 08:22 UTC.",
+     "more": "shared/hn-2026-12-02-few-votes.json"
+    }
+   ]
+  },
+  {
+   "say": "Four are about agents: running many at once, fencing them in, checking what they write, and feeding them context.",
+   "form": "scene",
+   "h": 215,
+   "things": [
+    {
+     "id": "many",
+     "label": "many agents",
+     "sym": "agent",
+     "hot": true,
+     "about": "Twelve posts are the same tool: one engineer running many coding agents at once. Five of them, and what they share.",
+     "more": "shared/hn-2026-12-02-many-agents.json"
+    },
+    {
+     "id": "contain",
+     "label": "containing agents",
+     "sym": "sandbox",
+     "about": "Six posts fence off what a hijacked agent can reach: sandboxes, micro VMs, scoped secrets, a payment gate.",
+     "more": "shared/hn-2026-12-02-containing-agents.json"
+    },
+    {
+     "id": "trust",
+     "label": "trusting output",
+     "sym": "check",
+     "about": "Four posts check what agents produce: risk scores for pull requests, review gates, fixes for broken bumps.",
+     "more": "shared/hn-2026-12-02-trusting-output.json"
+    },
+    {
+     "id": "context",
+     "label": "context and tokens",
+     "sym": "file",
+     "about": "Four posts fight the context window: cache misses, code search over MCP, notes that survive compaction.",
+     "more": "shared/hn-2026-12-02-context-and-tokens.json"
+    }
+   ]
+  },
+  {
+   "say": "And four are not: gateways, models, learning by playing, and plain systems craft.",
+   "form": "scene",
+   "h": 215,
+   "things": [
+    {
+     "id": "gateways",
+     "label": "gateways",
+     "sym": "router",
+     "about": "Two posts put a gateway in the middle: one in front of the models, one in front of MCP tools.",
+     "more": "shared/hn-2026-12-02-gateways.json"
+    },
+    {
+     "id": "models",
+     "label": "models",
+     "sym": "model",
+     "about": "Five posts on what models are made of and what they fit into: tables, ternary weights, a smaller KV cache.",
+     "more": "shared/hn-2026-12-02-models.json"
+    },
+    {
+     "id": "learn",
+     "label": "learn by playing",
+     "sym": "browser",
+     "about": "Five posts teach by letting you play with the thing itself, from NeurIPS maps to an FPGA board.",
+     "more": "shared/hn-2026-12-02-learn-by-playing.json"
+    },
+    {
+     "id": "craft",
+     "label": "systems craft",
+     "sym": "chip",
+     "about": "Three posts solve old, hard problems carefully: a decompiled game, async Python, typed plain JavaScript.",
+     "more": "shared/hn-2026-12-02-systems-craft.json"
+    }
+   ]
+  }
+ ],
+ "audio": "hn-2026-12-02.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 12.396,
+    "text": "Two hundred and thirty two Show HN posts in a day. Forty one of them fall into eight themes of related work, and most of those were seen by few. Click any part to open it."
+   },
+   {
+    "start": 12.696,
+    "end": 19.8,
+    "text": "Four are about agents: running many at once, fencing them in, checking what they write, and feeding them context."
+   },
+   {
+    "start": 20.1,
+    "end": 25.561,
+    "text": "And four are not: gateways, models, learning by playing, and plain systems craft."
+   }
+  ]
+ }
+}
