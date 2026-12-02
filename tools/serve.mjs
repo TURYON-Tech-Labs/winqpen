@@ -12,6 +12,7 @@ import http from 'node:http'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import os from 'node:os'
+import { terminal } from './qr.mjs'
 
 const here = path.dirname(path.dirname(new URL(import.meta.url).pathname)), port = +(process.argv.slice(2).find((a) => /^\d+$/.test(a)) || 8000)
 // --lan: also take requests from this network (a TV, a phone), each with the token from made/lan-token (made once, kept
@@ -71,14 +72,15 @@ function ask(q, r) {
 // THE TV'S CHANNEL (targets/README.md): a TV player says what it shows (POST /tv/state, about once a second) and takes
 // what the phone asks of it (GET /tv/cmd?since=<n>); the phone (remote.html) reads the first and adds to the second.
 // Kept in memory: one screen, the last 50 commands.
-const room = { screens: {}, n: Date.now(), cmds: [] }      // n from the clock: a restarted server never reuses a number a TV has already seen
+const room = { screens: {}, n: Date.now(), cmds: [], waiting: [] }      // n from the clock: a restarted server never reuses a number a TV has already seen
 // each screen (a TV app, a browser in ?tv) reports on its own; the phone is shown the one opened last of those still reporting
 function tvState(q, r) { body(q, r, 65536, (a) => { room.screens[String(a.sid || '')] = Object.assign({}, a, { at: Date.now() }); json(r, 200, { ok: true }) }) }
 const screen = () => Object.values(room.screens).filter((s) => Date.now() - s.at < 5000).sort((a, b) => (b.opened || 0) - (a.opened || 0))[0] || {}
 function tvCmd(q, r) {
   body(q, r, 4096, (a) => {
-    if (!['toggle', 'skip', 'pick', 'story', 'making', 'back'].includes(a.do)) return json(r, 400, { error: 'do: toggle, skip, pick, story, making or back' })
+    if (!['toggle', 'skip', 'pick', 'story', 'making', 'back', 'seek'].includes(a.do)) return json(r, 400, { error: 'do: toggle, skip, pick, story, making, back or seek' })
     room.cmds.push(Object.assign({}, a, { n: ++room.n })); room.cmds = room.cmds.slice(-50); json(r, 200, { n: room.n })
+    room.waiting.splice(0).forEach((w) => w())      // a screen holding a request open gets it at once
   })
 }
 // a new story, asked for by its topic (the phone's "New story"): filed as made/asks/n-*.json for an agent to write as a
@@ -116,7 +118,12 @@ http.createServer((q, r) => {
   }
   if (q.method === 'GET' && route === '/status') return status(q, r)
   if (q.method === 'GET' && route === '/tv/state') return json(r, 200, screen())
-  if (q.method === 'GET' && route === '/tv/cmd') { const since = +url.searchParams.get('since'); return json(r, 200, { n: room.n, cmds: since < 0 ? [] : room.cmds.filter((c) => c.n > since) }) }
+  if (q.method === 'GET' && route === '/tv/cmd') {      // ?wait=1: held open until a command comes (or 20 s), so the screen acts as the phone asks
+    const since = +url.searchParams.get('since'), reply = () => json(r, 200, { n: room.n, cmds: since < 0 ? [] : room.cmds.filter((c) => c.n > since) })
+    if (!url.searchParams.has('wait') || since < 0 || room.n > since) return reply()
+    let done = false; const w = () => { if (!done) { done = true; clearTimeout(t); reply() } }, t = setTimeout(() => { room.waiting = room.waiting.filter((x) => x !== w); w() }, 20e3)
+    room.waiting.push(w); r.on('close', () => { done = true; clearTimeout(t); room.waiting = room.waiting.filter((x) => x !== w) }); return
+  }
   if (q.method === 'POST') return POSTS[route] ? POSTS[route](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want, /new, /log, /tv/state and /tv/cmd' })
   const rel = decodeURIComponent(route), f = path.join(here, rel === '/' ? '/index.html' : rel)
   if (/^\/made\/(asks\/[qwn]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
@@ -134,7 +141,9 @@ http.createServer((q, r) => {
   if (!LAN) return
   const ip = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal && !/^100\./.test(i.address)).map((i) => i.address)[0]      // the Wi-Fi address, not Tailscale's
   console.log(`On this network (${ip}):
-  the screen: open http://${ip}:${port}/player.html?tv&t=${TOKEN}  on a TV's browser, a tablet, or a laptop on the TV
-  the remote: open http://${ip}:${port}/remote.html?t=${TOKEN}  on your phone
+  this computer as the screen: open http://localhost:${port}/player.html?tv  (click it once, so it may play sound)
+  another screen: open http://${ip}:${port}/player.html?tv&t=${TOKEN}  on a TV's browser, a tablet, or a laptop on the TV
+  the remote: open http://${ip}:${port}/remote.html?t=${TOKEN}  on your phone, or point its camera here:
+${terminal(`http://${ip}:${port}/remote.html?t=${TOKEN}`)}
   (a Samsung TV app built now with targets/tizen/build.sh reaches http://${ip}:${port} with this token)`)
 })

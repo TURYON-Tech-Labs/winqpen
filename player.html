@@ -197,7 +197,7 @@ $('pick').onchange = () => { location.search = '?s=' + $('pick').value; };
 
 // the voice as an <audio> element, or null when the story has none or it will not load
 const voiceEl = new Audio();
-const voiceOf = (url) => WINQPen.voice(url || null).then((el) => (!el || document.body.classList.contains('tv') ? el : new Promise((ok) => {
+const voiceOf = (url) => WINQPen.voice(url || null).then((el) => (!el || window.WINQPEN_TV ? el : new Promise((ok) => {
   const old = voiceEl.src; voiceEl.onloadedmetadata = () => ok(voiceEl); voiceEl.onerror = () => ok(el); voiceEl.src = el.src;
   if (/^blob:/.test(old)) URL.revokeObjectURL(old);
 })));
@@ -397,8 +397,10 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file))
     function scan() {
       const r = $('c').getBoundingClientRect(), now = {}, W = 67, H = 40;
       for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-        const fx = (i + .5) / W, fy = (j + .5) / H, h = show.at({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height }); if (!h || !h.thing) continue;
-        const key = (h.part || '') + '|' + h.thing.id; if (!now[key]) now[key] = { key, label: h.thing.label, fx, fy };
+        const fx = (i + .5) / W, fy = (j + .5) / H, h = show.at({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height }); if (!h) continue;
+        // an early story (pen commands, no beats) names no things: its drawn labels stand in, as a click on one opens its card
+        const word = !h.thing && !story.beats && h.s && h.s.trim().split(/\s+/).length <= 4 ? h.s.trim() : null; if (!h.thing && !word) continue;
+        const key = (h.part || '') + '|' + (h.thing ? h.thing.id : word); if (!now[key]) now[key] = { key, label: h.thing ? h.thing.label : word, fx, fy };
       }
       seen = seen.filter((s) => now[s.key]).map((s) => now[s.key]); Object.keys(now).forEach((k) => { if (!seen.some((s) => s.key === k)) seen.push(now[k]); });
     }
@@ -559,21 +561,31 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file))
     // it, through the server's channel (tools/serve.mjs, POST /tv/state, GET /tv/cmd). A pick is the list's OK.
     if (tv && !still) {
       let cmdAt = -1;
+      // a story the phone chose starts a new trail, in this same page (so its voice may play)
+      const fresh = (f) => { const st = { f, trail: [] }; history.pushState(st, '', '?f=' + encodeURIComponent(f) + (q.has('tv') ? '&tv' : '')); trail = []; start(f, { play: true }); };
       const run = (c) => {
         wake(); L('phone', { do: c.do });
-        if (c.do === 'toggle') toggle(); else if (c.do === 'skip') skip(+c.by || 0);
+        if (c.do === 'toggle') {
+          const wanted = !show.playing; toggle();
+          // a laptop's browser plays no sound until the page has had one click of its own: say so on the screen
+          if (wanted && !window.WINQPEN_TV) setTimeout(() => { if (!show.playing) { note = 'Click once on this screen so it can play sound; then the phone drives it.'; $('said').textContent = note; } }, 900);
+        } else if (c.do === 'skip') skip(+c.by || 0);
+        else if (c.do === 'seek' && isFinite(c.to)) { go(); L('skip', { to: +c.to, by: 'phone' }); show.seek(+c.to); }      // the phone's bar
         else if (c.do === 'pick') { const s = seen.filter((x) => x.key === c.key)[0]; if (s) { hideList(); choose(s); } }
-        else if (c.do === 'story' && /^[\w-]+$/.test(c.id || '')) location.search = '?s=' + c.id + '&play' + (q.has('tv') ? '&tv' : '');      // sent from the phone: it plays at once
-        else if (c.do === 'story' && /^made\/[\w-]+\.json$/.test(c.f || '')) location.search = '?f=' + c.f + '&play' + (q.has('tv') ? '&tv' : '');      // a new story, made on the Mac
+        else if (c.do === 'story' && /^[\w-]+$/.test(c.id || '')) fresh(`gallery/${c.id}.json`);      // sent from the phone: it plays at once, here
+        else if (c.do === 'story' && /^(made|shared)\/[\w-]+\.json$/.test(c.f || '')) fresh(c.f);      // a new story, made on the Mac
         else if (c.do === 'making') { show.pause(); hideList(); closeCard(); busyFor = { name: '' }; $('busy').querySelector('h3').textContent = String(c.topic || '').slice(0, 80); busyText('Making a new story…'); $('busy').hidden = false; body.classList.add('open'); }
-        else if (c.do === 'back') { if (!$('busy').hidden) unbusy(); else { hideList(); closeCard(); } }
+        else if (c.do === 'back') { if (!$('busy').hidden) unbusy(); else if (!$('list').hidden || !$('card').hidden) { hideList(); closeCard(); } else if (trail.length) history.back(); }
       };
       every(() => {
         if (cap.state === 'offline' || cap.state === 'checking') return;
-        fetch(api('tv/state'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: SID, opened: Date.now() - Math.round(performance.now() - opened), id, name: name(id), t: show.time, dur: show.duration, playing: show.playing,
+        fetch(api('tv/state'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: SID, opened: Date.now() - Math.round(performance.now() - opened), id, name: $('name').textContent, up: trail.length ? trail[trail.length - 1].label : null, t: show.time, dur: show.duration, playing: show.playing,
           things: seen.map((x) => ({ key: x.key, label: x.label })), busy: $('busy').hidden ? null : { label: $('busy').querySelector('h3').textContent, text: $('busy').querySelector('p').textContent, done: $('busy').classList.contains('failed') } }) }).catch(() => {});
-        fetch(api('tv/cmd?since=' + cmdAt)).then((r) => r.json()).then((x) => { if (cmdAt < 0) cmdAt = x.n; else x.cmds.forEach((c) => { cmdAt = Math.max(cmdAt, c.n); run(c); }); }, () => {});
       }, 700);
+      // the phone's commands: one request held open by the server (?wait), answered the moment the phone sends one
+      const pull = () => { if (me !== gen) return; if (cap.state === 'offline' || cap.state === 'checking') return setTimeout(pull, 700);
+        fetch(api('tv/cmd?wait=1&since=' + cmdAt)).then((r) => r.json()).then((x) => { if (me !== gen) return; if (cmdAt < 0) cmdAt = x.n; else x.cmds.forEach((c) => { cmdAt = Math.max(cmdAt, c.n); run(c); }); pull(); }, () => setTimeout(pull, 1000)); };
+      pull();
     }
     on(window, 'keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;

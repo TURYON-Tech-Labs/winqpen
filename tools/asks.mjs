@@ -24,6 +24,7 @@ const [cmd, ...rest] = process.argv.slice(2), flag = (f) => rest.includes(f), op
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const rank = (a) => (a.kind === 'explain' ? 1 : 0)
 const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f))
+  .filter((a) => !a.story || fs.existsSync(here + a.story))      // a story renamed or removed since: its questions can never be shown
   .sort((a, b) => rank(a) - rank(b) || (a.depth || 0) - (b.depth || 0) || (a.asked < b.asked ? -1 : 1))
 const write = (f, o) => { fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(f + '.tmp', f) }      // whole, or not at all: the player may read it at any moment
 

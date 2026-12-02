@@ -28,14 +28,16 @@ How player features stay the same everywhere:
 
 The TV can ask this Mac's agent and be steered from a phone. Both go through the Mac's server:
 
-1. Run `npm start -- --lan`. It makes a token once (`made/lan-token`) and prints the phone's link, for example
-   `http://<your computer>:8000/remote.html?t=…`. Open that link on the iPhone; Add to Home Screen keeps it.
+1. Run `npm start -- --lan`. It makes a token once (`made/lan-token`) and prints the phone's link with a QR code, for example
+   `http://<your computer>:8000/remote.html?t=…`. Open that link on the iPhone (or point its camera at the code); Add to Home Screen keeps it.
 2. Run `targets/tizen/build.sh`. With a token present, it builds the Mac's Wi-Fi address and the token into the app
    (`server.js`). Set `WINQPEN_SERVER` to use another address. If the Mac's address changes, build again.
 3. Have an agent answer: in Claude Code, `/loop /winqpen answer`.
 
 While the story plays, the TV sends what it shows to the Mac about once a second and picks up what the phone asked.
-On the phone you get play, pause, ±10 s, the things on screen, and another story. Tapping a thing is the same as
+The phone's commands reach the screen at once (the screen holds `GET /tv/cmd?wait=1` open).
+On the phone you get play, pause, ±10 s, a bar to seek with, the things on screen, a box to say or type a topic for a
+new story, and the gallery's stories under "Try one". Tapping a thing is the same as
 picking it from the TV's ▲ list: the TV draws it, with the loading ring while the agent answers, and the phone shows
 the same progress. A drawn answer has things of its own, so the phone's list grows as you go deeper.
 

@@ -10,6 +10,20 @@ that never runs. Read these before changing anything:
 - [FORMAT.md](FORMAT.md): the story format. A change to what a story may say is a change to this file.
 - [docs/VISION.md](docs/VISION.md): what must stay true.
 
+## Before every push: this repo is public
+
+**Critical. Every push goes to open source (github.com/TURYON-Tech-Labs/winqpen) and to the live site. Nothing is
+pushed without a clean review of the whole diff first.** Push only when the user asks, and before it:
+
+1. Read the full diff (`git status`, `git diff`, and every new file), not a summary of it.
+2. Nothing personal or private: no names, emails, home paths, tokens, keys, real network addresses, internal notes,
+   or anything from `winqpen-internal/`. Examples use made-up values.
+3. Nothing unfinished or unrelated: no debug code, test leftovers, scratch files or generated files (`made/`,
+   `.playwright-mcp/`, `dist/`).
+4. `npm test` passes (and `cd winqpen-rs && cargo test` when `winqpen.js` changed).
+5. A newcomer can use what changed: the README and the docs that describe it are updated in the same push.
+6. Say what was reviewed and what was left out, then commit and push.
+
 The rules that are easy to break:
 
 - Run `npm test` after every change to `winqpen.js`, a story or a tool. It is silent when everything holds.

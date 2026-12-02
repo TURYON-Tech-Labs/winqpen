@@ -5,8 +5,10 @@
   "description": "A pen for explanations: a story is a small script of what the pen draws, in time with a voice. One file, no build step, no dependencies.",
   "main": "winqpen.js",
   "type": "module",
+  "bin": { "winqpen": "bin/winqpen.mjs" },
   "scripts": {
     "start": "node tools/serve.mjs",
+    "tv": "node tools/serve.mjs 8000 --lan",
     "test": "node test/check.mjs",
     "test:visual": "node test/visual.cjs",
     "play": "node tools/play.mjs",
@@ -15,6 +17,8 @@
   },
   "files": [
     "winqpen.js",
+    "bin/",
+    "tools/",
     "fonts/",
     "FORMAT.md",
     "README.md",

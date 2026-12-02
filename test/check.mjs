@@ -269,3 +269,12 @@ for (const f of ['player.html', 'playground.html', 'remote.html', 'targets/tizen
   assert.doesNotThrow(() => WINQPen.layout(hostile), 'a thing named __proto__ or constructor breaks the layout')
   assert.doesNotThrow(() => WINQPen.tree({ w: 1340, h: 806 }, [{ parent: 'constructor', story: {} }, { parent: '__proto__', story: {} }], [100, 100]), 'an answer whose parent is named constructor breaks the tree')
 }
+
+// the QR code the server prints for the phone (tools/qr.mjs): when it was written the encoder was checked module for
+// module against segno (versions 1 to 9, every mask) and read back by OpenCV's decoder; these two hold it there
+{
+  const { qr } = await import('../tools/qr.mjs')
+  const print = (t) => crypto.createHash('sha1').update(qr(t).map((r) => r.map((d) => (d ? 1 : 0)).join('')).join('\n')).digest('hex').slice(0, 16)
+  assert.equal(print('hi'), 'ccc7a8bc2be478d7', 'tools/qr.mjs: the code for "hi" changed')
+  assert.equal(print('http://192.168.0.10:8000/remote.html?t=' + 'x'.repeat(32)), 'd471839189306e7e', 'tools/qr.mjs: the code for a remote link changed')
+}

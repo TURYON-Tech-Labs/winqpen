@@ -97,12 +97,37 @@ Examples to watch: [how a web page loads](https://turyon-tech-labs.github.io/win
 
 <sub>How it works on a TV, drawn by WINQPen (silent, 3× speed). **[Watch it with its voice ▶](https://turyon-tech-labs.github.io/winqpen/player.html?s=winqpen-on-a-tv)**</sub>
 
-1. On your computer, run `npm start -- --lan`. It prints two links.
-2. Open the **screen** link on the TV's browser (or a tablet, or a laptop plugged into the TV).
-3. Open the **remote** link on your phone.
+### Try it in two minutes: your laptop as the screen, your phone as the remote
 
-From the phone you can play, pause and skip, pick a thing on screen to have it drawn, or type any topic for a new
-story. A Samsung TV can also run it as an app: [targets/tizen](targets/tizen/README.md). If your phone can't reach
+The phone and the computer must be on the same Wi-Fi.
+
+1. Once, in this folder: `npm link`. It gives you the `winqpen` command.
+2. Run `winqpen tv`. It opens the screen in your browser and prints the phone's link with a QR code.
+3. Click the screen once, so the browser lets it play sound.
+4. Point your phone's camera at the QR code and open the link. Add it to your home screen to keep it.
+
+On the phone:
+
+- **The controls stay at the bottom**: play, pause, back and forward 10 s, and a bar you drag to seek. The screen
+  follows your finger as you drag.
+- **The things on screen fill the page** as they are drawn. Tap one to open it: its own story if it has one (with
+  a way back), or a drawn answer.
+- **Say or type a topic** in the box for a new story. On an iPhone, the 🎤 on the keyboard takes it by voice.
+- **Try one** (top right) lists the gallery's stories.
+
+A new story and a drawn answer are written by an agent on your computer. Start one in the repo with Claude Code:
+`/winqpen answer`. Without it, everything already in the gallery plays, and what you ask waits until an agent comes.
+
+Without `npm link`, `npm run tv` serves the same on port 8000; open the printed links yourself. The other commands:
+`winqpen start` (this computer only), `winqpen play <story.json>`, `winqpen voice <story.json>…`, `winqpen test`.
+
+### On a TV
+
+1. On your computer, run `winqpen tv` (or `npm start -- --lan`). It prints the links.
+2. Open the **another screen** link on the TV's browser (or a tablet, or a laptop plugged into the TV).
+3. Open the **remote** link on your phone, or scan its QR code.
+
+A Samsung TV can also run it as an app: [targets/tizen](targets/tizen/README.md). If your phone can't reach
 your computer, use [Tailscale](targets/README.md).
 
 ## How it works
