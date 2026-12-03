@@ -95,7 +95,8 @@ only changed lines are voiced again).
 A viewer pauses a story, clicks a drawn thing and types a question; it arrives as a file, and the answer you write is
 drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in the library folder. The loop:
 
-1. `npm start` must be running (it takes the questions). Then wait for one, in the background so you are told when it
+1. A server must be running (it takes the questions): `npm start`, or `winqpen desktop` or `winqpen tv` when the
+   viewer uses a phone. `winqpen status` says whether it is up and how many questions wait. Then wait for one, in the background so you are told when it
    comes: `node tools/asks.mjs wait`. It prints the question, the thing, what it already knows, and every sentence of
    the story (the one that names the thing is marked `→`).
 2. Answer what was asked, about that thing, in the story's own terms. Facts first, as in section 1.
@@ -108,10 +109,21 @@ drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in
 
 Questions come in three kinds (the `kind` that `wait` prints):
 
-- `story`: a viewer asked for a whole new story by its `topic` (the phone's "New story"). Make it as sections 1 to 4
-  say (`made/<id>.json`, `node tools/play.mjs made/<id>.json --no-open` until it is right, look at the picture), then
-  `node tools/asks.mjs answer <qid> --story made/<id>.json`. The TV plays it as soon as it is answered. Do not run
-  `play.mjs` without `--no-open` here: the viewer is watching the TV, not this Mac's browser.
+- `story`: a viewer asked for a whole new story by its `topic` (the phone's "New story") and is watching the screen.
+  Publish it beat by beat, so the first beat plays while you write the rest:
+  1. Plan the story (sections 1 and 2), then write only beat 1 to a file and run
+     `node tools/live.mjs beat <id> <beat1.json> --for <qid> --title "<short title>" --kicker "how it works · <topic>"`.
+     The screen starts playing it. Do this before any research that takes long.
+  2. Write the remaining beats as a list in one file and run `node tools/live.mjs beat <id> <rest.json>`: each is
+     published as it is voiced. A beat that cannot be drawn is refused with the reason: fix that beat and send it and
+     those after it again.
+  3. `node tools/live.mjs done <id>`.
+  Give every thing worth a card its `about` (one or two sentences) in the beat itself, so no background question is
+  needed for it. There is no time to look at the picture here: the checks stand in, so keep labels short, and fix
+  what `warn:` says in the next beat. A topic that needs checking on the web: start from what you know, say "about"
+  for what you are not sure of, and check while the first beats play. The older way still works for a story that
+  must be whole before it is seen: `made/<id>.json`, `node tools/play.mjs made/<id>.json --no-open`, then
+  `node tools/asks.mjs answer <qid> --story made/<id>.json`.
 
 - `question`: a viewer typed it and is waiting. Answer it first, and fully: `about`, `sources` and two or three
   `beats` when a picture helps. "Draw how X works here" is the card's "Draw it for me": it always needs `beats`.

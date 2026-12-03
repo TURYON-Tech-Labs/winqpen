@@ -278,3 +278,16 @@ for (const f of ['player.html', 'playground.html', 'remote.html', 'targets/tizen
   assert.equal(print('hi'), 'ccc7a8bc2be478d7', 'tools/qr.mjs: the code for "hi" changed')
   assert.equal(print('http://192.168.0.10:8000/remote.html?t=' + 'x'.repeat(32)), 'd471839189306e7e', 'tools/qr.mjs: the code for a remote link changed')
 }
+
+// a story still being written (tools/live.mjs) is played as it grows: a screen that drew the first beats must find
+// them where they were when more follow. So the first k beats of every gallery story are laid out as the whole story
+// lays them out, but for the closing commands (the camera's pull back to the whole sheet)
+for (const id of index.map((x) => x.id)) {
+  const s = JSON.parse(fs.readFileSync(here + `gallery/${id}.json`, 'utf8')); if (!s.beats || s.cmds) continue
+  const head = { v: s.v, id: s.id, kicker: s.kicker, title: s.title, objects: s.objects, land: s.land }, whole = Array.from(WINQPen.layout(Object.assign({}, head, { beats: s.beats })))
+  for (let k = 1; k < s.beats.length; k++) {
+    const part = Array.from(WINQPen.layout(Object.assign({}, head, { beats: s.beats.slice(0, k) })))
+    let same = 0; while (same < part.length && JSON.stringify(part[same]) === JSON.stringify(whole[same])) same++
+    assert.ok(part.length - same <= 2, `${id}: its first ${k} beats are drawn differently once more beats follow (command ${same + 1}), so a live story would jump`)
+  }
+}

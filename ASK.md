@@ -138,6 +138,17 @@ as `/winqpen <concept>` does (`made/<id>.json`, played once with `tools/play.mjs
 `{ "qid", "topic", "story": "made/<id>.json" }`. The surface that asked plays that story from its start. On the TV,
 the phone tells the TV to show it being made (`making`), and then to play it (`story` with `f`).
 
+**Beat by beat.** So the viewer is not kept waiting for the whole story, the agent can publish it one beat at a time:
+`node tools/live.mjs beat <id> <beats.json> --for <qid> --title <t> --kicker <k>`, then more beats, then
+`node tools/live.mjs done <id>`. Each beat is checked as part of the story so far, voiced and published:
+`made/<id>.json` is the story so far, marked `"live": true`, and the request is answered with the first beat, so the
+screen starts playing while the rest is written. The server sends each added beat to the screens as Server-Sent
+Events: `GET /stream?f=made/<id>.json` gives one event a line of `made/<id>.jsonl` (`{ "id", "v", "title", "kicker" }`,
+then `{ "n", "dur", "beat" }` for each beat, then `{ "done": true, "beats" }`), numbered, so a screen that reconnects is
+sent only what it missed. The player loads the story so far again where its last line ends and plays on; what was
+already drawn does not move, because a story's first beats are laid out the same whatever follows them. A player
+that reaches the end before the next beat says so and waits. A finished story is an ordinary `made/<id>.json`.
+
 ## 8. What stays true
 
 - **Answers are data.** The surface draws beats and shows text; nothing an agent sends runs.

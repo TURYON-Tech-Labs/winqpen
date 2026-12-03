@@ -20,7 +20,7 @@ const here = path.dirname(path.dirname(new URL(import.meta.url).pathname)), port
 // stories, answers, what things know, the asking calls and the TV's channel. Without --lan, nothing changes.
 const LAN = process.argv.includes('--lan'), TOKEN_FILE = path.join(here, 'made', 'lan-token')
 const TOKEN = LAN ? (fs.existsSync(TOKEN_FILE) ? fs.readFileSync(TOKEN_FILE, 'utf8').trim() : (fs.mkdirSync(path.dirname(TOKEN_FILE), { recursive: true }), fs.writeFileSync(TOKEN_FILE, crypto.randomBytes(16).toString('hex') + '\n'), fs.readFileSync(TOKEN_FILE, 'utf8').trim())) : null
-const FROM_LAN = /^\/(status|ask|want|new|log|tv\/(state|cmd)|remote\.html|player\.html|winqpen\.js|fonts\/[\w.-]+|gallery\/[\w.-]+|made\/[\w-]+\.(json|m4a)|made\/(answers|knows)\/[\w.-]+|made\/asks\/([qwn]-[\w-]+\.answer|listening)\.json)$/
+const FROM_LAN = /^\/(status|ask|want|new|log|stream|tv\/(state|cmd)|remote\.html|player\.html|winqpen\.js|fonts\/[\w.-]+|gallery\/[\w.-]+|made\/[\w-]+\.(json|m4a)|made\/(answers|knows)\/[\w.-]+|made\/asks\/([qwn]-[\w-]+\.answer|listening)\.json)$/
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.ttf': 'font/ttf', '.m4a': 'audio/mp4', '.png': 'image/png', '.css': 'text/css; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' }
 
@@ -100,7 +100,8 @@ const POSTS = { '/ask': ask, '/want': want, '/new': newStory, '/log': log, '/tv/
 function status(q, r) {
   let listening = false, open = { questions: 0, background: 0 }
   try { listening = Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(ASKS, 'listening.json'), 'utf8')).at) < 120e3 } catch {}
-  try { fs.readdirSync(ASKS).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(path.join(ASKS, f.replace(/\.json$/, '.answer.json')))).forEach((f) => { open[f[0] === 'w' ? 'background' : 'questions']++ }) } catch {}
+  try { fs.readdirSync(ASKS).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(path.join(ASKS, f.replace(/\.json$/, '.answer.json')))).forEach((f) => { let s = null; try { s = JSON.parse(fs.readFileSync(path.join(ASKS, f), 'utf8')).story } catch {}
+    if (!s || fs.existsSync(path.join(here, s))) open[f[0] === 'w' ? 'background' : 'questions']++ }) } catch {}      // as tools/asks.mjs counts: not those of a story that is gone
   json(r, 200, { asking: true, listening, open })
 }
 
@@ -118,6 +119,19 @@ http.createServer((q, r) => {
   }
   if (q.method === 'GET' && route === '/status') return status(q, r)
   if (q.method === 'GET' && route === '/tv/state') return json(r, 200, screen())
+  // A STORY STILL BEING WRITTEN (tools/live.mjs): its lines, made/<id>.jsonl, as Server-Sent Events, one event a line,
+  // numbered, so a screen that lost the connection is sent only what it missed (Last-Event-ID). It ends with the story.
+  if (q.method === 'GET' && route === '/stream') {
+    const f = url.searchParams.get('f') || ''; if (!/^made\/[\w-]+\.json$/.test(f)) return json(r, 400, { error: 'f: a story in made/, as made/<id>.json' })
+    const lines = path.join(here, f + 'l'); let sent = +(q.headers['last-event-id'] || 0) || 0
+    r.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' })
+    const push = () => {      // ponytail: the file is read again four times a second; a watcher if many screens ever stream at once
+      let all = []; try { all = fs.readFileSync(lines, 'utf8').split('\n').filter(Boolean) } catch {}
+      for (; sent < all.length; sent++) { r.write(`id: ${sent + 1}\ndata: ${all[sent]}\n\n`); if (/^\{"done":true/.test(all[sent])) { stop(); return r.end() } }
+    }
+    const tick = setInterval(push, 250), alive = setInterval(() => r.write(': here\n\n'), 15e3), stop = () => { clearInterval(tick); clearInterval(alive) }
+    r.on('close', stop); push(); return
+  }
   if (q.method === 'GET' && route === '/tv/cmd') {      // ?wait=1: held open until a command comes (or 20 s), so the screen acts as the phone asks
     const since = +url.searchParams.get('since'), reply = () => json(r, 200, { n: room.n, cmds: since < 0 ? [] : room.cmds.filter((c) => c.n > since) })
     if (!url.searchParams.has('wait') || since < 0 || room.n > since) return reply()

@@ -26,6 +26,7 @@ A story is one JSON object. Nothing in it runs: a player reads data and draws.
 | `kicker` | With `beats`: a small line at the top, such as `how it works · caching`. |
 | `voice` | `{ "engine", "lines": [{ "start", "end", "text", "cues" }] }`: each spoken line's start and end in seconds, on the audio's clock (0 is the start of the track). One line per beat, or per `say` command. `cues` (optional) is `{ "<words>": seconds into the line }` for the words named by `on`. |
 | `audio` | The voice track's file name, beside the story. |
+| `live` | `true` while the story is still being written (`tools/live.mjs`, ASK.md section 7): more beats will follow these. A player may wait for them; one that does not plays what is there. |
 | `laidOut` | With frozen `cmds`: the WINQPen version that laid them out. |
 | `land` | Format 3: `false` keeps the camera on the last board instead of pulling back to the whole sheet. |
 | `asks` | The answers the story grew while it played (section 7). |

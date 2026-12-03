@@ -272,7 +272,7 @@ function start(f, o) {
   file = f; base = file.slice(0, file.lastIndexOf('/') + 1); id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '');
   ['card', 'list', 'busy', 'big', 'save'].forEach((k) => { $(k).hidden = true; }); $('said').textContent = ''; document.body.classList.remove('open', 'playing');
   $('name').textContent = $('leanName').textContent = name(id); document.title = name(id) + ' · WINQPen';
-return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file)).then((r) => { if (!r.ok) throw new Error(r.status === 404 ? "there is no such story here" : "the server answered " + r.status); return r.json(); })).then((story) => {
+return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file), o.grow ? { cache: 'no-store' } : {}).then((r) => { if (!r.ok) throw new Error(r.status === 404 ? "there is no such story here" : "the server answered " + r.status); return r.json(); })).then((story) => {
   if (me !== gen) return;
   $('kicker').textContent = story.kicker || '';
   if (story.title) { $('name').textContent = $('leanName').textContent = story.title; document.title = story.title + ' · WINQPen'; }
@@ -587,6 +587,19 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file))
         fetch(api('tv/cmd?wait=1&since=' + cmdAt)).then((r) => r.json()).then((x) => { if (me !== gen) return; if (cmdAt < 0) cmdAt = x.n; else x.cmds.forEach((c) => { cmdAt = Math.max(cmdAt, c.n); run(c); }); pull(); }, () => setTimeout(pull, 1000)); };
       pull();
     }
+    // A LIVE STORY (tools/live.mjs): still being written. The server says when a beat is added (GET /stream, Server-Sent
+    // Events); the story so far is then loaded again where this one's last line ends, and plays on. What was drawn
+    // stays as it was: a story's first beats are laid out the same whatever follows them.
+    if (story.live && !still && window.EventSource) {
+      const have = story.beats.length, last = story.voice ? story.voice.lines[have - 1].end : show.duration; let more = 0, whole = false;
+      const es = new EventSource(api('stream?f=' + encodeURIComponent(file)));
+      es.onmessage = (e) => { if (me !== gen) return es.close(); let m = {}; try { m = JSON.parse(e.data); } catch (err) {} if (m.n > have) more = m.n; if (m.done) { whole = true; es.close(); if (m.beats > have) more = m.beats; } };
+      every(() => {
+        const ended = !show.playing && show.time >= show.duration, wait = 'The next part is being written…';
+        if (more && (show.time >= last - .02 || started && ended)) { es.close(); L('grew', { beats: more }); return start(file, { grow: true, at: last, play: show.playing || started && ended }); }
+        if (ended && started && !whole && !note) { note = wait; $('said').textContent = note; } else if (note === wait && (whole || !ended)) note = '';
+      }, 100);
+    }
     on(window, 'keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
       const k = e.key.toLowerCase(), act = sceneKeys[k] || KEYS[k];
@@ -600,6 +613,7 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file))
       document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
         words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
     } else if (me === 1 && q.has('at')) { go(); show.seek(+q.get('at') || 0); if (q.has('playing')) show.play(); }      // the playground keeps your place across an edit
+    else if (o.grow) { go(); show.seek(o.at); if (o.play) show.play(); }      // more of a live story has come: on from where it stood
     else if (o.play) {      // opened from a click in another story: it starts as a new story
       // a browser may refuse a new page's voice until it is clicked: then it plays muted, saying how to hear it; one
       // that refuses even that waits at the start with its play button

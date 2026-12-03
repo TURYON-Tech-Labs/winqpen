@@ -92,7 +92,7 @@ function making(topic, answer, since) {
       const on = !!x && Date.now() - Date.parse(x.at) < 90e3;
       $('making').textContent = on ? `Making "${topic}"… an agent is writing and voicing it (a few minutes${mins ? `, ${mins} so far` : ''}).` : `"${topic}" is waiting: no agent is answering right now. In Claude Code on the Mac: /loop /winqpen answer.`;
     });
-    setTimeout(() => making(topic, answer, since), 3000);
+    setTimeout(() => making(topic, answer, since), 1000);
   });
 }
 fetch(api('gallery/index.json')).then((r) => r.json()).then((ix) => {

@@ -8,7 +8,8 @@
   "bin": { "winqpen": "bin/winqpen.mjs" },
   "scripts": {
     "start": "node tools/serve.mjs",
-    "tv": "node tools/serve.mjs 8000 --lan",
+    "desktop": "node bin/winqpen.mjs desktop",
+    "tv": "node bin/winqpen.mjs tv",
     "test": "node test/check.mjs",
     "test:visual": "node test/visual.cjs",
     "play": "node tools/play.mjs",

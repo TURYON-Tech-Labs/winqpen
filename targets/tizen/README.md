@@ -4,6 +4,7 @@ The current `player.html` packaged as a TV app, in its lean-back TV layout. `tv.
 
 ```sh
 targets/tizen/build.sh <tv-ip>:26101 <signing-profile>   # build dist/tizen/WINQPen.wgt, install it, start it
+# the same by name, from any folder: winqpen tv build <tv-ip>:26101 <signing-profile>
 targets/tizen/build.sh --pack-only <signing-profile>     # build the .wgt and stop
 node targets/tizen/probe.mjs --tv <tv-ip>:26101 [--secs 20] [story ...]   # play stories on the TV, print the frame rate
 # or set WINQPEN_TV and WINQPEN_TIZEN_PROFILE once and leave the arguments out

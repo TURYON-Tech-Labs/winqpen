@@ -28,7 +28,7 @@ How player features stay the same everywhere:
 
 The TV can ask this Mac's agent and be steered from a phone. Both go through the Mac's server:
 
-1. Run `npm start -- --lan`. It makes a token once (`made/lan-token`) and prints the phone's link with a QR code, for example
+1. Run `winqpen tv` (or `npm start -- --lan`). It makes a token once (`made/lan-token`) and prints the phone's link with a QR code, for example
    `http://<your computer>:8000/remote.html?t=…`. Open that link on the iPhone (or point its camera at the code); Add to Home Screen keeps it.
 2. Run `targets/tizen/build.sh`. With a token present, it builds the Mac's Wi-Fi address and the token into the app
    (`server.js`). Set `WINQPEN_SERVER` to use another address. If the Mac's address changes, build again.

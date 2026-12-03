@@ -102,7 +102,7 @@ Examples to watch: [how a web page loads](https://turyon-tech-labs.github.io/win
 The phone and the computer must be on the same Wi-Fi.
 
 1. Once, in this folder: `npm link`. It gives you the `winqpen` command.
-2. Run `winqpen tv`. It opens the screen in your browser and prints the phone's link with a QR code.
+2. Run `winqpen desktop`. It opens the screen in your browser and prints the phone's link with a QR code.
 3. Click the screen once, so the browser lets it play sound.
 4. Point your phone's camera at the QR code and open the link. Add it to your home screen to keep it.
 
@@ -115,15 +115,26 @@ On the phone:
 - **Say or type a topic** in the box for a new story. On an iPhone, the 🎤 on the keyboard takes it by voice.
 - **Try one** (top right) lists the gallery's stories.
 
-A new story and a drawn answer are written by an agent on your computer. Start one in the repo with Claude Code:
+A new story plays while it is still being written: the agent sends it beat by beat (Server-Sent Events), and the
+screen starts on the first beat. A new story and a drawn answer are written by an agent on your computer. Start one in the repo with Claude Code:
 `/winqpen answer`. Without it, everything already in the gallery plays, and what you ask waits until an agent comes.
 
-Without `npm link`, `npm run tv` serves the same on port 8000; open the printed links yourself. The other commands:
-`winqpen start` (this computer only), `winqpen play <story.json>`, `winqpen voice <story.json>…`, `winqpen test`.
+Without `npm link`, `npm run desktop` does the same. The commands:
+
+| Command | What it does |
+|---|---|
+| `winqpen desktop` | this computer is the screen, your phone the remote |
+| `winqpen tv` | serves for a real TV (its browser, or the Samsung app) and the phone; opens nothing here |
+| `winqpen tv build` | builds the Samsung TV app and installs it ([targets/tizen](targets/tizen/README.md)) |
+| `winqpen start` | this computer only: the gallery, the player, asking |
+| `winqpen status` | is the server up, is an agent answering, how many questions wait |
+| `winqpen play <story.json>`, `winqpen voice <story.json>…`, `winqpen test` | the story tools and the checks |
+
+`desktop`, `tv`, `start` and `status` take a port (8000 when left out).
 
 ### On a TV
 
-1. On your computer, run `winqpen tv` (or `npm start -- --lan`). It prints the links.
+1. On your computer, run `winqpen tv` (or `npm run tv`). It prints the links and opens nothing on the computer.
 2. Open the **another screen** link on the TV's browser (or a tablet, or a laptop plugged into the TV).
 3. Open the **remote** link on your phone, or scan its QR code.
 
