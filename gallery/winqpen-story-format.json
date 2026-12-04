@@ -1,0 +1,158 @@
+{
+ "v": 3,
+ "id": "winqpen-story-format",
+ "kicker": "inside WINQPen · the story format",
+ "sources": [
+  "FORMAT.md",
+  "winqpen.js: fromJSON()"
+ ],
+ "beats": [
+  {
+   "say": "A story is one JSON object: beats, each a sentence and its picture, the voice's timings, and sometimes the pen commands themselves.",
+   "form": "zoom",
+   "h": 200,
+   "whole": {
+    "label": "story.json",
+    "parts": [
+     "beats",
+     "voice",
+     "cmds"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "a beat",
+    "items": [
+     "say",
+     {
+      "label": "form",
+      "hot": true
+     },
+     "things"
+    ]
+   }
+  },
+  {
+   "say": "Beats are laid out into pen commands. A shared story can carry its commands frozen, so it keeps its look when layout improves.",
+   "form": "graph",
+   "h": 170,
+   "nodes": [
+    {
+     "id": "s",
+     "label": "story"
+    },
+    {
+     "id": "beats",
+     "label": "beats",
+     "on": "Beats are laid out"
+    },
+    {
+     "id": "cmds",
+     "label": "pen commands",
+     "hot": true,
+     "on": "pen commands",
+     "about": "A beat story that also carries cmds and laidOut is frozen: the player plays the cmds and leaves the beats as the source.",
+     "sources": [
+      "FORMAT.md section 6"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "s",
+     "to": "beats"
+    },
+    {
+     "from": "beats",
+     "to": "cmds",
+     "label": "layout"
+    },
+    {
+     "from": "s",
+     "to": "cmds",
+     "label": "frozen",
+     "hot": true,
+     "on": "carry its commands frozen"
+    }
+   ]
+  },
+  {
+   "say": "Nothing in a story runs. Only eleven pen commands are replayed, so a stranger's story is safe to play.",
+   "form": "multiples",
+   "h": 130,
+   "n": 11,
+   "labels": [
+    "pace",
+    "pause",
+    "say",
+    "at",
+    "view",
+    "line",
+    "curve",
+    "arrow",
+    "box",
+    "marker",
+    "text"
+   ],
+   "label": "eleven commands, nothing else",
+   "board": true
+  },
+  {
+   "say": "Its v says the format it needs: one for pen commands, two for beats and timing, three for boards and a camera.",
+   "form": "timeline",
+   "events": [
+    {
+     "label": "commands only",
+     "at": 1,
+     "when": "v 1"
+    },
+    {
+     "label": "beats, at",
+     "at": 2,
+     "when": "v 2"
+    },
+    {
+     "label": "boards, camera",
+     "at": 3,
+     "when": "v 3",
+     "hot": true,
+     "on": "three for boards"
+    }
+   ]
+  }
+ ],
+ "audio": "winqpen-story-format.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 10.284,
+    "text": "A story is one JSON object: beats, each a sentence and its picture, the voice's timings, and sometimes the pen commands themselves."
+   },
+   {
+    "start": 10.584,
+    "end": 19.352,
+    "text": "Beats are laid out into pen commands. A shared story can carry its commands frozen, so it keeps its look when layout improves.",
+    "cues": {
+     "beats are laid out": 0,
+     "pen commands": 1.499,
+     "carry its commands frozen": 3.874
+    }
+   },
+   {
+    "start": 19.652,
+    "end": 26.841,
+    "text": "Nothing in a story runs. Only eleven pen commands are replayed, so a stranger's story is safe to play."
+   },
+   {
+    "start": 27.141,
+    "end": 35.013,
+    "text": "Its v says the format it needs: one for pen commands, two for beats and timing, three for boards and a camera.",
+    "cues": {
+     "three for boards": 5.356
+    }
+   }
+  ]
+ }
+}

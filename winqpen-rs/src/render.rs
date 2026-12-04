@@ -5,7 +5,7 @@
 use crate::js::{self, hypot};
 use serde_json::Value;
 
-pub const VERSION: &str = "0.13.6";
+pub const VERSION: &str = "0.14.0";
 pub const FORMAT: i64 = 3;
 pub const INKS: [&str; 7] = ["ink", "dim", "meta", "hot", "cool", "hi", "rule"];
 pub const GLIDE: f64 = 0.7;

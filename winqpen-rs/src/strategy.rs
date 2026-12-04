@@ -10,7 +10,7 @@ const W: f64 = RIGHT - LEFT;
 // ponytail: text widths are estimated (Kalam Bold is about half an em a letter), as in winqpen.js; the compiled
 // drawing's `overflow` is the real measurement
 const EM: f64 = 0.54;
-pub const FORMS: [&str; 13] = ["flow", "change", "quantity", "timeline", "territory", "compare", "zoom", "fail", "loop", "stack", "scene", "multiples", "note"];
+pub const FORMS: [&str; 14] = ["flow", "change", "quantity", "timeline", "territory", "compare", "zoom", "fail", "loop", "stack", "scene", "multiples", "note", "graph"];
 const EVERY: [&str; 9] = ["say", "form", "size", "h", "hold", "on", "id", "c", "board"];
 const THING: [&str; 14] = ["id", "label", "sym", "hot", "on", "c", "value", "show", "at", "when", "about", "more", "sources", "is"];
 const SYMS: [&str; 12] = ["db", "page", "person", "server", "cloud", "lock", "chip", "meter", "phone", "laptop", "key", "packet"];
@@ -119,14 +119,14 @@ fn width_of(size: &str) -> Option<f64> {
 fn size_of(form: &str) -> &'static str { match form { "quantity" | "fail" | "loop" | "stack" => "half", _ => "full" } }
 fn height_of(form: &str) -> Option<f64> {
     Some(match form { "flow" => 120.0, "change" => 190.0, "timeline" => 130.0, "territory" => 210.0, "compare" => 250.0, "zoom" => 220.0, "fail" => 120.0,
-        "loop" => 250.0, "scene" => 160.0, "multiples" => 130.0, "note" => 44.0, _ => return None })
+        "loop" => 250.0, "scene" => 160.0, "multiples" => 130.0, "note" => 44.0, "graph" => 250.0, _ => return None })
 }
 fn fields(form: &str) -> &'static [&'static str] {
     match form {
         "flow" => &["steps", "via", "hotEdges"], "change" => &["before", "after", "op"], "quantity" => &["items", "label", "scale", "unit"], "timeline" => &["events", "unit"],
         "territory" => &["regions", "cross"], "compare" => &["left", "right", "join"], "zoom" => &["whole", "focus", "inside"], "fail" => &["at", "steps", "broken", "label", "side"],
         "loop" => &["steps", "label"], "stack" => &["layers", "top", "bottom"], "scene" => &["things", "links"], "multiples" => &["n", "odd", "oddLabel", "labels", "shape", "label"],
-        "note" => &["text"], _ => &[],
+        "note" => &["text"], "graph" => &["nodes", "edges"], _ => &[],
     }
 }
 
@@ -544,6 +544,54 @@ impl<'s> L<'s> {
         if truthy(g(b, "label")) { self.say(&words(g(b, "label")), r.x + r.w / 2.0, r.y + rows * cell + if odd_label { 46.0 } else { 16.0 }, 22.0, "meta", r.w); }
         Ok(())
     }
+    /// what can happen next: nodes in columns, each one right of what leads to it; an edge back arcs over the top
+    fn graph(&mut self, b: &Value, r: Rect) -> R {
+        let nodes: Vec<Value> = self.list(g(b, "nodes"), "graph.nodes")?.iter().map(|v| self.item(v)).collect::<R<_>>()?;
+        let name = |t: &Value| if truthy(g(t, "id")) { words(g(t, "id")) } else { words(g(t, "label")) };
+        let mut idx: Vec<(String, usize)> = vec![];
+        for (i, t) in nodes.iter().enumerate() { let k = name(t); if let Some(e) = idx.iter_mut().find(|(n, _)| *n == k) { e.1 = i } else { idx.push((k, i)) } }
+        let find = |k: &str| idx.iter().find(|(n, _)| n == k).map(|(_, i)| *i);
+        // an edge to a node listed earlier goes back (a retry, a loop): nodes are listed in reading order
+        struct E { e: Value, a: usize, z: usize, back: bool }
+        let mut edges: Vec<E> = vec![];
+        for e in self.list(g(b, "edges"), "graph.edges")? {
+            let Some(o) = e.as_object() else { return Err(format!("beat {}: graph.edges: each edge is {{ from, to, label, hot, on }}", self.beat_no)) };
+            if let Some(bad) = o.keys().find(|k| !["from", "to", "label", "hot", "on"].contains(&k.as_str())) {
+                return Err(format!("beat {}: a graph edge has the field \"{bad}\", which nothing reads (an edge takes: from, to, label, hot, on)", self.beat_no));
+            }
+            let (a, z) = (find(&words(g(e, "from"))), find(&words(g(e, "to"))));
+            let (Some(a), Some(z)) = (a, z) else { return Err(format!("beat {}: graph.edges: no node \"{}\"", self.beat_no, if a.is_none() { tmpl(g(e, "from")) } else { tmpl(g(e, "to")) })) };
+            if a == z { return Err(format!("beat {}: graph.edges: \"{}\" points at itself", self.beat_no, tmpl(g(e, "from")))); }
+            edges.push(E { e: e.clone(), a, z, back: z < a });
+        }
+        let n = nodes.len(); let mut col = vec![0usize; n]; let mut row = vec![0usize; n]; let mut count: Vec<usize> = vec![];
+        for i in 0..n {
+            for d in &edges { if !d.back && d.z == i { col[i] = col[i].max(col[d.a] + 1); } }
+            if count.len() <= col[i] { count.resize(col[i] + 1, 0); } row[i] = count[col[i]]; count[col[i]] += 1;
+        }
+        let cols = count.len() as f64; let rows = *count.iter().max().unwrap() as f64;
+        let lane = if edges.iter().any(|d| d.back || col[d.z] as f64 - col[d.a] as f64 > 1.0) { 70.0 } else { 0.0 };
+        let gap = if edges.iter().any(|d| !d.back && truthy(g(&d.e, "label"))) { 110.0 } else { 76.0 };
+        let bw = min(230.0, (r.w - (cols - 1.0) * gap) / cols); let cell_h = (r.h - lane) / rows;
+        let sym = nodes.iter().any(|t| self.known(g(t, "sym")));
+        let bh = min(if sym { 120.0 } else { 78.0 }, cell_h - 34.0); let x0 = r.x + (r.w - (cols * bw + (cols - 1.0) * gap)) / 2.0;
+        let c = words(g(b, "c")); let mut at: Vec<Rect> = vec![]; let mut done = vec![false; edges.len()];
+        for i in 0..n {
+            let cy = r.y + lane + (r.h - lane) / 2.0 + (row[i] as f64 - (count[col[i]] as f64 - 1.0) / 2.0) * cell_h;
+            let t = self.thing(&nodes[i], x0 + col[i] as f64 * (bw + gap) + bw / 2.0, cy, bw, bh, &c)?; at.push(t);
+            for (k, d) in edges.iter().enumerate() {      // each edge as soon as both its ends are drawn
+                if done[k] || d.a > i || d.z > i { continue; } done[k] = true; self.cue(&d.e)?;
+                let (p, q) = (at[d.a], at[d.z]); let arc = d.back || col[d.z] as f64 - col[d.a] as f64 > 1.0;
+                let lift = if arc { max(40.0, 2.0 * (min(p.y, q.y) - r.y - 16.0)) } else { 0.0 };
+                let hot = truthy(g(&d.e, "hot"));
+                self.link(p, q, if hot { "hot" } else { "dim" }, g(&d.e, "label"), if hot { "hot" } else { "meta" }, lift);
+                let (mx, my) = if arc { ((p.x + p.w / 2.0 + q.x + q.w / 2.0) / 2.0, min(p.y, q.y) - 6.0 - lift / 2.0) } else { ((centre(p)[0] + centre(q)[0]) / 2.0, (centre(p)[1] + centre(q)[1]) / 2.0) };
+                let key = format!("{}>{}", name(&nodes[d.a]), name(&nodes[d.z]));
+                self.keep(&key, rect(mx - 10.0, my - 10.0, 20.0, 20.0));
+            }
+        }
+        Ok(())
+    }
     fn note(&mut self, b: &Value, r: Rect) -> R {
         let size = if truthy(g(b, "size")) { js::num(g(b, "size")) } else { 28.0 };
         self.say_left(&words(g(b, "text")), r.x, r.y + r.h / 2.0, size, &ink_or(g(b, "c"), "meta"), r.w); Ok(())
@@ -604,7 +652,7 @@ pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
                     l.flow(&steps, &via, b.get("hotEdges") != Some(&json!(false)), &words(b.get("c")), r)?; }
                 "change" => l.change(b, r)?, "quantity" => l.quantity(b, r)?, "timeline" => l.timeline(b, r)?, "territory" => l.territory(b, r)?,
                 "compare" => l.compare(b, r)?, "zoom" => l.zoom(b, r)?, "fail" => l.fail(b, Some(r))?, "loop" => l.lp(b, r)?, "stack" => l.stack(b, r)?,
-                "scene" => l.scene(b, r)?, "multiples" => l.multiples(b, r)?, _ => l.note(b, r)?,
+                "scene" => l.scene(b, r)?, "multiples" => l.multiples(b, r)?, "graph" => l.graph(b, r)?, _ => l.note(b, r)?,
             }
         }
         if truthy(b.get("hold")) && !l.cued { let h = l.num(b.get("hold"), "hold")?; l.cmds.push(json!(["pause", h])); }

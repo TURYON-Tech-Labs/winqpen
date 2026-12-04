@@ -2,7 +2,7 @@
  "v": 3,
  "id": "winqpen-architecture",
  "kicker": "how it works · WINQPen itself",
- "from": "winqpen.js 0.13.6",
+ "from": "winqpen.js 0.14.0",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
   "ASK.md",
@@ -31,7 +31,8 @@
      "sources": [
       "FORMAT.md section 1",
       "docs/VISION.md"
-     ]
+     ],
+     "more": "winqpen-story-format"
     },
     {
      "id": "lib",
@@ -100,7 +101,8 @@
      "sources": [
       "winqpen.js: layout()",
       "FORMAT.md section 4"
-     ]
+     ],
+     "more": "winqpen-strategies"
     },
     {
      "id": "renderer",
@@ -110,7 +112,8 @@
      "sources": [
       "winqpen.js: compile()",
       "test/check.mjs"
-     ]
+     ],
+     "more": "winqpen-renderer"
     },
     {
      "id": "player",
@@ -120,7 +123,8 @@
      "about": "WINQ Player: draws the frozen drawing on WebGL 1. WINQPen.play is the one call that wires all three parts to a canvas and a voice.",
      "sources": [
       "winqpen.js: player(), play()"
-     ]
+     ],
+     "more": "winqpen-internals"
     }
    ],
    "via": [
@@ -130,10 +134,10 @@
    ]
   },
   {
-   "say": "A beat is one sentence and its meaning. It names one of thirteen forms, and that form's strategy lays it out with no coordinates from the author.",
+   "say": "A beat is one sentence and its meaning. It names one of fourteen forms, and that form's strategy lays it out with no coordinates from the author.",
    "form": "multiples",
    "h": 130,
-   "n": 13,
+   "n": 14,
    "id": "form",
    "labels": [
     "flow",
@@ -148,9 +152,13 @@
     "stack",
     "scene",
     "multiples",
-    "note"
+    "note",
+    "graph"
    ],
-   "label": "thirteen forms"
+   "label": "fourteen forms",
+   "odd": [
+    13
+   ]
   },
   {
    "board": true,
@@ -177,7 +185,8 @@
       "about": "One triangle strip: six numbers a vertex (x, y, the time it is drawn, side, half width, ink).",
       "sources": [
        "winqpen.js: compile() returns strokes"
-      ]
+      ],
+      "more": "winqpen-internals"
      },
      {
       "id": "words",
@@ -186,7 +195,8 @@
       "about": "Words are packed once into a text atlas and drawn as triangles, eight numbers a vertex, each with the time it starts and ends being written.",
       "sources": [
        "winqpen.js: newPage(), place(), compile() returns texts"
-      ]
+      ],
+      "more": "winqpen-internals"
      }
     ]
    }
@@ -203,7 +213,8 @@
      "about": "With a voice, compile first runs the script without drawing, to learn how long each spoken line's drawing takes at the hand's own speed.",
      "sources": [
       "winqpen.js: compile(), `dry`"
-     ]
+     ],
+     "more": "winqpen-renderer"
     },
     {
      "id": "real",
@@ -212,7 +223,8 @@
      "about": "The second run stretches or squeezes each line's drawing (between 0.4 and 2.6 times) to fill 94% of its sentence.",
      "sources": [
       "FORMAT.md section 3: Time"
-     ]
+     ],
+     "more": "winqpen-renderer"
     },
     {
      "id": "seed",
@@ -223,7 +235,8 @@
      "sources": [
       "winqpen.js: compile(), `rnd`",
       "test/hashes.json"
-     ]
+     ],
+     "more": "winqpen-renderer"
     }
    ]
   },
@@ -251,7 +264,8 @@
      "about": "The strokes and the words, uploaded once. The shader shows a vertex only when its time is at or before the frame's time, so nothing is rebuilt per frame.",
      "sources": [
       "winqpen.js: player()"
-     ]
+     ],
+     "more": "winqpen-internals"
     },
     {
      "id": "frame",
@@ -262,7 +276,8 @@
      "about": "One draw call for strokes and one for words, with the time as a uniform. The camera and the pen tip are worked out from the same time.",
      "sources": [
       "winqpen.js: player().draw, camera(), tip()"
-     ]
+     ],
+     "more": "winqpen-internals"
     }
    ],
    "links": [
@@ -305,7 +320,8 @@
      "sources": [
       "remote.html",
       "targets/README.md"
-     ]
+     ],
+     "more": "winqpen-on-a-tv"
     },
     {
      "id": "local-server",
@@ -317,7 +333,8 @@
      "sources": [
       "tools/serve.mjs",
       "ASK.md"
-     ]
+     ],
+     "more": "winqpen-on-a-tv"
     },
     {
      "id": "tv",
@@ -328,7 +345,8 @@
      "sources": [
       "targets/tizen/README.md",
       "player.html"
-     ]
+     ],
+     "more": "winqpen-on-a-tv"
     }
    ],
    "links": [
@@ -369,7 +387,8 @@
      "about": "cargo test runs winqpen.js beside the port over every gallery story and fails when they draw differently or claim different versions.",
      "sources": [
       "winqpen-rs/tests/parity.rs"
-     ]
+     ],
+     "more": "winqpen-rust-port"
     },
     {
      "id": "rs",
@@ -379,7 +398,8 @@
      "about": "winqpen-rs: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
      "sources": [
       "winqpen-rs/README.md"
-     ]
+     ],
+     "more": "winqpen-rust-port"
     }
    ],
    "links": [
@@ -405,7 +425,8 @@
      "about": "Every drawn word and labelled box is a click target once it has finished drawing. A click is mapped back through the camera to the sheet.",
      "sources": [
       "winqpen.js: hitAt(), toSheet()"
-     ]
+     ],
+     "more": "winqpen-asking"
     },
     {
      "id": "ask",
@@ -415,7 +436,8 @@
      "sources": [
       "ASK.md",
       "tools/serve.mjs"
-     ]
+     ],
+     "more": "winqpen-asking"
     },
     {
      "id": "agent",
@@ -425,7 +447,8 @@
      "sources": [
       "tools/asks.mjs",
       "skills/winqpen/SKILL.md section 6"
-     ]
+     ],
+     "more": "winqpen-asking"
     },
     {
      "id": "board",
@@ -436,7 +459,8 @@
      "sources": [
       "winqpen.js: answer(), tree(), link()",
       "FORMAT.md section 7"
-     ]
+     ],
+     "more": "winqpen-asking"
     }
    ],
    "label": "asks"
@@ -512,20 +536,20 @@
    },
    {
     "start": 16.409,
-    "end": 26.201,
-    "text": "A beat is one sentence and its meaning. It names one of thirteen forms, and that form's strategy lays it out with no coordinates from the author."
+    "end": 26.308,
+    "text": "A beat is one sentence and its meaning. It names one of fourteen forms, and that form's strategy lays it out with no coordinates from the author."
    },
    {
-    "start": 26.501,
-    "end": 34.011,
+    "start": 26.608,
+    "end": 34.117,
     "text": "The renderer draws each command once, by hand. Every stroke and every word is stamped with the second it appears.",
     "cues": {
      "every stroke and every word": 2.879
     }
    },
    {
-    "start": 34.311,
-    "end": 44.615,
+    "start": 34.417,
+    "end": 44.721,
     "text": "It runs twice. A dry pass prices each line's drawing, and the real pass stretches it to fit the spoken sentence. The hand's wobble is seeded.",
     "cues": {
      "a dry pass": 1.184,
@@ -534,8 +558,8 @@
     }
    },
    {
-    "start": 44.915,
-    "end": 53.021,
+    "start": 45.021,
+    "end": 53.128,
     "text": "The player keeps those two buffers on the graphics card. The voice is the clock, and every frame is one draw at its time.",
     "cues": {
      "the voice is the clock": 2.818,
@@ -544,20 +568,20 @@
     }
    },
    {
-    "start": 53.321,
-    "end": 62.964,
+    "start": 53.428,
+    "end": 63.071,
     "text": "It plays wherever there is a browser: a laptop, a TV, or your own app. Your phone can steer the TV through a small local server.",
     "cues": {
      "a laptop": 2.022,
-     "a tv": 3.014,
      "your phone": 5.012,
      "a small local server": 7.683,
+     "a tv": 3.014,
      "steer": 6.079
     }
    },
    {
-    "start": 63.264,
-    "end": 71.605,
+    "start": 63.371,
+    "end": 71.712,
     "text": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
     "cues": {
      "cannot drift apart": 6.799,
@@ -565,8 +589,8 @@
     }
    },
    {
-    "start": 71.905,
-    "end": 82.145,
+    "start": 72.012,
+    "end": 82.252,
     "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
     "cues": {
      "click a drawn thing": 1.313,
@@ -576,8 +600,8 @@
     }
    },
    {
-    "start": 82.445,
-    "end": 95.053,
+    "start": 82.552,
+    "end": 95.16,
     "text": "Today the player and the agent pass small files to each other. Next, the same conversation over MCP and an OpenAPI description, so any AI tool can join.",
     "cues": {
      "today": 0,
@@ -585,8 +609,8 @@
     }
    },
    {
-    "start": 95.353,
-    "end": 103.908,
+    "start": 95.46,
+    "end": 104.015,
     "text": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock."
    }
   ]

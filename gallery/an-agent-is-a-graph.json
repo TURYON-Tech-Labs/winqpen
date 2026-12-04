@@ -1,0 +1,188 @@
+{
+ "v": 2,
+ "id": "an-agent-is-a-graph",
+ "kicker": "how it works · an agent drawn as a graph",
+ "beats": [
+  {
+   "say": "An agent framework lets you write the agent as a graph: ask the model, call a tool, check the result, then answer, or go back and retry.",
+   "form": "graph",
+   "h": 230,
+   "nodes": [
+    {
+     "id": "ask",
+     "label": "ask model",
+     "on": "ask the model"
+    },
+    {
+     "id": "tool",
+     "label": "call tool",
+     "on": "call a tool"
+    },
+    {
+     "id": "check",
+     "label": "check result",
+     "on": "check the result",
+     "about": "A node of ordinary code: it reads the tool's result and picks the next edge. Because it is code and not a prompt, it can be tested on its own.",
+     "sources": [
+      "https://github.com/spring-projects-experimental/spring-ai-agent",
+      "https://github.com/JetBrains/koog"
+     ]
+    },
+    {
+     "id": "answer",
+     "label": "answer",
+     "on": "then answer"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ask",
+     "to": "tool"
+    },
+    {
+     "from": "tool",
+     "to": "check"
+    },
+    {
+     "from": "check",
+     "to": "answer",
+     "label": "ok"
+    },
+    {
+     "from": "check",
+     "to": "tool",
+     "label": "retry",
+     "hot": true,
+     "on": "go back and retry"
+    }
+   ]
+  },
+  {
+   "say": "But a loop with no way out can run forever, and no prompt can promise it stops.",
+   "form": "fail",
+   "at": "check>tool",
+   "label": "no way out",
+   "side": "above",
+   "hold": 3
+  },
+  {
+   "say": "So the graph names every exit: after three tries it gives up, and a person approves before any answer is sent.",
+   "form": "graph",
+   "h": 250,
+   "nodes": [
+    {
+     "id": "ask2",
+     "label": "ask model",
+     "is": "ask"
+    },
+    {
+     "id": "tool2",
+     "label": "call tool",
+     "is": "tool"
+    },
+    {
+     "id": "check2",
+     "label": "check result",
+     "is": "check"
+    },
+    {
+     "id": "approve",
+     "label": "approval",
+     "on": "a person approves",
+     "about": "A human-in-the-loop node: the run is saved at a checkpoint and waits here until someone says yes, then resumes.",
+     "sources": [
+      "https://github.com/spring-projects-experimental/spring-ai-agent"
+     ]
+    },
+    {
+     "id": "give-up",
+     "label": "give up",
+     "on": "gives up"
+    },
+    {
+     "id": "send",
+     "label": "answer",
+     "hot": true,
+     "on": "any answer is sent"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ask2",
+     "to": "tool2"
+    },
+    {
+     "from": "tool2",
+     "to": "check2"
+    },
+    {
+     "from": "check2",
+     "to": "tool2",
+     "label": "retry"
+    },
+    {
+     "from": "check2",
+     "to": "approve",
+     "label": "ok"
+    },
+    {
+     "from": "check2",
+     "to": "give-up",
+     "label": "3 tries",
+     "hot": true,
+     "on": "after three tries"
+    },
+    {
+     "from": "approve",
+     "to": "send"
+    }
+   ]
+  },
+  {
+   "say": "Every way the agent can go is drawn before it runs, so each step can be tested, and nothing happens off the map.",
+   "form": "note",
+   "text": "every exit is drawn",
+   "c": "hot",
+   "hold": 5
+  }
+ ],
+ "audio": "an-agent-is-a-graph.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.985,
+    "text": "An agent framework lets you write the agent as a graph: ask the model, call a tool, check the result, then answer, or go back and retry.",
+    "cues": {
+     "ask the model": 3.735,
+     "call a tool": 4.612,
+     "check the result": 5.652,
+     "then answer": 6.9,
+     "go back and retry": 7.976
+    }
+   },
+   {
+    "start": 10.285,
+    "end": 15.405,
+    "text": "But a loop with no way out can run forever, and no prompt can promise it stops."
+   },
+   {
+    "start": 15.705,
+    "end": 23.343,
+    "text": "So the graph names every exit: after three tries it gives up, and a person approves before any answer is sent.",
+    "cues": {
+     "a person approves": 4.28,
+     "gives up": 3.299,
+     "any answer is sent": 5.745,
+     "after three tries": 1.788
+    }
+   },
+   {
+    "start": 23.643,
+    "end": 31.451,
+    "text": "Every way the agent can go is drawn before it runs, so each step can be tested, and nothing happens off the map."
+   }
+  ]
+ }
+}

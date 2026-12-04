@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // winqpen <command>: the repo's tools by one name, from any folder.
-//   winqpen desktop [port]    this computer is the screen and your phone the remote: serves to the network, opens the
-//                            screen in the browser here, prints the phone's link and its QR code
+//   winqpen desktop [story] [port]  this computer is the screen and your phone the remote: serves to the network, opens
+//                            the screen in the browser here (on the story, a gallery id or a .json path, when given),
+//                            prints the phone's link and its QR code
 //   winqpen tv [port]        for a real TV (its browser, or the Samsung app): serves to the network and prints the
 //                            TV's link and the phone's; opens nothing here
 //   winqpen tv build [...]   build the Samsung TV app and install it (targets/tizen/build.sh; its arguments follow)
@@ -17,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const [cmd, ...args] = process.argv.slice(2)
-const HELP = `winqpen desktop [port]     this computer is the screen, your phone the remote
+const HELP = `winqpen desktop [story] [port]  this computer is the screen, your phone the remote
 winqpen tv [port]         serve for a real TV (browser or Samsung app) and the phone
 winqpen tv build [...]    build and install the Samsung TV app (targets/tizen)
 winqpen start [port]      this computer only
@@ -38,10 +39,12 @@ else if (!TOOLS[cmd]) { console.log(HELP); process.exit(cmd && cmd !== 'help' ? 
 else {
   // a story path is taken from where the command was typed; the tools run from the repo
   const files = cmd === 'play' || cmd === 'voice' ? args.map((a) => (/\.json$/.test(a) ? path.resolve(a) : a)) : args
-  const serving = cmd === 'start' || cmd === 'desktop' || cmd === 'tv', others = args.filter((a) => a !== port)
+  const story = cmd === 'desktop' ? args.find((a) => a !== port && !a.startsWith('-')) : null      // the story the screen opens on
+  const serving = cmd === 'start' || cmd === 'desktop' || cmd === 'tv', others = args.filter((a) => a !== port && a !== story)
   run(process.execPath, [path.join(here, TOOLS[cmd]), ...(serving ? [port, ...(cmd === 'start' ? [] : ['--lan']), ...others] : files)])
   if (cmd === 'desktop') {      // the screen: this computer's browser, once the server answers
-    const url = `http://localhost:${port}/player.html?tv`, opener = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open'
+    const at = !story ? '' : /\.json$/.test(story) ? '&f=' + encodeURIComponent(path.relative(here, path.resolve(story))) : '&s=' + encodeURIComponent(story)
+    const url = `http://localhost:${port}/player.html?tv${at}`, opener = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open'
     const tryOpen = (n) => fetch(`http://localhost:${port}/status`).then(() => spawn(opener, [url], { stdio: 'ignore' }).on('error', () => {}), () => n && setTimeout(() => tryOpen(n - 1), 300))
     tryOpen(20)
   }

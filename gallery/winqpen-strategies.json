@@ -1,0 +1,215 @@
+{
+ "v": 3,
+ "id": "winqpen-strategies",
+ "kicker": "inside WINQPen · the strategies",
+ "sources": [
+  "winqpen.js: layout()",
+  "FORMAT.md section 4"
+ ],
+ "beats": [
+  {
+   "say": "A beat is one sentence and what it means. Its form picks one layout function, and that function writes the pen commands.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    {
+     "id": "beat",
+     "label": "a beat",
+     "on": "A beat",
+     "about": "One spoken sentence (`say`) and the picture of it: a form and that form's fields. No coordinates.",
+     "sources": [
+      "FORMAT.md section 4"
+     ]
+    },
+    {
+     "id": "form",
+     "label": "its form",
+     "on": "Its form",
+     "about": "One of fourteen: flow, change, quantity, timeline, territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph.",
+     "sources": [
+      "winqpen.js: FORMS"
+     ]
+    },
+    {
+     "id": "fn",
+     "label": "layout function",
+     "on": "one layout function",
+     "about": "Each form has one function in layout() that places its things, words and arrows inside the region it was given.",
+     "sources": [
+      "winqpen.js: layout(), S[form]"
+     ]
+    },
+    {
+     "id": "cmds",
+     "label": "pen commands",
+     "hot": true,
+     "on": "the pen commands",
+     "about": "line, curve, box, arrow, marker, text, and say and at for the voice: plain data the renderer draws.",
+     "sources": [
+      "winqpen.js: OPS"
+     ]
+    }
+   ],
+   "via": [
+    "names",
+    "picks",
+    "writes"
+   ]
+  },
+  {
+   "say": "Each beat takes the next free region of the screen, left to right and then down, so an author never writes a coordinate.",
+   "form": "zoom",
+   "h": 190,
+   "whole": {
+    "label": "the screen",
+    "parts": [
+     "beat 1",
+     "beat 2",
+     "beat 3"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "a region",
+    "on": "the next free region",
+    "items": [
+     "full",
+     "half",
+     "third"
+    ]
+   }
+  },
+  {
+   "say": "A thing gets an id, and a later beat points back at it, so the picture builds up instead of filling with new boxes.",
+   "form": "graph",
+   "h": 150,
+   "nodes": [
+    {
+     "id": "named",
+     "label": "id: cache",
+     "on": "A thing gets an id"
+    },
+    {
+     "id": "later",
+     "label": "later beat",
+     "on": "a later beat"
+    },
+    {
+     "id": "same",
+     "label": "same box",
+     "hot": true,
+     "on": "builds up"
+    }
+   ],
+   "edges": [
+    {
+     "from": "named",
+     "to": "later",
+     "label": "drawn"
+    },
+    {
+     "from": "later",
+     "to": "named",
+     "label": "points back",
+     "hot": true,
+     "on": "points back at it"
+    },
+    {
+     "from": "later",
+     "to": "same"
+    }
+   ]
+  },
+  {
+   "board": true,
+   "say": "A mistake is refused before anything is drawn: an unknown form, a field nothing reads, or a name that points at nothing.",
+   "form": "fail",
+   "h": 150,
+   "steps": [
+    "unknown form",
+    "unread field",
+    "missing name"
+   ],
+   "broken": 2,
+   "label": "refused, with the beat"
+  },
+  {
+   "say": "When one screen is full, a story in format three turns to a fresh board, and the camera follows it there.",
+   "form": "change",
+   "h": 190,
+   "op": "format 3",
+   "before": {
+    "label": "one screen",
+    "items": [
+     "full: refused"
+    ]
+   },
+   "after": {
+    "label": "boards",
+    "on": "a fresh board",
+    "items": [
+     {
+      "id": "boards",
+      "label": "two across",
+      "hot": true,
+      "about": "Boards are one screen each, two across and then down. Nothing is erased; at the end the camera pulls back to the whole sheet.",
+      "sources": [
+       "winqpen.js: turn()",
+       "FORMAT.md: Boards"
+      ]
+     },
+     "camera follows"
+    ]
+   }
+  }
+ ],
+ "audio": "winqpen-strategies.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.513,
+    "text": "A beat is one sentence and what it means. Its form picks one layout function, and that function writes the pen commands.",
+    "cues": {
+     "a beat": 0,
+     "its form": 2.64,
+     "one layout function": 3.751,
+     "the pen commands": 6.877
+    }
+   },
+   {
+    "start": 8.813,
+    "end": 16.664,
+    "text": "Each beat takes the next free region of the screen, left to right and then down, so an author never writes a coordinate.",
+    "cues": {
+     "the next free region": 1.182
+    }
+   },
+   {
+    "start": 16.964,
+    "end": 24.815,
+    "text": "A thing gets an id, and a later beat points back at it, so the picture builds up instead of filling with new boxes.",
+    "cues": {
+     "a thing gets an id": 0,
+     "a later beat": 1.935,
+     "builds up": 4.607,
+     "points back at it": 2.543
+    }
+   },
+   {
+    "start": 25.115,
+    "end": 34.373,
+    "text": "A mistake is refused before anything is drawn: an unknown form, a field nothing reads, or a name that points at nothing."
+   },
+   {
+    "start": 34.673,
+    "end": 41.969,
+    "text": "When one screen is full, a story in format three turns to a fresh board, and the camera follows it there.",
+    "cues": {
+     "a fresh board": 3.648
+    }
+   }
+  ]
+ }
+}

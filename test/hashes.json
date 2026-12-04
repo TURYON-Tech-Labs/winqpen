@@ -20,7 +20,13 @@
  "how-a-web-page-loads": "b5025df2f2ac13ea622cdaa7564807d5cc45c1ba",
  "how-dns-finds-a-website": "92e118a295171b09a0e4aaa120e33061e019621a",
  "an-agent-runs-a-model": "8a3718c966ecf9fe389191425e4b15b623561995",
- "winqpen-architecture": "aba4873f855c28be4566031eb567f1cc54b5e334",
+ "winqpen-architecture": "09134260c1d32faaecfd2578087b9e3fabcf3b1a",
  "winqpen-on-a-tv": "96c9f1c956261b3045e97a1896403a90946faa2f",
- "winqpen-internals": "4eb3d349cc26c3d202848209bcc4ac756c43324e"
+ "winqpen-internals": "4eb3d349cc26c3d202848209bcc4ac756c43324e",
+ "winqpen-story-format": "71991e39d5c083c39df4c56432d46c4e0ec00906",
+ "winqpen-strategies": "42f01145169c3ff8e7917d3c1f8b25bfa6f70fe7",
+ "winqpen-renderer": "f51708f4d8789ea242da93bcc4c2ea1ad87883a6",
+ "winqpen-asking": "d2d3b4c2d9dbcc50929250f752e54dbe4e7c466f",
+ "winqpen-rust-port": "ab0143a0fd46e75dad7ce5e20092f04b3dfb4557",
+ "an-agent-is-a-graph": "3ba4ca91a211a4df898355596ffbe2a242313a16"
 }

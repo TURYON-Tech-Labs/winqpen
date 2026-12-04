@@ -94,5 +94,29 @@
  {
   "id": "winqpen-internals",
   "why": "the pen draws its own internals (strokes as one triangle strip, the shaders, the word atlas, a frame, a click); its GIF sits in the README's under-the-hood section"
+ },
+ {
+  "id": "winqpen-story-format",
+  "why": "a module of the architecture story: the story format (beats, frozen cmds, the eleven commands, v 1 to 3)"
+ },
+ {
+  "id": "winqpen-strategies",
+  "why": "a module of the architecture story: beats to pen commands, regions, ids, refusals, boards"
+ },
+ {
+  "id": "winqpen-renderer",
+  "why": "a module of the architecture story: compile, time on every point, the dry and real pass, the seed"
+ },
+ {
+  "id": "winqpen-asking",
+  "why": "a module of the architecture story: the question and answer files, cards and boards, asking ahead"
+ },
+ {
+  "id": "winqpen-rust-port",
+  "why": "a module of the architecture story: the Rust port, the GPUI player and the parity test"
+ },
+ {
+  "id": "an-agent-is-a-graph",
+  "why": "sample: graph (a branch, an edge back, an edge going back as a fail target), is"
  }
 ]

@@ -15,7 +15,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.13.6';
+const VERSION = '0.14.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -294,7 +294,7 @@ Object.assign(WINQPen, { VERSION, FORMAT, INKS, newPage, place, compile, fromJSO
 
 // WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
 // numbers, what changes, what breaks; never pixels. A beat's `form` picks a strategy (flow, change, quantity, timeline,
-// territory, compare, zoom, fail, loop, stack, scene, multiples, note), which lays the beat out in the next free region
+// territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph), which lays the beat out in the next free region
 // of the screen, in reading order, and draws it with the pen. Deterministic: no randomness here (the renderer seeds the
 // hand), so the same beats draw the same story. Data in, commands out: nothing in a beat runs.
 // After the renderer: WINQPen.layout(story) -> cmds; WINQPen.fromJSON plays a { beats } story directly.
@@ -306,14 +306,14 @@ const LEFT = 50, RIGHT = 1290, TOP = 84, BOTTOM = 764, GAP = 34, W = RIGHT - LEF
 // the compiled story's `overflow` is the real measurement, and the bench shows it
 const EM = .54;
 const WIDTH = { full: W, half: (W - GAP) / 2, third: (W - 2 * GAP) / 3, twothirds: W - (W - 2 * GAP) / 3 - GAP };
-const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full' };
-const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44 };
+const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full', graph: 'full' };
+const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44, graph: 250 };
 const FORMS = Object.keys(SIZE);
 // what each form reads from its beat, besides what every beat takes. A field that is in neither list is a mistake.
 const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board'];
 const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
   compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
-  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'] };
+  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'], graph: ['nodes', 'edges'] };
 const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources', 'is'];
 // what a thing carries that is not drawn: silent until someone points at it (thing())
 const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
@@ -688,6 +688,38 @@ function layout(story) {
       if (b.label) say(b.label, R.x + R.w / 2, R.y + rows * cell + (b.oddLabel ? 46 : 16), 22, 'meta', R.w);
     },
     note(b, R) { sayLeft(b.text, R.x, R.y + R.h / 2, b.size || 28, b.c || 'meta', R.w); },
+    graph(b, R) {      // what can happen next: nodes in columns, each one right of what leads to it; an edge back arcs over the top
+      const nodes = list(b.nodes, 'graph.nodes').map(item), name = (t) => words(t.id || t.label), idx = Object.create(null);
+      nodes.forEach((t, i) => { idx[name(t)] = i; });
+      // an edge to a node listed earlier goes back (a retry, a loop): nodes are listed in reading order, so the story says which way is forward
+      const edges = list(b.edges, 'graph.edges').map((e) => {
+        if (!e || typeof e !== 'object' || Array.isArray(e)) throw new Error(`beat ${beatNo}: graph.edges: each edge is { from, to, label, hot, on }`);
+        const bad = Object.keys(e).find((k) => ['from', 'to', 'label', 'hot', 'on'].indexOf(k) < 0);
+        if (bad) throw new Error(`beat ${beatNo}: a graph edge has the field "${bad}", which nothing reads (an edge takes: from, to, label, hot, on)`);
+        const a = idx[words(e.from)], z = idx[words(e.to)];
+        if (a === undefined || z === undefined) throw new Error(`beat ${beatNo}: graph.edges: no node "${a === undefined ? e.from : e.to}"`);
+        if (a === z) throw new Error(`beat ${beatNo}: graph.edges: "${e.from}" points at itself`);
+        return { e: e, a: a, z: z, back: z < a };
+      });
+      const col = nodes.map(() => 0), row = [], count = [];
+      nodes.forEach((t, i) => { edges.forEach((d) => { if (!d.back && d.z === i) col[i] = Math.max(col[i], col[d.a] + 1); }); row[i] = count[col[i]] || 0; count[col[i]] = row[i] + 1; });
+      const cols = count.length, rows = Math.max(...count), lane = edges.some((d) => d.back || col[d.z] - col[d.a] > 1) ? 70 : 0;
+      const gap = edges.some((d) => !d.back && d.e.label) ? 110 : 76, bw = Math.min(230, (R.w - (cols - 1) * gap) / cols), cellH = (R.h - lane) / rows;
+      const bh = Math.min(nodes.some((t) => known(t.sym)) ? 120 : 78, cellH - 34), x0 = R.x + (R.w - (cols * bw + (cols - 1) * gap)) / 2;
+      const at = [], done = edges.map(() => false);
+      nodes.forEach((t, i) => {
+        at[i] = thing(t, x0 + col[i] * (bw + gap) + bw / 2, R.y + lane + (R.h - lane) / 2 + (row[i] - (count[col[i]] - 1) / 2) * cellH, bw, bh, b.c);
+        edges.forEach((d, k) => {      // each edge as soon as both its ends are drawn, so the pen follows the reading
+          if (done[k] || d.a > i || d.z > i) return; done[k] = true; cue(d.e);
+          const p = at[d.a], q = at[d.z], arc = d.back || col[d.z] - col[d.a] > 1;
+          // ponytail: an arc leaves from the top of its box, so one from a node stacked under another crosses it; keep loops between top-row nodes
+          const lift = arc ? Math.max(40, 2 * (Math.min(p.y, q.y) - R.y - 16)) : 0;
+          link(p, q, d.e.hot ? 'hot' : 'dim', d.e.label, d.e.hot ? 'hot' : 'meta', lift);
+          const mx = arc ? (p.x + p.w / 2 + q.x + q.w / 2) / 2 : (centre(p)[0] + centre(q)[0]) / 2, my = arc ? Math.min(p.y, q.y) - 6 - lift / 2 : (centre(p)[1] + centre(q)[1]) / 2;
+          keep(`${name(nodes[d.a])}>${name(nodes[d.z])}`, { x: mx - 10, y: my - 10, w: 20, h: 20 });
+        });
+      });
+    },
   };
 
   // ---- the screen: each beat takes the next free region in reading order (left to right, then down)
@@ -788,7 +820,7 @@ function lint(story) {
       if (Array.isArray(v)) { v.forEach((x) => walk(x, true, at)); return; }
       if (!v || typeof v !== 'object' || !inList) { if (v && typeof v === 'object') Object.keys(v).forEach((k) => { if (k !== 'say') walk(v[k], false, at); }); return; }
       if (v.label !== undefined && !(v.items || v.steps || v.parts)) {
-        const k = String(v.label).replace(/\s+/g, ' ').trim().toLowerCase(), id = v.id || k;
+        const k = String(v.label).replace(/\s+/g, ' ').trim().toLowerCase(), id = v.is || v.id || k;      // `is`: the same thing, drawn again
         if (named[k] && named[k].id !== id && (v.about || named[k].about)) err(at, `two things are called "${v.label}" and one knows something: give them ids, or one name`);
         named[k] = named[k] || { id, about: v.about };
         if (String(v.label).trim().split(/\s+/).length > 4) warn(at, `"${v.label}": a label of more than four words reads as a sentence, not a thing`);
@@ -1054,6 +1086,7 @@ WINQPen.player = player;
 // stands, and the story plays on through it; record() is the story with its answers (`asks`), which plays back the
 // same way. o.base is the folder an answer's voice (story.audio) is fetched from; a full URL is used as it is when the
 // host passes it to append, never when it comes from a story's own asks.
+// o.style is the pen's hand, { width, jitter }: jitter 1 is the usual shake, 0 a ruled line (the renderer's `style`).
 // A browser may drop a WebGL context at any time (its graphics process restarts, memory runs short). The show asks
 // for it back and, when it comes, builds everything again and carries on from the same moment. close() gives the
 // context up at once: a page that opens many shows, or is left, does not leave them for the browser to collect.
@@ -1092,7 +1125,7 @@ function play(canvas, json, o) {
     // its drawing (`slot`) and its own camera; since 0.11 an answer is placed by the tree, the camera glides to it and
     // back (lead: the glide in), and its link to the thing it answers is drawn as a layer of its own.
     const GL_IN = .7, parts = [{ json, audio: got[1], x: 0, y: 0 }].concat(json.asks.map((a, k) => ({ json: a.story, ask: a, audio: got[k + 2] })));
-    const compileOne = (p) => { const page = WINQPen.newPage(2048, 2048); p.story = pl.load(WINQPen.compile(WINQPen.fromJSON(p.json), { page, voice: p.json.voice })); pl.uploadPage(page); };
+    const compileOne = (p) => { const page = WINQPen.newPage(2048, 2048); p.story = pl.load(WINQPen.compile(WINQPen.fromJSON(p.json), { page, voice: p.json.voice, style: o.style })); pl.uploadPage(page); };
     const placed = (p) => p.ask && p.ask.slot === undefined;
     let tl, linkPage = null;
     function place() {      // where every answer goes (the tree), and the links drawn to them
@@ -1109,7 +1142,7 @@ function play(canvas, json, o) {
         const named = WINQPen.thing(from.json, p.ask.to), key = (v) => String(v).replace(/\s+/g, ' ').trim().toLowerCase();
         const hs = from.story.hits.filter((h) => key(h.s) === key(named ? named.label : p.ask.to)), h = hs.filter((x) => x.box)[0] || hs[0];
         const box = h ? { x: h.x + from.x, y: h.y + from.y, w: h.w, h: h.h } : null;
-        p.n = n; p.link = pl.load(WINQPen.compile(WINQPen.fromJSON({ v: 2, id: 'link', cmds: WINQPen.link(box, from.x + w, { x: p.x, y: p.y }, n, k) }), { page: linkPage }));
+        p.n = n; p.link = pl.load(WINQPen.compile(WINQPen.fromJSON({ v: 2, id: 'link', cmds: WINQPen.link(box, from.x + w, { x: p.x, y: p.y }, n, k) }), { page: linkPage, style: o.style }));
       });
       pl.uploadPage(linkPage);
     }

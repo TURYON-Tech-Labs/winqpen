@@ -9,9 +9,10 @@ This skill lives inside the WINQPen repo, at `skills/winqpen/`, so it always mat
 there. The library folder is `$WINQPEN_DIR` if that is set; otherwise it is two folders up from this file's real
 location (the skill is usually linked into an agent's skills folder: follow the link). If neither has `winqpen.js`,
 the skill was installed on its own (for example with `npx skills add TURYON-Tech-Labs/winqpen`), without the tools it
-needs. Then use `~/.winqpen`: when it is missing, make it once with
-`git clone --depth 1 https://github.com/TURYON-Tech-Labs/winqpen ~/.winqpen && cd ~/.winqpen && npm run setup`, and
-tell the user it was set up there (`git -C ~/.winqpen pull` updates it). Every path and command below
+needs. Then use `~/.winqpen`. When it is missing, do not install anything yourself: tell the user the library is
+needed, show them this command, and go on only after they say yes or have run it:
+`git clone --depth 1 https://github.com/TURYON-Tech-Labs/winqpen ~/.winqpen && cd ~/.winqpen && npm run setup`
+(`git -C ~/.winqpen pull` updates it, also only when the user asks). Every path and command below
 is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
 For a worked example, open `gallery/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
@@ -38,7 +39,8 @@ For each sentence ask what question it answers, and pick the form from FORMAT.md
 
 - a number → `quantity` with real values; a transformation → `change`; where it breaks → `fail`, with `at` pointing
   at the thing an earlier beat drew; a boundary → `territory`; layers → `stack`; many alike → `multiples`;
-  known objects → `scene` with symbols; `flow` only when the order is the point.
+  known objects → `scene` with symbols; `flow` only when the order is the point; branches or a loop back (an agent,
+  a state machine, a retry) → `graph`, with `edges`, and an edge to an earlier node draws as the loop.
 - Use at least three different forms. Give things `id`s and refer back to them, so the screen builds up instead of
   filling with separate boxes.
 - The voice carries the sentence; the pen carries the structure. Labels are four words or fewer. Never draw the

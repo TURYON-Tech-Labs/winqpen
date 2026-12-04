@@ -151,7 +151,7 @@ inside it.
   times would replace that measurement and nothing else.
 - **Reach.** A layout that fits a phone and a TV, moving between drawn things with a remote, captions, a transcript.
 - **Sharing.** A single-file link, an embeddable tag, export to video and stills.
-- **Richer pictures.** Real charts, trees and graphs, code, one thing visibly turning into another, two things in one
+- **Richer pictures.** Real charts, trees (graphs with branches and loops arrived in 0.14.0 as `graph`), code, one thing visibly turning into another, two things in one
   box (the hash-collision story could not show that).
 
 ## Enhanced features (opt-in, beyond the core)

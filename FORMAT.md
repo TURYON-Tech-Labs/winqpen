@@ -106,7 +106,7 @@ Every beat takes:
 | field | |
 |---|---|
 | `say` | The sentence spoken. Required. |
-| `form` | One of the thirteen forms below. Required. |
+| `form` | One of the fourteen forms below. Required. |
 | `size` | The width it takes: `full`, `half`, `third`, `twothirds`. |
 | `h` | Its height in pixels. |
 | `on` | Words of `say`: the whole beat waits for them (section 5). |
@@ -130,6 +130,7 @@ The forms, by the question the line answers:
 | `stack` | which layer | `layers` (top first), `top`, `bottom` (a word at each end) |
 | `scene` | what it is, at a glance | `things`, `links`: `[{ from, to, label, hot, on }]` |
 | `multiples` | which one among many alike | `n` (1 to 40), `odd` (which ones, from 0), `oddLabel`, `labels` (one inside each), `shape` (a symbol), `label` (under the row) |
+| `graph` | what can happen next: branches, loops | `nodes` (things, in reading order), `edges`: `[{ from, to, label, hot, on }]`. An edge to a node listed earlier goes back and arcs over the top (a retry, a loop). |
 | `note` | a few words, when nothing else fits | `text` |
 
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
@@ -147,7 +148,8 @@ The forms, by the question the line answers:
   thing, drawn again for the picture to read. It is drawn in the `dim` ink unless it is `hot`, and a click on it opens
   the card of the one it is.
 - A thing is named by its `id`, or by its `label` when it has none. A later beat points at it by that name (`fail.at`,
-  `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`.
+  `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`. `graph` names each edge
+  `<from>><to>` (`check>tool`), so a `fail` can mark the loop itself.
 
 **The screen.** Each beat takes the next free region, left to right, then down, between y = 84 and y = 764. Most
 forms are `full` wide by default; `quantity`, `loop`, `stack` and a `fail` with steps are `half`. A story that does

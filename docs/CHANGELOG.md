@@ -8,6 +8,20 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.14.0 (2026-12-04)
+
+A fourteenth form, `graph`: what can happen next. `nodes` are things in reading order and `edges` join them
+(`{ from, to, label, hot, on }`). Each node sits one column right of what leads to it, so a branch fans out into a
+column; an edge to a node listed earlier goes back and arcs over the top, so a retry or a loop is drawn as one. Each
+edge is drawn as soon as both its ends are, and is named `<from>><to>` for a later `fail`. An agent built as a graph
+(Koog, Spring AI Agent) drew as a straight `flow` before, and lost the point: its branches and its loop. The Rust port
+draws it the same. The lint takes a thing with `is` as the thing it names, not a second thing under the same name.
+`WINQPen.play` takes `style` (`{ width, jitter }`, the renderer's own option): a host can steady the hand. The player
+reads it from `?hand=` (0 ruled, 1 the usual) and keeps it for that browser. A story with no `style` draws as before.
+New gallery stories: `an-agent-is-a-graph`, and five that the architecture story's parts open (`more`): `winqpen-story-format`,
+`winqpen-strategies`, `winqpen-renderer`, `winqpen-asking`, `winqpen-rust-port`. `winqpen desktop <story>` opens the screen on a story. The architecture story counts fourteen forms. Nothing
+else draws differently.
+
 ## 0.13.6 (2026-12-01)
 
 `winqpen.js` carries its license at the top (SPDX: Apache-2.0, TURYON Tech Labs, and where it comes from), so the

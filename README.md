@@ -27,7 +27,7 @@ is paused, any element on screen can be clicked, and the next story on that topi
 Add one script tag. It loads `winqpen.js` from the jsDelivr CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/winqpen.js"></script>
 ```
 
 Then [play a story with one call](#use-it-in-your-own-page).
@@ -115,6 +115,9 @@ On the phone:
 - **Say or type a topic** in the box for a new story. On an iPhone, the 🎤 on the keyboard takes it by voice.
 - **Try one** (top right) lists the gallery's stories.
 
+For cleaner lines, add `&hand=0.3` to the screen's address: `1` is the pen's usual shake, `0` a ruled line. The browser
+keeps it.
+
 A new story plays while it is still being written: the agent sends it beat by beat (Server-Sent Events), and the
 screen starts on the first beat. A new story and a drawn answer are written by an agent on your computer. Start one in the repo with Claude Code:
 `/winqpen answer`. Without it, everything already in the gallery plays, and what you ask waits until an agent comes.
@@ -123,7 +126,7 @@ Without `npm link`, `npm run desktop` does the same. The commands:
 
 | Command | What it does |
 |---|---|
-| `winqpen desktop` | this computer is the screen, your phone the remote |
+| `winqpen desktop [story]` | this computer is the screen, your phone the remote; it opens on the story when you name one |
 | `winqpen tv` | serves for a real TV (its browser, or the Samsung app) and the phone; opens nothing here |
 | `winqpen tv build` | builds the Samsung TV app and installs it ([targets/tizen](targets/tizen/README.md)) |
 | `winqpen start` | this computer only: the gallery, the player, asking |
@@ -145,12 +148,16 @@ your computer, use [Tailscale](targets/README.md).
 
 The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen-architecture.json)). It draws four parts:
 
-1. **The big picture.** A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (13 forms) lay out each line, the renderer draws, the player plays.
+1. **The big picture.** A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (14 forms) lay out each line, the renderer draws, the player plays.
 2. **Drawing.** Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture.
 3. **Where it plays.** A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively.
 4. **Going deeper.** Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board.
 
 The tests check this story against the code in every version, so the picture stays true.
+
+Each part opens its own story: click it (or tap it on the phone) and *Go deeper*, and Back returns. To learn the
+architecture this way from the sofa, run `winqpen desktop winqpen-architecture`, connect your phone, and tap your way
+through the modules: the story format, the strategies, the renderer, the GPU player, the TV setup, asking, and the Rust port.
 
 ## Under the hood
 
@@ -184,12 +191,12 @@ plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-a
 Save this as an `.html` file and open it. It loads everything from the CDN:
 
 ```html
-<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/fonts/Kalam-Bold.ttf); }</style>
+<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/fonts/Kalam-Bold.ttf); }</style>
 <canvas id="c" width="1340" height="806" style="width: 100%"></canvas>
 <button id="go">Play</button>
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/winqpen.js"></script>
 <script>
-  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.13.6/gallery/';
+  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/gallery/';
   fetch(at + 'why-caches-are-fast.json').then((r) => r.json()).then((story) =>
     WINQPen.play(document.getElementById('c'), story, { audio: at + 'why-caches-are-fast.m4a', paused: true }))
     .then((show) => { document.getElementById('go').onclick = () => show.play(); });
@@ -220,8 +227,8 @@ the line answers.
 
 - **No coordinates.** WINQPen places every beat on the screen.
 - **`on`** lands a part on the words that name it.
-- **13 forms,** such as how much (`quantity`), what changed (`change`), where it breaks (`fail`) and how it gets from
-  A to B (`flow`).
+- **14 forms,** such as how much (`quantity`), what changed (`change`), where it breaks (`fail`), how it gets from
+  A to B (`flow`) and what can happen next (`graph`).
 - **Longer stories** (`"v": 3`) move across several boards, and the camera follows.
 
 Every form and field is in **[FORMAT.md](FORMAT.md)**. To play a story you wrote by hand:
@@ -297,7 +304,7 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 ## Versions
 
-- **The library** has a version (`WINQPen.VERSION`, git tag `v0.13.6`). While it is 0.x, a new minor version may
+- **The library** has a version (`WINQPen.VERSION`, git tag `v0.14.0`). While it is 0.x, a new minor version may
   lay a story out differently. To keep a shared story's look, freeze it: `npm run play -- <story> --freeze`.
 - **On the CDN,** each link names a version, and old versions stay available, so a page never changes under you.
   To upgrade, change the version in the link.

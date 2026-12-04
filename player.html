@@ -253,6 +253,9 @@ L('open', { w: innerWidth, h: innerHeight, ua: navigator.userAgent.replace(/^.*\
 
 // THE SESSION: one page, many stories. start() plays a story in place of the one playing: a thing's deeper story
 // (`more`) opens here, playing, and Back (the crumbs above the title, or the browser's) returns to the one before.
+// ?hand=0.3: how much the pen's hand shakes, 0 (ruled) to 1 (the usual); kept for this browser until another is given
+if (q.has('hand')) localStorage.setItem('winqpen.hand', q.get('hand'));
+const HAND = { width: 1, jitter: Math.max(0, Math.min(1, +(localStorage.getItem('winqpen.hand') || 1) || 0)) };
 let gen = 0, trail = [];      // trail: the stories this session came through, [{ f, label }]
 const moreFile = (more) => (/\.json$/.test(more) ? more : `gallery/${more}.json`);
 function crumbs() {
@@ -286,7 +289,7 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
   let started = false, note = '', wasPlaying = false;      // note: a message shown in place of the caption until the next play
 
   return voiceOf(story.audio && !still ? src(base + story.audio) : null).then((audio) => WINQPen.play($('c'), story, {
-    audio, base, pen: $('pen').value, paused: true, hud: still,      // the page has its own seek bar; a still keeps the rule
+    audio, base, pen: $('pen').value, paused: true, hud: still, style: HAND,      // the page has its own seek bar; a still keeps the rule
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
     onlost() { L('lost'); note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
     onrestored() { L('restored'); note = ''; },

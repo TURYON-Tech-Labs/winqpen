@@ -1,0 +1,201 @@
+{
+ "v": 3,
+ "id": "winqpen-asking",
+ "kicker": "inside WINQPen · asking",
+ "sources": [
+  "ASK.md",
+  "tools/serve.mjs",
+  "tools/asks.mjs"
+ ],
+ "beats": [
+  {
+   "say": "You point at a drawn thing and ask. The player posts it to the local server, which files it as a question.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    {
+     "id": "thing",
+     "label": "a drawn thing",
+     "on": "a drawn thing"
+    },
+    {
+     "id": "player",
+     "label": "player",
+     "on": "The player"
+    },
+    {
+     "id": "server",
+     "label": "local server",
+     "on": "the local server",
+     "more": "winqpen-on-a-tv",
+     "about": "tools/serve.mjs: takes small JSON bodies, only into made/, with a token on every request from the network.",
+     "sources": [
+      "tools/serve.mjs",
+      "ASK.md section 1"
+     ]
+    },
+    {
+     "id": "qfile",
+     "label": "question file",
+     "hot": true,
+     "on": "files it as a question",
+     "about": "made/asks/<qid>.json: the story, the thing, the question as typed, and when it was asked.",
+     "sources": [
+      "ASK.md section 1"
+     ]
+    }
+   ],
+   "via": [
+    "",
+    "POST /ask",
+    "writes"
+   ]
+  },
+  {
+   "say": "No model is called from the page. The files are the meeting point, so any agent, in any harness, can answer.",
+   "form": "territory",
+   "h": 210,
+   "regions": [
+    {
+     "id": "page",
+     "label": "the page",
+     "items": [
+      "player"
+     ]
+    },
+    {
+     "id": "files",
+     "label": "made/asks",
+     "hot": true,
+     "on": "The files are the meeting point",
+     "items": [
+      {
+       "id": "q",
+       "label": "question"
+      },
+      {
+       "id": "a",
+       "label": "answer"
+      }
+     ]
+    },
+    {
+     "id": "agentside",
+     "label": "any agent",
+     "on": "any agent",
+     "items": [
+      {
+       "id": "agent",
+       "label": "agent",
+       "about": "Claude Code with /winqpen answer, or anything that reads made/asks and writes the answer file.",
+       "sources": [
+        "skills/winqpen/SKILL.md section 6",
+        "tools/asks.mjs"
+       ]
+      }
+     ]
+    }
+   ],
+   "cross": {
+    "from": "q",
+    "to": "agent",
+    "label": "reads",
+    "over": true
+   }
+  },
+  {
+   "board": true,
+   "say": "An answer is a card, with what the thing means and where that comes from, or two or three beats drawn on a fresh board.",
+   "form": "compare",
+   "h": 200,
+   "left": {
+    "label": "a card",
+    "steps": [
+     "about",
+     "sources"
+    ]
+   },
+   "right": {
+    "label": "a fresh board",
+    "steps": [
+     "beats",
+     "voice"
+    ]
+   }
+  },
+  {
+   "say": "When a story opens, every thing it names is asked about ahead, so most cards are full before you tap them.",
+   "form": "loop",
+   "steps": [
+    {
+     "id": "open",
+     "label": "story opens"
+    },
+    {
+     "id": "want",
+     "label": "ask ahead",
+     "on": "asked about ahead",
+     "about": "POST /want files one background question per thing that knows nothing yet, once per story and thing.",
+     "sources": [
+      "ASK.md section 3"
+     ]
+    },
+    {
+     "id": "explain",
+     "label": "agent explains"
+    },
+    {
+     "id": "knows",
+     "label": "made/knows",
+     "hot": true,
+     "on": "most cards are full",
+     "about": "Every answer is kept with its story, keyed by the thing, for every later viewer.",
+     "sources": [
+      "ASK.md section 3"
+     ]
+    }
+   ],
+   "label": "ahead"
+  }
+ ],
+ "audio": "winqpen-asking.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.425,
+    "text": "You point at a drawn thing and ask. The player posts it to the local server, which files it as a question.",
+    "cues": {
+     "a drawn thing": 0.819,
+     "the player": 1.906,
+     "the local server": 3.482,
+     "files it as a question": 5.169
+    }
+   },
+   {
+    "start": 7.725,
+    "end": 15.171,
+    "text": "No model is called from the page. The files are the meeting point, so any agent, in any harness, can answer.",
+    "cues": {
+     "the files are the meeting point": 2.09,
+     "any agent": 4.373
+    }
+   },
+   {
+    "start": 15.471,
+    "end": 23.108,
+    "text": "An answer is a card, with what the thing means and where that comes from, or two or three beats drawn on a fresh board."
+   },
+   {
+    "start": 23.408,
+    "end": 30.704,
+    "text": "When a story opens, every thing it names is asked about ahead, so most cards are full before you tap them.",
+    "cues": {
+     "asked about ahead": 3.008,
+     "most cards are full": 4.262
+    }
+   }
+  ]
+ }
+}

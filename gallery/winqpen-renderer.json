@@ -1,0 +1,218 @@
+{
+ "v": 3,
+ "id": "winqpen-renderer",
+ "kicker": "inside WINQPen · the renderer",
+ "sources": [
+  "winqpen.js: compile()",
+  "FORMAT.md section 3"
+ ],
+ "beats": [
+  {
+   "say": "The renderer takes pen commands, like line, box, arrow and text, and meshes them once into one frozen drawing.",
+   "form": "change",
+   "h": 190,
+   "op": "compile",
+   "before": {
+    "label": "pen commands",
+    "on": "pen commands",
+    "items": [
+     "line",
+     "box",
+     "text"
+    ]
+   },
+   "after": {
+    "label": "frozen drawing",
+    "on": "one frozen drawing",
+    "items": [
+     {
+      "id": "strokes",
+      "label": "strokes",
+      "hot": true,
+      "more": "winqpen-internals",
+      "about": "One triangle strip for all the ink, six numbers a vertex: where it is, when the pen passes, its side, half width and ink.",
+      "sources": [
+       "winqpen.js: emit()"
+      ]
+     },
+     {
+      "id": "words",
+      "label": "words",
+      "more": "winqpen-internals",
+      "about": "Rectangles cut from one text atlas, each with the second it starts and ends being written.",
+      "sources": [
+       "winqpen.js: pen.text()"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "say": "Every point of a stroke carries the second the pen passes it, so a player only moves one number, the time.",
+   "form": "zoom",
+   "h": 190,
+   "whole": {
+    "label": "a stroke",
+    "parts": [
+     "point",
+     "point",
+     "point"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "one point",
+    "items": [
+     "x, y",
+     {
+      "label": "time",
+      "hot": true
+     },
+     "ink"
+    ]
+   }
+  },
+  {
+   "say": "With a voice, it runs twice: a dry pass prices each line's drawing, and the real pass stretches it to fit the sentence.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    {
+     "id": "dry",
+     "label": "dry pass",
+     "on": "a dry pass",
+     "about": "Runs the script without drawing, to learn how long each spoken line's drawing takes at the hand's own speed.",
+     "sources": [
+      "winqpen.js: compile(), dry"
+     ]
+    },
+    {
+     "id": "price",
+     "label": "price per line"
+    },
+    {
+     "id": "real",
+     "label": "real pass",
+     "hot": true,
+     "on": "the real pass",
+     "about": "Stretches or squeezes each line's drawing, between 0.4 and 2.6 times, to fill 94 percent of its sentence.",
+     "sources": [
+      "winqpen.js: compile()",
+      "FORMAT.md section 3: Time"
+     ]
+    }
+   ],
+   "via": [
+    "measures",
+    "fits"
+   ]
+  },
+  {
+   "say": "The hand's wobble comes from a fixed seed, and it needs no graphics card, so the tests run it in Node and get the same numbers.",
+   "form": "scene",
+   "h": 180,
+   "things": [
+    {
+     "id": "seed",
+     "sym": "key",
+     "label": "seed 7",
+     "on": "a fixed seed",
+     "about": "The wobble is random numbers from a fixed seed, so one story compiles to the same arrays every time.",
+     "sources": [
+      "winqpen.js: compile(), rnd"
+     ]
+    },
+    {
+     "id": "node",
+     "sym": "terminal",
+     "label": "Node",
+     "on": "in Node"
+    },
+    {
+     "id": "hashes",
+     "sym": "check",
+     "label": "same hash",
+     "hot": true,
+     "on": "the same numbers",
+     "about": "test/hashes.json keeps a hash of every gallery story's drawing; npm test fails when one moves unasked.",
+     "sources": [
+      "test/check.mjs",
+      "test/hashes.json"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "seed",
+     "to": "node"
+    },
+    {
+     "from": "node",
+     "to": "hashes",
+     "hot": true
+    }
+   ],
+   "board": true
+  },
+  {
+   "say": "Out come plain arrays: strokes, words, click targets and camera views, ready for any player to draw.",
+   "form": "multiples",
+   "h": 130,
+   "n": 4,
+   "labels": [
+    "strokes",
+    "words",
+    "clicks",
+    "views"
+   ],
+   "odd": [
+    2
+   ],
+   "label": "plain arrays"
+  }
+ ],
+ "audio": "winqpen-renderer.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.428,
+    "text": "The renderer takes pen commands, like line, box, arrow and text, and meshes them once into one frozen drawing.",
+    "cues": {
+     "pen commands": 1.138,
+     "one frozen drawing": 6.314
+    }
+   },
+   {
+    "start": 8.728,
+    "end": 15.832,
+    "text": "Every point of a stroke carries the second the pen passes it, so a player only moves one number, the time."
+   },
+   {
+    "start": 16.132,
+    "end": 24.516,
+    "text": "With a voice, it runs twice: a dry pass prices each line's drawing, and the real pass stretches it to fit the sentence.",
+    "cues": {
+     "a dry pass": 1.682,
+     "the real pass": 4.961
+    }
+   },
+   {
+    "start": 24.816,
+    "end": 33.115,
+    "text": "The hand's wobble comes from a fixed seed, and it needs no graphics card, so the tests run it in Node and get the same numbers.",
+    "cues": {
+     "a fixed seed": 1.572,
+     "in node": 5.809,
+     "the same numbers": 7.058
+    }
+   },
+   {
+    "start": 33.415,
+    "end": 40.476,
+    "text": "Out come plain arrays: strokes, words, click targets and camera views, ready for any player to draw."
+   }
+  ]
+ }
+}

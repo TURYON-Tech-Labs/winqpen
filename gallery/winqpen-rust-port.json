@@ -1,0 +1,161 @@
+{
+ "v": 3,
+ "id": "winqpen-rust-port",
+ "kicker": "inside WINQPen · the Rust port",
+ "sources": [
+  "winqpen-rs/README.md",
+  "winqpen-rs/tests/parity.rs"
+ ],
+ "beats": [
+  {
+   "say": "The Rust port is the renderer and the strategies again, line for line, so one story draws the same picture in both.",
+   "form": "scene",
+   "h": 200,
+   "things": [
+    {
+     "id": "js",
+     "sym": "browser",
+     "label": "winqpen.js",
+     "on": "the renderer and the strategies"
+    },
+    {
+     "id": "story",
+     "sym": "file",
+     "label": "one story"
+    },
+    {
+     "id": "rs",
+     "sym": "laptop",
+     "label": "winqpen-rs",
+     "hot": true,
+     "on": "line for line",
+     "about": "src/render.rs and src/strategy.rs port the renderer and the strategies; src/main.rs is the player.",
+     "sources": [
+      "winqpen-rs/README.md"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "story",
+     "to": "js"
+    },
+    {
+     "from": "story",
+     "to": "rs",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "say": "Its Mac player draws with GPUI on Metal, and the voice plays through AVAudioPlayer as the clock.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "the Mac player",
+     "about": "Plays stories, boards, the camera and grown sessions; a click opens a card, and Go deeper opens its more story.",
+     "sources": [
+      "winqpen-rs/src/main.rs"
+     ]
+    },
+    {
+     "label": "GPUI",
+     "hot": true,
+     "on": "GPUI",
+     "about": "Zed's GPU UI framework. It compiles its shaders at run time, so the port needs Rust but not Xcode.",
+     "sources": [
+      "winqpen-rs/README.md"
+     ]
+    },
+    {
+     "label": "Metal",
+     "on": "Metal"
+    }
+   ],
+   "top": "app",
+   "bottom": "GPU"
+  },
+  {
+   "say": "Cargo test runs winqpen dot J S in Node beside the port, over every gallery story, and compares commands, vertices, clicks and the camera.",
+   "form": "flow",
+   "h": 130,
+   "steps": [
+    {
+     "id": "cargo",
+     "label": "cargo test",
+     "on": "Cargo test"
+    },
+    {
+     "id": "both",
+     "label": "JS and Rust",
+     "on": "beside the port"
+    },
+    {
+     "id": "compare",
+     "label": "compare all",
+     "hot": true,
+     "on": "compares commands",
+     "about": "Pen commands exactly; every stroke vertex, word, click target and view; the pen tip and the camera every quarter second.",
+     "sources": [
+      "winqpen-rs/tests/parity.rs"
+     ]
+    }
+   ],
+   "via": [
+    "runs",
+    "every story"
+   ],
+   "board": true
+  },
+  {
+   "say": "It also fails when the two claim different versions, so every change to winqpen dot J S is ported in the same change.",
+   "form": "fail",
+   "label": "versions differ",
+   "h": 150,
+   "steps": [
+    "winqpen.js 0.14",
+    "winqpen-rs 0.13"
+   ],
+   "broken": 1
+  }
+ ],
+ "audio": "winqpen-rust-port.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.428,
+    "text": "The Rust port is the renderer and the strategies again, line for line, so one story draws the same picture in both.",
+    "cues": {
+     "the renderer and the strategies": 1.177,
+     "line for line": 3.426
+    }
+   },
+   {
+    "start": 8.728,
+    "end": 15.832,
+    "text": "Its Mac player draws with GPUI on Metal, and the voice plays through AVAudioPlayer as the clock.",
+    "cues": {
+     "gpui": 1.526,
+     "metal": 2.363
+    }
+   },
+   {
+    "start": 16.132,
+    "end": 26.735,
+    "text": "Cargo test runs winqpen dot J S in Node beside the port, over every gallery story, and compares commands, vertices, clicks and the camera.",
+    "cues": {
+     "cargo test": 0,
+     "beside the port": 3.021,
+     "compares commands": 6.645
+    }
+   },
+   {
+    "start": 27.035,
+    "end": 35.525,
+    "text": "It also fails when the two claim different versions, so every change to winqpen dot J S is ported in the same change."
+   }
+  ]
+ }
+}
