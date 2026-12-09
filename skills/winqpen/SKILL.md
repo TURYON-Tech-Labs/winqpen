@@ -10,9 +10,12 @@ there. The library folder is `$WINQPEN_DIR` if that is set; otherwise it is two 
 location (the skill is usually linked into an agent's skills folder: follow the link). If neither has `winqpen.js`,
 the skill was installed on its own (for example with `npx skills add TURYON-Tech-Labs/winqpen`), without the tools it
 needs. Then use `~/.winqpen`. When it is missing, do not install anything yourself: tell the user the library is
-needed, show them this command, and go on only after they say yes or have run it:
+needed, show them this command, say what it does (it downloads the repository into `~/.winqpen` and links this skill
+into `~/.claude/skills` and `~/.codex/skills`; it installs no packages), and go on only after they say yes or have
+run it:
 `git clone --depth 1 https://github.com/TURYON-Tech-Labs/winqpen ~/.winqpen && cd ~/.winqpen && npm run setup`
-(`git -C ~/.winqpen pull` updates it, also only when the user asks). Every path and command below
+(`git -C ~/.winqpen pull` updates it, also only when the user asks). The voice is separate and also the user's choice:
+the first voiced story makes `uv` fetch Python packages. Every path and command below
 is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
 For a worked example, open `gallery/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
@@ -69,13 +72,17 @@ Run it with `--no-open` until the drawing is right, so the user's browser opens 
 
 ## 4. Look at it
 
-Open the image `made/<id>.png` and look at it: it is what the viewer sees when the story ends. The checks cannot see these; you can:
+Open the image `made/<id>.png` and look at it: it is what the viewer sees when the story ends. A story on several
+boards (`"v": 3`) is too small to read there: run `node tools/play.mjs made/<id>.json --no-open --boards` and look at
+`made/<id>.boards.png` and each `made/<id>.boards/NN.png`. The checks cannot see these; you can:
 
 - words on top of other words, or on a line, an arrow or a box edge;
 - a label shrunk too small to read from a sofa (compare it with the labels around it);
 - the orange mark of each beat: is it on the point that beat makes, and is there only one;
 - one half of the screen empty while the other is crowded;
-- a beat that is only boxes with words, where a symbol, a number or a change would show it.
+- a beat that is only boxes with words, where a symbol, a number or a change would show it (one thing that is the
+  whole point is a `hero`, drawn large with callouts);
+- a board half empty: give its beats `"grow": true` and a taller `h`.
 
 Then the real test: from this frame alone, could someone retell the story? Fix what fails by changing the story
 (a shorter label, another `size` or `h`, a different form, a beat moved), run again and look again. Two rounds at

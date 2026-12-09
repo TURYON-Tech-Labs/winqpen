@@ -160,11 +160,12 @@
   </details>
 </main>
 <script src="winqpen.js"></script>
+<script src="objects.js"></script>
 <script>
 'use strict';
 // One story, played with WINQPen.play: its drawing, its voice, and its script, under the usual video controls.
 //   ?s=<id>     a story in gallery/        ?f=<path>   any story file in this folder, such as made/my-story.json
-//   &pen=never  when the pen shows         &frame=end  only the finished drawing (a still)
+//   &pen=never  when the pen shows         &frame=end  only the finished drawing (a still); &frame=<s> the drawing at s seconds
 // Before it plays, the page shows the finished drawing with a play button; play starts it from the beginning.
 // The page makes the voice's <audio> itself (fetched whole, as WINQPen.play would) so the bar can set its volume and speed.
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
@@ -177,7 +178,7 @@ const src = (p) => (API && /^made\//.test(p) ? api(p) : p);      // a story made
 // A story from a link is known to no server, so it cannot be asked about: it plays, and shows what it carries.
 const inline = location.hash.slice(0, 2) === '#z', embed = q.has('embed');
 if (embed) document.body.classList.add('embed');
-const still = q.get('frame') === 'end';
+const still = q.has('frame');
 // file, base, id: the story playing now; a click on a thing with a story of its own swaps it in (start)
 let file = inline ? 'link.json' : q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '');
 const name = (s) => s.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/\b(https|tcp|dns|fpga|vms|ai|json|gpu|cpu)\b/gi, (w) => (w.toLowerCase() === 'vms' ? 'VMs' : w.toUpperCase()));
@@ -374,6 +375,8 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
         // where this player can ask)
         + (d && shown[d.id] || !d && cap.state === 'offline' ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : cap.state === 'waiting' ? 'Draw it for me (when an agent comes) →' : 'Draw it for me →'}</button><br>`)
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(storyName(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
+        // the way out: the first link, one click (a digest puts the discussion first, so the viewer can answer back there)
+        + ((k.sources || []).filter((u) => /^https?:\/\//.test(u)).slice(0, 1).map((u) => `<a class="open" style="color:var(--hot)" href="${esc(u)}" target="_blank" rel="noopener">Open ${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))} →</a><br>`).join(''))
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
         + (cap.state === 'offline' ? `<p class="status">${inline ? esc(INLINE) : 'Asking needs the local server: this copy shows what is kept with the story.'}</p>`
           : `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || (cap.state === 'waiting' ? 'No agent is answering right now: a question waits until one comes.' : ''))}</p>`);
@@ -612,7 +615,7 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
     $('strip').onclick = (e) => { const b = e.target.closest('button'), k = b && b.dataset.key; if (!b) return; L('strip', { key: k, by: 'click' }); (sceneKeys[k] || (k === 'a' ? arch : KEYS[k]))(); strip(); };
     show.seek(show.duration);      // the finished drawing is the poster; play starts from the beginning
     if (still) {      // the finished drawing, and what this browser measured, for tools/play.mjs
-      document.body.classList.add('frame');
+      document.body.classList.add('frame'); if (q.get('frame') !== 'end') show.seek(+q.get('frame') || 0);
       document.documentElement.dataset.report = JSON.stringify({ kalam: document.fonts.check('400 36px Kalam'), overflow: show.story.overflow,
         words: show.story.hits.filter((h) => !h.box).map((h) => [h.s, Math.round(h.x), Math.round(h.y), Math.round(h.w), Math.round(h.h)]) });
     } else if (me === 1 && q.has('at')) { go(); show.seek(+q.get('at') || 0); if (q.has('playing')) show.play(); }      // the playground keeps your place across an edit

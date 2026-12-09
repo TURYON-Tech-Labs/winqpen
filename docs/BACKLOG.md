@@ -98,6 +98,28 @@ Seen while testing the player in depth (0.10.0). The logs (`node tools/report.mj
 - **Asking needs this machine.** On a static host a story plays and its cards show what is kept with it, but
   nothing can be asked. A hosted contract (the same files behind an endpoint) is for later.
 
+## Now: the daily digest (opened 2026-12-07)
+
+**The use case.** The day's Hacker News as one story, one picture per item, made every day, for the person and for
+anyone else: watch it with little effort, then answer back on the threads. Validated by the person on 2026-12-07
+(`docs/reflections/2026-12-07-hn-digest-handover-prompt.md` is the work order).
+
+**Done in 0.15.0:** the `hero` form; `grow`; `heading` and `count`; a card on a beat and on a `multiples` label;
+`quantity.base`; `compare` as a table; the timeline's unit and log scale; `change.unit`; scene links that arc over
+things; a `fail` label under symbol labels; nine objects (`drone`, `kernel` and the digest's seven); a 4096 atlas for a
+long story; `play.mjs --boards`; `tools/digest.mjs`; the card's first link as one click.
+
+**Still open, in order:**
+1. **Navigation by item.** Keys and the phone remote to go to the next or previous item or theme, and a list of the
+   items to jump into (the boards' headings are the chapters). The digest is 8 minutes; the person reads the
+   overview, then dips.
+2. **The way out on the TV and the phone.** A QR of the current item's thread on the TV; on the phone remote, one
+   tap opens the discussion of the item on screen.
+3. **Label placement.** A timeline label below the axis can land on the next beat's label ("1929" on "Mt. Gox
+   bitcoin" in the regenerated digest); labels should avoid words already drawn.
+4. **Sourcing the items.** A tool that fetches the day's top items and their pages, so writing a digest is writing
+   60 sentences and 60 pictures; the writing stays with an agent and the person.
+
 ## Next: wikis as stories
 
 Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) into playable stories.
@@ -115,6 +137,32 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
 - **Cautions.** Many pages are lists with no thread: allow a one-beat card instead of forcing six beats. Record which
   version of a page a story was made from, so stale stories can be found.
 - **Needs step 1 above** (there is nowhere to put `about` and `more` until then).
+
+## Next: WINQPen live (opened 2026-12-06)
+
+**The idea.** A board you talk with. You speak, and the answer is drawn and spoken back; the model explains by
+drawing, and you draw back by asking. Every node of a story leads on to a next story, so the player never runs out:
+an infinite player. Two speeds decide whether it feels live: how fast the next story is *found* (it already exists)
+and how fast it is *made* (a model writes it).
+
+**Three layers, each its own work.**
+- **Renderer.** Already draws beat by beat as they arrive (`tools/live.mjs`, 0.14). The open stutters are in "Then".
+- **Protocol.** A thing already carries `more` (a story that goes deeper) and `made/knows/` keeps answers per story.
+  Missing: a way to find an existing story for a thing across all stories (the "names" open question above), so the
+  next story is *found* before one is *made*.
+- **The answering side.** Done first, 2026-12-06: `tools/api-answer.mjs` answers over a direct API (Cerebras by
+  default) with no agent in between, retrying a refused beat with its reason.
+
+**In order.**
+1. Measure: time from question to first beat on screen, model vs voice vs layout, on Cerebras against the skill
+   loop. Voice (Kokoro, per beat) is expected to dominate once the model is fast.
+2. Find before make: an index of every story's things (id, label, `about`, `more`), looked up before the model is
+   called; a hit plays at once.
+3. Stream: parse beats out of the model's stream and publish each as it closes, instead of waiting for the whole JSON.
+4. Voice in: speech to a question (the card takes typing only today), then a conversation that keeps its context.
+
+**Done when** a spoken question gets its first drawn, spoken beat in under three seconds, and asking about a thing
+that has a story already plays it with no model call.
 
 ## Soon: a standard agent interface (MCP and OpenAPI)
 
@@ -240,3 +288,10 @@ the studio's `pictures-lib.js` icons share the path language but use arcs, so br
 `tools/svg2pen.mjs` (arcs to quadratics), which is item 2 of that same list.
 
 Where this sits in the order above is the person's call; it was appended, not ranked.
+
+**2026-12-07 morning: two symbols the person asked for by name** (done in 0.15.0: `drone`, `kernel`). The Dec 7 brief drew a Tello drone with `robot` (at
+6:42, "drone" and "robot" side by side came out as two robots) and the Linux kernel with `chip` (the FUSE hop:
+`ls` -> kernel -> mcpfs -> MCP server). The person: for the kernel "it should show the right drawing". Wanted in the
+library: `drone` (a quadcopter: body plus four rotors, seen from the front) and `kernel` (the OS core, not hardware:
+e.g. a ring around a core, or a shell over a nucleus, so it never reads as a `chip`). Fixed in the library, not in
+the story (story `objects` would only fix one morning).

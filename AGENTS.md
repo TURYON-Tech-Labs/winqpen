@@ -1,6 +1,7 @@
 # Working in this repo
 
-WINQPen is one file, `winqpen.js`: a renderer, strategies (beats to pen commands) and a WebGL player. A story is JSON
+WINQPen's core is one file, `winqpen.js`: a renderer, strategies (beats to pen commands) and a WebGL player. The
+objects it draws by name are data in `objects.js`, outside the core (a host loads it after). A story is JSON
 that never runs. Read these before changing anything:
 
 - [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): setup, the checks, how to add a story, a symbol or a form, and the version rule.
@@ -21,6 +22,8 @@ pushed without a clean review of the whole diff first.** Push only when the user
 3. Nothing unfinished or unrelated: no debug code, test leftovers, scratch files or generated files (`made/`,
    `.playwright-mcp/`, `dist/`).
 4. `npm test` passes (and `cd winqpen-rs && cargo test` when `winqpen.js` changed).
+   When `skills/` changed: `npm run test:security` too (Snyk Agent Scan; needs `uv` and `SNYK_TOKEN`). An `E` code
+   blocks the push; say which `W` codes it listed.
 5. A newcomer can use what changed: the README and the docs that describe it are updated in the same push.
 6. Say what was reviewed and what was left out, then commit and push.
 

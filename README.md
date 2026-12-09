@@ -24,11 +24,16 @@ is paused, any element on screen can be clicked, and the next story on that topi
 
 ### Use the library
 
-Add one script tag. It loads `winqpen.js` from the jsDelivr CDN:
+Add two script tags. They load `winqpen.js` and `objects.js` from the jsDelivr CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/objects.js"></script>
 ```
+
+From 0.15.0 the objects the pen draws by name (`agent`, `gpu`, `drone`, …) are data in `objects.js`, outside the
+core: load it after `winqpen.js`. Without it a story still plays, and those names are drawn as
+boxes.
 
 Then [play a story with one call](#use-it-in-your-own-page).
 
@@ -42,7 +47,8 @@ cd winqpen
 npm run setup
 ```
 
-Or, install just the skill with [skills](https://github.com/vercel-labs/skills). It sets up the rest on first use:
+Or, install just the skill with [skills](https://github.com/vercel-labs/skills). On first use it asks before
+installing the library, and installs nothing by itself:
 
 ```bash
 npx skills add TURYON-Tech-Labs/winqpen
@@ -148,7 +154,7 @@ your computer, use [Tailscale](targets/README.md).
 
 The picture at the top is WINQPen explaining itself ([its story](gallery/winqpen-architecture.json)). It draws four parts:
 
-1. **The big picture.** A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (14 forms) lay out each line, the renderer draws, the player plays.
+1. **The big picture.** A story and a voice track go into `winqpen.js`, which draws on a canvas. Inside, three parts run in order: strategies (15 forms) lay out each line, the renderer draws, the player plays.
 2. **Drawing.** Pen commands are drawn once and frozen, each stroke stamped with its time. Every frame is one draw at the voice's current time. The same story always draws the same picture.
 3. **Where it plays.** A laptop, a TV, or your own app. Your phone steers the TV through a small local server. A Rust port draws the same picture natively.
 4. **Going deeper.** Click a thing, a question goes to an agent as a file, and the answer is drawn on a fresh board.
@@ -183,6 +189,10 @@ The player never calls an AI itself.
 The local server passes the files along. [ASK.md](ASK.md) is the whole contract, so any agent that can read and write
 files can take part. In Claude Code or Codex, run `/loop /winqpen answer` to keep answering.
 
+No agent? A model behind an API can answer directly: `CEREBRAS_API_KEY=... node tools/api-answer.mjs` (any
+OpenAI-compatible API works with `WINQPEN_API_BASE`, `WINQPEN_API_KEY` and `--model`). It answers what viewers ask
+and new stories; `--ahead` adds the background questions. It prints how long the model and the drawing took.
+
 **Next:** the same conversation over standard **MCP** and an **OpenAPI** description, so any AI tool or app can
 plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-and-openapi).
 
@@ -191,24 +201,27 @@ plug in. See the [backlog](docs/BACKLOG.md#soon-a-standard-agent-interface-mcp-a
 Save this as an `.html` file and open it. It loads everything from the CDN:
 
 ```html
-<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/fonts/Kalam-Bold.ttf); }</style>
+<style>@font-face { font-family: Kalam; src: url(https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/fonts/Kalam-Bold.ttf); }</style>
 <canvas id="c" width="1340" height="806" style="width: 100%"></canvas>
 <button id="go">Play</button>
-<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/winqpen.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/objects.js"></script>
 <script>
-  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.14.0/gallery/';
+  const at = 'https://cdn.jsdelivr.net/gh/TURYON-Tech-Labs/winqpen@v0.15.0/gallery/';
   fetch(at + 'why-caches-are-fast.json').then((r) => r.json()).then((story) =>
     WINQPen.play(document.getElementById('c'), story, { audio: at + 'why-caches-are-fast.m4a', paused: true }))
     .then((show) => { document.getElementById('go').onclick = () => show.play(); });
 </script>
 ```
 
-- **One file, one call.** No build step, no dependencies.
+- **One file, one call.** No build step, no dependencies. (From 0.15.0, a second script, `objects.js`, holds the named
+  objects.)
 - **The handle** `play` gives back has `play()`, `pause()`, `seek(seconds)`, `line()` (the sentence being said) and
   `at(event)` (what is under a click).
 - **Sound needs a click** in most browsers, hence the button.
 
-[`player.html`](player.html) is this call plus the full set of controls.
+[`player.html`](player.html) is this call plus the full set of controls. Something looks wrong in your page (wrong colours after a reload, nothing drawn in Safari)? See
+[troubleshooting](docs/TROUBLESHOOTING.md).
 
 ## A story
 
@@ -227,9 +240,23 @@ the line answers.
 
 - **No coordinates.** WINQPen places every beat on the screen.
 - **`on`** lands a part on the words that name it.
-- **14 forms,** such as how much (`quantity`), what changed (`change`), where it breaks (`fail`), how it gets from
-  A to B (`flow`) and what can happen next (`graph`).
-- **Longer stories** (`"v": 3`) move across several boards, and the camera follows.
+- **15 forms,** such as how much (`quantity`), what changed (`change`), where it breaks (`fail`), how it gets from
+  A to B (`flow`), what can happen next (`graph`) and one thing drawn large with its parts called out (`hero`).
+- **Longer stories** (`"v": 3`) move across several boards, and the camera follows. `--boards` saves a still of
+  each board: `npm run play -- made/my-story.json --boards`.
+
+### A daily digest
+
+The day's news as one story: one beat per item, each its own picture, boards headed by theme. Write a list of items
+(`title`, `url`, `thread`, `theme`, `say`, and `picture`, a beat without `say`), then:
+
+```bash
+node tools/digest.mjs made/my-digest.items.json      # -> made/my-digest.json
+node tools/play.mjs made/my-digest.json --boards      # voice it, and look at every board
+```
+
+Each item's main thing carries a card with its discussion first: a click opens it, so a viewer can watch the
+digest, then go and answer back on the threads.
 
 Every form and field is in **[FORMAT.md](FORMAT.md)**. To play a story you wrote by hand:
 `npm run play -- made/my-story.json`.
@@ -288,7 +315,8 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 
 | Path | What it is |
 |---|---|
-| `winqpen.js` | the library |
+| `winqpen.js` | the library (the core) |
+| `objects.js` | the objects it draws by name, as data; loaded after `winqpen.js` |
 | `index.html`, `player.html`, `remote.html` | the gallery page, the player, the phone remote |
 | `gallery/` | 24 stories, each with its JSON and picture, and all but one with a voice track |
 | `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
@@ -299,7 +327,7 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 | `targets/` | the player on other screens (the Samsung TV app) |
 | `winqpen-rs/` | the Rust port and native Mac player |
 | `test/` | `npm test` and the visual checks |
-| `docs/` | [vision](docs/VISION.md), [backlog](docs/BACKLOG.md), [changelog](docs/CHANGELOG.md), [contributing](docs/CONTRIBUTING.md) |
+| `docs/` | [vision](docs/VISION.md), [backlog](docs/BACKLOG.md), [changelog](docs/CHANGELOG.md), [contributing](docs/CONTRIBUTING.md), [troubleshooting](docs/TROUBLESHOOTING.md) |
 | `made/` | your own stories (ignored by git) |
 
 ## Versions

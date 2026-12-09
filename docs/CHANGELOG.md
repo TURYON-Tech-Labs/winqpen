@@ -8,6 +8,49 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.15.0 (2026-12-07)
+
+From the Hacker News digest of 2026-12-07 (60 stories, one picture each): what the library could not draw, drawn.
+The digest pattern is validated: watch the day's news with little effort, then go and comment on the threads. Every
+gallery story draws as before, except the architecture story, which counts fifteen forms.
+
+- A fifteenth form, `hero`: one `thing` drawn large (about half a board), its name written large under it, and up to
+  six `callouts` (things with `at: [x, y]` on the thing, 0 to 100, and `on`) on the side of their point, pushed apart
+  so none touches the thing or another.
+- `tag` (every beat): what this one beat is about ("Security / breach / HashiCorp"), written above its picture, which
+  moves down to make room. `tools/digest.mjs` writes it from an item's `theme`, `kind` and `key` (the name that anchors
+  the story), and then leaves out the board `heading` it would repeat. Asked for on the 2026-12-09 digest: the second
+  story on a board had no name of its own.
+- `grow` (every beat): `true` draws the beat at its natural size and scales all of it (symbols, words, bars) up to fill
+  its region's height; a number is the factor. 1 to 3. A two-beat board is no longer half empty.
+- `heading` (every beat): the board's theme, at its top. `count` ("12 / 60"): small, over the beat's corner.
+- `about`, `more`, `sources` on a beat: a card for the whole picture, opened by clicking its heading or its label.
+- `quantity.base`: the axis starts there, marked with a break and "(from 620)", so 630 against 633 shows.
+- `compare` with `join: "table"`: rows aligned across both sides, no arrows; `rows` names each row.
+- `multiples.labels` may be things (with `id`, `about`, `sources`, `on`). Under a symbol a label goes below it, where
+  it can be read (it was drawn on the symbol).
+- `timeline`: `unit` is added to a `when` only when it is a bare number ("20 min" no longer reads "20 min h");
+  `scale: "log"` spaces events by the logarithm of `at`, for 20 minutes against 10 hours.
+- `change.unit`, added to a bar's value when it has no label.
+- A `scene` link between things that are not neighbours arcs over the ones between; a `fail` label under symbol steps
+  goes under their labels, not on them.
+- Nine objects: `drone`, `kernel` (a core in rings, never a chip), `owl`, `truck`, `book`, `ship`, `bank`, `galaxy`,
+  `money`.
+- The player: a story whose words fill a 2048 atlas gets a 4096 one (a long digest stopped with "the story atlas is
+  full"); `?frame=<s>` shows the drawing at s seconds; a card's first link is one click ("Open news.ycombinator.com →").
+- `tools/play.mjs --boards`: one still per board and a contact sheet. `tools/digest.mjs`: a list of items (title, url,
+  thread, theme, say, picture) becomes a digest story: an opening count by theme, boards headed by theme, two items a
+  board (a hero alone), every item's card filled with its thread first.
+- The Rust port draws all of it the same; `test/features.json` uses every addition and `cargo test` lays it out in both.
+- **Objects are out of the core.** The library's 37 objects moved from `OBJECTS` in `winqpen.js` to `objects.js`, a
+  file of data beside it, so the set can grow (to thousands) without touching layout or the core's version. A host
+  loads it after `winqpen.js` (`<script src="objects.js">`); it calls `WINQPen.addObjects(table)`, which checks a
+  whole table before adding any of it and refuses a name a code-drawn symbol has. The core keeps the twelve symbols
+  drawn by code and the path language. Without `objects.js` a story still plays, its object names drawn as boxes.
+  `winqpen-rs` reads the same file (`include_str!`) instead of keeping a JSON copy. No story draws differently.
+  **For a host:** add the second script tag; the players, the gallery page, the playground, the bench, the TV build
+  and the Node tools already load it.
+
 ## 0.14.0 (2026-12-04)
 
 A fourteenth form, `graph`: what can happen next. `nodes` are things in reading order and `edges` join them

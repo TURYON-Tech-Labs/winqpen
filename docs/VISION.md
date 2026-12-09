@@ -37,7 +37,8 @@ other is written down in [ASK.md](../ASK.md).
 7. **It has to work on old hardware.** If it plays smoothly on a 2020 TV, it will play anywhere.
 8. **You should be able to read it from your sofa.** One idea per screen, with words big enough to see from across
    the room.
-9. **It stays small.** One file, nothing to build, nothing else to install. We add something only when a real story
+9. **It stays small.** One core file, nothing to build, nothing else to install. What it draws by name is data in a
+   file beside it, so the objects can grow into thousands while the core does not. We add something only when a real story
    needs it.
 10. **The author decides what the picture is.** The library gives you tools, not templates.
 

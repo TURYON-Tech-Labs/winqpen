@@ -15,7 +15,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.14.0';
+const VERSION = '0.15.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -294,7 +294,7 @@ Object.assign(WINQPen, { VERSION, FORMAT, INKS, newPage, place, compile, fromJSO
 
 // WINQ Strategy: a story as meaning (beats) -> the nine pen commands. Each spoken line is one beat: what it names, the
 // numbers, what changes, what breaks; never pixels. A beat's `form` picks a strategy (flow, change, quantity, timeline,
-// territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph), which lays the beat out in the next free region
+// territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph, hero), which lays the beat out in the next free region
 // of the screen, in reading order, and draws it with the pen. Deterministic: no randomness here (the renderer seeds the
 // hand), so the same beats draw the same story. Data in, commands out: nothing in a beat runs.
 // After the renderer: WINQPen.layout(story) -> cmds; WINQPen.fromJSON plays a { beats } story directly.
@@ -306,56 +306,28 @@ const LEFT = 50, RIGHT = 1290, TOP = 84, BOTTOM = 764, GAP = 34, W = RIGHT - LEF
 // the compiled story's `overflow` is the real measurement, and the bench shows it
 const EM = .54;
 const WIDTH = { full: W, half: (W - GAP) / 2, third: (W - 2 * GAP) / 3, twothirds: W - (W - 2 * GAP) / 3 - GAP };
-const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full', graph: 'full' };
-const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44, graph: 250 };
+const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full', graph: 'full', hero: 'full' };
+const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44, graph: 250, hero: 360 };
 const FORMS = Object.keys(SIZE);
 // what each form reads from its beat, besides what every beat takes. A field that is in neither list is a mistake.
-const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board'];
-const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op'], quantity: ['items', 'label', 'scale', 'unit'], timeline: ['events', 'unit'], territory: ['regions', 'cross'],
-  compare: ['left', 'right', 'join'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
-  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'], graph: ['nodes', 'edges'] };
+// (0.15) `grow` draws the beat larger to fill its region, `heading` and `count` label its board, and `about`, `more`,
+// `sources` are a card for the whole picture (reached by clicking its heading or its label)
+const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board', 'grow', 'heading', 'count', 'tag', 'about', 'more', 'sources'];
+const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op', 'unit'], quantity: ['items', 'label', 'scale', 'unit', 'base'], timeline: ['events', 'unit', 'scale'], territory: ['regions', 'cross'],
+  compare: ['left', 'right', 'join', 'rows'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
+  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'], graph: ['nodes', 'edges'], hero: ['thing', 'callouts'] };
 const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources', 'is'];
 // what a thing carries that is not drawn: silent until someone points at it (thing())
 const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
 
-// OBJECTS: drawn things that are data, not code, so the library grows without touching layout. An object is drawn in
-// a 100 x 100 box: `d` is SVG path data in the thing's own ink, `dim` and `hot` path data in those inks, and `o` its
-// circles, [cx, cy, r] or [cx, cy, r, 'dim' | 'hot']. Drawn in that order: d, o, dim, hot. A story may bring its own
-// (`objects`, by name), which win over these. Generic: none may look like a company's mark.
+// OBJECTS: drawn things that are data, not code. The library's live in objects.js, outside the core, so it grows
+// without touching layout; a host loads it after this file (WINQPen.addObjects). The core keeps only the symbols drawn
+// by code (SYMBOLS, in layout). An object is drawn in a 100 x 100 box: `d` is SVG path data in the thing's own ink,
+// `dim` and `hot` path data in those inks, and `o` its circles, [cx, cy, r] or [cx, cy, r, 'dim' | 'hot']. Drawn in
+// that order: d, o, dim, hot. A story may bring its own (`objects`, by name), which win over these.
 // ponytail: paths take M L H V Q C Z (absolute or relative) and no arcs (a circle is `o`); a cubic is drawn as one
 // quadratic, the only curve the pen has. Enough for hand-drawn objects; an SVG with arcs needs converting first.
-const OBJECTS = {
-  agent: { d: 'M18 34 H82 V84 H18 Z M50 34 V18 M10 50 V68 M90 50 V68', o: [[50, 13, 5], [37, 55, 7, 'hot'], [63, 55, 7, 'hot']], dim: 'M38 72 H62' },
-  model: { o: [[14, 20, 9], [14, 50, 9], [14, 80, 9], [50, 20, 9], [50, 50, 9], [50, 80, 9], [86, 34, 9], [86, 66, 9]],
-    dim: 'M23 20 L41 20 M23 20 L41 50 M23 20 L41 80 M23 50 L41 20 M23 50 L41 50 M23 50 L41 80 M23 80 L41 20 M23 80 L41 50 M23 80 L41 80 M59 20 L77 34 M59 50 L77 34 M59 80 L77 34 M59 20 L77 66 M59 50 L77 66 M59 80 L77 66' },
-  file: { d: 'M22 6 H62 L80 24 V94 H22 Z M62 6 V24 H80', dim: 'M32 36 H66 M32 46 H66', hot: 'M12 60 H60 V80 H12 Z' },
-  terminal: { d: 'M6 16 H94 V84 H6 Z M6 30 H94', hot: 'M18 44 L30 54 L18 64', dim: 'M38 64 H58' },
-  repo: { o: [[30, 18, 8], [30, 82, 8], [72, 34, 8]], d: 'M30 26 V74 M72 42 Q72 64 30 66' },
-  window: { d: 'M6 12 H94 V88 H6 Z M6 28 H94', dim: 'M16 42 H50 M16 54 H84 M16 66 H72 M16 78 H60' },
-  binary: { d: 'M14 10 H86 V90 H14 Z M28 25 L32 22 V40 M64 25 L68 22 V40 M46 60 L50 57 V75', o: [[50, 31, 7], [32, 66, 7], [68, 66, 7]] },
-  // from the morning briefs 2026-10-09 to 11-29: each named in two briefs or more (counts in docs/CHANGELOG.md, 0.13.0)
-  sandbox: { d: 'M32 34 H68 V66 H32 Z', dim: 'M6 10 L15 10 M21 10 L30 10 M36 10 L45 10 M51 10 L60 10 M66 10 L75 10 M81 10 L90 10 M94 10 L94 19 M94 25 L94 34 M94 40 L94 49 M94 55 L94 64 M94 70 L94 79 M94 85 L94 90 M94 90 L85 90 M79 90 L70 90 M64 90 L55 90 M49 90 L40 90 M34 90 L25 90 M19 90 L10 90 M6 90 L6 81 M6 75 L6 66 M6 60 L6 51 M6 45 L6 36 M6 30 L6 21 M6 15 L6 10', hot: 'M42 50 H58' },
-  robot: { d: 'M18 92 H62 M28 92 V84 H52 V92 M40 76 L28 44 M28 44 L64 24 M71 20 L86 12 L93 19 M71 28 L86 36 L93 29', o: [[40, 76, 8], [28, 44, 7], [64, 24, 7]] },
-  gpu: { d: 'M6 28 H94 V74 H6 Z M16 74 V84 M28 74 V84 M40 74 V84 M52 74 V84', o: [[30, 51, 14], [70, 51, 14]], hot: 'M30 51 V40 M70 51 V40' },
-  browser: { d: 'M6 12 H94 V88 H6 Z M6 30 H94', dim: 'M30 16 H88 V25 H30 Z M18 44 H82 M18 56 H82 M18 68 H60', hot: 'M18 21 L12 21 M15 17 L11 21 L15 25' },
-  shield: { d: 'M50 6 L88 20 V48 Q88 80 50 96 Q12 80 12 48 V20 Z', dim: 'M50 18 V84' },
-  check: { o: [[50, 50, 40]], hot: 'M30 52 L44 66 L72 36' },
-  certificate: { d: 'M6 14 H94 V70 H6 Z', dim: 'M18 28 H82 M18 40 H70 M18 52 H48', o: [[72, 64, 12, 'hot']], hot: 'M64 74 L60 94 L70 88 L80 94 L78 74' },
-  badge: { d: 'M8 22 H92 V84 H8 Z M40 22 V12 H60 V22 M16 74 Q30 56 44 74', o: [[30, 46, 10]], dim: 'M54 42 H84 M54 54 H84 M54 66 H74' },
-  coin: { o: [[50, 50, 42]], hot: 'M62 36 Q50 28 40 36 Q34 44 50 50 Q66 56 60 64 Q50 72 38 64 M50 22 V78' },
-  bug: { d: 'M50 30 Q74 30 74 60 Q74 92 50 92 Q26 92 26 60 Q26 30 50 30 Z M26 50 L10 42 M26 62 L8 62 M28 76 L12 86 M74 50 L90 42 M74 62 L92 62 M72 76 L88 86 M45 14 L38 4 M55 14 L62 4', o: [[50, 21, 9]], dim: 'M50 30 V92' },
-  board: { d: 'M6 18 H94 V82 H6 Z M38 34 H62 V58 H38 Z', dim: 'M62 46 H84 M16 46 H38 M50 58 V72 M14 74 H20 M26 74 H32 M68 74 H74 M80 74 H86', hot: 'M80 28 H86' },
-  router: { o: [[34, 50, 12]], d: 'M4 50 H22 M45 45 L84 20 M46 50 H86 M45 55 L84 80 M75 18 L86 19 L81 29 M78 44 L88 50 L78 56 M75 82 L86 81 L81 71' },
-  power: { d: 'M58 4 L22 56 H48 L40 96 L78 40 H52 Z' },
-  clock: { o: [[50, 56, 38]], d: 'M50 56 V32 M50 56 L66 66 M42 8 H58 M50 8 V18', dim: 'M50 24 V28 M82 56 H78 M50 88 V84 M18 56 H22' },
-  search: { o: [[42, 42, 28]], d: 'M62 62 L90 90', dim: 'M28 36 Q32 26 42 24' },
-  package: { d: 'M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92', dim: 'M30 18 L70 38' },
-  plug: { d: 'M28 40 H72 V64 Q72 82 50 82 Q28 82 28 64 Z M40 40 V18 M60 40 V18 M50 82 V98' },
-  editor: { d: 'M6 12 H94 V88 H6 Z M6 26 H94 M28 26 V88', dim: 'M12 38 H22 M12 48 H22 M12 58 H22 M36 40 H62 M42 50 H78 M42 60 H70 M36 70 H56', hot: 'M64 66 V78' },
-  api: { d: 'M36 12 Q24 12 24 24 V40 Q24 50 12 50 Q24 50 24 60 V76 Q24 88 36 88 M64 12 Q76 12 76 24 V40 Q76 50 88 50 Q76 50 76 60 V76 Q76 88 64 88', hot: 'M40 50 H60 M53 43 L60 50 L53 57' },
-  globe: { o: [[50, 50, 42]], d: 'M8 50 H92 M50 8 Q20 50 50 92 Q80 50 50 8', dim: 'M16 30 H84 M16 70 H84' },
-  molecule: { o: [[28, 28, 11, 'hot'], [72, 32, 11], [48, 70, 11], [84, 80, 9]], d: 'M39 29 L61 31 M33 38 L44 60 M66 42 L54 61 M59 72 L75 77' },
-};
+const OBJECTS = Object.create(null);
 // the symbols drawn by code in layout (SYMBOLS), named here so lint can tell a known name from a typo
 const SYMBOL_NAMES = ['db', 'page', 'person', 'server', 'cloud', 'lock', 'chip', 'meter', 'phone', 'laptop', 'key', 'packet'];
 const hasOwn = (o, k) => !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
@@ -421,10 +393,11 @@ function layout(story) {
   const words = (v) => String(v == null ? '' : v);
   const num = (v, what) => { const n = +v; if (!isFinite(n)) throw new Error(`${what}: not a number (${v})`); return n; };
   const list = (v, what) => { if (!Array.isArray(v) || !v.length) throw new Error(`${what}: needs a list`); return v; };
+  const unknowing = (v) => Object.keys(KNOWS).find((k) => v[k] !== undefined && (k === 'sources' ? !Array.isArray(v[k]) || !v[k].every((x) => typeof x === 'string' && x) : typeof v[k] !== 'string' || !v[k]));
   const item = (v) => {
     if (!v || typeof v !== 'object') return { label: v };
     const bad = Object.keys(v).find((k) => THING.indexOf(k) < 0); if (bad) throw new Error(`beat ${beatNo}: a thing has the field "${bad}", which nothing reads (a thing takes: ${THING.join(', ')})`);
-    const wrong = Object.keys(KNOWS).find((k) => v[k] !== undefined && (k === 'sources' ? !Array.isArray(v[k]) || !v[k].every((x) => typeof x === 'string' && x) : typeof v[k] !== 'string' || !v[k]));
+    const wrong = unknowing(v);
     if (wrong) throw new Error(`beat ${beatNo}: a thing's "${wrong}" must be ${KNOWS[wrong]}${wrong === 'sources' ? ' (strings)' : ''}`);
     if (v.is !== undefined && (typeof v.is !== 'string' || !v.is.trim())) throw new Error(`beat ${beatNo}: a thing's "is" names a thing drawn elsewhere on the sheet`);
     return v;
@@ -480,7 +453,8 @@ function layout(story) {
     cued = true; const at = cues && cues[words(v.on).toLowerCase()];
     cmds.push(['at', Math.round(Math.min(1, at !== undefined && lineDur > 0 ? at / lineDur : i / saying.length) * 1000) / 1000]);
   }
-  const keep = (id, t) => { if (id !== undefined && id !== '') things[String(id)] = t; return t; };
+  const kept = [];      // every rect a beat registers, in order: a grown beat scales its own (grown())
+  const keep = (id, t) => { if (id !== undefined && id !== '') things[String(id)] = t; kept.push(t); return t; };
 
   // ---- symbols: a known shape reads faster than a word in a box. Each fits a w x h box at (sx, sy).
   const SYMBOLS = {
@@ -550,7 +524,7 @@ function layout(story) {
           if (numeric) {
             cue(v);
             const h = (bot - top) * num(v.value, 'change value') / max;
-            line([[cx, bot], [cx, bot - Math.max(4, h)]], col, Math.min(26, cw * .5)); say(v.label === undefined ? v.value : v.label, cx, bot + 22, 20, col, cw - 4);
+            line([[cx, bot], [cx, bot - Math.max(4, h)]], col, Math.min(26, cw * .5)); say(v.label === undefined ? `${v.value}${b.unit ? ' ' + b.unit : ''}` : v.label, cx, bot + 22, 20, col, cw - 4);
           } else thing(v, cx, (top + bot) / 2, cw - 14, Math.min(64, bot - top), col);
         });
       });
@@ -558,12 +532,15 @@ function layout(story) {
     quantity(b, R) {      // how much, how much more: bars drawn to scale (log when the spread is huge), real numbers beside them
       const items = list(b.items, 'quantity.items').map(item), n = items.length, vals = items.map((v) => num(v.value, 'quantity value'));
       const pos = vals.filter((v) => v > 0), log = b.scale ? b.scale === 'log' : (pos.length === n && Math.max(...pos) / Math.min(...pos) > 1000);
-      const lo = log ? Math.log10(Math.min(...pos)) - .5 : 0, hi = log ? Math.log10(Math.max(...pos)) : Math.max(...vals);
-      const rowH = (R.h - (b.label ? 34 : 0) - (log ? 24 : 0)) / n, labW = Math.min(R.w * .32, 210), valW = 150, x0 = R.x + labW, x1 = R.x + R.w - valW;
+      // `base`: the axis starts there, so a small difference between large numbers shows (630 vs 633); the start is written under it
+      const base = !log && b.base !== undefined ? num(b.base, 'quantity.base') : 0;
+      if (base && !(base < Math.min(...vals))) throw new Error(`beat ${beatNo}: quantity.base (${base}) must be below the smallest value`);
+      const lo = log ? Math.log10(Math.min(...pos)) - .5 : base, hi = log ? Math.log10(Math.max(...pos)) : Math.max(...vals);
+      const rowH = (R.h - (b.label ? 34 : 0) - (log ? 24 : 0)) / n, labW = Math.min(R.w * .32, 210), valW = Math.min(150, R.w * .25), x0 = R.x + labW, x1 = R.x + R.w - valW;
       let y0 = R.y; if (b.label) { sayLeft(b.label, R.x, R.y + 12, 22, 'meta', R.w); y0 += 34; }
       items.forEach((v, i) => {
         cue(v);
-        const cy = y0 + (i + .5) * rowH, col = v.hot ? 'hot' : (v.c || 'ink'), f = log ? (Math.log10(Math.max(vals[i], 1e-9)) - lo) / (hi - lo) : vals[i] / (hi || 1);
+        const cy = y0 + (i + .5) * rowH, col = v.hot ? 'hot' : (v.c || 'ink'), f = log ? (Math.log10(Math.max(vals[i], 1e-9)) - lo) / (hi - lo) : base ? (vals[i] - base) / (hi - base) : vals[i] / (hi || 1);
         sayLeft(v.label, R.x, cy, 24, col, labW - 14);
         const end = x0 + Math.max(8, (x1 - x0) * f);
         line([[x0, cy], [end, cy]], col, Math.min(14, rowH * .3));
@@ -571,9 +548,11 @@ function layout(story) {
         keep(v.id || v.label, { x: x0, y: cy - 10, w: end - x0, h: 20 });
       });
       if (log) sayLeft('(each step to the right is 10× more)', x0, y0 + n * rowH + 6, 16, 'dim', x1 - x0);
+      if (base) { const by = y0 + n * rowH; line([[x0 - 6, by - 2], [x0 + 6, by - 14]], 'dim', 2.5); line([[x0 - 6, by + 8], [x0 + 6, by - 4]], 'dim', 2.5); sayLeft(`(from ${base}${b.unit ? ' ' + b.unit : ''})`, x0 + 14, by + 4, 16, 'dim', x1 - x0); }
     },
     timeline(b, R) {      // when, in what order: events spaced by real time, not evenly
-      const ev = list(b.events, 'timeline.events').map(item), ats = ev.map((e) => num(e.at, 'timeline at')), lo = Math.min(...ats), hi = Math.max(...ats);
+      // `scale: "log"` spaces events by the logarithm of `at`, for mixed scales (20 minutes, then 10 hours)
+      const ev = list(b.events, 'timeline.events').map(item), log = b.scale === 'log', ats = ev.map((e) => { const a = num(e.at, 'timeline at'); if (log && !(a > 0)) throw new Error(`beat ${beatNo}: a log timeline needs every at above 0`); return log ? Math.log10(a) : a; }), lo = Math.min(...ats), hi = Math.max(...ats);
       const ay = R.y + R.h * .5, x0 = R.x + 40, x1 = R.x + R.w - 100, X = (a) => x0 + (hi > lo ? (a - lo) / (hi - lo) : .5) * (x1 - x0);
       arrow([R.x, ay], [R.x + R.w, ay], 'dim', 0);
       let lastRight = -1e9, flip = false;
@@ -583,10 +562,11 @@ function layout(story) {
         flip = ex - wide / 2 < lastRight + 16 ? !flip : false;      // too close to the last label: go below the axis instead
         if (e.hot) circle(ex, ay, 9, 'hot', 5); else line([[ex, ay - 12], [ex, ay + 12]], col);
         say(s, ex, flip ? ay + 64 : ay - 36, size, col, (x1 - x0) / Math.max(2, ev.length - 1) * 1.6);
-        if (e.when !== undefined) say(`${e.when}${b.unit ? ' ' + b.unit : ''}`, ex, flip ? ay + 90 : ay + 30, 18, 'dim', 120);
+        if (e.when !== undefined) say(`${e.when}${b.unit && /^-?[\d.,]+$/.test(words(e.when)) ? ' ' + b.unit : ''}`, ex, flip ? ay + 90 : ay + 30, 18, 'dim', 120);      // "20 min" keeps its own unit
         if (!flip) lastRight = ex + wide / 2;
         keep(e.id || s, { x: ex - 12, y: ay - 12, w: 24, h: 24 });
       });
+      if (log) sayLeft('(each step to the right is 10× later)', R.x, R.y + R.h - 8, 16, 'dim', R.w);
     },
     territory(b, R) {      // where is the line, and what crosses it: regions with their things, one crossing drawn hot
       const regions = list(b.regions, 'territory.regions'), n = regions.length, g = 60, rw = (R.w - (n - 1) * g) / n;
@@ -602,6 +582,7 @@ function layout(story) {
       (b.cross ? [].concat(b.cross) : []).forEach((x) => { cue(x); const a = things[x.from], z = things[x.to]; if (!a || !z) throw new Error(`territory.cross: no thing "${a ? x.to : x.from}"`); link(a, z, x.c || 'hot', x.label, x.c || 'hot', x.over ? 70 : 0); });
     },
     compare(b, R) {      // A or B: two columns that share most parts; the parts that differ are hot
+      if (b.join === 'table') { S.table(b, R); return; }
       const cols = [b.left || {}, b.right || {}], cw = (R.w - 80) / 2;
       line([[R.x + R.w / 2, R.y + 6], [R.x + R.w / 2, R.y + R.h - 6]], 'dim', 2);
       cols.forEach((col, k) => {
@@ -614,6 +595,23 @@ function layout(story) {
           prev = t;
         });
       });
+    },
+    table(b, R) {      // compare as rows: the same attribute (score, cost) side by side, no arrows; `rows` names each row
+      const cols = [b.left || {}, b.right || {}], sides = cols.map((c) => list(c.steps, 'compare steps')), rows = b.rows === undefined ? null : list(b.rows, 'compare.rows');
+      const n = Math.max(sides[0].length, sides[1].length), rw = rows ? Math.min(260, R.w * .28) : 0, cw = (R.w - rw) / 2, rh = (R.h - 44) / n, size = Math.min(30, rh * .5);
+      cols.forEach((c, k) => say(c.label, R.x + rw + (k + .5) * cw, R.y + 14, 28, 'meta', cw - 20));
+      line([[R.x, R.y + 36], [R.x + R.w, R.y + 36]], 'dim', 2);
+      for (let i = 0; i < n; i++) {
+        const cy = R.y + 44 + (i + .5) * rh;
+        if (rows && rows[i] !== undefined) sayLeft(rows[i], R.x + 8, cy, size * .85, 'meta', rw - 16);
+        sides.forEach((steps, k) => {
+          if (steps[i] === undefined) return;
+          const v = item(steps[i]), label = words(v.label), cx = R.x + rw + (k + .5) * cw; cue(v);
+          const sz = say(label, cx, cy, size, v.hot ? 'hot' : (v.c || cols[k].c || 'ink'), cw - 24), w = tw(label, sz);
+          keep(v.id || label, { x: cx - w / 2, y: cy - sz * .75, w, h: sz * 1.5 });
+        });
+        if (i < n - 1) line([[R.x, cy + rh / 2], [R.x + R.w, cy + rh / 2]], 'dim', 1.5);
+      }
     },
     zoom(b, R) {      // what is inside that part: the whole, the one part, and that part magnified
       const whole = b.whole || {}, parts = list(whole.parts, 'zoom.whole.parts'), n = parts.length, f = Math.max(0, Math.min(n - 1, +b.focus || 0));
@@ -637,7 +635,8 @@ function layout(story) {
         const steps = list(b.steps, 'fail.steps'), k = Math.max(1, Math.min(steps.length - 1, +b.broken || 1));
         S.flow({ steps: steps.map((s, i) => (i === k ? Object.assign({}, item(s), { hot: true }) : s)), hotEdges: false }, { x: R.x, y: R.y, w: R.w, h: R.h - 40 });
         const a = item(steps[k - 1]), z = item(steps[k]); t = things[`${a.id || a.label}>${z.id || z.label}`];
-        const zb = things[z.id || z.label]; t = { x: t.x, y: t.y, w: t.w, h: t.h, below: zb.y + zb.h + 30 };
+        // a symbol's label hangs under it: the fail's label goes under that, not on it
+        const zb = things[z.id || z.label]; t = { x: t.x, y: t.y, w: t.w, h: t.h, below: zb.y + zb.h + 30 + (steps.some((x) => known(item(x).sym)) ? 40 : 0) };
       }
       const cx = t.x + t.w / 2, cy = t.y + t.h / 2, s = Math.min(26, Math.max(16, Math.min(t.w, t.h) * .35));
       cue(b);      // a fail's own `on` times the mark, not the steps before it
@@ -671,21 +670,56 @@ function layout(story) {
     scene(b, R) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
       const ts = list(b.things, 'scene.things').map(item), n = ts.length, cw = R.w / n, s = Math.min(110, R.h - 40, cw - 60);
       ts.forEach((t, i) => thing(t, R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, known(t.sym) ? s + 30 : Math.min(200, cw - 70), known(t.sym) ? s + 30 : 70, b.c));
-      (b.links || []).forEach((l) => { cue(l); const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta'); });
+      const at = ts.map((t) => words(t.id || t.label));      // a link between things that are not neighbours arcs over the ones between
+      (b.links || []).forEach((l) => { cue(l); const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`);
+        const ia = at.indexOf(words(l.from)), iz = at.indexOf(words(l.to)); link(a, z, l.hot ? 'hot' : 'dim', l.label, l.hot ? 'hot' : 'meta', ia >= 0 && iz >= 0 && Math.abs(ia - iz) > 1 ? 50 : 0); });
     },
     multiples(b, R) {      // which one, among many alike: one shape repeated, the odd ones hot
       const n = Math.max(1, Math.min(40, Math.round(num(b.n, 'multiples.n')))), odd = new Set([].concat(b.odd === undefined ? [] : b.odd).map(Number)), labels = b.labels || [];
-      const perRow = n > 16 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / perRow), capH = b.label ? 34 : 0, cell = Math.min(110, R.w / perRow, (R.h - capH - (b.oddLabel ? 30 : 0)) / rows);
-      const sz = cell * .7, x0 = R.x + (R.w - perRow * cell) / 2;
+      const shaped = known(b.shape), under = shaped && labels.length ? 24 : 0;      // labels under symbols take a line of each row
+      const perRow = n > 16 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / perRow), capH = b.label ? 34 : 0, cell = Math.min(110, R.w / perRow, (R.h - capH - (b.oddLabel ? 30 : 0) - rows * under) / rows);
+      const sz = cell * .7, x0 = R.x + (R.w - perRow * cell) / 2, bottom = R.y + rows * cell + rows * under;
       for (let i = 0; i < n; i++) {
-        const cx = x0 + (i % perRow + .5) * cell, cy = R.y + (Math.floor(i / perRow) + .5) * cell, col = odd.has(i) ? 'hot' : 'dim';
-        if (known(b.shape)) symbol(b.shape, cx - sz / 2, cy - sz / 2, sz, sz, col);
+        const cx = x0 + (i % perRow + .5) * cell, cy = R.y + (Math.floor(i / perRow) + .5) * cell + Math.floor(i / perRow) * under, col = odd.has(i) ? 'hot' : 'dim';
+        if (shaped) symbol(b.shape, cx - sz / 2, cy - sz / 2, sz, sz, col);
         else box(cx - sz / 2, cy - sz / 2, sz, sz, col, odd.has(i) ? 6 : 3);
-        if (labels[i] !== undefined) say(labels[i], cx, cy, 22, odd.has(i) ? 'hot' : 'ink', sz - 8);
         keep(`${b.id || 'copy'}${i + 1}`, { x: cx - sz / 2, y: cy - sz / 2, w: sz, h: sz });
-        if (odd.has(i) && b.oddLabel) say(b.oddLabel, cx, R.y + rows * cell + 14, 22, 'hot', Math.max(160, cell * 2));
+        if (labels[i] !== undefined) {      // a label may be a thing, with a card of its own (about, sources)
+          // inside a box; under a symbol, where it can be read
+          const lab = item(labels[i]); cue(lab); say(lab.label, cx, shaped ? cy + sz / 2 + 14 : cy, shaped ? 20 : 22, odd.has(i) || lab.hot ? 'hot' : 'ink', shaped ? cell - 6 : sz - 8);
+          if (lab.id !== undefined) keep(lab.id, { x: cx - sz / 2, y: cy - sz / 2, w: sz, h: sz });
+        }
+        if (odd.has(i) && b.oddLabel) say(b.oddLabel, cx, bottom + 14, 22, 'hot', Math.max(160, cell * 2));
       }
-      if (b.label) say(b.label, R.x + R.w / 2, R.y + rows * cell + (b.oddLabel ? 46 : 16), 22, 'meta', R.w);
+      if (b.label) say(b.label, R.x + R.w / 2, bottom + (b.oddLabel ? 46 : 16), 22, 'meta', R.w);
+    },
+    hero(b, R) {      // one thing drawn large, with callouts pointing at its parts (`at`: [x, y] on the thing, 0 to 100)
+      if (b.thing === undefined) throw new Error(`beat ${beatNo}: hero.thing: the one thing to draw`);
+      const calls = (b.callouts === undefined ? [] : list(b.callouts, 'hero.callouts')).map(item), s = Math.min(R.h - 40, R.w * .42), ox = R.x + (R.w - s) / 2, oy = R.y;
+      if (calls.length > 6) throw new Error(`beat ${beatNo}: hero.callouts: at most 6 (there are ${calls.length})`);
+      // the thing itself, as thing() draws one, with its name written large under it
+      cue(b.thing); const t = item(b.thing), col = t.hot ? 'hot' : (t.c || (t.is ? 'dim' : b.c)), name = words(t.label);
+      if (known(t.sym)) symbol(t.sym, ox, oy, s, s, col); else box(ox, oy, s, s, col);
+      say(name, ox + s / 2, known(t.sym) ? oy + s + 6 : oy + s / 2, 34, col, s + 80); keep(t.id || name, { x: ox, y: oy, w: s, h: s });
+      // each callout goes on the side of its point, at its height, pushed apart so no two touch, kept inside the region
+      const where = calls.map((c, i) => {
+        const a = c.at === undefined ? [i % 2 ? 80 : 20, 50] : c.at;
+        if (!Array.isArray(a) || a.length !== 2 || !a.every((v) => typeof v === 'number' && isFinite(v))) throw new Error(`beat ${beatNo}: a callout's "at" is [x, y] on the thing, 0 to 100`);
+        return { i, k: a[0] < 50 ? 0 : 1, p: [ox + a[0] * s / 100, oy + a[1] * s / 100] };
+      }), y = [], top = R.y + 18, bot = R.y + R.h - 18, apart = 52;
+      [0, 1].forEach((k) => {
+        const side = where.filter((w) => w.k === k).sort((a, z) => a.p[1] - z.p[1] || a.i - z.i);
+        side.forEach((w, j) => { y[w.i] = Math.max(w.p[1], j ? y[side[j - 1].i] + apart : top); });
+        for (let j = side.length - 1; j >= 0; j--) y[side[j].i] = Math.min(y[side[j].i], j === side.length - 1 ? bot : y[side[j + 1].i] - apart);
+      });
+      const room = (R.w - s) / 2 - 60;
+      where.forEach((w) => {
+        const c = calls[w.i], label = words(c.label), col = c.hot ? 'hot' : (c.c || 'ink'); cue(c);
+        const sz = fit(label, 28, room), lw = tw(label, sz), lx = w.k ? ox + s + 40 : ox - 40, tx = w.k ? lx + 10 : lx - 10 - lw;
+        sayLeft(label, tx, y[w.i], sz, col, room);
+        line([[lx, y[w.i]], w.p], 'dim', 2.5); circle(w.p[0], w.p[1], 6, col, 3);
+        keep(c.id || label, { x: tx, y: y[w.i] - sz * .75, w: lw, h: sz * 1.5 });
+      });
     },
     note(b, R) { sayLeft(b.text, R.x, R.y + R.h / 2, b.size || 28, b.c || 'meta', R.w); },
     graph(b, R) {      // what can happen next: nodes in columns, each one right of what leads to it; an edge back arcs over the top
@@ -724,10 +758,11 @@ function layout(story) {
 
   // ---- the screen: each beat takes the next free region in reading order (left to right, then down)
   const placed = [];      // what each beat so far takes up, for the error when the screen is full
+  // the height a beat takes when it says none
+  const natural = (b) => (HEIGHT[b.form] != null ? HEIGHT[b.form] : b.form === 'quantity' ? 46 * list(b.items, 'quantity.items').length + (b.label ? 34 : 0) + 34 : 64 * list(b.layers, 'stack.layers').length);
   function region(b) {
     const size = b.size || SIZE[b.form], w = WIDTH[size]; if (!w) throw new Error(`size "${size}": one of ${Object.keys(WIDTH).join(', ')}`);
-    let h = b.h !== undefined ? num(b.h, 'h') : HEIGHT[b.form];
-    if (h == null) h = b.form === 'quantity' ? 46 * list(b.items, 'quantity.items').length + (b.label ? 34 : 0) + 34 : 64 * list(b.layers, 'stack.layers').length;
+    const h = b.h !== undefined ? num(b.h, 'h') : natural(b);
     if (x > LEFT && x + w > RIGHT + 1) { x = LEFT; y += rowH + GAP; rowH = 0; }
     const n = cmds.filter((c) => c[0] === 'say').length;
     if (y + h > BOTTOM + 1 && boards && y > TOP) { turn(); placed.length = 0; }      // the board is full: on to the next
@@ -737,16 +772,46 @@ function layout(story) {
     placed.push(`beat ${n} ${b.form} ${size} ${Math.round(h)} px tall at y ${Math.round(y)}`);
     const R = { x: x + bx, y: y + by, w, h }; x += w + GAP; rowH = Math.max(rowH, h); return R;
   }
+  // `grow`: the beat is drawn at its natural size in a smaller region, then everything it drew is scaled up to fill
+  // its own, symbols, words and bars alike (true: as much as the region's height allows; a number: that factor). 1 to 3.
+  function grown(b, R) {
+    if (b.grow === undefined || b.grow === false) { S[b.form](b, R); return; }
+    const k = Math.max(1, Math.min(3, b.grow === true ? R.h / natural(b) : num(b.grow, 'grow'))), c0 = cmds.length, t0 = kept.length;
+    S[b.form](b, { x: R.x, y: R.y, w: R.w / k, h: R.h / k });
+    if (k === 1) return;
+    const P = (p) => [r1(R.x + (p[0] - R.x) * k), r1(R.y + (p[1] - R.y) * k)], L = (v) => r1(v * k);
+    cmds.slice(c0).forEach((c) => {
+      const o = c[c.length - 1];
+      if (c[0] === 'line') c[1] = c[1].map(P);
+      else if (c[0] === 'curve') { c[1] = P(c[1]); c[2] = P(c[2]); c[3] = P(c[3]); }
+      else if (c[0] === 'arrow') { c[1] = P(c[1]); c[2] = P(c[2]); o.bow = L(o.bow); }
+      else if (c[0] === 'box' || c[0] === 'text') { const q = P([c[1], c[2]]); c[1] = q[0]; c[2] = q[1]; if (c[0] === 'box') { c[3] = L(c[3]); c[4] = L(c[4]); } else o.size = L(o.size); }
+      if (o && typeof o === 'object' && o.w) o.w = L(o.w);
+    });
+    kept.slice(t0).filter((t, i, all) => all.indexOf(t) === i).forEach((t) => { t.x = R.x + (t.x - R.x) * k; t.y = R.y + (t.y - R.y) * k; t.w *= k; t.h *= k; });
+  }
+  // `heading`: the board's theme, at its top (beside the kicker on the first); `count` ("12 / 60"): over the beat's corner
+  function heads(b, R) {
+    if (b.heading !== undefined) { const kick = beatNo === 1 && story.kicker ? tw(words(story.kicker), 22) + 30 : 0; sayLeft(b.heading, LEFT + bx + kick, by + 48, 28, 'meta', W * .7 - kick); }
+    if (b.count !== undefined && R) { const s = words(b.count); sayLeft(s, R.x + R.w - tw(s, 18), R.y - 12, 18, 'dim', 200); }
+  }
+  // `tag` ("Security / breach / HashiCorp"): what this one beat is about, written over its picture, which moves down for it
+  function tagged(b, R) {
+    if (b.tag === undefined) return R;
+    sayLeft(b.tag, R.x, R.y + 14, 26, 'meta', R.w * .8);
+    return { x: R.x, y: R.y + 44, w: R.w, h: R.h - 44 };
+  }
   beats.forEach((b, i) => {
     if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
     const bad = Object.keys(b).find((k) => EVERY.indexOf(k) < 0 && FIELDS[b.form].indexOf(k) < 0);
     if (bad) throw new Error(`beat ${i + 1} (${b.form}): the field "${bad}" is not one it reads (${b.form} takes: ${FIELDS[b.form].join(', ')}; every beat: ${EVERY.join(', ')})`);
+    const wrong = unknowing(b); if (wrong) throw new Error(`beat ${i + 1}: its "${wrong}" must be ${KNOWS[wrong]}${wrong === 'sources' ? ' (strings)' : ''}`);
     cmds.push(['say']); saying = words(b.say); beatNo = i + 1; cued = false;
     const vl = story.voice && story.voice.lines && story.voice.lines[i]; cues = vl && vl.cues || null; lineDur = vl ? vl.end - vl.start : 0;
     if (b.board) { if (!boards) throw new Error(`beat ${i + 1}: a new board needs format 3: say "v": 3`); if (i) { turn(); placed.length = 0; } }
     if (b.form !== 'fail') cue(b);      // a beat's own `on` holds the whole beat until those words
     if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, 22, 'dim', W);
-    if (b.form === 'fail' && b.at !== undefined) S.fail(b, null); else S[b.form](b, region(b));
+    if (b.form === 'fail' && b.at !== undefined) { heads(b, null); S.fail(b, null); } else { const R = region(b); heads(b, R); grown(b, tagged(b, R)); }
     if (b.hold && !cued) cmds.push(['pause', num(b.hold, 'hold')]);      // a beat whose parts land on their words already rests after the last one
   });
   // the story lands: as the last line ends, the camera pulls back to the whole sheet
@@ -763,12 +828,13 @@ function thing(story, name) {
   (function walk(v) {
     if (Array.isArray(v)) { v.forEach((x) => (typeof x === 'string' ? key(x) === want && found.push({ label: x }) : walk(x))); return; }
     if (!v || typeof v !== 'object') return;
-    if ((v.label !== undefined && key(v.label) === want) || (typeof v.id === 'string' && key(v.id) === want)) found.push(v);
+    if ((v.label !== undefined && key(v.label) === want) || (typeof v.id === 'string' && key(v.id) === want) || (typeof v.heading === 'string' && key(v.heading) === want)) found.push(v);
     Object.keys(v).forEach((k) => { if (k !== 'say' && k !== 'on' && k !== 'sources') walk(v[k]); });
   })(story.beats);
   if (!found.length) return null;
   const weight = (t) => (t.about ? 1 : 0) + (t.more ? 1 : 0) + (t.sources ? 1 : 0), best = found.reduce((a, b) => (weight(b) > weight(a) ? b : a));
-  return { id: best.id || String(best.label), label: String(best.label !== undefined ? best.label : best.id), about: best.about || null, more: best.more || null, sources: best.sources || [], is: best.is || null };
+  const label = best.label !== undefined && key(best.label) === want ? best.label : best.heading !== undefined && key(best.heading) === want ? best.heading : best.label !== undefined ? best.label : best.id;
+  return { id: best.id || String(label), label: String(label), about: best.about || null, more: best.more || null, sources: best.sources || [], is: best.is || null };
 }
 
 // EVERY THING A STORY NAMES, once each, in the order the beats name them: [{ id, label, about, more, sources }] (as
@@ -968,7 +1034,16 @@ function answer(main, drawn, ask) {
   function r1(v) { return Math.round(v * 10) / 10; }
 }
 
-Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, tree, link, FORMS: Object.keys(SIZE), OBJECTS, SYMBOLS: SYMBOL_NAMES.concat(Object.keys(OBJECTS)) });
+// add objects to the library ({ name: { d, o, dim, hot } }): each is checked whole before any is added; a name that
+// is already known is replaced. Returns the names the library now knows.
+function addObjects(table) {
+  if (!table || typeof table !== 'object' || Array.isArray(table)) throw new Error('addObjects: { name: { d, o, dim, hot } }');
+  const names = Object.keys(table);
+  names.forEach((k) => { if (SYMBOL_NAMES.indexOf(k) >= 0) throw new Error(`object "${k}": a symbol drawn by code has that name`); objectMoves(table[k], k); });
+  names.forEach((k) => { OBJECTS[k] = table[k]; });
+  return (WINQPen.SYMBOLS = SYMBOL_NAMES.concat(Object.keys(OBJECTS)));
+}
+Object.assign(WINQPen, { layout, thing, things, attach, lint, shift, answer, tree, link, addObjects, FORMS: Object.keys(SIZE), OBJECTS, SYMBOLS: SYMBOL_NAMES.slice() });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // WINQ Player: plays what the WINQ Renderer made (above) on a WebGL 1 canvas. A frozen story is two buffers; a frame
@@ -1125,7 +1200,12 @@ function play(canvas, json, o) {
     // its drawing (`slot`) and its own camera; since 0.11 an answer is placed by the tree, the camera glides to it and
     // back (lead: the glide in), and its link to the thing it answers is drawn as a layer of its own.
     const GL_IN = .7, parts = [{ json, audio: got[1], x: 0, y: 0 }].concat(json.asks.map((a, k) => ({ json: a.story, ask: a, audio: got[k + 2] })));
-    const compileOne = (p) => { const page = WINQPen.newPage(2048, 2048); p.story = pl.load(WINQPen.compile(WINQPen.fromJSON(p.json), { page, voice: p.json.voice, style: o.style })); pl.uploadPage(page); };
+    // a long story (or one drawn large: `grow`) can fill a 2048 page of words: it gets a 4096 one, which WebGL 1 hardware has
+    const compileOne = (p) => {
+      const at = (n) => { const page = WINQPen.newPage(n, n); return { page, story: WINQPen.compile(WINQPen.fromJSON(p.json), { page, voice: p.json.voice, style: o.style }) }; };
+      let c; try { c = at(2048); } catch (e) { if (!/atlas is full/.test(e.message)) throw e; c = at(4096); }
+      p.story = pl.load(c.story); pl.uploadPage(c.page);
+    };
     const placed = (p) => p.ask && p.ask.slot === undefined;
     let tl, linkPage = null;
     function place() {      // where every answer goes (the tree), and the links drawn to them

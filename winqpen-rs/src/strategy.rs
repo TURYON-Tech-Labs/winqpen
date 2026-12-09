@@ -10,45 +10,24 @@ const W: f64 = RIGHT - LEFT;
 // ponytail: text widths are estimated (Kalam Bold is about half an em a letter), as in winqpen.js; the compiled
 // drawing's `overflow` is the real measurement
 const EM: f64 = 0.54;
-pub const FORMS: [&str; 14] = ["flow", "change", "quantity", "timeline", "territory", "compare", "zoom", "fail", "loop", "stack", "scene", "multiples", "note", "graph"];
-const EVERY: [&str; 9] = ["say", "form", "size", "h", "hold", "on", "id", "c", "board"];
+pub const FORMS: [&str; 15] = ["flow", "change", "quantity", "timeline", "territory", "compare", "zoom", "fail", "loop", "stack", "scene", "multiples", "note", "graph", "hero"];
+const EVERY: [&str; 16] = ["say", "form", "size", "h", "hold", "on", "id", "c", "board", "grow", "heading", "count", "tag", "about", "more", "sources"];
 const THING: [&str; 14] = ["id", "label", "sym", "hot", "on", "c", "value", "show", "at", "when", "about", "more", "sources", "is"];
 const SYMS: [&str; 12] = ["db", "page", "person", "server", "cloud", "lock", "chip", "meter", "phone", "laptop", "key", "packet"];
 
-// OBJECTS: drawn things that are data, as in winqpen.js. SVG path data in a 100 x 100 box (`d` in the thing's ink,
-// `dim`, `hot`) and circles (`o`); a story's own `objects` win over these.
-/// the library's objects, as winqpen.js's OBJECTS holds them (tests/parity.rs checks they are the same)
-pub const OBJECTS: &str = r#"{
-    "agent": {"d": "M18 34 H82 V84 H18 Z M50 34 V18 M10 50 V68 M90 50 V68", "o": [[50, 13, 5], [37, 55, 7, "hot"], [63, 55, 7, "hot"]], "dim": "M38 72 H62"},
-    "model": {"o": [[14, 20, 9], [14, 50, 9], [14, 80, 9], [50, 20, 9], [50, 50, 9], [50, 80, 9], [86, 34, 9], [86, 66, 9]], "dim": "M23 20 L41 20 M23 20 L41 50 M23 20 L41 80 M23 50 L41 20 M23 50 L41 50 M23 50 L41 80 M23 80 L41 20 M23 80 L41 50 M23 80 L41 80 M59 20 L77 34 M59 50 L77 34 M59 80 L77 34 M59 20 L77 66 M59 50 L77 66 M59 80 L77 66"},
-    "file": {"d": "M22 6 H62 L80 24 V94 H22 Z M62 6 V24 H80", "dim": "M32 36 H66 M32 46 H66", "hot": "M12 60 H60 V80 H12 Z"},
-    "terminal": {"d": "M6 16 H94 V84 H6 Z M6 30 H94", "hot": "M18 44 L30 54 L18 64", "dim": "M38 64 H58"},
-    "repo": {"o": [[30, 18, 8], [30, 82, 8], [72, 34, 8]], "d": "M30 26 V74 M72 42 Q72 64 30 66"},
-    "window": {"d": "M6 12 H94 V88 H6 Z M6 28 H94", "dim": "M16 42 H50 M16 54 H84 M16 66 H72 M16 78 H60"},
-    "binary": {"d": "M14 10 H86 V90 H14 Z M28 25 L32 22 V40 M64 25 L68 22 V40 M46 60 L50 57 V75", "o": [[50, 31, 7], [32, 66, 7], [68, 66, 7]]},
-    "sandbox": {"d": "M32 34 H68 V66 H32 Z", "dim": "M6 10 L15 10 M21 10 L30 10 M36 10 L45 10 M51 10 L60 10 M66 10 L75 10 M81 10 L90 10 M94 10 L94 19 M94 25 L94 34 M94 40 L94 49 M94 55 L94 64 M94 70 L94 79 M94 85 L94 90 M94 90 L85 90 M79 90 L70 90 M64 90 L55 90 M49 90 L40 90 M34 90 L25 90 M19 90 L10 90 M6 90 L6 81 M6 75 L6 66 M6 60 L6 51 M6 45 L6 36 M6 30 L6 21 M6 15 L6 10", "hot": "M42 50 H58"},
-    "robot": {"d": "M18 92 H62 M28 92 V84 H52 V92 M40 76 L28 44 M28 44 L64 24 M71 20 L86 12 L93 19 M71 28 L86 36 L93 29", "o": [[40, 76, 8], [28, 44, 7], [64, 24, 7]]},
-    "gpu": {"d": "M6 28 H94 V74 H6 Z M16 74 V84 M28 74 V84 M40 74 V84 M52 74 V84", "o": [[30, 51, 14], [70, 51, 14]], "hot": "M30 51 V40 M70 51 V40"},
-    "browser": {"d": "M6 12 H94 V88 H6 Z M6 30 H94", "dim": "M30 16 H88 V25 H30 Z M18 44 H82 M18 56 H82 M18 68 H60", "hot": "M18 21 L12 21 M15 17 L11 21 L15 25"},
-    "shield": {"d": "M50 6 L88 20 V48 Q88 80 50 96 Q12 80 12 48 V20 Z", "dim": "M50 18 V84"},
-    "check": {"o": [[50, 50, 40]], "hot": "M30 52 L44 66 L72 36"},
-    "certificate": {"d": "M6 14 H94 V70 H6 Z", "dim": "M18 28 H82 M18 40 H70 M18 52 H48", "o": [[72, 64, 12, "hot"]], "hot": "M64 74 L60 94 L70 88 L80 94 L78 74"},
-    "badge": {"d": "M8 22 H92 V84 H8 Z M40 22 V12 H60 V22 M16 74 Q30 56 44 74", "o": [[30, 46, 10]], "dim": "M54 42 H84 M54 54 H84 M54 66 H74"},
-    "coin": {"o": [[50, 50, 42]], "hot": "M62 36 Q50 28 40 36 Q34 44 50 50 Q66 56 60 64 Q50 72 38 64 M50 22 V78"},
-    "bug": {"d": "M50 30 Q74 30 74 60 Q74 92 50 92 Q26 92 26 60 Q26 30 50 30 Z M26 50 L10 42 M26 62 L8 62 M28 76 L12 86 M74 50 L90 42 M74 62 L92 62 M72 76 L88 86 M45 14 L38 4 M55 14 L62 4", "o": [[50, 21, 9]], "dim": "M50 30 V92"},
-    "board": {"d": "M6 18 H94 V82 H6 Z M38 34 H62 V58 H38 Z", "dim": "M62 46 H84 M16 46 H38 M50 58 V72 M14 74 H20 M26 74 H32 M68 74 H74 M80 74 H86", "hot": "M80 28 H86"},
-    "router": {"o": [[34, 50, 12]], "d": "M4 50 H22 M45 45 L84 20 M46 50 H86 M45 55 L84 80 M75 18 L86 19 L81 29 M78 44 L88 50 L78 56 M75 82 L86 81 L81 71"},
-    "power": {"d": "M58 4 L22 56 H48 L40 96 L78 40 H52 Z"},
-    "clock": {"o": [[50, 56, 38]], "d": "M50 56 V32 M50 56 L66 66 M42 8 H58 M50 8 V18", "dim": "M50 24 V28 M82 56 H78 M50 88 V84 M18 56 H22"},
-    "search": {"o": [[42, 42, 28]], "d": "M62 62 L90 90", "dim": "M28 36 Q32 26 42 24"},
-    "package": {"d": "M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92", "dim": "M30 18 L70 38"},
-    "plug": {"d": "M28 40 H72 V64 Q72 82 50 82 Q28 82 28 64 Z M40 40 V18 M60 40 V18 M50 82 V98"},
-    "editor": {"d": "M6 12 H94 V88 H6 Z M6 26 H94 M28 26 V88", "dim": "M12 38 H22 M12 48 H22 M12 58 H22 M36 40 H62 M42 50 H78 M42 60 H70 M36 70 H56", "hot": "M64 66 V78"},
-    "api": {"d": "M36 12 Q24 12 24 24 V40 Q24 50 12 50 Q24 50 24 60 V76 Q24 88 36 88 M64 12 Q76 12 76 24 V40 Q76 50 88 50 Q76 50 76 60 V76 Q76 88 64 88", "hot": "M40 50 H60 M53 43 L60 50 L53 57"},
-    "globe": {"o": [[50, 50, 42]], "d": "M8 50 H92 M50 8 Q20 50 50 92 Q80 50 50 8", "dim": "M16 30 H84 M16 70 H84"},
-    "molecule": {"o": [[28, 28, 11, "hot"], [72, 32, 11], [48, 70, 11], [84, 80, 9]], "d": "M39 29 L61 31 M33 38 L44 60 M66 42 L54 61 M59 72 L75 77"}
-}"#;
-pub fn objects() -> &'static Value { static O: std::sync::OnceLock<Value> = std::sync::OnceLock::new(); O.get_or_init(|| serde_json::from_str(OBJECTS).expect("OBJECTS is JSON")) }
+// OBJECTS: drawn things that are data. The library's live in ../objects.js, which winqpen.js hosts load after the core;
+// the port reads the same file. SVG path data in a 100 x 100 box (`d` in the thing's ink, `dim`, `hot`) and circles
+// (`o`); a story's own `objects` win over these.
+/// objects.js as it is: `WINQPen.addObjects(<strict JSON>);` after its comments
+pub const OBJECTS_JS: &str = include_str!("../../objects.js");
+/// the library's objects, the JSON objects.js gives WINQPen.addObjects (tests/parity.rs checks winqpen.js reads the same)
+pub fn objects() -> &'static Value {
+    static O: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    O.get_or_init(|| {
+        let s = OBJECTS_JS; let a = s.find("addObjects(").expect("objects.js calls WINQPen.addObjects(") + "addObjects(".len();
+        serde_json::from_str(&s[a..s.rfind(");").expect("objects.js ends with );")]).expect("objects.js gives addObjects strict JSON")
+    })
+}
 fn library(name: &str) -> Option<Value> { objects().get(name).cloned() }
 pub enum Move { Line(Vec<[f64; 2]>), Curve([f64; 2], [f64; 2], [f64; 2]), Ring(f64, f64, f64) }
 /// path data -> pen moves in the 100 x 100 box (M L H V Q C Z, absolute or relative; a cubic as one quadratic)
@@ -119,14 +98,14 @@ fn width_of(size: &str) -> Option<f64> {
 fn size_of(form: &str) -> &'static str { match form { "quantity" | "fail" | "loop" | "stack" => "half", _ => "full" } }
 fn height_of(form: &str) -> Option<f64> {
     Some(match form { "flow" => 120.0, "change" => 190.0, "timeline" => 130.0, "territory" => 210.0, "compare" => 250.0, "zoom" => 220.0, "fail" => 120.0,
-        "loop" => 250.0, "scene" => 160.0, "multiples" => 130.0, "note" => 44.0, "graph" => 250.0, _ => return None })
+        "loop" => 250.0, "scene" => 160.0, "multiples" => 130.0, "note" => 44.0, "graph" => 250.0, "hero" => 360.0, _ => return None })
 }
 fn fields(form: &str) -> &'static [&'static str] {
     match form {
-        "flow" => &["steps", "via", "hotEdges"], "change" => &["before", "after", "op"], "quantity" => &["items", "label", "scale", "unit"], "timeline" => &["events", "unit"],
-        "territory" => &["regions", "cross"], "compare" => &["left", "right", "join"], "zoom" => &["whole", "focus", "inside"], "fail" => &["at", "steps", "broken", "label", "side"],
+        "flow" => &["steps", "via", "hotEdges"], "change" => &["before", "after", "op", "unit"], "quantity" => &["items", "label", "scale", "unit", "base"], "timeline" => &["events", "unit", "scale"],
+        "territory" => &["regions", "cross"], "compare" => &["left", "right", "join", "rows"], "zoom" => &["whole", "focus", "inside"], "fail" => &["at", "steps", "broken", "label", "side"],
         "loop" => &["steps", "label"], "stack" => &["layers", "top", "bottom"], "scene" => &["things", "links"], "multiples" => &["n", "odd", "oddLabel", "labels", "shape", "label"],
-        "note" => &["text"], "graph" => &["nodes", "edges"], _ => &[],
+        "note" => &["text"], "graph" => &["nodes", "edges"], "hero" => &["thing", "callouts"], _ => &[],
     }
 }
 
@@ -135,6 +114,15 @@ pub struct Rect { pub x: f64, pub y: f64, pub w: f64, pub h: f64, below: Option<
 fn rect(x: f64, y: f64, w: f64, h: f64) -> Rect { Rect { x, y, w, h, below: None } }
 
 type R<T = ()> = Result<T, String>;
+/// the first of about, more, sources that is not what a thing (or a beat) may carry there
+fn unknowing(o: &Map<String, Value>) -> Option<(&'static str, &'static str)> {
+    for (k, what) in [("about", "a sentence or two"), ("more", "a story id or a path to one"), ("sources", "a list of where its claims come from")] {
+        let Some(x) = o.get(k) else { continue };
+        let wrong = if k == "sources" { !x.as_array().map_or(false, |a| a.iter().all(|s| s.as_str().map_or(false, |s| !s.is_empty()))) } else { !x.as_str().map_or(false, |s| !s.is_empty()) };
+        if wrong { return Some((k, what)); }
+    }
+    None
+}
 fn g<'v>(v: &'v Value, k: &str) -> Option<&'v Value> { v.get(k) }
 /// String(v) as a template literal writes it: undefined and null by name
 fn tmpl(v: Option<&Value>) -> String { match v { None => "undefined".into(), Some(Value::Null) => "null".into(), v => words(v) } }
@@ -148,6 +136,7 @@ struct L<'s> {
     x: f64, y: f64, row_h: f64, boards: bool, board: i64, bx: f64, by: f64,
     saying: String, beat_no: usize, cues: Option<&'s Map<String, Value>>, line_dur: f64, cued: bool,
     placed: Vec<String>, bad: bool,
+    kept: Vec<String>,      // every name a beat registers, in order: a grown beat scales its own
 }
 
 impl<'s> L<'s> {
@@ -158,7 +147,7 @@ impl<'s> L<'s> {
     }
     fn get(&self, name: &str) -> Option<Rect> { self.things.iter().find(|(k, _)| k == name).map(|(_, r)| *r) }
     fn keep(&mut self, id: &str, t: Rect) -> Rect {
-        if !id.is_empty() { if let Some(e) = self.things.iter_mut().find(|(k, _)| k == id) { e.1 = t } else { self.things.push((id.into(), t)) } } t
+        if !id.is_empty() { if let Some(e) = self.things.iter_mut().find(|(k, _)| k == id) { e.1 = t } else { self.things.push((id.into(), t)) } self.kept.push(id.into()); } t
     }
     fn turn(&mut self) {
         self.board += 1; self.bx = (self.board % 2) as f64 * 1340.0; self.by = (self.board / 2) as f64 * 806.0;
@@ -171,11 +160,7 @@ impl<'s> L<'s> {
     fn item(&self, v: &Value) -> R<Value> {
         let o = match v { Value::Object(o) => o, Value::Array(a) if !a.is_empty() => return Err(format!("beat {}: a thing has the field \"0\", which nothing reads (a thing takes: {})", self.beat_no, THING.join(", "))), _ => return Ok(json!({ "label": v })) };
         if let Some(bad) = o.keys().find(|k| !THING.contains(&k.as_str())) { return Err(format!("beat {}: a thing has the field \"{bad}\", which nothing reads (a thing takes: {})", self.beat_no, THING.join(", "))); }
-        for (k, what) in [("about", "a sentence or two"), ("more", "a story id or a path to one"), ("sources", "a list of where its claims come from")] {
-            let Some(x) = o.get(k) else { continue };
-            let wrong = if k == "sources" { !x.as_array().map_or(false, |a| a.iter().all(|s| s.as_str().map_or(false, |s| !s.is_empty()))) } else { !x.as_str().map_or(false, |s| !s.is_empty()) };
-            if wrong { return Err(format!("beat {}: a thing's \"{k}\" must be {what}{}", self.beat_no, if k == "sources" { " (strings)" } else { "" })); }
-        }
+        if let Some((k, what)) = unknowing(o) { return Err(format!("beat {}: a thing's \"{k}\" must be {what}{}", self.beat_no, if k == "sources" { " (strings)" } else { "" })); }
         if let Some(is) = o.get("is") { if !is.as_str().map_or(false, |s| !s.trim().is_empty()) { return Err(format!("beat {}: a thing's \"is\" names a thing drawn elsewhere on the sheet", self.beat_no)); } }
         Ok(v.clone())
     }
@@ -321,7 +306,8 @@ impl<'s> L<'s> {
                     self.cue(&v)?;
                     let h = (bot - top) * self.num(g(&v, "value"), "change value")? / top_v;
                     self.line(&[[cx, bot], [cx, bot - max(4.0, h)]], &col, min(26.0, cw * 0.5));
-                    let lab = if g(&v, "label").is_none() { words(g(&v, "value")) } else { words(g(&v, "label")) };
+                    let unit = if truthy(g(b, "unit")) { format!(" {}", words(g(b, "unit"))) } else { String::new() };
+                    let lab = if g(&v, "label").is_none() { format!("{}{unit}", tmpl(g(&v, "value"))) } else { words(g(&v, "label")) };
                     self.say(&lab, cx, bot + 22.0, 20.0, &col, cw - 4.0);
                 } else { self.thing(&v, cx, (top + bot) / 2.0, cw - 14.0, min(64.0, bot - top), &col)?; }
             }
@@ -333,15 +319,18 @@ impl<'s> L<'s> {
         let n = items.len() as f64; let vals: Vec<f64> = items.iter().map(|v| self.num(g(v, "value"), "quantity value")).collect::<R<_>>()?;
         let pos: Vec<f64> = vals.iter().copied().filter(|&v| v > 0.0).collect();
         let log = if truthy(g(b, "scale")) { g(b, "scale") == Some(&json!("log")) } else { pos.len() == items.len() && js::max_of(pos.iter().copied()) / js::min_of(pos.iter().copied()) > 1000.0 };
-        let lo = if log { js::min_of(pos.iter().copied()).log10() - 0.5 } else { 0.0 }; let hi = if log { js::max_of(pos.iter().copied()).log10() } else { js::max_of(vals.iter().copied()) };
+        // `base`: the axis starts there, so a small difference between large numbers shows; the start is written under it
+        let base = if !log && g(b, "base").is_some() { self.num(g(b, "base"), "quantity.base")? } else { 0.0 };
+        if base != 0.0 && !(base < js::min_of(vals.iter().copied())) { return Err(format!("beat {}: quantity.base ({}) must be below the smallest value", self.beat_no, num_str(base))); }
+        let lo = if log { js::min_of(pos.iter().copied()).log10() - 0.5 } else { base }; let hi = if log { js::max_of(pos.iter().copied()).log10() } else { js::max_of(vals.iter().copied()) };
         let label = truthy(g(b, "label"));
-        let row_h = (r.h - if label { 34.0 } else { 0.0 } - if log { 24.0 } else { 0.0 }) / n; let lab_w = min(r.w * 0.32, 210.0); let val_w = 150.0; let x0 = r.x + lab_w; let x1 = r.x + r.w - val_w;
+        let row_h = (r.h - if label { 34.0 } else { 0.0 } - if log { 24.0 } else { 0.0 }) / n; let lab_w = min(r.w * 0.32, 210.0); let val_w = min(150.0, r.w * 0.25); let x0 = r.x + lab_w; let x1 = r.x + r.w - val_w;
         let mut y0 = r.y; if label { self.say_left(&words(g(b, "label")), r.x, r.y + 12.0, 22.0, "meta", r.w); y0 += 34.0; }
         let unit = if truthy(g(b, "unit")) { format!(" {}", words(g(b, "unit"))) } else { String::new() };
         for (i, v) in items.iter().enumerate() {
             self.cue(v)?;
             let cy = y0 + (i as f64 + 0.5) * row_h; let col = if truthy(g(v, "hot")) { "hot".to_string() } else { ink_or(g(v, "c"), "ink") };
-            let f = if log { (max(vals[i], 1e-9).log10() - lo) / (hi - lo) } else { vals[i] / if hi != 0.0 && !hi.is_nan() { hi } else { 1.0 } };
+            let f = if log { (max(vals[i], 1e-9).log10() - lo) / (hi - lo) } else if base != 0.0 { (vals[i] - base) / (hi - base) } else { vals[i] / if hi != 0.0 && !hi.is_nan() { hi } else { 1.0 } };
             self.say_left(&words(g(v, "label")), r.x, cy, 24.0, &col, lab_w - 14.0);
             let end = x0 + max(8.0, (x1 - x0) * f);
             self.line(&[[x0, cy], [end, cy]], &col, min(14.0, row_h * 0.3));
@@ -351,11 +340,17 @@ impl<'s> L<'s> {
             self.keep(&id, rect(x0, cy - 10.0, end - x0, 20.0));
         }
         if log { self.say_left("(each step to the right is 10× more)", x0, y0 + n * row_h + 6.0, 16.0, "dim", x1 - x0); }
+        if base != 0.0 {
+            let by = y0 + n * row_h; self.line(&[[x0 - 6.0, by - 2.0], [x0 + 6.0, by - 14.0]], "dim", 2.5); self.line(&[[x0 - 6.0, by + 8.0], [x0 + 6.0, by - 4.0]], "dim", 2.5);
+            self.say_left(&format!("(from {}{unit})", num_str(base)), x0 + 14.0, by + 4.0, 16.0, "dim", x1 - x0);
+        }
         Ok(())
     }
     fn timeline(&mut self, b: &Value, r: Rect) -> R {
         let ev: Vec<Value> = self.list(g(b, "events"), "timeline.events")?.iter().map(|v| self.item(v)).collect::<R<_>>()?;
-        let ats: Vec<f64> = ev.iter().map(|e| self.num(g(e, "at"), "timeline at")).collect::<R<_>>()?;
+        // `scale: "log"` spaces events by the logarithm of `at`, for mixed scales (20 minutes, then 10 hours)
+        let log = g(b, "scale") == Some(&json!("log"));
+        let ats: Vec<f64> = ev.iter().map(|e| { let a = self.num(g(e, "at"), "timeline at")?; if log && !(a > 0.0) { return Err(format!("beat {}: a log timeline needs every at above 0", self.beat_no)); } Ok(if log { a.log10() } else { a }) }).collect::<R<_>>()?;
         let (lo, hi) = (js::min_of(ats.iter().copied()), js::max_of(ats.iter().copied()));
         let ay = r.y + r.h * 0.5; let x0 = r.x + 40.0; let x1 = r.x + r.w - 100.0;
         let xof = |a: f64| x0 + (if hi > lo { (a - lo) / (hi - lo) } else { 0.5 }) * (x1 - x0);
@@ -368,11 +363,15 @@ impl<'s> L<'s> {
             flip = if ex - wide / 2.0 < last_right + 16.0 { !flip } else { false };
             if truthy(g(e, "hot")) { self.circle(ex, ay, 9.0, "hot", 5.0) } else { self.line(&[[ex, ay - 12.0], [ex, ay + 12.0]], col, 0.0) }
             self.say(&s, ex, if flip { ay + 64.0 } else { ay - 36.0 }, size, col, (x1 - x0) / max(2.0, ev.len() as f64 - 1.0) * 1.6);
-            if g(e, "when").is_some() { self.say(&format!("{}{unit}", tmpl(g(e, "when"))), ex, if flip { ay + 90.0 } else { ay + 30.0 }, 18.0, "dim", 120.0); }
+            if g(e, "when").is_some() {      // "20 min" keeps its own unit: the beat's is added only after a bare number
+                let w = words(g(e, "when")); let bare = { let d = w.strip_prefix('-').unwrap_or(&w); !d.is_empty() && d.chars().all(|c| c.is_ascii_digit() || c == '.' || c == ',') };
+                self.say(&format!("{}{}", tmpl(g(e, "when")), if bare { unit.as_str() } else { "" }), ex, if flip { ay + 90.0 } else { ay + 30.0 }, 18.0, "dim", 120.0);
+            }
             if !flip { last_right = ex + wide / 2.0; }
             let id = if truthy(g(e, "id")) { words(g(e, "id")) } else { s.clone() };
             self.keep(&id, rect(ex - 12.0, ay - 12.0, 24.0, 24.0));
         }
+        if log { self.say_left("(each step to the right is 10× later)", r.x, r.y + r.h - 8.0, 16.0, "dim", r.w); }
         Ok(())
     }
     fn territory(&mut self, b: &Value, r: Rect) -> R {
@@ -403,6 +402,7 @@ impl<'s> L<'s> {
         Ok(())
     }
     fn compare(&mut self, b: &Value, r: Rect) -> R {
+        if g(b, "join") == Some(&json!("table")) { return self.table(b, r); }
         let empty = json!({}); let cols = [g(b, "left").filter(|v| truthy(Some(v))).unwrap_or(&empty), g(b, "right").filter(|v| truthy(Some(v))).unwrap_or(&empty)]; let cw = (r.w - 80.0) / 2.0;
         self.line(&[[r.x + r.w / 2.0, r.y + 6.0], [r.x + r.w / 2.0, r.y + r.h - 6.0]], "dim", 2.0);
         for (k, col) in cols.into_iter().enumerate() {
@@ -415,6 +415,30 @@ impl<'s> L<'s> {
                 if let (Some(p), false) = (prev, stack) { self.arrow([cx, p.y + p.h + 4.0], [cx, t.y - 4.0], "dim", 0.0); }
                 prev = Some(t);
             }
+        }
+        Ok(())
+    }
+    /// compare as rows: the same attribute side by side, no arrows; `rows` names each row
+    fn table(&mut self, b: &Value, r: Rect) -> R {
+        let empty = json!({}); let cols = [g(b, "left").filter(|v| truthy(Some(v))).unwrap_or(&empty), g(b, "right").filter(|v| truthy(Some(v))).unwrap_or(&empty)];
+        let sides = [self.list(g(cols[0], "steps"), "compare steps")?.clone(), self.list(g(cols[1], "steps"), "compare steps")?.clone()];
+        let rows = if g(b, "rows").is_none() { None } else { Some(self.list(g(b, "rows"), "compare.rows")?.clone()) };
+        let n = sides[0].len().max(sides[1].len()) as f64; let rw = if rows.is_some() { min(260.0, r.w * 0.28) } else { 0.0 }; let cw = (r.w - rw) / 2.0;
+        let rh = (r.h - 44.0) / n; let size = min(30.0, rh * 0.5);
+        for (k, c) in cols.iter().enumerate() { self.say(&words(g(c, "label")), r.x + rw + (k as f64 + 0.5) * cw, r.y + 14.0, 28.0, "meta", cw - 20.0); }
+        self.line(&[[r.x, r.y + 36.0], [r.x + r.w, r.y + 36.0]], "dim", 2.0);
+        for i in 0..n as usize {
+            let cy = r.y + 44.0 + (i as f64 + 0.5) * rh;
+            if let Some(row) = rows.as_ref().and_then(|rs| rs.get(i)) { self.say_left(&words(Some(row)), r.x + 8.0, cy, size * 0.85, "meta", rw - 16.0); }
+            for k in 0..2 {
+                let Some(st) = sides[k].get(i) else { continue };
+                let v = self.item(st)?; let label = words(g(&v, "label")); let cx = r.x + rw + (k as f64 + 0.5) * cw; self.cue(&v)?;
+                let col = if truthy(g(&v, "hot")) { "hot".to_string() } else if truthy(g(&v, "c")) { words(g(&v, "c")) } else { ink_or(g(cols[k], "c"), "ink") };
+                let sz = self.say(&label, cx, cy, size, &col, cw - 24.0); let w = Self::tw(&label, sz);
+                let id = if truthy(g(&v, "id")) { words(g(&v, "id")) } else { label.clone() };
+                self.keep(&id, rect(cx - w / 2.0, cy - sz * 0.75, w, sz * 1.5));
+            }
+            if (i as f64) < n - 1.0 { self.line(&[[r.x, cy + rh / 2.0], [r.x + r.w, cy + rh / 2.0]], "dim", 1.5); }
         }
         Ok(())
     }
@@ -458,7 +482,9 @@ impl<'s> L<'s> {
             let (a, z) = (self.item(&steps[ki - 1])?, self.item(&steps[ki])?);
             let hop = self.get(&format!("{}>{}", either(g(&a, "id"), g(&a, "label")), either(g(&z, "id"), g(&z, "label")))).ok_or("fail: the broken hop was not drawn")?;
             let zb = self.get(&either(g(&z, "id"), g(&z, "label"))).ok_or("fail: the broken step was not drawn")?;
-            Rect { below: Some(zb.y + zb.h + 30.0), ..hop }
+            // a symbol's label hangs under it: the fail's label goes under that, not on it
+            let mut sym = false; for x in &steps { if self.known(g(&self.item(x)?, "sym")) { sym = true; } }
+            Rect { below: Some(zb.y + zb.h + 30.0 + if sym { 40.0 } else { 0.0 }), ..hop }
         };
         let (cx, cy) = (t.x + t.w / 2.0, t.y + t.h / 2.0); let s = min(26.0, max(16.0, min(t.w, t.h) * 0.35));
         self.cue(b)?;      // a fail's own `on` times the mark, not the steps before it
@@ -513,13 +539,16 @@ impl<'s> L<'s> {
             let sym = self.known(g(t, "sym"));
             self.thing(t, r.x + cw * (i as f64 + 0.5), r.y + (r.h - 30.0) / 2.0 + 4.0, if sym { s + 30.0 } else { min(200.0, cw - 70.0) }, if sym { s + 30.0 } else { 70.0 }, &c)?;
         }
-        let none = vec![];
+        let none = vec![]; let names: Vec<String> = ts.iter().map(|t| either(g(t, "id"), g(t, "label"))).map(|s| if s == "undefined" { String::new() } else { s }).collect();
         for l in g(b, "links").and_then(|v| v.as_array()).unwrap_or(&none) {
             self.cue(l)?;
             let (a, z) = (self.get(&tmpl(g(l, "from"))), self.get(&tmpl(g(l, "to"))));
             let (Some(a), Some(z)) = (a, z) else { return Err(format!("scene.links: no thing \"{}\"", if a.is_some() { tmpl(g(l, "to")) } else { tmpl(g(l, "from")) })) };
             let hot = truthy(g(l, "hot"));
-            self.link(a, z, if hot { "hot" } else { "dim" }, g(l, "label"), if hot { "hot" } else { "meta" }, 0.0);
+            // a link between things that are not neighbours arcs over the ones between
+            let (ia, iz) = (names.iter().position(|n| *n == words(g(l, "from"))), names.iter().position(|n| *n == words(g(l, "to"))));
+            let lift = match (ia, iz) { (Some(a), Some(z)) if a.abs_diff(z) > 1 => 50.0, _ => 0.0 };
+            self.link(a, z, if hot { "hot" } else { "dim" }, g(l, "label"), if hot { "hot" } else { "meta" }, lift);
         }
         Ok(())
     }
@@ -530,18 +559,23 @@ impl<'s> L<'s> {
         let none = vec![]; let labels = g(b, "labels").and_then(|v| v.as_array()).unwrap_or(&none);
         let per_row = if n > 16 { (n as f64 / 2.0).ceil() as usize } else { n }; let rows = (n as f64 / per_row as f64).ceil();
         let cap_h = if truthy(g(b, "label")) { 34.0 } else { 0.0 }; let odd_label = truthy(g(b, "oddLabel"));
-        let cell = min(110.0, min(r.w / per_row as f64, (r.h - cap_h - if odd_label { 30.0 } else { 0.0 }) / rows));
-        let sz = cell * 0.7; let x0 = r.x + (r.w - per_row as f64 * cell) / 2.0;
         let shape = words(g(b, "shape")); let shaped = self.known(g(b, "shape")); let base = either(g(b, "id"), Some(&json!("copy")));
+        let under = if shaped && !labels.is_empty() { 24.0 } else { 0.0 };      // labels under symbols take a line of each row
+        let cell = min(110.0, min(r.w / per_row as f64, (r.h - cap_h - if odd_label { 30.0 } else { 0.0 } - rows * under) / rows));
+        let sz = cell * 0.7; let x0 = r.x + (r.w - per_row as f64 * cell) / 2.0; let bottom = r.y + rows * cell + rows * under;
         for i in 0..n {
-            let cx = x0 + ((i % per_row) as f64 + 0.5) * cell; let cy = r.y + ((i / per_row) as f64 + 0.5) * cell; let col = if is_odd(i) { "hot" } else { "dim" };
+            let cx = x0 + ((i % per_row) as f64 + 0.5) * cell; let cy = r.y + ((i / per_row) as f64 + 0.5) * cell + (i / per_row) as f64 * under; let col = if is_odd(i) { "hot" } else { "dim" };
             if shaped { self.symbol(&shape, cx - sz / 2.0, cy - sz / 2.0, sz, sz, col)?; }
             else { self.bx(cx - sz / 2.0, cy - sz / 2.0, sz, sz, col, if is_odd(i) { 6.0 } else { 3.0 }); }
-            if let Some(l) = labels.get(i) { self.say(&words(Some(l)), cx, cy, 22.0, if is_odd(i) { "hot" } else { "ink" }, sz - 8.0); }
             self.keep(&format!("{base}{}", i + 1), rect(cx - sz / 2.0, cy - sz / 2.0, sz, sz));
-            if is_odd(i) && odd_label { self.say(&words(g(b, "oddLabel")), cx, r.y + rows * cell + 14.0, 22.0, "hot", max(160.0, cell * 2.0)); }
+            if let Some(l) = labels.get(i) {      // a label may be a thing, with a card of its own
+                let lab = self.item(l)?; self.cue(&lab)?;
+                self.say(&words(g(&lab, "label")), cx, if shaped { cy + sz / 2.0 + 14.0 } else { cy }, if shaped { 20.0 } else { 22.0 }, if is_odd(i) || truthy(g(&lab, "hot")) { "hot" } else { "ink" }, if shaped { cell - 6.0 } else { sz - 8.0 });
+                if g(&lab, "id").is_some() { self.keep(&tmpl(g(&lab, "id")), rect(cx - sz / 2.0, cy - sz / 2.0, sz, sz)); }
+            }
+            if is_odd(i) && odd_label { self.say(&words(g(b, "oddLabel")), cx, bottom + 14.0, 22.0, "hot", max(160.0, cell * 2.0)); }
         }
-        if truthy(g(b, "label")) { self.say(&words(g(b, "label")), r.x + r.w / 2.0, r.y + rows * cell + if odd_label { 46.0 } else { 16.0 }, 22.0, "meta", r.w); }
+        if truthy(g(b, "label")) { self.say(&words(g(b, "label")), r.x + r.w / 2.0, bottom + if odd_label { 46.0 } else { 16.0 }, 22.0, "meta", r.w); }
         Ok(())
     }
     /// what can happen next: nodes in columns, each one right of what leads to it; an edge back arcs over the top
@@ -592,19 +626,59 @@ impl<'s> L<'s> {
         }
         Ok(())
     }
+    /// one thing drawn large, with callouts pointing at its parts (`at`: [x, y] on the thing, 0 to 100)
+    fn hero(&mut self, b: &Value, r: Rect) -> R {
+        let Some(t) = g(b, "thing") else { return Err(format!("beat {}: hero.thing: the one thing to draw", self.beat_no)) };
+        let calls: Vec<Value> = if g(b, "callouts").is_none() { vec![] } else { self.list(g(b, "callouts"), "hero.callouts")?.iter().map(|v| self.item(v)).collect::<R<_>>()? };
+        let s = min(r.h - 40.0, r.w * 0.42); let (ox, oy) = (r.x + (r.w - s) / 2.0, r.y);
+        if calls.len() > 6 { return Err(format!("beat {}: hero.callouts: at most 6 (there are {})", self.beat_no, calls.len())); }
+        // the thing itself, as thing() draws one, with its name written large under it
+        self.cue(t)?; let t = self.item(t)?;
+        let col = if truthy(g(&t, "hot")) { "hot".to_string() } else if truthy(g(&t, "c")) { words(g(&t, "c")) } else if truthy(g(&t, "is")) { "dim".into() } else { words(g(b, "c")) };
+        let name = words(g(&t, "label")); let sym = self.known(g(&t, "sym"));
+        if sym { self.symbol(&words(g(&t, "sym")), ox, oy, s, s, &col)?; } else { self.bx(ox, oy, s, s, &col, 0.0); }
+        self.say(&name, ox + s / 2.0, if sym { oy + s + 6.0 } else { oy + s / 2.0 }, 34.0, &col, s + 80.0);
+        let id = if truthy(g(&t, "id")) { words(g(&t, "id")) } else { name.clone() }; self.keep(&id, rect(ox, oy, s, s));
+        // each callout goes on the side of its point, at its height, pushed apart so no two touch, kept inside the region
+        let mut wh: Vec<(usize, usize, [f64; 2])> = vec![];
+        for (i, cl) in calls.iter().enumerate() {
+            let a = match g(cl, "at") { None => [if i % 2 == 1 { 80.0 } else { 20.0 }, 50.0], Some(Value::Array(a)) if a.len() == 2 && a.iter().all(|v| v.as_f64().map_or(false, |x| x.is_finite())) => [js::f(&a[0]), js::f(&a[1])],
+                _ => return Err(format!("beat {}: a callout's \"at\" is [x, y] on the thing, 0 to 100", self.beat_no)) };
+            wh.push((i, if a[0] < 50.0 { 0 } else { 1 }, [ox + a[0] * s / 100.0, oy + a[1] * s / 100.0]));
+        }
+        let (top, bot, apart) = (r.y + 18.0, r.y + r.h - 18.0, 52.0); let mut y = vec![0.0; calls.len()];
+        for k in 0..2 {
+            let mut side: Vec<&(usize, usize, [f64; 2])> = wh.iter().filter(|w| w.1 == k).collect();
+            side.sort_by(|a, z| a.2[1].partial_cmp(&z.2[1]).unwrap().then(a.0.cmp(&z.0)));
+            for j in 0..side.len() { y[side[j].0] = max(side[j].2[1], if j > 0 { y[side[j - 1].0] + apart } else { top }); }
+            for j in (0..side.len()).rev() { y[side[j].0] = min(y[side[j].0], if j == side.len() - 1 { bot } else { y[side[j + 1].0] - apart }); }
+        }
+        let room = (r.w - s) / 2.0 - 60.0;
+        for &(i, k, p) in &wh {
+            let cl = &calls[i]; let label = words(g(cl, "label")); let col = if truthy(g(cl, "hot")) { "hot".to_string() } else { ink_or(g(cl, "c"), "ink") }; self.cue(cl)?;
+            let sz = Self::fit(&label, 28.0, room); let lw = Self::tw(&label, sz); let lx = if k == 1 { ox + s + 40.0 } else { ox - 40.0 }; let tx = if k == 1 { lx + 10.0 } else { lx - 10.0 - lw };
+            self.say_left(&label, tx, y[i], sz, &col, room);
+            self.line(&[[lx, y[i]], p], "dim", 2.5); self.circle(p[0], p[1], 6.0, &col, 3.0);
+            let id = if truthy(g(cl, "id")) { words(g(cl, "id")) } else { label.clone() };
+            self.keep(&id, rect(tx, y[i] - sz * 0.75, lw, sz * 1.5));
+        }
+        Ok(())
+    }
     fn note(&mut self, b: &Value, r: Rect) -> R {
         let size = if truthy(g(b, "size")) { js::num(g(b, "size")) } else { 28.0 };
         self.say_left(&words(g(b, "text")), r.x, r.y + r.h / 2.0, size, &ink_or(g(b, "c"), "meta"), r.w); Ok(())
     }
 
     // ---- the screen: each beat takes the next free region in reading order (left to right, then down)
+    /// the height a beat takes when it says none
+    fn natural(&self, b: &Value, form: &str) -> R<f64> {
+        if let Some(h) = height_of(form) { return Ok(h); }
+        Ok(if form == "quantity" { 46.0 * self.list(g(b, "items"), "quantity.items")?.len() as f64 + if truthy(g(b, "label")) { 34.0 } else { 0.0 } + 34.0 } else { 64.0 * self.list(g(b, "layers"), "stack.layers")?.len() as f64 })
+    }
     fn region(&mut self, b: &Value, form: &str) -> R<Rect> {
         let size = if truthy(g(b, "size")) { words(g(b, "size")) } else { size_of(form).into() };
         let w = width_of(&size).ok_or_else(|| format!("size \"{size}\": one of full, half, third, twothirds"))?;
-        let mut h = match g(b, "h") { Some(v) => self.num(Some(v), "h")?, None => height_of(form).unwrap_or(f64::NAN) };
-        if h.is_nan() && g(b, "h").is_none() {
-            h = if form == "quantity" { 46.0 * self.list(g(b, "items"), "quantity.items")?.len() as f64 + if truthy(g(b, "label")) { 34.0 } else { 0.0 } + 34.0 } else { 64.0 * self.list(g(b, "layers"), "stack.layers")?.len() as f64 };
-        }
+        let h = match g(b, "h") { Some(v) => self.num(Some(v), "h")?, None => self.natural(b, form)? };
         if self.x > LEFT && self.x + w > RIGHT + 1.0 { self.x = LEFT; self.y += self.row_h + GAP; self.row_h = 0.0; }
         let n = self.cmds.iter().filter(|c| c.get(0) == Some(&json!("say"))).count();
         if self.y + h > BOTTOM + 1.0 && self.boards && self.y > TOP { self.turn(); self.placed.clear(); }
@@ -615,6 +689,68 @@ impl<'s> L<'s> {
         }
         self.placed.push(format!("beat {n} {form} {size} {} px tall at y {}", num_str(js::round(h)), num_str(js::round(self.y))));
         let r = rect(self.x + self.bx, self.y + self.by, w, h); self.x += w + GAP; self.row_h = max(self.row_h, h); Ok(r)
+    }
+    fn draw(&mut self, b: &Value, form: &str, r: Rect) -> R {
+        match form {
+            "flow" => { let none = vec![]; let steps = self.list(g(b, "steps"), "flow.steps")?.clone(); let via = g(b, "via").and_then(|v| v.as_array()).unwrap_or(&none).clone();
+                self.flow(&steps, &via, g(b, "hotEdges") != Some(&json!(false)), &words(g(b, "c")), r) }
+            "change" => self.change(b, r), "quantity" => self.quantity(b, r), "timeline" => self.timeline(b, r), "territory" => self.territory(b, r),
+            "compare" => self.compare(b, r), "zoom" => self.zoom(b, r), "fail" => self.fail(b, Some(r)), "loop" => self.lp(b, r), "stack" => self.stack(b, r),
+            "scene" => self.scene(b, r), "multiples" => self.multiples(b, r), "graph" => self.graph(b, r), "hero" => self.hero(b, r), _ => self.note(b, r),
+        }
+    }
+    /// `grow`: the beat is drawn at its natural size in a smaller region, then all it drew is scaled up to fill its own
+    fn grown(&mut self, b: &Value, form: &str, r: Rect) -> R {
+        let gv = g(b, "grow");
+        if gv.is_none() || gv == Some(&json!(false)) { return self.draw(b, form, r); }
+        let k = max(1.0, min(3.0, if gv == Some(&json!(true)) { r.h / self.natural(b, form)? } else { self.num(gv, "grow")? }));
+        let (c0, t0) = (self.cmds.len(), self.kept.len());
+        self.draw(b, form, rect(r.x, r.y, r.w / k, r.h / k))?;
+        if k == 1.0 { return Ok(()); }
+        let mut cmds = std::mem::take(&mut self.cmds);
+        {
+            let mut p = |v: &Value| -> Value { let (x, y) = (js::f(&v[0]), js::f(&v[1])); json!([self.r1(r.x + (x - r.x) * k), self.r1(r.y + (y - r.y) * k)]) };
+            for c in cmds[c0..].iter_mut() {
+                let Some(a) = c.as_array_mut() else { continue }; let op = a[0].as_str().unwrap_or("").to_string();
+                match op.as_str() {
+                    "line" => { let pts: Vec<Value> = a[1].as_array().unwrap().iter().map(|q| p(q)).collect(); a[1] = json!(pts); }
+                    "curve" => { for i in 1..4 { a[i] = p(&a[i]); } }
+                    "arrow" => { a[1] = p(&a[1]); a[2] = p(&a[2]); }
+                    "box" | "text" => { let q = p(&json!([a[1], a[2]])); a[1] = q[0].clone(); a[2] = q[1].clone(); }
+                    _ => {}
+                }
+            }
+        }
+        for c in cmds[c0..].iter_mut() {
+            let a = c.as_array_mut().unwrap(); let op = a[0].as_str().unwrap_or("").to_string();
+            if op == "box" { for i in 3..5 { let v = self.r1(js::f(&a[i]) * k); a[i] = json!(v); } }
+            let n = a.len(); let Some(o) = a[n - 1].as_object_mut() else { continue };
+            let scale = |o: &mut Map<String, Value>, key: &str, me: &mut Self| { if let Some(v) = o.get(key) { if truthy(Some(v)) { let x = me.r1(js::f(v) * k); o.insert(key.into(), json!(x)); } } };
+            if op == "arrow" { if let Some(v) = o.get("bow") { let x = self.r1(js::f(v) * k); o.insert("bow".into(), json!(x)); } }
+            if op == "text" { if let Some(v) = o.get("size") { let x = self.r1(js::f(v) * k); o.insert("size".into(), json!(x)); } }
+            scale(o, "w", self);
+        }
+        self.cmds = cmds;
+        let mut seen: Vec<String> = vec![];
+        for name in self.kept[t0..].to_vec() {
+            if seen.contains(&name) { continue; } seen.push(name.clone());
+            if let Some(e) = self.things.iter_mut().find(|(n, _)| *n == name) { let t = &mut e.1; t.x = r.x + (t.x - r.x) * k; t.y = r.y + (t.y - r.y) * k; t.w *= k; t.h *= k; }
+        }
+        Ok(())
+    }
+    /// `heading`: the board's theme, at its top (beside the kicker on the first); `count` ("12 / 60"): over the beat's corner
+    fn heads(&mut self, b: &Value, r: Option<Rect>) {
+        if g(b, "heading").is_some() {
+            let kick = if self.beat_no == 1 && truthy(self.story.get("kicker")) { Self::tw(&words(self.story.get("kicker")), 22.0) + 30.0 } else { 0.0 };
+            self.say_left(&words(g(b, "heading")), LEFT + self.bx + kick, self.by + 48.0, 28.0, "meta", W * 0.7 - kick);
+        }
+        if let (Some(_), Some(r)) = (g(b, "count"), r) { let s = words(g(b, "count")); self.say_left(&s, r.x + r.w - Self::tw(&s, 18.0), r.y - 12.0, 18.0, "dim", 200.0); }
+    }
+    /// `tag` ("Security / breach / HashiCorp"): what this one beat is about, written over its picture, which moves down for it
+    fn tagged(&mut self, b: &Value, r: Rect) -> Rect {
+        if g(b, "tag").is_none() { return r; }
+        self.say_left(&words(g(b, "tag")), r.x, r.y + 14.0, 26.0, "meta", r.w * 0.8);
+        rect(r.x, r.y + 44.0, r.w, r.h - 44.0)
     }
 }
 
@@ -630,13 +766,14 @@ fn centre(t: Rect) -> [f64; 2] { [t.x + t.w / 2.0, t.y + t.h / 2.0] }
 pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
     let beats = match story.get("beats") { Some(Value::Array(b)) if !b.is_empty() => b, _ => return Err("a beat story needs beats: [...]".into()) };
     let mut l = L { story, cmds: vec![], things: vec![], x: LEFT, y: TOP, row_h: 0.0, boards: js::num(story.get("v")) >= 3.0, board: 0, bx: 0.0, by: 0.0,
-        saying: String::new(), beat_no: 0, cues: None, line_dur: 0.0, cued: false, placed: vec![], bad: false };
+        saying: String::new(), beat_no: 0, cues: None, line_dur: 0.0, cued: false, placed: vec![], bad: false, kept: vec![] };
     if story.get("objects").map_or(false, |o| !o.is_object()) { return Err("objects: { name: { d, o, dim, hot } }".into()); }
     for (i, b) in beats.iter().enumerate() {
         let form = b.get("form").and_then(|f| f.as_str()).filter(|f| FORMS.contains(f)).ok_or_else(|| format!("beat {}: form must be one of {}", i + 1, FORMS.join(", ")))?;
         if let Some(bad) = b.as_object().unwrap().keys().find(|k| !EVERY.contains(&k.as_str()) && !fields(form).contains(&k.as_str())) {
             return Err(format!("beat {} ({form}): the field \"{bad}\" is not one it reads ({form} takes: {}; every beat: {})", i + 1, fields(form).join(", "), EVERY.join(", ")));
         }
+        if let Some((k, what)) = b.as_object().and_then(unknowing) { return Err(format!("beat {}: its \"{k}\" must be {what}{}", i + 1, if k == "sources" { " (strings)" } else { "" })); }
         l.cmds.push(json!(["say"])); l.saying = words(b.get("say")); l.beat_no = i + 1; l.cued = false;
         let vl = l.story.get("voice").and_then(|v| v.get("lines")).and_then(|v| v.get(i));
         l.cues = vl.and_then(|v| v.get("cues")).and_then(|c| c.as_object()).filter(|_| true);
@@ -644,17 +781,8 @@ pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
         if truthy(b.get("board")) { if !l.boards { return Err(format!("beat {}: a new board needs format 3: say \"v\": 3", i + 1)); } if i > 0 { l.turn(); l.placed.clear(); } }
         if form != "fail" { l.cue(b)?; }
         if i == 0 && truthy(story.get("kicker")) { l.say_left(&words(story.get("kicker")), LEFT, 48.0, 22.0, "dim", W); }
-        if form == "fail" && b.get("at").is_some() { l.fail(b, None)?; }
-        else {
-            let r = l.region(b, form)?;
-            match form {
-                "flow" => { let none = vec![]; let steps = l.list(b.get("steps"), "flow.steps")?.clone(); let via = b.get("via").and_then(|v| v.as_array()).unwrap_or(&none).clone();
-                    l.flow(&steps, &via, b.get("hotEdges") != Some(&json!(false)), &words(b.get("c")), r)?; }
-                "change" => l.change(b, r)?, "quantity" => l.quantity(b, r)?, "timeline" => l.timeline(b, r)?, "territory" => l.territory(b, r)?,
-                "compare" => l.compare(b, r)?, "zoom" => l.zoom(b, r)?, "fail" => l.fail(b, Some(r))?, "loop" => l.lp(b, r)?, "stack" => l.stack(b, r)?,
-                "scene" => l.scene(b, r)?, "multiples" => l.multiples(b, r)?, "graph" => l.graph(b, r)?, _ => l.note(b, r)?,
-            }
-        }
+        if form == "fail" && b.get("at").is_some() { l.heads(b, None); l.fail(b, None)?; }
+        else { let r = l.region(b, form)?; l.heads(b, Some(r)); let r = l.tagged(b, r); l.grown(b, form, r)?; }
         if truthy(b.get("hold")) && !l.cued { let h = l.num(b.get("hold"), "hold")?; l.cmds.push(json!(["pause", h])); }
         if l.bad { return Err("a beat gave a number that is not one".into()); }
     }
@@ -672,7 +800,8 @@ pub fn thing(story: &Value, name: &str) -> Option<Thing> {
         match v {
             Value::Array(a) => for x in a { if let Value::String(s) = x { if js::key(s) == want { found.push(json!({ "label": s })); } } else { walk(x, want, found) } },
             Value::Object(o) => {
-                if o.get("label").map_or(false, |l| js::key(&tmpl(Some(l))) == want) || o.get("id").and_then(|i| i.as_str()).map_or(false, |i| js::key(i) == want) { found.push(v.clone()); }
+                if o.get("label").map_or(false, |l| js::key(&tmpl(Some(l))) == want) || o.get("id").and_then(|i| i.as_str()).map_or(false, |i| js::key(i) == want)
+                    || o.get("heading").and_then(|h| h.as_str()).map_or(false, |h| js::key(h) == want) { found.push(v.clone()); }
                 for (k, x) in o { if k != "say" && k != "on" && k != "sources" { walk(x, want, found); } }
             }
             _ => {}
@@ -682,9 +811,12 @@ pub fn thing(story: &Value, name: &str) -> Option<Thing> {
     let weight = |t: &Value| ["about", "more", "sources"].iter().filter(|k| truthy(t.get(**k))).count();
     let best = found.iter().fold(None::<&Value>, |a, b| match a { Some(a) if weight(b) <= weight(a) => Some(a), _ => Some(b) })?;
     let s = |k: &str| best.get(k).filter(|v| truthy(Some(v))).map(|v| words(Some(v)));
+    // a beat found by its heading is named by it
+    let hits = |k: &str| best.get(k).map_or(false, |v| js::key(&tmpl(Some(v))) == want);
+    let label = if hits("label") { tmpl(best.get("label")) } else if hits("heading") { tmpl(best.get("heading")) } else if best.get("label").is_some() { tmpl(best.get("label")) } else { tmpl(best.get("id")) };
     Some(Thing {
-        id: s("id").unwrap_or_else(|| tmpl(best.get("label"))),
-        label: if best.get("label").is_some() { tmpl(best.get("label")) } else { tmpl(best.get("id")) },
+        id: s("id").unwrap_or_else(|| label.clone()),
+        label,
         about: s("about"), more: s("more"),
         sources: best.get("sources").and_then(|v| v.as_array()).map(|a| a.iter().map(|x| words(Some(x))).collect()).unwrap_or_default(),
         is: s("is"),

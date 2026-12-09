@@ -10,6 +10,7 @@ Node 20 or later. Nothing to install for the library or its checks.
 ```bash
 npm start            # http://localhost:8000 : the gallery; /test/bench.html to inspect one story
 npm test             # the library's promises; silent when they hold
+npm run test:security   # the skill, scanned by Snyk Agent Scan (needs uv and SNYK_TOKEN); run it when skills/ changes
 ```
 
 For voices: `ffmpeg`, `uv`, and the Kokoro model in `~/.cache/winqpen/kokoro` (see `tools/tts_kokoro.py`).
@@ -39,8 +40,9 @@ Your own stories that are not test cases go in `made/`, which git ignores.
 `winqpen.js` has three parts, in this order: the renderer (pen commands to a frozen drawing), the strategies (beats
 to pen commands) and the player (WebGL).
 
-- **A new object** is one entry in `OBJECTS` (path data in a 100 x 100 box; FORMAT.md section 4, "Objects"), the
-  same entry in `OBJECTS` in `winqpen-rs/src/strategy.rs` (a JSON copy; `cargo test` fails when they differ), and its name in FORMAT.md's list. Try it first as a
+- **A new object** is one entry in `objects.js` (path data in a 100 x 100 box; FORMAT.md section 4, "Objects"), and its
+  name in FORMAT.md's list. It does not touch `winqpen.js`, so it needs no version bump; the Rust port reads the same
+  file, and `npm test` fails if a gallery story moves (accept it with `--update`). Try it first as a
   story's own `objects`; it joins the library when a second story needs it. Look at it drawn small: circles under
   about 8 units come out as blobs. The twelve older symbols are functions in `SYMBOLS`; new ones are data.
 - **A new form** is one function in `S`, its default size and height in `SIZE` and `HEIGHT`, and its fields in

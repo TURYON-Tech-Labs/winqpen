@@ -11,7 +11,7 @@ TOOLS="${TIZEN_TOOLS:-$HOME/.tizen-extension-platform/server/sdktools/data/tools
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"; OUT="$ROOT/dist/tizen"; APP=WINQPenPly.Player
 
 rm -rf "$OUT"; mkdir -p "$OUT/app"
-cp -R "$ROOT/winqpen.js" "$ROOT/fonts" "$ROOT/gallery" "$HERE/tv.js" "$HERE/icon.png" "$OUT/app/"
+cp -R "$ROOT/winqpen.js" "$ROOT/objects.js" "$ROOT/fonts" "$ROOT/gallery" "$HERE/tv.js" "$HERE/icon.png" "$OUT/app/"
 rm -f "$OUT/app/gallery/"*.now.png
 # what the stories' things already know, and the deeper stories already drawn (made/, kept on this machine): the TV,
 # which cannot reach an agent, opens and draws these from its own list

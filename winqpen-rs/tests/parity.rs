@@ -27,9 +27,16 @@ fn every_gallery_story_draws_as_winqpen_js_draws_it() {
     let meta: Value = serde_json::from_str(&fs::read_to_string(out.join("meta.json")).unwrap()).unwrap();
     assert_eq!(meta["version"], VERSION, "winqpen.js is {} and the port says {VERSION}: follow its CHANGELOG entry, then bump render::VERSION", meta["version"]);
     assert_eq!(meta["format"], FORMAT);
-    assert_eq!(&meta["objects"], winqpen::strategy::objects(), "the port's OBJECTS differ from winqpen.js's: copy them over");
+    assert_eq!(&meta["objects"], winqpen::strategy::objects(), "winqpen.js and the port read objects.js differently");
     let every = winqpen::layout(&meta["every"]).expect("every object lays out");
     same(&Value::Array(every), &meta["everyCmds"], "every object").unwrap_or_else(|e| panic!("an object draws differently in Rust: {e}"));
+    let f = winqpen::layout(&meta["features"]).expect("test/features.json lays out");
+    same(&Value::Array(f), &meta["featuresCmds"], "test/features.json").unwrap_or_else(|e| panic!("test/features.json draws differently in Rust: {e}"));
+    for nt in meta["featuresThings"].as_array().unwrap() {
+        let (n, want) = (nt[0].as_str().unwrap(), &nt[1]);
+        let got = winqpen::strategy::thing(&meta["features"], n).map(|t| serde_json::json!({ "id": t.id, "label": t.label, "about": t.about, "more": t.more, "sources": t.sources, "is": t.is }));
+        assert_eq!(&got.unwrap_or(Value::Null), want, "what \"{n}\" knows differs in Rust");
+    }
     let mut failed = vec![];
     for id in meta["ids"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()) {
         if let Err(e) = story(id, &out) { failed.push(format!("{id}: {e}")); }

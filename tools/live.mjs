@@ -15,7 +15,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const here = fileURLToPath(new URL('..', import.meta.url)), made = here + 'made/', stage = made + 'live/', asks = made + 'asks/'
-const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); const { WINQPen } = ctx
+const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInContext(fs.readFileSync(here + 'objects.js', 'utf8'), ctx); const { WINQPen } = ctx
 const [cmd, id, ...rest] = process.argv.slice(2), opt = (f) => { const i = rest.indexOf(f); return i >= 0 ? rest[i + 1] : null }
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const write = (f, o) => { fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(f + '.tmp', f) }      // whole, or not at all: a screen may read it at any moment

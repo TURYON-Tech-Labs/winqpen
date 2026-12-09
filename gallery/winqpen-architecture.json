@@ -2,13 +2,14 @@
  "v": 3,
  "id": "winqpen-architecture",
  "kicker": "how it works · WINQPen itself",
- "from": "winqpen.js 0.14.0",
+ "from": "winqpen.js 0.15.0",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
   "ASK.md",
   "FORMAT.md",
   "docs/BACKLOG.md",
   "docs/VISION.md",
+  "objects.js",
   "player.html",
   "remote.html",
   "targets/README.md",
@@ -40,7 +41,7 @@
      "label": "winqpen.js",
      "hot": true,
      "on": "One script",
-     "about": "The whole library in one classic script: no build step, no dependencies, plain enough for a 2020 TV's browser (Chromium 69). It loads as window.WINQPen.",
+     "about": "The core in one classic script: no build step, no dependencies, plain enough for a 2020 TV's browser (Chromium 69). It loads as window.WINQPen. The objects it draws by name are data in objects.js, a second script loaded after it, so they grow without touching the core.",
      "sources": [
       "winqpen.js lines 1 to 15",
       "docs/CONTRIBUTING.md"
@@ -84,6 +85,65 @@
      "to": "canvas",
      "label": "the clock",
      "on": "a voice track"
+    }
+   ]
+  },
+  {
+   "say": "What it draws by name, an agent, a drone, a GPU, is data in a second file, objects dot J S, so objects grow into thousands and the core stays small.",
+   "form": "scene",
+   "h": 140,
+   "things": [
+    {
+     "id": "obj-agent",
+     "sym": "agent",
+     "label": "agent",
+     "on": "an agent"
+    },
+    {
+     "id": "obj-drone",
+     "sym": "drone",
+     "label": "drone",
+     "on": "a drone"
+    },
+    {
+     "id": "obj-gpu",
+     "sym": "gpu",
+     "label": "GPU",
+     "on": "a GPU"
+    },
+    {
+     "id": "objects",
+     "sym": "file",
+     "label": "objects.js",
+     "hot": true,
+     "on": "objects dot J S",
+     "about": "The library's objects as data: SVG path data and circles in a 100 by 100 box, handed to WINQPen.addObjects, which checks a whole table before adding any of it. Adding an object does not touch winqpen.js or its version. Without this file a story still plays, and those names are drawn as boxes. The Rust port reads the same file.",
+     "sources": [
+      "objects.js",
+      "winqpen.js: addObjects()",
+      "FORMAT.md section 4"
+     ]
+    },
+    {
+     "id": "core",
+     "sym": "package",
+     "label": "the core",
+     "is": "lib",
+     "on": "the core stays small",
+     "about": "winqpen.js keeps the engine and only the twelve symbols drawn by code (db, server, cloud and the rest); everything else it draws by name comes from objects.js.",
+     "sources": [
+      "winqpen.js: SYMBOLS",
+      "docs/VISION.md item 9"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "objects",
+     "to": "core",
+     "label": "addObjects",
+     "hot": true,
+     "on": "the core stays small"
     }
    ]
   },
@@ -134,10 +194,10 @@
    ]
   },
   {
-   "say": "A beat is one sentence and its meaning. It names one of fourteen forms, and that form's strategy lays it out with no coordinates from the author.",
+   "say": "A beat is one sentence and its meaning. It names one of fifteen forms, and that form's strategy lays it out with no coordinates from the author.",
    "form": "multiples",
    "h": 130,
-   "n": 14,
+   "n": 15,
    "id": "form",
    "labels": [
     "flow",
@@ -153,11 +213,12 @@
     "scene",
     "multiples",
     "note",
-    "graph"
+    "graph",
+    "hero"
    ],
-   "label": "fourteen forms",
+   "label": "fifteen forms",
    "odd": [
-    13
+    14
    ]
   },
   {
@@ -526,7 +587,19 @@
    },
    {
     "start": 9.901,
-    "end": 16.109,
+    "end": 22.083,
+    "text": "What it draws by name, an agent, a drone, a GPU, is data in a second file, objects dot J S, so objects grow into thousands and the core stays small.",
+    "cues": {
+     "an agent": 1.386,
+     "a drone": 2.109,
+     "a gpu": 2.672,
+     "objects dot j s": 5.949,
+     "the core stays small": 10.627
+    }
+   },
+   {
+    "start": 22.383,
+    "end": 28.591,
     "text": "Inside that script three parts run in order: the strategies, the renderer and the player.",
     "cues": {
      "the strategies": 2.75,
@@ -535,21 +608,21 @@
     }
    },
    {
-    "start": 16.409,
-    "end": 26.308,
-    "text": "A beat is one sentence and its meaning. It names one of fourteen forms, and that form's strategy lays it out with no coordinates from the author."
+    "start": 28.891,
+    "end": 38.661,
+    "text": "A beat is one sentence and its meaning. It names one of fifteen forms, and that form's strategy lays it out with no coordinates from the author."
    },
    {
-    "start": 26.608,
-    "end": 34.117,
+    "start": 38.961,
+    "end": 46.471,
     "text": "The renderer draws each command once, by hand. Every stroke and every word is stamped with the second it appears.",
     "cues": {
      "every stroke and every word": 2.879
     }
    },
    {
-    "start": 34.417,
-    "end": 44.721,
+    "start": 46.771,
+    "end": 57.075,
     "text": "It runs twice. A dry pass prices each line's drawing, and the real pass stretches it to fit the spoken sentence. The hand's wobble is seeded.",
     "cues": {
      "a dry pass": 1.184,
@@ -558,8 +631,8 @@
     }
    },
    {
-    "start": 45.021,
-    "end": 53.128,
+    "start": 57.375,
+    "end": 65.481,
     "text": "The player keeps those two buffers on the graphics card. The voice is the clock, and every frame is one draw at its time.",
     "cues": {
      "the voice is the clock": 2.818,
@@ -568,8 +641,8 @@
     }
    },
    {
-    "start": 53.428,
-    "end": 63.071,
+    "start": 65.781,
+    "end": 75.424,
     "text": "It plays wherever there is a browser: a laptop, a TV, or your own app. Your phone can steer the TV through a small local server.",
     "cues": {
      "a laptop": 2.022,
@@ -580,8 +653,8 @@
     }
    },
    {
-    "start": 63.371,
-    "end": 71.712,
+    "start": 75.724,
+    "end": 84.065,
     "text": "A Rust port draws the same stories natively. The tests draw the whole gallery with both, so the two cannot drift apart.",
     "cues": {
      "cannot drift apart": 6.799,
@@ -589,8 +662,8 @@
     }
    },
    {
-    "start": 72.012,
-    "end": 82.252,
+    "start": 84.365,
+    "end": 94.605,
     "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
     "cues": {
      "click a drawn thing": 1.313,
@@ -600,8 +673,8 @@
     }
    },
    {
-    "start": 82.552,
-    "end": 95.16,
+    "start": 94.905,
+    "end": 107.513,
     "text": "Today the player and the agent pass small files to each other. Next, the same conversation over MCP and an OpenAPI description, so any AI tool can join.",
     "cues": {
      "today": 0,
@@ -609,8 +682,8 @@
     }
    },
    {
-    "start": 95.46,
-    "end": 104.015,
+    "start": 107.813,
+    "end": 116.368,
     "text": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock."
    }
   ]

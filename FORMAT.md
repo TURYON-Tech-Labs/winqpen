@@ -106,31 +106,37 @@ Every beat takes:
 | field | |
 |---|---|
 | `say` | The sentence spoken. Required. |
-| `form` | One of the fourteen forms below. Required. |
+| `form` | One of the fifteen forms below. Required. |
 | `size` | The width it takes: `full`, `half`, `third`, `twothirds`. |
 | `h` | Its height in pixels. |
 | `on` | Words of `say`: the whole beat waits for them (section 5). |
 | `hold` | Seconds the pen rests after it, on purpose. Ignored when the beat uses `on`. |
 | `board` | `true`: this beat starts a fresh board (format 3). |
 | `id`, `c` | A name for what it draws (where the form uses one), and an ink for it. |
+| `grow` | `true`: everything the beat draws (symbols, words, bars) is scaled up to fill its region's height; a number is the factor. 1 to 3. |
+| `heading` | The board's theme, written at the top of the board the beat is on. |
+| `count` | A short mark such as `12 / 60`, small, over the beat's top right corner. |
+| `tag` | What this one beat is about, such as `Security / breach / HashiCorp`, written above the beat's picture, which moves down to make room. A digest gives each story one, so the second story on a board is named too. |
+| `about`, `more`, `sources` | A card for the whole picture (as a thing's, below), opened by clicking the beat's `heading` or its `label`. |
 
 The forms, by the question the line answers:
 
 | form | answers | fields |
 |---|---|---|
 | `flow` | how does it get from A to B | `steps` (things), `via` (a label for each arrow) |
-| `change` | what changed | `before`, `after`: `{ label, items }`; `op` (the word on the arrow between). Items with a `value` draw as bars on one scale across both sides; words draw as boxes. |
-| `quantity` | how much, how much more | `items` (things with `value`; `show` is the text beside the bar), `label`, `unit`, `scale` (`linear` or `log`; log by itself when the largest is over 1000 times the smallest) |
-| `timeline` | when, in what order | `events` (things with `at`, a number: they are spaced by it; `when` is the text under the tick), `unit` |
+| `change` | what changed | `before`, `after`: `{ label, items }`; `op` (the word on the arrow between); `unit` (after a bar's value when it has no label). Items with a `value` draw as bars on one scale across both sides; words draw as boxes. |
+| `quantity` | how much, how much more | `items` (things with `value`; `show` is the text beside the bar), `label`, `unit`, `scale` (`linear` or `log`; log by itself when the largest is over 1000 times the smallest), `base` (linear: the axis starts there, and says so, so a small difference between large numbers shows) |
+| `timeline` | when, in what order | `events` (things with `at`, a number: they are spaced by it; `when` is the text under the tick), `unit` (added after a `when` that is a bare number), `scale` (`log`: spaced by the logarithm of `at`, for minutes against hours) |
 | `territory` | where the line is, what crosses it | `regions`: `[{ id, label, items, hot, on }]`; `cross`: `{ from, to, label, over }` (`over` arcs it above what is between) |
-| `compare` | A or B | `left`, `right`: `{ label, steps }`; `join`: `"stack"` draws layers, otherwise arrows |
+| `compare` | A or B | `left`, `right`: `{ label, steps }`; `join`: `"stack"` draws layers, `"table"` rows side by side with no arrows (`rows` names each), otherwise arrows |
 | `zoom` | what is inside that part | `whole`: `{ label, parts }`; `focus` (which part, from 0); `inside`: `{ label, items }` |
 | `fail` | where exactly it breaks | `at` (the name of a thing an earlier beat drew: the mark goes on it, and the beat takes no region), or `steps` and `broken` (which step, from 0); `label`; `side` (`"above"`, otherwise below) |
 | `loop` | what keeps it going | `steps`, `label` (in the middle) |
 | `stack` | which layer | `layers` (top first), `top`, `bottom` (a word at each end) |
 | `scene` | what it is, at a glance | `things`, `links`: `[{ from, to, label, hot, on }]` |
-| `multiples` | which one among many alike | `n` (1 to 40), `odd` (which ones, from 0), `oddLabel`, `labels` (one inside each), `shape` (a symbol), `label` (under the row) |
+| `multiples` | which one among many alike | `n` (1 to 40), `odd` (which ones, from 0), `oddLabel`, `labels` (one for each: inside a box, under a symbol; a label may be a thing, with a card), `shape` (a symbol), `label` (under the row) |
 | `graph` | what can happen next: branches, loops | `nodes` (things, in reading order), `edges`: `[{ from, to, label, hot, on }]`. An edge to a node listed earlier goes back and arcs over the top (a retry, a loop). |
+| `hero` | what it is, drawn large | `thing` (one thing, best with a `sym`), `callouts` (up to six things with `at`: `[x, y]` on the thing, 0 to 100; each goes on the side of its point, with a line to it) |
 | `note` | a few words, when nothing else fits | `text` |
 
 **Things.** Steps, items, events, layers, parts and scene things are all things: a word, or
@@ -138,7 +144,8 @@ The forms, by the question the line answers:
 - `sym` draws an object instead of a box: `db` `page` `person` `server` `cloud` `lock` `chip` `meter` `phone`
   `laptop` `key` `packet`; (0.12) `agent` `model` `file` `terminal` `repo` `window` `binary`; (0.13) `sandbox`
   `robot` `gpu` `browser` `shield` `check` `certificate` `badge` `coin` `bug` `board` `router` `power` `clock`
-  `search` `package` `plug` `editor` `api` `globe` `molecule`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
+  `search` `package` `plug` `editor` `api` `globe` `molecule`; (0.15) `drone` `kernel` `owl` `truck` `book` `ship`
+  `bank` `galaxy` `money`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
 - `hot` draws it in the `hot` ink: the point of the beat.
 - `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a
@@ -177,7 +184,10 @@ words are not in `say`: each is refused with the beat's number and what was expe
 - No object may look like a company's mark. Real marks are pictures with owners, not objects (see the backlog's
   "Security levels, and pictures").
 
-`WINQPen.SYMBOLS` lists every name the library knows and `WINQPen.OBJECTS` holds the library's objects as data. An
+The library's objects are in `objects.js`, outside the core: a host loads it after `winqpen.js`, and it hands them to
+`WINQPen.addObjects` (which checks a table whole before adding any of it). A player without it still draws the story,
+with those names as boxes. `WINQPen.SYMBOLS` lists every name the library knows and `WINQPen.OBJECTS` holds the
+library's objects as data. An
 object a story keeps needing joins the library when a second story needs it.
 
 ## 5. `on`: a part on its words

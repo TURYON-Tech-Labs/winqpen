@@ -25,7 +25,7 @@
      "id": "form",
      "label": "its form",
      "on": "Its form",
-     "about": "One of fourteen: flow, change, quantity, timeline, territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph.",
+     "about": "One of fifteen: flow, change, quantity, timeline, territory, compare, zoom, fail, loop, stack, scene, multiples, note, graph, hero.",
      "sources": [
       "winqpen.js: FORMS"
      ]

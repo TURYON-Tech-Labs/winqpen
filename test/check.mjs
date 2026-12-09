@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 
 const here = new URL('..', import.meta.url).pathname
 const ctx = vm.createContext({})
-vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
+vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInContext(fs.readFileSync(here + 'objects.js', 'utf8'), ctx)
 const { WINQPen } = ctx
 // ponytail: no font in Node; a Kalam letter is about half an em wide, close enough to see a word run off the page
 const page = () => ({ w: 2048, h: 2048, px: 2, py: 2, row: 0, x: { font: '', measureText(s) { return { width: s.length * .5 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
@@ -124,6 +124,17 @@ assert.equal(at((onB2.x + 5) * .5, (onB2.y + 5) * .5, L.dur).s, 'a3', 'a click i
 assert.equal(WINQPen.camera(r, 5), WINQPen.camera(r, 0), 'a story with no view has a camera that moves')
 }
 
+// 12b. what 0.15 added (test/features.json uses all of it; the Rust port lays it out the same): it lays out clean,
+// `base` shows a small difference, and a beat's heading opens the beat's card
+{
+const F = JSON.parse(fs.readFileSync(here + 'test/features.json', 'utf8')), cmds = WINQPen.layout(F)
+assert.equal(WINQPen.lint(F).length, 0, 'test/features.json has lint findings')
+const bars = cmds.filter((c) => c[0] === 'line' && c[2].w > 10 && c[1].length === 2 && c[1][0][1] === c[1][1][1]).slice(0, 2).map((c) => c[1][1][0] - c[1][0][0])
+assert.ok(bars[0] > bars[1] * 1.2, `quantity.base: 633 against 630 should differ visibly (${bars})`)
+assert.equal(WINQPen.thing(F, 'jailbreaks tested').about, F.beats[3].about, "a beat's label does not open the beat's card")
+assert.throws(() => WINQPen.layout({ beats: [{ say: 'a', form: 'quantity', base: 700, items: [{ label: 'x', value: 630 }, { label: 'y', value: 633 }] }] }), /base \(700\) must be below/)
+}
+
 // 13. things that know: a click on a drawn word or box finds its thing in the beats, and what is attached to it
 {
 const web = JSON.parse(fs.readFileSync(here + 'gallery/how-a-web-page-loads.json', 'utf8'))
@@ -238,6 +249,14 @@ assert.throws(() => WINQPen.layout(one('gpu', { objects: { gpu: { fill: 'red' } 
 assert.equal(draw(one('constructor')).length, draw(one(undefined)).length, 'a name from Object.prototype is an object')
 // relative commands and a cubic land where the absolute ones do
 assert.deepEqual(draw(one('x', { objects: { x: { d: 'm10 10 l20 0 v20 h-20 z c0 10 20 10 20 0' } } })), draw(one('x', { objects: { x: { d: 'M10 10 L30 10 V30 H10 Z C10 20 30 20 30 10' } } })))
+// the library is outside the core: winqpen.js alone knows only the symbols drawn by code, and draws an object's name as
+// a box; addObjects checks a whole table before it adds any of it
+const bare = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), bare)
+assert.equal(bare.WINQPen.SYMBOLS.length, 12, 'winqpen.js carries objects of its own')
+assert.deepEqual(Array.from(bare.WINQPen.layout(one('agent'))), Array.from(bare.WINQPen.layout(one('agnt'))), 'without objects.js an object is not a box')
+assert.throws(() => bare.WINQPen.addObjects({ ok: { d: 'M0 0 L9 9' }, bad: { d: 'L 4 4' } }), /"L" before M/)
+assert.equal(bare.WINQPen.SYMBOLS.length, 12, 'a refused table was added in part')
+assert.throws(() => bare.WINQPen.addObjects({ db: { d: 'M0 0 L9 9' } }), /a symbol drawn by code/)
 }
 
 // 8a. the pen draws its own architecture (the player's a key): gallery/winqpen-architecture.json says which version it
@@ -291,3 +310,6 @@ for (const id of index.map((x) => x.id)) {
     assert.ok(part.length - same <= 2, `${id}: its first ${k} beats are drawn differently once more beats follow (command ${same + 1}), so a live story would jump`)
   }
 }
+
+// the skill's security promises (test/security.mjs): what it may make an agent install or run
+await import('./security.mjs')

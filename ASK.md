@@ -92,7 +92,8 @@ node tools/asks.mjs list                    # the questions still open
 
 `answer` refuses beats that cannot be drawn or fail the lint (with the beat and the reason) and fields an answer does not take, voices
 the beats with Kokoro (`--no-voice` skips it; `--openai` is billed), and writes the answer file. The `winqpen` skill
-(`skills/winqpen/SKILL.md`) runs this loop.
+(`skills/winqpen/SKILL.md`) runs this loop. So does `tools/api-answer.mjs`, with a model called over an OpenAI-compatible API (Cerebras by default) and no agent: it
+sends a refused answer's reason back to the model and tries again, up to three times.
 
 ## 5. What the viewer did
 

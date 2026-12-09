@@ -1,4 +1,4 @@
-// node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze]: make a beat story playable. The story is
+// node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze] [--boards]: make a beat story playable. The story is
 // any <id>.json inside this folder (made/ is there for yours); a bare <id> means made/<id>.json.
 // 1. Lays it out (the same winqpen.js the player uses) and stops with the beat to fix when it cannot be drawn.
 // 2. Warns where it will read as words, not a picture: labels over four words, lines too long or short for one beat.
@@ -7,16 +7,19 @@
 // 5. Saves the finished drawing as <id>.png beside the story, taken from the player page in a headless Chrome-family browser
 //    (WINQPEN_BROWSER, or the first one installed), so the author can look at what was drawn, and reports what that
 //    browser measured: words past their box, in the real font.
+// --boards also saves one still per board (<id>.boards/01.png …) and a contact sheet of them all (<id>.boards.png):
+// the landed frame of a long story is too small to read.
 // --freeze writes the laid-out commands into the story (`cmds`, `laidOut`): what you share then keeps its look when
 // the strategies improve. A frozen story plays its cmds, so after editing its beats, freeze it again (or delete cmds).
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import vm from 'node:vm'
-import { execFileSync, spawn } from 'node:child_process'
+import { execFile, execFileSync, spawn } from 'node:child_process'
+import { promisify } from 'node:util'
 
 const here = new URL('..', import.meta.url).pathname, args = process.argv.slice(2), arg = args.find((a) => !a.startsWith('--'))
-if (!arg) { console.error('node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze]   (a bare <id> means made/<id>.json)'); process.exit(1) }
+if (!arg) { console.error('node tools/play.mjs <story.json> [--openai] [--no-voice] [--no-open] [--freeze] [--boards]   (a bare <id> means made/<id>.json)'); process.exit(1) }
 const file = arg.endsWith('.json') ? path.resolve(arg) : here + `made/${arg}.json`, id = path.basename(file, '.json'), rel = path.relative(here, file), dir = path.dirname(file) + '/'
 if (!fs.existsSync(file)) { console.error(`no story at ${rel}`); process.exit(1) }
 if (rel.startsWith('..')) { console.error(`${file} is outside ${here}: the player can only open a story inside this folder (made/ is there for yours)`); process.exit(1) }
@@ -26,7 +29,7 @@ if (s.id !== id || !Array.isArray(s.beats)) { console.error(`${rel} needs { "v":
 
 // 1. layout, exactly as the player will do it
 const ctx = vm.createContext({})
-vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx)
+vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInContext(fs.readFileSync(here + 'objects.js', 'utf8'), ctx)
 const { WINQPen } = ctx
 const page = () => ({ w: 4096, h: 4096, px: 2, py: 2, row: 0, x: { font: '', measureText(t) { return { width: t.length * .54 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
 let r
@@ -66,7 +69,8 @@ if (args.includes('--freeze')) {      // the layout as it is now, with the voice
   delete s.cmds; s.cmds = WINQPen.layout(s); s.laidOut = WINQPen.VERSION
   fs.writeFileSync(file, JSON.stringify(s, null, 1) + '\n'); console.log(`frozen: ${rel} keeps the layout of WINQPen ${WINQPen.VERSION} (${s.cmds.length} commands)`)
 } else if (s.cmds) console.log(`warn: ${rel} is frozen (laid out by ${s.laidOut || 'an earlier version'}): its cmds play, not its beats. Changed the beats? run with --freeze again, or delete "cmds"`)
-if (s.voice) WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice }).beats.forEach((b, i) => {
+const timed = WINQPen.compile(WINQPen.fromJSON(s, id), { page: page(), voice: s.voice || null })
+if (s.voice) timed.beats.forEach((b, i) => {
   if (ons(s.beats[i]).length) return      // its parts land on their words: the pen rests after the last one by design
   const rest = b.end - b.drawn; if (rest > 1.5) console.log(`warn: beat ${i + 1}: the pen rests ${rest.toFixed(1)} s before its line ends: draw more in it, or end it with "hold" on purpose`)
 })
@@ -93,5 +97,20 @@ if (measured) {
   const ink = ([s, x, y, w, h]) => ({ s, x0: x + 2, x1: x + w - 2, y0: y + h * .3, y1: y + h * .82 }), ws = (measured.words || []).map(ink)
   ws.forEach((a, i) => ws.slice(i + 1).forEach((b) => { if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) console.log(`warn: "${a.s}" and "${b.s}" are drawn on top of each other: move or drop one (a "label", "oddLabel" or "fail" label)`) }))
 } else r.overflow.forEach((o) => console.log(`warn: "${o.s}" may run past its ${o.over} by about ${o.by} px (estimated: no browser measured it)`))
+// 6. --boards: each board just before the camera leaves it (the last one at the end), and a sheet of them all
+if (args.includes('--boards') && browser) {
+  const turns = timed.views.map((v) => v.t), ats = (s.land === false || !turns.length ? turns.concat(timed.dur) : turns).map((t) => Math.max(0, t - .05))
+  const out = dir + id + '.boards/', shot = promisify(execFile), n2 = (i) => String(i + 1).padStart(2, '0')
+  fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out)
+  for (let i = 0; i < ats.length; i += 4)      // four browsers at a time, each with its own profile
+    await Promise.all(ats.slice(i, i + 4).map((t, j) => shot(browser, ['--headless=new', `--user-data-dir=${os.tmpdir()}/winqpen-board-${j}`, '--hide-scrollbars', '--window-size=1340,806', '--virtual-time-budget=8000',
+      `--screenshot=${out}${n2(i + j)}.png`, `${url}&frame=${t.toFixed(2)}`], { timeout: 60000 }).catch((e) => console.log(`warn: board ${i + j + 1}: ${String(e.message).split('\n')[0]}`))))
+  const cols = 3, w = 446, h = 268, rows = Math.ceil(ats.length / cols)
+  fs.writeFileSync(out + 'index.html', `<!doctype html><body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:2px">`
+    + ats.map((t, i) => `<figure style="margin:0;position:relative"><img src="${n2(i)}.png" width="${w}" height="${h}"><figcaption style="position:absolute;right:6px;bottom:6px;font:bold 14px sans-serif;color:#fff;background:#0008;padding:1px 5px">${i + 1}</figcaption></figure>`).join('') + '</body>')
+  try { execFileSync(browser, ['--headless=new', '--user-data-dir=' + os.tmpdir() + '/winqpen-frame', '--hide-scrollbars', '--allow-file-access-from-files', `--window-size=${cols * (w + 2)},${rows * (h + 2)}`,
+    '--screenshot=' + dir + id + '.boards.png', 'file://' + out + 'index.html'], { stdio: 'ignore', timeout: 60000 }) } catch (e) { console.log(`warn: no contact sheet: ${String(e.message).split('\n')[0]}`) }
+  console.log(`boards: ${ats.length} stills in ${path.relative(here, out)}, sheet ${path.relative(here, dir + id + '.boards.png')}`)
+}
 console.log(fs.existsSync(png) ? `frame: ${path.relative(here, png)}` : browser ? 'frame: none (the browser failed: see the warning above)' : 'frame: none (no Chrome-family browser found; set WINQPEN_BROWSER to one)')
 if (!args.includes('--no-open')) execFileSync('open', [url])

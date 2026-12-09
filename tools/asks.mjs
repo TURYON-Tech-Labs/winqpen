@@ -19,7 +19,7 @@ const here = new URL('..', import.meta.url).pathname, asks = here + 'made/asks/'
 // how deep the background goes on its own: a thing of the story (1), a thing of an answer about it (2). A viewer can
 // always ask deeper; only the asking ahead stops here.
 const DEEPEST = 2
-const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); const { WINQPen } = ctx
+const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInContext(fs.readFileSync(here + 'objects.js', 'utf8'), ctx); const { WINQPen } = ctx
 const [cmd, ...rest] = process.argv.slice(2), flag = (f) => rest.includes(f), opt = (f) => { const i = rest.indexOf(f); return i >= 0 ? rest[i + 1] : null }
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const rank = (a) => (a.kind === 'explain' ? 1 : 0)
