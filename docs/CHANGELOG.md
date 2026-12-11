@@ -8,6 +8,22 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.16.0 (2026-12-09)
+
+An arc that goes over the top (a `graph` edge back or across, a `scene` link over what is between) now ends as an
+arc does. Six gallery stories draw differently: `https-keeps-a-secret`, `how-a-web-page-loads`,
+`winqpen-story-format`, `winqpen-strategies`, `winqpen-asking`, `an-agent-is-a-graph`.
+
+- The head of such an arc follows the curve where it arrives (down into the box). It used to follow the straight line
+  between the two ends, so it lay sideways across the stroke.
+- The name of a `graph` arc still sits under the top of the arc when it fits there. When the arc is too narrow for the
+  words, the name is written above it and the arc is drawn lower to leave room; the arc used to run through the name.
+- The pen command `arrow` is unchanged: its head still follows the line between its ends, which is right for the small
+  bow it is meant for.
+- 55 objects join the library (`objects.js`; the core is not touched by them): `thread` to `token`, listed in
+  FORMAT.md. They are the things 441 stories named and drew as something else or as a box of words: a thread as a
+  `chip`, a tv as a `window`, a vm as a `chip`, a lawsuit as a `page`.
+
 ## 0.15.0 (2026-12-07)
 
 From the Hacker News digest of 2026-12-07 (60 stories, one picture each): what the library could not draw, drawn.

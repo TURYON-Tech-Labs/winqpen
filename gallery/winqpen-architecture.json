@@ -2,7 +2,7 @@
  "v": 3,
  "id": "winqpen-architecture",
  "kicker": "how it works · WINQPen itself",
- "from": "winqpen.js 0.15.0",
+ "from": "winqpen.js 0.16.0",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
   "ASK.md",
@@ -476,7 +476,7 @@
   },
   {
    "board": true,
-   "say": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
+   "say": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent or a model answers, and the answer is drawn on a fresh board.",
    "form": "loop",
    "steps": [
     {
@@ -502,12 +502,13 @@
     },
     {
      "id": "agent",
-     "label": "agent answers",
-     "on": "an agent answers",
-     "about": "An agent waiting on the questions writes the answer as two or three beats, checked and frozen before it goes back.",
+     "label": "agent or model",
+     "on": "an agent or a model answers",
+     "about": "An agent waiting on the questions, or a model called over an API with no agent (tools/api-answer.mjs), writes the answer as two or three beats, checked and frozen before it goes back; a refused beat goes back to the model with its reason.",
      "sources": [
       "tools/asks.mjs",
-      "skills/winqpen/SKILL.md section 6"
+      "skills/winqpen/SKILL.md section 6",
+      "tools/api-answer.mjs"
      ],
      "more": "winqpen-asking"
     },
@@ -663,18 +664,18 @@
    },
    {
     "start": 84.365,
-    "end": 94.605,
-    "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent answers, and the answer is drawn on a fresh board.",
+    "end": 95.587,
+    "text": "A story can grow. Click a drawn thing and ask: the question leaves as a file, an agent or a model answers, and the answer is drawn on a fresh board.",
     "cues": {
      "click a drawn thing": 1.313,
      "the question leaves as a file": 3.22,
-     "an agent answers": 5.438,
-     "a fresh board": 8.945
+     "an agent or a model answers": 5.438,
+     "a fresh board": 9.967
     }
    },
    {
-    "start": 94.905,
-    "end": 107.513,
+    "start": 95.887,
+    "end": 108.495,
     "text": "Today the player and the agent pass small files to each other. Next, the same conversation over MCP and an OpenAPI description, so any AI tool can join.",
     "cues": {
      "today": 0,
@@ -682,8 +683,8 @@
     }
    },
    {
-    "start": 107.813,
-    "end": 116.368,
+    "start": 108.795,
+    "end": 117.349,
     "text": "Through every version three things stay true: a story is data, it draws the same way every time, and the voice is the clock."
    }
   ]

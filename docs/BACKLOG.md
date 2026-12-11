@@ -3,6 +3,35 @@
 What is next, in order. Start at the top. Each item says why it matters, what is already decided, where to begin and
 how we will know it is done. Written 2026-11-27, at the end of the session that took WINQPen from 0.1.0 to 0.6.0.
 
+## Now, top priority: WINQPen live (opened 2026-12-06)
+
+**Start here.** This comes before everything below, wikis included. Resume at step 1 of "In order": run
+`tools/api-answer.mjs` against Cerebras and read its timings.
+
+**The idea.** A board you talk with. You speak, and the answer is drawn and spoken back; the model explains by
+drawing, and you draw back by asking. Every node of a story leads on to a next story, so the player never runs out:
+an infinite player. Two speeds decide whether it feels live: how fast the next story is *found* (it already exists)
+and how fast it is *made* (a model writes it).
+
+**Three layers, each its own work.**
+- **Renderer.** Already draws beat by beat as they arrive (`tools/live.mjs`, 0.14). The open stutters are in "Then".
+- **Protocol.** A thing already carries `more` (a story that goes deeper) and `made/knows/` keeps answers per story.
+  Missing: a way to find an existing story for a thing across all stories (the "names" open question above), so the
+  next story is *found* before one is *made*.
+- **The answering side.** Done first, 2026-12-06: `tools/api-answer.mjs` answers over a direct API (Cerebras by
+  default) with no agent in between, retrying a refused beat with its reason.
+
+**In order.**
+1. Measure: time from question to first beat on screen, model vs voice vs layout, on Cerebras against the skill
+   loop. Voice (Kokoro, per beat) is expected to dominate once the model is fast.
+2. Find before make: an index of every story's things (id, label, `about`, `more`), looked up before the model is
+   called; a hit plays at once.
+3. Stream: parse beats out of the model's stream and publish each as it closes, instead of waiting for the whole JSON.
+4. Voice in: speech to a question (the card takes typing only today), then a conversation that keeps its context.
+
+**Done when** a spoken question gets its first drawn, spoken beat in under three seconds, and asking about a thing
+that has a story already plays it with no model call.
+
 ## Done: Growing stories (0.7.0 to 0.9.0)
 
 **The idea.** A story should not end where its author stopped. You pause, point at something drawn, and ask. The
@@ -120,7 +149,7 @@ long story; `play.mjs --boards`; `tools/digest.mjs`; the card's first link as on
 4. **Sourcing the items.** A tool that fetches the day's top items and their pages, so writing a digest is writing
    60 sentences and 60 pictures; the writing stays with an agent and the person.
 
-## Next: wikis as stories
+## After WINQPen live: wikis as stories
 
 Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) into playable stories.
 
@@ -137,32 +166,6 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
 - **Cautions.** Many pages are lists with no thread: allow a one-beat card instead of forcing six beats. Record which
   version of a page a story was made from, so stale stories can be found.
 - **Needs step 1 above** (there is nowhere to put `about` and `more` until then).
-
-## Next: WINQPen live (opened 2026-12-06)
-
-**The idea.** A board you talk with. You speak, and the answer is drawn and spoken back; the model explains by
-drawing, and you draw back by asking. Every node of a story leads on to a next story, so the player never runs out:
-an infinite player. Two speeds decide whether it feels live: how fast the next story is *found* (it already exists)
-and how fast it is *made* (a model writes it).
-
-**Three layers, each its own work.**
-- **Renderer.** Already draws beat by beat as they arrive (`tools/live.mjs`, 0.14). The open stutters are in "Then".
-- **Protocol.** A thing already carries `more` (a story that goes deeper) and `made/knows/` keeps answers per story.
-  Missing: a way to find an existing story for a thing across all stories (the "names" open question above), so the
-  next story is *found* before one is *made*.
-- **The answering side.** Done first, 2026-12-06: `tools/api-answer.mjs` answers over a direct API (Cerebras by
-  default) with no agent in between, retrying a refused beat with its reason.
-
-**In order.**
-1. Measure: time from question to first beat on screen, model vs voice vs layout, on Cerebras against the skill
-   loop. Voice (Kokoro, per beat) is expected to dominate once the model is fast.
-2. Find before make: an index of every story's things (id, label, `about`, `more`), looked up before the model is
-   called; a hit plays at once.
-3. Stream: parse beats out of the model's stream and publish each as it closes, instead of waiting for the whole JSON.
-4. Voice in: speech to a question (the card takes typing only today), then a conversation that keeps its context.
-
-**Done when** a spoken question gets its first drawn, spoken beat in under three seconds, and asking about a thing
-that has a story already plays it with no model call.
 
 ## Soon: a standard agent interface (MCP and OpenAPI)
 
@@ -247,6 +250,20 @@ nothing in Chromium 69, Safari and the Rust player.
 
 ## Decisions that are the owner's
 
+- **A light skill that runs from the CDN** (opened 2026-12-11; to analyse more, then decide). **The idea.** The
+  `winqpen` skill installs nothing: the agent writes one HTML file, the story plus script tags for `winqpen.js` and
+  `objects.js` on jsDelivr (already served from the GitHub repo; the README has an example). Cloning and
+  `npm run setup` are only for people who work on WINQPen or want everything. **Why.** A newcomer needs only the
+  skill, and the skill no longer asks an agent to clone and run code, which is what the Snyk scan warns about.
+  - *Gained:* one-step install, and most likely fewer scan warnings (W011 and W013 should go; W012 may stay, a CDN
+    is still an outside link). The scan's `W` codes vary from run to run; none of them block a push.
+  - *Lost in the light version:* the voice (Kokoro is local), the check of the drawing before it is seen
+    (`tools/play.mjs`), and questions, the phone and the TV (the local server). Voice and questions are what
+    "explainer videos that answer back" means, so this is the thing to weigh.
+  - *If built:* pin the CDN version, never `@main`; ship `FORMAT.md` inside the skill folder; move the clone, server
+    and answering steps to a second skill (say `winqpen-studio`), and end the light one by pointing to it.
+  - *To find out first:* can the light version have a voice (the browser's own speech?), and can it check its
+    drawing without the repo? Try the HTML page opened straight from disk, and scan a draft of the light skill.
 - **The licence.** There is none, so nobody else may use this yet.
 - **The twelve aired stories.** They are real WINQPad stories about real companies and people, correct on the day they
   aired. Publish them with the repo, or keep only the "how it works" stories public.

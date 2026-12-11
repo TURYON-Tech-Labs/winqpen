@@ -145,7 +145,11 @@ The forms, by the question the line answers:
   `laptop` `key` `packet`; (0.12) `agent` `model` `file` `terminal` `repo` `window` `binary`; (0.13) `sandbox`
   `robot` `gpu` `browser` `shield` `check` `certificate` `badge` `coin` `bug` `board` `router` `power` `clock`
   `search` `package` `plug` `editor` `api` `globe` `molecule`; (0.15) `drone` `kernel` `owl` `truck` `book` `ship`
-  `bank` `galaxy` `money`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
+  `bank` `galaxy` `money`; (2026-12-09) `thread` `tool` `code` `chart` `chat` `checklist` `memory` `warning` `cache`
+  `loop` `patch` `people` `layers` `network` `image` `camera` `gate` `table` `gear` `link` `mail` `scales` `flask`
+  `flag` `map` `attacker` `tv` `bridge` `queue` `switch` `antenna` `wifi` `star` `disk` `diff` `car` `mic` `sound`
+  `container` `vm` `filter` `hash` `firewall` `pipe` `folder` `rocket` `house` `gamepad` `building` `eye` `cat`
+  `calendar` `hook` `video` `token`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
 - `hot` draws it in the `hot` ink: the point of the beat.
 - `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a

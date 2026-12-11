@@ -15,7 +15,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.15.0';
+const VERSION = '0.16.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -438,7 +438,9 @@ function layout(story) {
   function link(a, b, c, label, lc, bow) {      // an arrow from thing a to thing b, labelled at its middle; bow arcs it over what is between
     const lift = bow || 0, p = edge(a, centre(b)), q = edge(b, centre(a)), up = Math.abs(q[0] - p[0]) >= Math.abs(q[1] - p[1]);
     if (lift) { p[1] = a.y - 6; q[1] = b.y - 6; p[0] = a.x + a.w / 2; q[0] = b.x + b.w / 2; }
-    arrow(p, q, c, lift || (up ? 6 : 0));
+    // an arc ends pointing down into its box, not along the chord: its head follows the curve where it arrives
+    if (lift) { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - lift]; curve(p, m, q, c); head(q, Math.atan2(q[1] - m[1], q[0] - m[0]), c); }
+    else arrow(p, q, c, up ? 6 : 0);
     if (label) say(label, (p[0] + q[0]) / 2 + (up ? 0 : 14 + tw(words(label), 20) / 2), (p[1] + q[1]) / 2 - (lift ? lift / 2 - 22 : (up ? 22 : 0)), 20, lc || c || 'meta', Math.max(90, Math.abs(q[0] - p[0]) * .6));
   }
   // `on`: the words of the beat's sentence that name a part. The part lands on the page as the voice says them.
@@ -747,8 +749,11 @@ function layout(story) {
           if (done[k] || d.a > i || d.z > i) return; done[k] = true; cue(d.e);
           const p = at[d.a], q = at[d.z], arc = d.back || col[d.z] - col[d.a] > 1;
           // ponytail: an arc leaves from the top of its box, so one from a node stacked under another crosses it; keep loops between top-row nodes
-          const lift = arc ? Math.max(40, 2 * (Math.min(p.y, q.y) - R.y - 16)) : 0;
-          link(p, q, d.e.hot ? 'hot' : 'dim', d.e.label, d.e.hot ? 'hot' : 'meta', lift);
+          const full = arc ? Math.max(40, 2 * (Math.min(p.y, q.y) - R.y - 16)) : 0;
+          // an arc's name sits under its top; when the arc is too narrow there for the words, the name goes above and the arc is drawn lower
+          const named = arc && d.e.label && tw(words(d.e.label), 20) / 2 + 8 > Math.abs(q.x + q.w / 2 - p.x - p.w / 2) / 2 * Math.sqrt(24 / full), lift = named ? Math.max(40, full - 56) : full;
+          link(p, q, d.e.hot ? 'hot' : 'dim', named ? null : d.e.label, d.e.hot ? 'hot' : 'meta', lift);
+          if (named) say(d.e.label, (p.x + p.w / 2 + q.x + q.w / 2) / 2, Math.min(p.y, q.y) - 6 - lift / 2 - 18, 20, d.e.hot ? 'hot' : 'meta', Math.max(90, Math.abs(q.x - p.x) * .6));
           const mx = arc ? (p.x + p.w / 2 + q.x + q.w / 2) / 2 : (centre(p)[0] + centre(q)[0]) / 2, my = arc ? Math.min(p.y, q.y) - 6 - lift / 2 : (centre(p)[1] + centre(q)[1]) / 2;
           keep(`${name(nodes[d.a])}>${name(nodes[d.z])}`, { x: mx - 10, y: my - 10, w: 20, h: 20 });
         });

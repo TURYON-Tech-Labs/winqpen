@@ -199,7 +199,9 @@ impl<'s> L<'s> {
         let lift = if bow != 0.0 && !bow.is_nan() { bow } else { 0.0 };
         let (mut p, mut q) = (edge(a, centre(b)), edge(b, centre(a))); let up = (q[0] - p[0]).abs() >= (q[1] - p[1]).abs();
         if lift != 0.0 { p[1] = a.y - 6.0; q[1] = b.y - 6.0; p[0] = a.x + a.w / 2.0; q[0] = b.x + b.w / 2.0; }
-        self.arrow(p, q, c, if lift != 0.0 { lift } else if up { 6.0 } else { 0.0 });
+        // an arc ends pointing down into its box, not along the chord: its head follows the curve where it arrives
+        if lift != 0.0 { let m = [(p[0] + q[0]) / 2.0, (p[1] + q[1]) / 2.0 - lift]; self.curve(p, m, q, c, 0.0); self.head(q, (q[1] - m[1]).atan2(q[0] - m[0]), c); }
+        else { self.arrow(p, q, c, if up { 6.0 } else { 0.0 }); }
         if truthy(label) {
             let s = words(label); let lcol = if !lc.is_empty() { lc } else if !c.is_empty() { c } else { "meta" };
             self.say(&s, (p[0] + q[0]) / 2.0 + if up { 0.0 } else { 14.0 + Self::tw(&s, 20.0) / 2.0 }, (p[1] + q[1]) / 2.0 - if lift != 0.0 { lift / 2.0 - 22.0 } else if up { 22.0 } else { 0.0 }, 20.0, lcol, max(90.0, (q[0] - p[0]).abs() * 0.6));
@@ -616,9 +618,13 @@ impl<'s> L<'s> {
             for (k, d) in edges.iter().enumerate() {      // each edge as soon as both its ends are drawn
                 if done[k] || d.a > i || d.z > i { continue; } done[k] = true; self.cue(&d.e)?;
                 let (p, q) = (at[d.a], at[d.z]); let arc = d.back || col[d.z] as f64 - col[d.a] as f64 > 1.0;
-                let lift = if arc { max(40.0, 2.0 * (min(p.y, q.y) - r.y - 16.0)) } else { 0.0 };
+                let full = if arc { max(40.0, 2.0 * (min(p.y, q.y) - r.y - 16.0)) } else { 0.0 };
+                // an arc's name sits under its top; when the arc is too narrow there for the words, the name goes above and the arc is drawn lower
+                let named = arc && truthy(g(&d.e, "label")) && Self::tw(&words(g(&d.e, "label")), 20.0) / 2.0 + 8.0 > (q.x + q.w / 2.0 - p.x - p.w / 2.0).abs() / 2.0 * (24.0 / full).sqrt();
+                let lift = if named { max(40.0, full - 56.0) } else { full };
                 let hot = truthy(g(&d.e, "hot"));
-                self.link(p, q, if hot { "hot" } else { "dim" }, g(&d.e, "label"), if hot { "hot" } else { "meta" }, lift);
+                self.link(p, q, if hot { "hot" } else { "dim" }, if named { None } else { g(&d.e, "label") }, if hot { "hot" } else { "meta" }, lift);
+                if named { let s = words(g(&d.e, "label")); self.say(&s, (p.x + p.w / 2.0 + q.x + q.w / 2.0) / 2.0, min(p.y, q.y) - 6.0 - lift / 2.0 - 18.0, 20.0, if hot { "hot" } else { "meta" }, max(90.0, (q.x - p.x).abs() * 0.6)); }
                 let (mx, my) = if arc { ((p.x + p.w / 2.0 + q.x + q.w / 2.0) / 2.0, min(p.y, q.y) - 6.0 - lift / 2.0) } else { ((centre(p)[0] + centre(q)[0]) / 2.0, (centre(p)[1] + centre(q)[1]) / 2.0) };
                 let key = format!("{}>{}", name(&nodes[d.a]), name(&nodes[d.z]));
                 self.keep(&key, rect(mx - 10.0, my - 10.0, 20.0, 20.0));

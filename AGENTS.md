@@ -5,8 +5,9 @@ objects it draws by name are data in `objects.js`, outside the core (a host load
 that never runs. Read these before changing anything:
 
 - [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md): setup, the checks, how to add a story, a symbol or a form, and the version rule.
-- [docs/BACKLOG.md](docs/BACKLOG.md): what is next, in order. **Growing stories** is done (0.7.0 to 0.9.0); the next
-  item is **wikis as stories**. Start there when asked to continue the work.
+- [docs/BACKLOG.md](docs/BACKLOG.md): what is next, in order. The top priority is **WINQPen live** (first item there): the
+  time from a question to its first drawn beat, starting with `tools/api-answer.mjs` on Cerebras. Start there when
+  asked to continue the work; **wikis as stories** comes after it.
 - [ASK.md](ASK.md): the two-way contract: a question about a drawn thing goes out as a file, an answer comes back.
 - [FORMAT.md](FORMAT.md): the story format. A change to what a story may say is a change to this file.
 - [docs/VISION.md](docs/VISION.md): what must stay true.

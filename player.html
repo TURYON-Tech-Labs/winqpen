@@ -16,10 +16,13 @@
   .back { color: var(--mute); text-decoration: none; font-size: 14px; } .back:hover { color: var(--fg); }
   /* ?embed: inside playground.html, which has its own header */
   body.embed header { display: none; } body.embed main { width: min(100% - 24px, (100vh - 236px) * 1340 / 806, 1340px); padding-top: 10px; }
+  /* ?embed=video: the drawing and its controls only, filling the page that holds it (showcase/showhn/index.html) */
+  body.video .title, body.video .strip, body.video #more, body.video #conn, body.video .menu { display: none !important; } body.video #said { font-size: 15px; bottom: 8px; max-width: 94%; width: max-content; } body.video main { width: min(100%, (100vh - 92px) * 1340 / 806); min-width: 0; padding: 0; }
   .title { margin: 0 0 12px; } #crumbs { margin: 0 0 6px; font-size: 14px; color: var(--mute); } #crumbs a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--mute); } #crumbs a:hover { color: var(--hot); border-color: var(--hot); } #crumbs[hidden] { display: none; } .title small { display: block; color: var(--hot); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
   .title h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; font-weight: 650; }
   .player { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
   .stage { position: relative; }
+  #pics { position: absolute; pointer-events: none; margin: 0 !important; }
   #marks { position: absolute; pointer-events: none; overflow: visible; } #marks line { stroke: var(--hot); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; opacity: .85; }
   canvas { width: 100%; aspect-ratio: 1340 / 806; display: block; cursor: pointer; }
   .big { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fffd; background: #0009; color: #fff; cursor: pointer; box-shadow: 0 8px 30px #0008; display: grid; place-items: center; transition: transform .15s; }
@@ -43,6 +46,8 @@
   .row button { width: 36px; height: 36px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; }
   .row button:hover, .row button:focus-visible { background: #ffffff14; outline: none; } .row button:disabled { opacity: .4; cursor: default; }
   .strip #up { flex: none; max-width: 260px; border-color: var(--hot); color: var(--hot); } .strip #up[hidden] { display: none; } .strip #up span { max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }      /* back to the story this one was opened from */
+  .row .menu { position: relative; flex: none; } #exportMenu { position: absolute; right: 0; bottom: 40px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); z-index: 3; } #exportMenu[hidden] { display: none; }
+  body.tv .menu, body.frame .menu { display: none; }
   .row button[hidden] { display: none; }      /* hidden wins over the row's grid: Save session shows only once there is something to save */
   .row svg { width: 20px; height: 20px; } .row .txt { width: auto; padding: 0 8px; font: 600 13px system-ui, sans-serif; }
   .row button[aria-pressed=false] { color: var(--mute); }
@@ -120,7 +125,7 @@
   <div class="title"><nav id="crumbs" hidden></nav><small id="kicker"></small><h1 id="name"></h1></div>
   <div class="player" id="player">
     <div class="stage">
-      <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas><svg id="marks" viewBox="0 0 1340 806" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <canvas id="c" width="1340" height="806" aria-label="the drawing"></canvas><canvas id="pics" width="2680" height="1612" aria-hidden="true" hidden></canvas><svg id="marks" viewBox="0 0 1340 806" preserveAspectRatio="none" aria-hidden="true"></svg>
       <button class="big" id="big" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l15 8-15 8z"/></svg></button>
       <p id="said"></p>
       <div id="list" hidden></div><div id="busy" hidden><i></i><h3></h3><p></p></div>
@@ -142,6 +147,7 @@
         <button id="speed" class="txt audio" hidden title="Playback speed">1×</button>
         <button id="cc" class="txt" title="Captions (c)" aria-pressed="true">CC</button>
         <button id="full" title="Full screen (f)"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <span class="menu"><button id="export" class="txt" title="Export this story" aria-haspopup="true" aria-expanded="false">Export</button><span id="exportMenu" hidden><button id="exportMp4" class="txt" title="Record the story with its voice as a video file">MP4</button></span></span>
       </div>
       <div class="strip" id="strip">
         <button id="up" data-key="b" hidden></button><span class="scene" id="scene"></span>
@@ -174,10 +180,12 @@ const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.
 const API = window.WINQPEN_SERVER || '', api = (p) => (API ? `${API}/${p}${p.indexOf('?') < 0 ? '?' : '&'}t=${window.WINQPEN_TOKEN}` : p);
 const src = (p) => (API && /^made\//.test(p) ? api(p) : p);      // a story made on the Mac (made/<id>.json) and its voice come from there
 //   #z<…>       a story carried in the link itself, deflated and base64url (playground.html makes these)
+//   ?embed=video inside another page: the drawing and its controls only (add &play)
 //   ?embed      inside playground.html: no header; &at=<s> opens at that moment, &playing plays from there
 // A story from a link is known to no server, so it cannot be asked about: it plays, and shows what it carries.
 const inline = location.hash.slice(0, 2) === '#z', embed = q.has('embed');
 if (embed) document.body.classList.add('embed');
+if (q.get('embed') === 'video') document.body.classList.add('video');
 const still = q.has('frame');
 // file, base, id: the story playing now; a click on a thing with a story of its own swaps it in (start)
 let file = inline ? 'link.json' : q.get('f') || `gallery/${q.get('s') || 'hello'}.json`, base = file.slice(0, file.lastIndexOf('/') + 1), id = file.slice(file.lastIndexOf('/') + 1).replace(/\.json$/, '');
@@ -257,6 +265,61 @@ L('open', { w: innerWidth, h: innerHeight, ua: navigator.userAgent.replace(/^.*\
 // ?hand=0.3: how much the pen's hand shakes, 0 (ruled) to 1 (the usual); kept for this browser until another is given
 if (q.has('hand')) localStorage.setItem('winqpen.hand', q.get('hand'));
 const HAND = { width: 1, jitter: Math.max(0, Math.min(1, +(localStorage.getItem('winqpen.hand') || 1) || 0)) };
+// ?inks=blueprint: the colours of the seven ink slots and the paper, by the names the gallery offers (the same table as index.html)
+const INKS = {
+  chalkboard: { paper: [.09, .11, .145], inks: [[.925, .902, .839], [.651, .647, .608], [.894, .604, .478], [.941, .541, .333], [.498, .69, .941], [.263, .212, .059], [.133, .161, .212]] },
+  paper: { paper: [.965, .945, .9], inks: [[.13, .14, .17], [.45, .45, .43], [.7, .33, .2], [.84, .3, .12], [.15, .38, .72], [.99, .87, .45], [.86, .84, .79]] },
+  blueprint: { paper: [.08, .2, .38], inks: [[.93, .96, 1], [.62, .74, .88], [.98, .85, .5], [1, .72, .35], [.55, .9, 1], [.16, .32, .52], [.14, .28, .46]] },
+  neon: { paper: [.04, .03, .07], inks: [[.92, .9, 1], [.55, .5, .7], [1, .45, .8], [1, .25, .55], [.2, 1, .85], [.3, .1, .35], [.12, .1, .18]] },
+  phosphor: { paper: [.02, .05, .03], inks: [[.45, 1, .55], [.2, .55, .3], [.35, .8, .45], [1, .75, .2], [.4, .9, .9], [.05, .25, .1], [.06, .16, .09]] },      // a green terminal screen, amber for the point
+  mono: { paper: [.1, .1, .1], inks: [[.92, .92, .92], [.6, .6, .6], [.8, .8, .8], [1, 1, 1], [.75, .75, .75], [.28, .28, .28], [.18, .18, .18]] },
+};
+const LOOK = INKS[q.get("inks")] || {};
+// ?pictures=made/languages/pictures.json: a trial (BACKLOG, "Security levels, and pictures"). The page lays real pictures
+// over a story's things: the file names, for a thing's id, an SVG beside it ({ src }) or a few letters ({ text }).
+// Each goes inside the strokes the pen drew just before the thing's name (its tile), on a light card, as its name is
+// written. The host asks for this, never the story; without it the story draws as written.
+// ponytail: the pictures are this page's own layer above the pen, in the main story's camera. A mark the pen draws
+// on a tile later is hidden, and once the story has grown an answer the pictures are put away. The real fix is
+// pictures compiled into the drawing.
+// ?px=2: the drawing surface that many times larger than 1340 x 806 (1 to 3), for a still or a video scaled down from it (tools/mp4.mjs)
+if (q.has('px')) { const px = Math.max(1, Math.min(3, +q.get('px') || 1)); $('c').width = 1340 * px; $('c').height = 806 * px; }
+const PICS = q.get('pictures');
+function pictures(story, show) {
+  const dir = PICS.slice(0, PICS.lastIndexOf('/') + 1), CARD = '#f4f1e8', DARK = '#171c25', PAD = .16;
+  const image = (spec) => (!spec.src ? Promise.resolve(spec) : fetch(dir + spec.src).then((r) => { if (!r.ok) throw new Error(spec.src + ': HTTP ' + r.status); return r.text(); })
+    .then((text) => { const img = new Image(); img.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' })); return img.decode().then(() => ({ img })); })      // as an image: nothing in it runs
+    .catch((e) => { console.log('picture not shown: ' + e.message); return {}; }));
+  return fetch(PICS).then((r) => r.json()).then((side) => { const ids = Object.keys(side.pictures || {}); return Promise.all(ids.map((id) => image(side.pictures[id]))).then((got) => {
+    const cmds = WINQPen.layout(story), labels = {};
+    (function walk(v) { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (v.id && v.label) labels[v.id] = v.label; Object.keys(v).forEach((k) => walk(v[k])); } })(story.beats);
+    const placed = ids.map((id, n) => {
+      const at = cmds.findIndex((c) => c[0] === 'text' && c[3] === labels[id]); if (at < 0) return null;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (let j = at - 1; j >= 0 && (cmds[j][0] === 'line' || cmds[j][0] === 'curve'); j--)
+        (cmds[j][0] === 'line' ? cmds[j][1] : [cmds[j][1], cmds[j][3]]).forEach((p) => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+      if (x1 < x0) return null;
+      const hit = show.story.hits.filter((h) => h.s === labels[id])[0], t = hit ? hit.t : 0, w = x1 - x0, h = y1 - y0, iw = w * (1 - 2 * PAD), ih = h * (1 - 2 * PAD), img = got[n].img;
+      const p = { x: x0, y: y0, w, h, from: t - 1, to: t - .2, img };
+      if (img) { const r = (img.naturalWidth || 1) / (img.naturalHeight || 1), dw = r > 1 ? iw : ih * r, dh = r > 1 ? iw / r : ih; p.ix = x0 + (w - dw) / 2; p.iy = y0 + (h - dh) / 2; p.iw = dw; p.ih = dh; }
+      else { p.text = got[n].text || id; p.size = Math.min(ih * .7, iw / (p.text.length * .52)); }
+      return p;
+    }).filter(Boolean), el = $('pics'), g = el.getContext('2d');
+    if (window.ResizeObserver) new ResizeObserver(() => show.redraw()).observe($('c'));      // the layer follows the drawing when the page is resized
+    return (t) => {
+      const c = $('c'), k = el.width / 1340, cam = WINQPen.camera(show.story, t); el.hidden = !$('save').hidden;      // Save shows once the story has an answer
+      el.style.left = c.offsetLeft + 'px'; el.style.top = c.offsetTop + 'px'; el.style.width = c.offsetWidth + 'px'; el.style.height = c.offsetHeight + 'px';
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, el.width, el.height); g.setTransform(k * cam.s, 0, 0, k * cam.s, k * cam.x, k * cam.y);
+      placed.forEach((p) => {
+        const f = Math.max(0, Math.min(1, (t - p.from) / (p.to - p.from))); if (f <= 0) return;
+        g.save(); g.beginPath(); g.rect(p.x, p.y, p.w * f, p.h); g.clip(); g.fillStyle = CARD; g.fillRect(p.x + p.w * .06, p.y + p.h * .06, p.w * .88, p.h * .88);
+        if (p.img) g.drawImage(p.img, p.ix, p.iy, p.iw, p.ih);
+        else { g.fillStyle = DARK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + p.size + 'px Kalam'; g.fillText(p.text, p.x + p.w / 2, p.y + p.h / 2 + p.size * .08); }
+        g.restore();
+      });
+    };
+  }); }).catch((e) => { console.log('pictures not shown: ' + e.message); return null; });
+}
 let gen = 0, trail = [];      // trail: the stories this session came through, [{ f, label }]
 const moreFile = (more) => (/\.json$/.test(more) ? more : `gallery/${more}.json`);
 function crumbs() {
@@ -287,14 +350,16 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
   const shown = Object.assign({}, story); delete shown.voice; if (story.beats) delete shown.cmds;
   $('script').textContent = JSON.stringify(shown, null, 1);
   $('scriptNote').textContent = `Format ${story.v} · ${story.beats ? story.beats.length + ' beats' + (story.cmds ? ', frozen layout' : ', laid out by WINQPen ' + WINQPen.VERSION) : story.cmds.length + ' pen commands'} · ${(JSON.stringify(shown).length / 1024).toFixed(1)} KB of JSON`;
-  let started = false, note = '', wasPlaying = false;      // note: a message shown in place of the caption until the next play
+  let started = false, note = '', wasPlaying = false, pics = null, rec = null; $('pics').hidden = true;      // note: a message shown in place of the caption until the next play
 
   return voiceOf(story.audio && !still ? src(base + story.audio) : null).then((audio) => WINQPen.play($('c'), story, {
-    audio, base, pen: $('pen').value, paused: true, hud: still, style: HAND,      // the page has its own seek bar; a still keeps the rule
+    audio, base, pen: $('pen').value, paused: true, hud: still, style: HAND, inks: LOOK.inks, paper: LOOK.paper,      // the page has its own seek bar; a still keeps the rule
     // the browser took the drawing surface away: say so (the show asks for it back, and redraws when it comes)
     onlost() { L('lost'); note = 'This browser dropped the drawing surface. Waiting for it to come back… If it stays blank, reload.'; $('said').textContent = note; },
     onrestored() { L('restored'); note = ''; },
     ondraw(t) {
+      if (pics) pics(t);
+      if (rec) rec.frame(t);
       if (show) $('seek').max = show.duration; $('seek').value = t; if (!show) return;
       $('seek').style.setProperty('--p', (t / show.duration * 100) + '%'); if (document.body.classList.contains('playing') !== show.playing) document.body.classList.toggle('playing', show.playing);
       const end = !show.playing && t >= show.duration; farthest = Math.max(farthest, t);
@@ -310,7 +375,8 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
     },
   }).then((s) => {
     if (me !== gen) { s.close(); return; }      // another story was asked for while this one loaded
-    show = s; $('seek').max = show.duration; $('play').disabled = false; L('ready', { ms: Math.round(performance.now() - opened), dur: Math.round(show.duration * 10) / 10, things: WINQPen.things(story).length });
+    show = s; if (PICS && story.beats) pictures(story, show).then((p) => { if (me === gen) { pics = p; show.redraw(); } });
+    $('seek').max = show.duration; $('play').disabled = false; L('ready', { ms: Math.round(performance.now() - opened), dur: Math.round(show.duration * 10) / 10, things: WINQPen.things(story).length });
     const go = () => { started = true; note = ''; $('big').hidden = true; };
     const toggle = () => { go(); if (show.playing) { show.pause(); L('pause'); } else { $('card').hidden = true; L('play'); show.play(); } };
     const skip = (d) => { go(); L('skip', { by: d }); show.seek(show.time + d); };
@@ -339,6 +405,39 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
     $('seek').oninput = () => { go(); show.seek($('seek').value); };
     $('seek').onchange = () => L('seek', { to: Math.round(+$('seek').value * 10) / 10 });
     $('full').onclick = full; $('cc').onclick = cc;
+    // Export > MP4: the story is played once from the start and recorded as it draws (the drawing, any pictures laid
+    // over it, and the voice), then saved as <id>.mp4. It takes as long as the story, and the tab has to stay in front:
+    // a browser stops drawing a hidden tab. Only a browser that records MP4 can do it (Chrome and Edge 126+, Safari).
+    // ponytail: recorded in real time from the screen's own frames, without captions or the voice of an answer; exact
+    // frames need a tool like tools/gif.mjs with ffmpeg.
+    const menu = (open) => { $('exportMenu').hidden = !open; $('export').setAttribute('aria-expanded', String(open)); };
+    const stopRec = (keep) => { const r = rec; if (!r) return; rec = null; r.keep = keep; r.mr.stop(); $('export').textContent = 'Export'; show.pause(); if (!keep) { note = 'Export stopped.'; show.redraw(); } };
+    $('export').onclick = () => { if (rec) stopRec(false); else menu($('exportMenu').hidden); };
+    $('exportMp4').onclick = () => {
+      menu(false);
+      const type = window.MediaRecorder && ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4'].find((m) => MediaRecorder.isTypeSupported(m));
+      if (!type) { note = 'This browser cannot record MP4. Use a recent Chrome, Edge or Safari.'; show.redraw(); return; }
+      const cv = document.createElement('canvas'), g = cv.getContext('2d'), stream = cv.captureStream(30), chunks = []; cv.width = 1920; cv.height = 1154;      // even sizes: H.264 needs them
+      if (audio) {      // the voice, heard and recorded: an element can be tapped only once, so the tap is kept on it
+        try {
+          if (!audio.tap) { const ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaElementSource(audio), out = ac.createMediaStreamDestination(); src.connect(ac.destination); src.connect(out); audio.tap = { ac, out }; }
+          audio.tap.ac.resume(); audio.tap.out.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+        } catch (e) { console.log('export: no voice in the recording: ' + e.message); }
+      }
+      const mr = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6 }), r = { mr, keep: false, done: false };
+      mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      mr.onstop = () => {
+        if (!r.keep) return;
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' })); a.download = (story.id || id) + '.mp4'; a.click();
+        L('export', { type: 'mp4' }); note = 'Saved ' + a.download + '.'; show.redraw();
+      };
+      r.frame = (t) => {
+        g.drawImage($('c'), 0, 0, cv.width, cv.height); if (pics && !$('pics').hidden) g.drawImage($('pics'), 0, 0, cv.width, cv.height);
+        if (!r.done && !show.playing && t >= show.duration) { r.done = true; setTimeout(() => { if (rec === r) stopRec(true); }, 600); }      // a moment on the finished drawing
+      };
+      show.pause(); show.seek(0); go(); $('card').hidden = true; note = 'Recording. Keep this tab in front until the story ends; Stop cancels.';
+      rec = r; $('export').textContent = 'Stop'; mr.start(1000); show.play();
+    };
     $('connShow').value = connShow(); $('connShow').onchange = () => { localStorage.setItem('winqpen.status', $('connShow').value); showConn(); };
     $('conn').onclick = () => { const c = CONN[cap.state === 'live' && cap.open && cap.open.questions ? 'thinking' : cap.state]; if (!c) return; L('status-opened', { state: cap.state }); show.pause(); $('card').classList.remove('left'); $('cardBody').innerHTML = `<small>what this player can do</small><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p>` + (cap.open ? `<p class="none">${cap.open.questions} questions and ${cap.open.background} asked-ahead things are waiting.</p>` : ''); $('card').hidden = false; cardFor = null; };
     $('pen').onchange = () => { show.pen = $('pen').value; show.redraw(); };
@@ -375,8 +474,8 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
         // where this player can ask)
         + (d && shown[d.id] || !d && cap.state === 'offline' ? '' : `<button class="deeper" id="showMe" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hot)"${waiting[name] && !d ? ' disabled' : ''}>${d ? 'Show me, drawn →' : waiting[name] ? 'Drawing it…' : cap.state === 'waiting' ? 'Draw it for me (when an agent comes) →' : 'Draw it for me →'}</button><br>`)
         + (k.more ? `<a class="deeper" href="${link(k.more)}">Go deeper: ${esc(storyName(k.more.replace(/^.*\//, '').replace(/\.json$/, '')))} →</a>` : '')
-        // the way out: the first link, one click (a digest puts the discussion first, so the viewer can answer back there)
-        + ((k.sources || []).filter((u) => /^https?:\/\//.test(u)).slice(0, 1).map((u) => `<a class="open" style="color:var(--hot)" href="${esc(u)}" target="_blank" rel="noopener">Open ${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))} →</a><br>`).join(''))
+        // the way out: the first link, and the Hacker News thread when there is one, one click each (a digest puts the discussion first, so the viewer can answer back there)
+        + ((k.sources || []).filter((u, i, all) => /^https?:\/\//.test(u) && (i === 0 || i === all.findIndex((v) => /\/\/news\.ycombinator\.com\//.test(v)))).map((u) => `<a class="open" style="color:var(--hot)" href="${esc(u)}" target="_blank" rel="noopener">Open ${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))} →</a><br>`).join(''))
         + (k.sources.length ? '<small>Sources</small><ul>' + k.sources.map((u) => `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u)}</li>`).join('') + '</ul>' : '')
         + (cap.state === 'offline' ? `<p class="status">${inline ? esc(INLINE) : 'Asking needs the local server: this copy shows what is kept with the story.'}</p>`
           : `<form id="askForm"><input id="askQ" maxlength="500" placeholder="Ask about ${esc(k.label)}…" aria-label="Your question"><button>Ask</button></form><p class="status" id="askStatus">${esc(waiting[name] || (cap.state === 'waiting' ? 'No agent is answering right now: a question waits until one comes.' : ''))}</p>`);

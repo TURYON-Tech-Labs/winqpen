@@ -3,6 +3,8 @@
 // nothing yet (made/asks/w-*.json); an agent answers them here, and the player draws the answers.
 //   wait [--timeout <s>]   waits for the next question with no answer (a viewer's first, then the background ones,
 //                          shallowest first), prints it with what the story says, and exits (2 when the time runs out)
+//          --story made/<id>.json   only viewers' questions about that story (the background ones are left)
+//          --new       only requests for a new story (the phone, a Show HN map's "Draw it for me")
 //   list                   the questions with no answer yet
 //   answer <qid> --story made/<id>.json   answers a request for a new story (n-*, the phone's "New story") with the
 //                          story written for it (skill sections 1-4, played once with tools/play.mjs so it has its voice)
@@ -26,7 +28,7 @@ const rank = (a) => (a.kind === 'explain' ? 1 : 0)
 const open = () => (fs.existsSync(asks) ? fs.readdirSync(asks) : []).filter((f) => /^[qwn]-[\w-]+\.json$/.test(f) && !f.endsWith('.answer.json') && !fs.existsSync(asks + f.replace(/\.json$/, '.answer.json'))).map((f) => read(asks + f))
   .filter((a) => !a.story || fs.existsSync(here + a.story))      // a story renamed or removed since: its questions can never be shown
   .sort((a, b) => rank(a) - rank(b) || (a.depth || 0) - (b.depth || 0) || (a.asked < b.asked ? -1 : 1))
-const write = (f, o) => { fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(f + '.tmp', f) }      // whole, or not at all: the player may read it at any moment
+const write = (f, o) => { const tmp = f + '.' + process.pid + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(o, null, 1) + '\n'); fs.renameSync(tmp, f) }      // whole, or not at all: the player may read it at any moment
 
 // a question, and what the agent needs to answer it: the story's sentences, and what the thing already knows
 function brief(a) {
@@ -49,7 +51,7 @@ if (cmd === 'wait') {
   const until = opt('--timeout') ? Date.now() + +opt('--timeout') * 1000 : Infinity, loop = !opt('--timeout') || +opt('--timeout') >= 60      // a quick look (a short timeout) is not listening
   for (;;) {
     if (loop) listening()
-    const a = open()[0]
+    const only = opt('--story'), a = open().filter((x) => !flag('--new') || x.kind === 'story').filter((x) => !only || x.kind !== 'explain' && (x.story === only || x.root === only))[0]
     if (a) { console.log(JSON.stringify(brief(a), null, 1)); process.exit(0) }
     if (Date.now() > until) { console.error('no question'); process.exit(2) }
     await new Promise((ok) => setTimeout(ok, 1000))

@@ -48,7 +48,7 @@
   </section>
   <button class="more" id="more" aria-controls="note" aria-expanded="false">More of the story</button>
   <div class="pens">
-    <label>Inks <select id="inks"><option>chalkboard</option><option>paper</option><option>blueprint</option><option>neon</option><option>mono</option></select></label>
+    <label>Inks <select id="inks"><option>chalkboard</option><option>paper</option><option>blueprint</option><option>neon</option><option>phosphor</option><option>mono</option></select></label>
     <label>Pen <select id="style"><option>plain</option><option>fine and steady</option><option>marker</option><option>shaky hand</option><option>ruler</option></select></label>
   </div>
 </header>
@@ -81,6 +81,7 @@ const INKS = {
   paper: { paper: [.965, .945, .9], inks: [[.13, .14, .17], [.45, .45, .43], [.7, .33, .2], [.84, .3, .12], [.15, .38, .72], [.99, .87, .45], [.86, .84, .79]] },
   blueprint: { paper: [.08, .2, .38], inks: [[.93, .96, 1], [.62, .74, .88], [.98, .85, .5], [1, .72, .35], [.55, .9, 1], [.16, .32, .52], [.14, .28, .46]] },
   neon: { paper: [.04, .03, .07], inks: [[.92, .9, 1], [.55, .5, .7], [1, .45, .8], [1, .25, .55], [.2, 1, .85], [.3, .1, .35], [.12, .1, .18]] },
+  phosphor: { paper: [.02, .05, .03], inks: [[.45, 1, .55], [.2, .55, .3], [.35, .8, .45], [1, .75, .2], [.4, .9, .9], [.05, .25, .1], [.06, .16, .09]] },      // a green terminal screen, amber for the point
   mono: { paper: [.1, .1, .1], inks: [[.92, .92, .92], [.6, .6, .6], [.8, .8, .8], [1, 1, 1], [.75, .75, .75], [.28, .28, .28], [.18, .18, .18]] },
 };
 const STYLES = { plain: { width: 1, jitter: 1 }, 'fine and steady': { width: .6, jitter: .3 }, marker: { width: 1.8, jitter: .8 }, 'shaky hand': { width: 1, jitter: 3 }, ruler: { width: 1, jitter: 0 } };
