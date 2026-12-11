@@ -70,7 +70,7 @@ function ask(q, r) {
   })
 }
 // THE TV'S CHANNEL (targets/README.md): a TV player says what it shows (POST /tv/state, about once a second) and takes
-// what the phone asks of it (GET /tv/cmd?since=<n>); the phone (remote.html) reads the first and adds to the second.
+// what the phone asks of it (GET /tv/cmd?since=<n>); the phone (targets/phone/remote.html, served as /remote.html) reads the first and adds to the second.
 // Kept in memory: one screen, the last 50 commands.
 const room = { screens: {}, n: Date.now(), cmds: [], waiting: [] }      // n from the clock: a restarted server never reuses a number a TV has already seen
 // each screen (a TV app, a browser in ?tv) reports on its own; the phone is shown the one opened last of those still reporting
@@ -139,7 +139,7 @@ http.createServer((q, r) => {
     room.waiting.push(w); r.on('close', () => { done = true; clearTimeout(t); room.waiting = room.waiting.filter((x) => x !== w) }); return
   }
   if (q.method === 'POST') return POSTS[route] ? POSTS[route](q, r) : json(r, 405, { error: 'the writes are POST /ask, /want, /new, /log, /tv/state and /tv/cmd' })
-  const rel = decodeURIComponent(route), f = path.join(here, rel === '/' ? '/index.html' : rel)
+  const rel = decodeURIComponent(route), f = path.join(here, rel === '/' ? '/index.html' : rel === '/remote.html' ? '/targets/phone/remote.html' : rel)
   if (/^\/made\/(asks\/[qwn]-[\w-]+\.answer|asks\/listening|knows\/[\w.-]+)\.json$/.test(rel) && !fs.existsSync(f)) { r.writeHead(204, { 'Cache-Control': 'no-store' }); return r.end() }      // not answered yet: the player asks again
   if (!f.startsWith(here + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404, { 'Content-Type': 'text/plain' }); return r.end('not found') }
   const size = fs.statSync(f).size, head = { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' }

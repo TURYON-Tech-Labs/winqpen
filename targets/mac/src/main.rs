@@ -26,7 +26,7 @@ const PENS: [&str; 4] = ["calm", "jump", "always", "never"];
 fn rgb(c: [f32; 3], a: f32) -> Hsla { Rgba { r: c[0], g: c[1], b: c[2], a }.into() }
 fn ink(i: f32) -> Hsla { rgb(INKS[(i as usize).min(6)], 1.0) }
 fn hand() -> Font { let mut f = font("Kalam"); f.weight = FontWeight::BOLD; f }
-fn gallery() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../gallery") }
+fn gallery() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../gallery") }
 
 type Measure = Rc<dyn Fn(&str, f64) -> f64>;
 
@@ -371,7 +371,7 @@ fn main() {
     let file = if Path::new(&arg).is_file() { PathBuf::from(&arg) } else { gallery().join(format!("{arg}.json")) };
     let file = std::fs::canonicalize(&file).unwrap_or(file);
     Application::new().run(move |cx: &mut App| {
-        cx.text_system().add_fonts(vec![Cow::Borrowed(include_bytes!("../../fonts/Kalam-Bold.ttf").as_slice())]).expect("the hand font (fonts/Kalam-Bold.ttf)");
+        cx.text_system().add_fonts(vec![Cow::Borrowed(include_bytes!("../../../fonts/Kalam-Bold.ttf").as_slice())]).expect("the hand font (fonts/Kalam-Bold.ttf)");
         let bounds = Bounds::centered(None, size(px(1180.0), px(780.0)), cx);
         cx.open_window(WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), ..Default::default() }, move |window, cx| {
             let ts: Arc<_> = window.text_system().clone();

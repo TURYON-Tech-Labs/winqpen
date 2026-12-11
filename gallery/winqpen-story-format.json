@@ -3,7 +3,7 @@
  "id": "winqpen-story-format",
  "kicker": "inside WINQPen · the story format",
  "sources": [
-  "FORMAT.md",
+  "docs/FORMAT.md",
   "winqpen.js: fromJSON()"
  ],
  "beats": [
@@ -53,7 +53,7 @@
      "on": "pen commands",
      "about": "A beat story that also carries cmds and laidOut is frozen: the player plays the cmds and leaves the beats as the source.",
      "sources": [
-      "FORMAT.md section 6"
+      "docs/FORMAT.md section 6"
      ]
     }
    ],

@@ -23,7 +23,7 @@ right next to what you were watching. Then you can pick something inside that an
 long as you are curious.
 
 The library itself never talks to an AI. It only draws. How a player and an agent pass questions and answers to each
-other is written down in [ASK.md](../ASK.md).
+other is written down in [ASK.md](ASK.md).
 
 ## Promises we keep
 

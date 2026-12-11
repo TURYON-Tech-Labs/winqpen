@@ -36,7 +36,7 @@ impl Drop for Voice {
 mod tests {
     #[test]
     fn a_gallery_voice_plays_and_seeks() {
-        let v = super::Voice::open(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../gallery/why-caches-are-fast.m4a")).expect("AVAudioPlayer opens the .m4a");
+        let v = super::Voice::open(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../gallery/why-caches-are-fast.m4a")).expect("AVAudioPlayer opens the .m4a");
         assert!(v.duration() > 1.0);
         v.set_time(2.5); assert!((v.time() - 2.5).abs() < 0.05, "seek landed at {}", v.time());
         assert!(super::Voice::open(std::path::Path::new("/nonexistent.m4a")).is_none());

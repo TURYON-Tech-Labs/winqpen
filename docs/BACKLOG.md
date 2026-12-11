@@ -170,7 +170,7 @@ Turn an LLM wiki (Karpathy's pattern, or any folder of linked Markdown pages) in
 ## Soon: a standard agent interface (MCP and OpenAPI)
 
 **Today.** The player and the agent talk through small JSON files in `made/asks/`, with the local server in between
-([ASK.md](../ASK.md)). It is simple, and any agent that can read and write files can answer. But each agent has to be
+([ASK.md](ASK.md)). It is simple, and any agent that can read and write files can answer. But each agent has to be
 taught the loop: in Claude Code and Codex that is the `/winqpen answer` skill running in a loop.
 
 **Next.** Speak the standards, so any agent or app can plug in without being taught:
@@ -241,7 +241,7 @@ library does not report a thing's drawn rectangle.
 2. `tools/svg2pen.mjs`: an SVG (written by the model, or exported from Inkscape or Figma) becomes pen commands, a
    story-local symbol drawn by the pen at level 0, in any style. No library change.
 3. Level 1 in the library: a thing's picture, a story's `needs`, the host's level, and the picture compiled into
-   the drawing order (a textured quad). This is a format change: `FORMAT.md`, `winqpen-rs`, and the 2020 TV.
+   the drawing order (a textured quad). This is a format change: `FORMAT.md`, `targets/mac`, and the 2020 TV.
 4. Levels 2 and 3, only when a real story needs them.
 
 **Done when:** a story names an SVG for a thing. At level 0 it plays with its fallback and no picture is fetched.

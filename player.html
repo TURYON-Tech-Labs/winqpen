@@ -662,7 +662,7 @@ return (inline && me === 1 ? fromLink(location.hash.slice(2)) : fetch(src(file),
       else if (cap.state !== 'offline') { busy(h, got.e, x.k.label, 'Asking…'); ask(x.name, `Draw how ${x.k.label} works here, as a short story.`, h.part); }
       else busy(h, got.e, x.k.label, x.k.about || 'Not drawn yet. Drawing it needs an agent, and this player cannot reach one.', true);      // nothing can draw it here: say what it is
     }
-    // THE PHONE (remote.html): while the server is reachable, the TV says what it shows, and does what the phone asks of
+    // THE PHONE (targets/phone/remote.html): while the server is reachable, the TV says what it shows, and does what the phone asks of
     // it, through the server's channel (tools/serve.mjs, POST /tv/state, GET /tv/cmd). A pick is the list's OK.
     if (tv && !still) {
       let cmdAt = -1;

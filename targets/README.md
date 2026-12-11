@@ -21,7 +21,7 @@ How player features stay the same everywhere:
   A new control goes here once and reaches every target.
 - **`targets/<platform>/`** adds only glue. On the TV, `tv.js` registers the remote's media keys and Back, and keeps a
   frame meter for `probe.mjs`.
-- **`winqpen-rs/`** (the native Mac player) is its own UI over the Rust port, and follows the same choices (for
+- **`targets/mac/`** (the native Mac player) is its own UI over the Rust port, and follows the same choices (for
   example, its own seek bar and no progress rule).
 
 ## The phone remote and the agent, from the TV

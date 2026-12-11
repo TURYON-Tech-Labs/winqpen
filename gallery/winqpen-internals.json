@@ -4,7 +4,7 @@
  "kicker": "under the hood · WINQPen on the GPU",
  "sources": [
   "winqpen.js: compile(), emit(), player()",
-  "FORMAT.md section 3",
+  "docs/FORMAT.md section 3",
   "winqpen-internal analysis: the 2020 TV, 1.4 ms of JavaScript a frame"
  ],
  "beats": [

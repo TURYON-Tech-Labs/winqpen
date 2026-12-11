@@ -3,7 +3,7 @@
 // (raw float32) per story.
 import fs from 'node:fs'
 import vm from 'node:vm'
-const here = new URL('../../', import.meta.url).pathname, out = process.argv[2]
+const here = new URL('../../../', import.meta.url).pathname, out = process.argv[2]
 const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInContext(fs.readFileSync(here + 'objects.js', 'utf8'), ctx); const { WINQPen } = ctx
 const page = () => ({ w: 4096, h: 4096, px: 2, py: 2, row: 0, x: { font: '', measureText(s) { return { width: s.length * .5 * parseFloat(this.font.split(' ')[1]) } }, fillText() {} } })
 fs.mkdirSync(out, { recursive: true })

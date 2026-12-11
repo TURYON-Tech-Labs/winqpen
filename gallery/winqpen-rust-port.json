@@ -3,8 +3,8 @@
  "id": "winqpen-rust-port",
  "kicker": "inside WINQPen · the Rust port",
  "sources": [
-  "winqpen-rs/README.md",
-  "winqpen-rs/tests/parity.rs"
+  "targets/mac/README.md",
+  "targets/mac/tests/parity.rs"
  ],
  "beats": [
   {
@@ -31,7 +31,7 @@
      "on": "line for line",
      "about": "src/render.rs and src/strategy.rs port the renderer and the strategies; src/main.rs is the player.",
      "sources": [
-      "winqpen-rs/README.md"
+      "targets/mac/README.md"
      ]
     }
    ],
@@ -55,7 +55,7 @@
      "label": "the Mac player",
      "about": "Plays stories, boards, the camera and grown sessions; a click opens a card, and Go deeper opens its more story.",
      "sources": [
-      "winqpen-rs/src/main.rs"
+      "targets/mac/src/main.rs"
      ]
     },
     {
@@ -64,7 +64,7 @@
      "on": "GPUI",
      "about": "Zed's GPU UI framework. It compiles its shaders at run time, so the port needs Rust but not Xcode.",
      "sources": [
-      "winqpen-rs/README.md"
+      "targets/mac/README.md"
      ]
     },
     {
@@ -97,7 +97,7 @@
      "on": "compares commands",
      "about": "Pen commands exactly; every stroke vertex, word, click target and view; the pen tip and the camera every quarter second.",
      "sources": [
-      "winqpen-rs/tests/parity.rs"
+      "targets/mac/tests/parity.rs"
      ]
     }
    ],

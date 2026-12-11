@@ -15,11 +15,11 @@ const EVERY: [&str; 16] = ["say", "form", "size", "h", "hold", "on", "id", "c", 
 const THING: [&str; 14] = ["id", "label", "sym", "hot", "on", "c", "value", "show", "at", "when", "about", "more", "sources", "is"];
 const SYMS: [&str; 12] = ["db", "page", "person", "server", "cloud", "lock", "chip", "meter", "phone", "laptop", "key", "packet"];
 
-// OBJECTS: drawn things that are data. The library's live in ../objects.js, which winqpen.js hosts load after the core;
+// OBJECTS: drawn things that are data. The library's live in ../../../objects.js, which winqpen.js hosts load after the core;
 // the port reads the same file. SVG path data in a 100 x 100 box (`d` in the thing's ink, `dim`, `hot`) and circles
 // (`o`); a story's own `objects` win over these.
 /// objects.js as it is: `WINQPen.addObjects(<strict JSON>);` after its comments
-pub const OBJECTS_JS: &str = include_str!("../../objects.js");
+pub const OBJECTS_JS: &str = include_str!("../../../objects.js");
 /// the library's objects, the JSON objects.js gives WINQPen.addObjects (tests/parity.rs checks winqpen.js reads the same)
 pub fn objects() -> &'static Value {
     static O: std::sync::OnceLock<Value> = std::sync::OnceLock::new();

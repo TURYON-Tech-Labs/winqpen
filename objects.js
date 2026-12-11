@@ -10,7 +10,7 @@
 // 2026-12-07 (0.15.0); thread to token, the things 441 stories named and drew as something else or as a box of
 // words (2026-12-09: thread as a chip, a tv as a window, a vm as a chip).
 //
-// What the call below is given is strict JSON (double quotes, no comments): winqpen-rs parses it as JSON.
+// What the call below is given is strict JSON (double quotes, no comments): targets/mac parses it as JSON.
 WINQPen.addObjects(
 {
   "agent": {"d": "M18 34 H82 V84 H18 Z M50 34 V18 M10 50 V68 M90 50 V68", "o": [[50, 13, 5], [37, 55, 7, "hot"], [63, 55, 7, "hot"]], "dim": "M38 72 H62"},

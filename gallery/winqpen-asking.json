@@ -3,7 +3,7 @@
  "id": "winqpen-asking",
  "kicker": "inside WINQPen · asking",
  "sources": [
-  "ASK.md",
+  "docs/ASK.md",
   "tools/serve.mjs",
   "tools/asks.mjs"
  ],
@@ -31,7 +31,7 @@
      "about": "tools/serve.mjs: takes small JSON bodies, only into made/, with a token on every request from the network.",
      "sources": [
       "tools/serve.mjs",
-      "ASK.md section 1"
+      "docs/ASK.md section 1"
      ]
     },
     {
@@ -41,7 +41,7 @@
      "on": "files it as a question",
      "about": "made/asks/<qid>.json: the story, the thing, the question as typed, and when it was asked.",
      "sources": [
-      "ASK.md section 1"
+      "docs/ASK.md section 1"
      ]
     }
    ],
@@ -137,7 +137,7 @@
      "on": "asked about ahead",
      "about": "POST /want files one background question per thing that knows nothing yet, once per story and thing.",
      "sources": [
-      "ASK.md section 3"
+      "docs/ASK.md section 3"
      ]
     },
     {
@@ -151,7 +151,7 @@
      "on": "most cards are full",
      "about": "Every answer is kept with its story, keyed by the thing, for every later viewer.",
      "sources": [
-      "ASK.md section 3"
+      "docs/ASK.md section 3"
      ]
     }
    ],

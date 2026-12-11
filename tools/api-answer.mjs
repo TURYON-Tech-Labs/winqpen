@@ -26,7 +26,7 @@ const skill = fs.readFileSync(here + 'skills/winqpen/SKILL.md', 'utf8')
 const part = (from, to) => skill.slice(skill.indexOf(from), to ? skill.indexOf(to) : undefined)
 const SYSTEM = [
   'You write WINQPen stories: hand-drawn diagrams that draw themselves in time with a voice. You reply with JSON only.',
-  '# The format\n' + fs.readFileSync(here + 'FORMAT.md', 'utf8'),
+  '# The format\n' + fs.readFileSync(here + 'docs/FORMAT.md', 'utf8'),
   '# How to plan a story\n' + part('## 2. Plan the story', '## 3.'),
   '# How to answer a question\n' + part('Questions come in three kinds'),
   '# An example story\n' + fs.readFileSync(here + 'gallery/https-keeps-a-secret.json', 'utf8'),

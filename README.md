@@ -20,6 +20,28 @@ is paused, any element on screen can be clicked, and the next story on that topi
 >
 > — Prabhanjana Kumar, Builder (I can't say I coded it; I built it with all the tools)
 
+## What is in this repository
+
+```
+winqpen.js  objects.js   the library, and the objects it draws by name
+index.html               the gallery page
+player.html              plays a story
+playground.html          write a story and watch it draw
+
+gallery/   example stories, each with its picture and voice
+shared/    stories made for one person or one day
+docs/      the story format, how a player and an agent talk, security, contributing, changelog
+skills/    the agent skills, such as /winqpen
+targets/   other screens: tizen/ (Samsung TV), mac/ (native player, in Rust), phone/ (the remote)
+tools/     the `winqpen` command: server, setup, play, voice
+test/      npm test, and the visual checks
+fonts/     the hand font
+```
+
+Read next: [the story format](docs/FORMAT.md), [asking](docs/ASK.md), [vision](docs/VISION.md),
+[contributing](docs/CONTRIBUTING.md), [changelog](docs/CHANGELOG.md), [troubleshooting](docs/TROUBLESHOOTING.md).
+Your own stories go in `made/`, which git ignores.
+
 ## Install
 
 ### Use the library
@@ -186,7 +208,7 @@ The player never calls an AI itself.
 2. An agent answers with another file.
 3. The player draws the answer.
 
-The local server passes the files along. [ASK.md](ASK.md) is the whole contract, so any agent that can read and write
+The local server passes the files along. [ASK.md](docs/ASK.md) is the whole contract, so any agent that can read and write
 files can take part. In Claude Code or Codex, run `/loop /winqpen answer` to keep answering.
 
 No agent? A model behind an API can answer directly: `CEREBRAS_API_KEY=... node tools/api-answer.mjs` (any
@@ -258,13 +280,13 @@ node tools/play.mjs made/my-digest.json --boards      # voice it, and look at ev
 Each item's main thing carries a card with its discussion first: a click opens it, so a viewer can watch the
 digest, then go and answer back on the threads.
 
-Every form and field is in **[FORMAT.md](FORMAT.md)**. To play a story you wrote by hand:
+Every form and field is in **[FORMAT.md](docs/FORMAT.md)**. To play a story you wrote by hand:
 `npm run play -- made/my-story.json`.
 
 ## The voice
 
 WINQPen plays any voice track: your own recording, or any text-to-speech you like. The story only needs to say when
-each line starts and ends ([FORMAT.md](FORMAT.md), `voice`). With no voice, a story plays silently.
+each line starts and ends ([FORMAT.md](docs/FORMAT.md), `voice`). With no voice, a story plays silently.
 
 To make a voice track, the included tool (`npm run voice`) uses **Kokoro**, a small open model that runs on your
 computer for free. `--openai` uses OpenAI's voice instead (your own account, billed).
@@ -295,7 +317,7 @@ your machine and keep their own licenses.
 
 This holds from version 0.13.5. If you load the library from the CDN, use `@v0.13.5` or later.
 
-Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
+Details, and how to report a problem privately: [SECURITY.md](docs/SECURITY.md).
 
 ## Requirements
 
@@ -307,28 +329,9 @@ Details, and how to report a problem privately: [SECURITY.md](SECURITY.md).
 | make voice tracks | `ffmpeg`, `uv` and the Kokoro model (`npm run setup -- --voice`) |
 | let the agent see its picture | a Chrome-family browser (Chrome, Chromium, Edge or Brave) |
 | the Samsung TV app *(optional)* | Samsung's Tizen tools and a Samsung certificate ([targets/tizen](targets/tizen/README.md)) |
-| the native Mac player *(optional)* | Rust ([winqpen-rs](winqpen-rs/README.md)) |
+| the native Mac player *(optional)* | Rust ([targets/mac](targets/mac/README.md)) |
 
 `npm run setup` checks all of these and says how to get what is missing.
-
-## What is in this repository
-
-| Path | What it is |
-|---|---|
-| `winqpen.js` | the library (the core) |
-| `objects.js` | the objects it draws by name, as data; loaded after `winqpen.js` |
-| `index.html`, `player.html`, `remote.html` | the gallery page, the player, the phone remote |
-| `gallery/` | 24 stories, each with its JSON and picture, and all but one with a voice track |
-| `FORMAT.md`, `ASK.md` | the story format, and how a player and an agent talk |
-| `SECURITY.md` | what is safe today, what is not checked yet, and how to report a problem |
-| `LICENSE`, `NOTICE` | Apache 2.0, and the credits for the font and the voice tracks |
-| `skills/winqpen/` | the agent skill behind `/winqpen` |
-| `tools/` | setup, play, voice, the local server, the agent's side of asking, and `gif` (the picture at the top) |
-| `targets/` | the player on other screens (the Samsung TV app) |
-| `winqpen-rs/` | the Rust port and native Mac player |
-| `test/` | `npm test` and the visual checks |
-| `docs/` | [vision](docs/VISION.md), [backlog](docs/BACKLOG.md), [changelog](docs/CHANGELOG.md), [contributing](docs/CONTRIBUTING.md), [troubleshooting](docs/TROUBLESHOOTING.md) |
-| `made/` | your own stories (ignored by git) |
 
 ## Versions
 

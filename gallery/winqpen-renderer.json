@@ -4,7 +4,7 @@
  "kicker": "inside WINQPen · the renderer",
  "sources": [
   "winqpen.js: compile()",
-  "FORMAT.md section 3"
+  "docs/FORMAT.md section 3"
  ],
  "beats": [
   {
@@ -98,7 +98,7 @@
      "about": "Stretches or squeezes each line's drawing, between 0.4 and 2.6 times, to fill 94 percent of its sentence.",
      "sources": [
       "winqpen.js: compile()",
-      "FORMAT.md section 3: Time"
+      "docs/FORMAT.md section 3: Time"
      ]
     }
    ],

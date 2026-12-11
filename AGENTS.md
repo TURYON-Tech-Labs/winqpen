@@ -8,8 +8,8 @@ that never runs. Read these before changing anything:
 - [docs/BACKLOG.md](docs/BACKLOG.md): what is next, in order. The top priority is **WINQPen live** (first item there): the
   time from a question to its first drawn beat, starting with `tools/api-answer.mjs` on Cerebras. Start there when
   asked to continue the work; **wikis as stories** comes after it.
-- [ASK.md](ASK.md): the two-way contract: a question about a drawn thing goes out as a file, an answer comes back.
-- [FORMAT.md](FORMAT.md): the story format. A change to what a story may say is a change to this file.
+- [docs/ASK.md](docs/ASK.md): the two-way contract: a question about a drawn thing goes out as a file, an answer comes back.
+- [docs/FORMAT.md](docs/FORMAT.md): the story format. A change to what a story may say is a change to this file.
 - [docs/VISION.md](docs/VISION.md): what must stay true.
 
 ## Before every push: this repo is public
@@ -22,7 +22,7 @@ pushed without a clean review of the whole diff first.** Push only when the user
    or anything from `winqpen-internal/`. Examples use made-up values.
 3. Nothing unfinished or unrelated: no debug code, test leftovers, scratch files or generated files (`made/`,
    `.playwright-mcp/`, `dist/`).
-4. `npm test` passes (and `cd winqpen-rs && cargo test` when `winqpen.js` changed).
+4. `npm test` passes (and `cd targets/mac && cargo test` when `winqpen.js` changed).
    When `skills/` changed: `npm run test:security` too (Snyk Agent Scan; needs `uv` and `SNYK_TOKEN`). An `E` code
    blocks the push; say which `W` codes it listed.
 5. A newcomer can use what changed: the README and the docs that describe it are updated in the same push.
@@ -43,6 +43,6 @@ The rules that are easy to break:
 - Your own stories go in `made/`, not `gallery/`. `gallery/` is what the front page shows and what the tests draw:
   each story's JSON, its voice and the picture it makes, side by side.
 - To make a story from a concept, use the skill in `skills/winqpen/SKILL.md`.
-- `winqpen-rs/` is the Rust port and the native Mac player (GPUI). A change to the renderer or strategies in
-  `winqpen.js` is ported there in the same change, with its `VERSION` bumped to match; `cd winqpen-rs && cargo test`
-  holds the two together over the whole gallery. See [winqpen-rs/README.md](winqpen-rs/README.md).
+- `targets/mac/` is the Rust port and the native Mac player (GPUI). A change to the renderer or strategies in
+  `winqpen.js` is ported there in the same change, with its `VERSION` bumped to match; `cd targets/mac && cargo test`
+  holds the two together over the whole gallery. See [targets/mac/README.md](targets/mac/README.md).

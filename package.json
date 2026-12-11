@@ -5,11 +5,11 @@
   "description": "A pen for explanations: a story is a small script of what the pen draws, in time with a voice. One file, no build step, no dependencies.",
   "main": "winqpen.js",
   "type": "module",
-  "bin": { "winqpen": "bin/winqpen.mjs" },
+  "bin": { "winqpen": "tools/winqpen.mjs" },
   "scripts": {
     "start": "node tools/serve.mjs",
-    "desktop": "node bin/winqpen.mjs desktop",
-    "tv": "node bin/winqpen.mjs tv",
+    "desktop": "node tools/winqpen.mjs desktop",
+    "tv": "node tools/winqpen.mjs tv",
     "test": "node test/check.mjs",
     "test:visual": "node test/visual.cjs",
     "test:security": "node test/security.mjs --scan",
@@ -20,10 +20,9 @@
   "files": [
     "winqpen.js",
     "objects.js",
-    "bin/",
     "tools/",
     "fonts/",
-    "FORMAT.md",
+    "docs/FORMAT.md",
     "README.md",
     "docs/CHANGELOG.md"
   ],

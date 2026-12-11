@@ -1,5 +1,5 @@
-// npm run setup [-- --voice]: get this folder ready to make stories, and say what is missing. It changes only three
-// things, each said as it happens: it links the skill into Claude Code (~/.claude/skills/winqpen) and Codex
+// npm run setup [-- --voice]: get this folder ready to make stories, and say what is missing. It changes only a few
+// things: it makes made/ (your own stories), links the skill into Claude Code (~/.claude/skills/winqpen) and Codex
 // (~/.codex/skills/winqpen) when they are installed, and with --voice it downloads the Kokoro voice model (~350 MB)
 // into ~/.cache/winqpen/kokoro. Run it again at any time: what is done is left alone.
 // Playing stories needs none of this, only a browser. Each dependency below is listed in README.md ("What it needs").
@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process'
 const here = path.dirname(path.dirname(new URL(import.meta.url).pathname)), home = os.homedir(), mac = process.platform === 'darwin'
 const has = (cmd) => { try { execFileSync(mac || process.platform === 'linux' ? 'which' : 'where', [cmd], { stdio: 'ignore' }); return true } catch { return false } }
 const install = (brew, apt) => (mac ? `brew install ${brew}` : `sudo apt install ${apt}   (or your system's package manager)`)
+fs.mkdirSync(path.join(here, 'made'), { recursive: true })      // your own stories; git ignores it
 const rows = []
 const check = (name, ok, forWhat, fix) => { rows.push([ok, name, forWhat, fix]); return ok }
 

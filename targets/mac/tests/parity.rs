@@ -6,7 +6,7 @@ use serde_json::Value;
 use std::{fs, path::PathBuf, process::Command};
 use winqpen::*;
 
-fn root() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..") }
+fn root() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..") }
 fn close(a: f64, b: f64, tol: f64) -> bool { (a - b).abs() <= tol || (a.is_nan() && b.is_nan()) }
 fn same(a: &Value, b: &Value, at: &str) -> Result<(), String> {
     match (a, b) {
@@ -22,7 +22,7 @@ fn floats(p: PathBuf) -> Vec<f32> { fs::read(p).unwrap().chunks_exact(4).map(|c|
 #[test]
 fn every_gallery_story_draws_as_winqpen_js_draws_it() {
     let out = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("parity");
-    let st = Command::new("node").arg(root().join("winqpen-rs/tests/dump.mjs")).arg(&out).status().expect("node is needed to run winqpen.js beside the port");
+    let st = Command::new("node").arg(root().join("targets/mac/tests/dump.mjs")).arg(&out).status().expect("node is needed to run winqpen.js beside the port");
     assert!(st.success(), "tests/dump.mjs failed");
     let meta: Value = serde_json::from_str(&fs::read_to_string(out.join("meta.json")).unwrap()).unwrap();
     assert_eq!(meta["version"], VERSION, "winqpen.js is {} and the port says {VERSION}: follow its CHANGELOG entry, then bump render::VERSION", meta["version"]);

@@ -6,9 +6,9 @@
   "README.md: On a TV, steered from your phone",
   "targets/README.md",
   "tools/serve.mjs",
-  "remote.html",
-  "ASK.md section 7",
-  "SECURITY.md"
+  "targets/phone/remote.html",
+  "docs/ASK.md section 7",
+  "docs/SECURITY.md"
  ],
  "beats": [
   {
@@ -35,7 +35,7 @@
      "about": "It passes commands from the phone to the screen, and questions to the agent. Every request from the network needs the token.",
      "sources": [
       "tools/serve.mjs",
-      "SECURITY.md"
+      "docs/SECURITY.md"
      ]
     },
     {
@@ -65,7 +65,7 @@
      "on": "the second on your phone",
      "about": "remote.html: what is playing, play and pause, ten seconds back and forward, the things on screen, and a box to type a new topic.",
      "sources": [
-      "remote.html"
+      "targets/phone/remote.html"
      ]
     },
     {
@@ -145,7 +145,7 @@
       "on": "a whole new story",
       "about": "The agent writes and voices a new story about the topic, then the TV plays it from the start. It takes a few minutes.",
       "sources": [
-       "ASK.md section 7"
+       "docs/ASK.md section 7"
       ]
      }
     ]
@@ -195,7 +195,7 @@
      "on": "your home Wi-Fi",
      "about": "The server takes requests from your network only with the token, and serves only stories, answers and the player's own calls.",
      "sources": [
-      "SECURITY.md",
+      "docs/SECURITY.md",
       "tools/serve.mjs"
      ]
     },

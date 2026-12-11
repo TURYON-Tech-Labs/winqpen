@@ -29,11 +29,13 @@ not mean to touch is a bug.
 
 ## Adding a story
 
-Write `gallery/<id>.json` as beats ([FORMAT.md](../FORMAT.md)), add it to `gallery/index.json` with one line on why
+Write `gallery/<id>.json` as beats ([FORMAT.md](FORMAT.md)), add it to `gallery/index.json` with one line on why
 it is there (what it shows that no other story does), voice it (`npm run voice -- <id>`), and accept its hash and
 picture (`gallery/<id>.png`). A story earns its place by using the pen in a way the others do not.
 
-Your own stories that are not test cases go in `made/`, which git ignores.
+Your own stories that are not test cases go in `made/`, which git ignores: write `made/<id>.json` ([FORMAT.md](FORMAT.md)), then run
+`npm run play -- made/<id>.json` from the repo's folder. Its voice and its picture are written beside it. The agent
+skill writes there too.
 
 ## Changing the library
 
@@ -70,13 +72,13 @@ edit the beats and the `about` of each thing that no longer holds, run `node too
 
 ## The Rust port
 
-`winqpen-rs/` draws the same stories natively (a GPUI player on this Mac). `cd winqpen-rs && cargo test` runs
+`targets/mac/` draws the same stories natively (a GPUI player on this Mac). `cd targets/mac && cargo test` runs
 `winqpen.js` beside it over every gallery story and fails when the two draw differently or claim different versions.
-A change to the renderer or the strategies is ported there in the same change. See [winqpen-rs/README.md](../winqpen-rs/README.md).
+A change to the renderer or the strategies is ported there in the same change. See [targets/mac/README.md](../targets/mac/README.md).
 
 ## Before you send a change
 
 - `npm test` passes, and `npm run test:visual` if you touched drawing, the player or a page; `cargo test` in
-  `winqpen-rs/` if you touched `winqpen.js`.
+  `targets/mac/` if you touched `winqpen.js`.
 - You looked at it: open the gallery and the stories you changed. Numbers cannot judge how a story looks.
 - Anything that changes the cost of a frame was tried on old hardware, or says that it was not.

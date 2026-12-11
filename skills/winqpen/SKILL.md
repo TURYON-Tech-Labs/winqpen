@@ -16,7 +16,7 @@ run it:
 `git clone --depth 1 https://github.com/TURYON-Tech-Labs/winqpen ~/.winqpen && cd ~/.winqpen && npm run setup`
 (`git -C ~/.winqpen pull` updates it, also only when the user asks). The voice is separate and also the user's choice:
 the first voiced story makes `uv` fetch Python packages. Every path and command below
-is relative to the library folder. Before writing, read **`FORMAT.md`** in that folder (sections 4 and 5):
+is relative to the library folder. Before writing, read **`docs/FORMAT.md`** in that folder (sections 4 and 5):
 the forms, their fields and the symbols are listed there, and they change with the library.
 For a worked example, open `gallery/https-keeps-a-secret.json` (it gives things `id`s and a later beat points back
 at one) or another of the six `how it works` stories there; each has its picture beside it, `<id>.png`.
@@ -106,7 +106,7 @@ only changed lines are voiced again).
 ## 6. Answering questions from the player (`/winqpen answer`)
 
 A viewer pauses a story, clicks a drawn thing and types a question; it arrives as a file, and the answer you write is
-drawn on a fresh board of the same story and spoken. The contract is `ASK.md` in the library folder. The loop:
+drawn on a fresh board of the same story and spoken. The contract is `docs/ASK.md` in the library folder. The loop:
 
 1. A server must be running (it takes the questions): `npm start`, or `winqpen desktop` or `winqpen tv` when the
    viewer uses a phone. `winqpen status` says whether it is up and how many questions wait. Then wait for one, in the background so you are told when it

@@ -4,7 +4,7 @@
  "kicker": "inside WINQPen · the strategies",
  "sources": [
   "winqpen.js: layout()",
-  "FORMAT.md section 4"
+  "docs/FORMAT.md section 4"
  ],
  "beats": [
   {
@@ -18,7 +18,7 @@
      "on": "A beat",
      "about": "One spoken sentence (`say`) and the picture of it: a form and that form's fields. No coordinates.",
      "sources": [
-      "FORMAT.md section 4"
+      "docs/FORMAT.md section 4"
      ]
     },
     {
@@ -155,7 +155,7 @@
       "about": "Boards are one screen each, two across and then down. Nothing is erased; at the end the camera pulls back to the whole sheet.",
       "sources": [
        "winqpen.js: turn()",
-       "FORMAT.md: Boards"
+       "docs/FORMAT.md: Boards"
       ]
      },
      "camera follows"

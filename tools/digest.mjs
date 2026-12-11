@@ -71,5 +71,5 @@ vm.runInContext(fs.readFileSync(here + 'winqpen.js', 'utf8'), ctx); vm.runInCont
 try { ctx.WINQPen.layout(story) } catch (e) { fail(`cannot draw it: ${e.message}`) }
 ctx.WINQPen.lint(story).forEach((x) => console.log(`${x.level}: ${x.where}: ${x.says}`))
 const out = args.includes('--out') ? path.resolve(args[args.indexOf('--out') + 1]) : here + `made/${src.id}.json`
-fs.writeFileSync(out, JSON.stringify(story, null, 1) + '\n')
+fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(story, null, 1) + '\n')
 console.log(`${path.relative(process.cwd(), out)}: ${beats.length} beats, ${themes.length} themes\nnext: node tools/play.mjs ${path.relative(here, out)} --boards`)

@@ -5,16 +5,16 @@
  "from": "winqpen.js 0.16.0",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
-  "ASK.md",
-  "FORMAT.md",
+  "docs/ASK.md",
+  "docs/FORMAT.md",
   "docs/BACKLOG.md",
   "docs/VISION.md",
   "objects.js",
   "player.html",
-  "remote.html",
+  "targets/phone/remote.html",
   "targets/README.md",
   "tools/serve.mjs",
-  "winqpen-rs/README.md",
+  "targets/mac/README.md",
   "winqpen.js"
  ],
  "beats": [
@@ -30,7 +30,7 @@
      "on": "a small file of data",
      "about": "One JSON object: beats (one spoken sentence each, and what it means) or pen commands. Nothing in it runs, so a stranger's story is safe to play.",
      "sources": [
-      "FORMAT.md section 1",
+      "docs/FORMAT.md section 1",
       "docs/VISION.md"
      ],
      "more": "winqpen-story-format"
@@ -65,7 +65,7 @@
      "on": "a voice track",
      "about": "The spoken lines as audio, with each line's start and end in seconds stored in the story as `voice`. The drawing is fitted to these times, never the other way round.",
      "sources": [
-      "FORMAT.md section 1: voice",
+      "docs/FORMAT.md section 1: voice",
       "tools/voice.mjs"
      ]
     }
@@ -121,7 +121,7 @@
      "sources": [
       "objects.js",
       "winqpen.js: addObjects()",
-      "FORMAT.md section 4"
+      "docs/FORMAT.md section 4"
      ]
     },
     {
@@ -160,7 +160,7 @@
      "about": "WINQ Strategy: beats in, pen commands out. Each beat's form picks one layout function, which takes the next free region of the screen. No randomness, and nothing in a beat runs.",
      "sources": [
       "winqpen.js: layout()",
-      "FORMAT.md section 4"
+      "docs/FORMAT.md section 4"
      ],
      "more": "winqpen-strategies"
     },
@@ -283,7 +283,7 @@
      "on": "the real pass",
      "about": "The second run stretches or squeezes each line's drawing (between 0.4 and 2.6 times) to fill 94% of its sentence.",
      "sources": [
-      "FORMAT.md section 3: Time"
+      "docs/FORMAT.md section 3: Time"
      ],
      "more": "winqpen-renderer"
     },
@@ -314,7 +314,7 @@
      "about": "The audio element's current time is the story's time. With no voice, the page's own clock runs it.",
      "sources": [
       "winqpen.js: play()",
-      "FORMAT.md section 8"
+      "docs/FORMAT.md section 8"
      ]
     },
     {
@@ -379,7 +379,7 @@
      "on": "Your phone",
      "about": "remote.html: play, pause, skip, pick a thing on screen to have it drawn, or type a topic for a new story.",
      "sources": [
-      "remote.html",
+      "targets/phone/remote.html",
       "targets/README.md"
      ],
      "more": "winqpen-on-a-tv"
@@ -393,7 +393,7 @@
      "about": "npm start -- --lan: it passes commands from the phone to the screen, and questions to the agent, with a token on every request.",
      "sources": [
       "tools/serve.mjs",
-      "ASK.md"
+      "docs/ASK.md"
      ],
      "more": "winqpen-on-a-tv"
     },
@@ -447,7 +447,7 @@
      "on": "cannot drift apart",
      "about": "cargo test runs winqpen.js beside the port over every gallery story and fails when they draw differently or claim different versions.",
      "sources": [
-      "winqpen-rs/tests/parity.rs"
+      "targets/mac/tests/parity.rs"
      ],
      "more": "winqpen-rust-port"
     },
@@ -456,9 +456,9 @@
      "sym": "laptop",
      "label": "Rust, native",
      "on": "A Rust port",
-     "about": "winqpen-rs: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
+     "about": "targets/mac: the renderer and the strategies again in Rust, with a GPUI player for the Mac.",
      "sources": [
-      "winqpen-rs/README.md"
+      "targets/mac/README.md"
      ],
      "more": "winqpen-rust-port"
     }
@@ -495,7 +495,7 @@
      "on": "the question leaves as a file",
      "about": "The local server writes the question to made/asks. No model is called from the page.",
      "sources": [
-      "ASK.md",
+      "docs/ASK.md",
       "tools/serve.mjs"
      ],
      "more": "winqpen-asking"
@@ -520,7 +520,7 @@
      "about": "The answer is a small story of its own, placed in a tree to the right of what it answers and linked to the thing. The story records it under `asks`.",
      "sources": [
       "winqpen.js: answer(), tree(), link()",
-      "FORMAT.md section 7"
+      "docs/FORMAT.md section 7"
      ],
      "more": "winqpen-asking"
     }

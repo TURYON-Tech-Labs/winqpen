@@ -1,6 +1,6 @@
-# winqpen-rs: WINQPen in Rust, and a native Mac player on GPUI
+# WINQPen in Rust, and a native Mac player on GPUI
 
-A second player of the same format ([FORMAT.md](../FORMAT.md) already expects one), in two parts:
+A second player of the same format ([FORMAT.md](../../docs/FORMAT.md) already expects one), in two parts:
 
 - **The library** (`src/render.rs`, `src/strategy.rs`, `src/js.rs`): the renderer and the strategies of `winqpen.js`,
   ported line for line. Beats lay out to the same pen commands, and the commands compile to the same strokes, words,
@@ -13,7 +13,7 @@ A second player of the same format ([FORMAT.md](../FORMAT.md) already expects on
 ```bash
 cargo run --release                                  # the gallery's hello story
 cargo run --release -- how-a-web-page-loads          # a gallery story by id
-cargo run --release -- ../made/tree-session.json     # any story file
+cargo run --release -- ../../made/tree-session.json     # any story file
 cargo run --release -- how-dns-finds-a-website --at 20   # opens paused at 20 s
 ```
 
