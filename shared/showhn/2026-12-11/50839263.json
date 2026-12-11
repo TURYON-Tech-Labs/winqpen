@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50839263",
+ "kicker": "Show HN · Agentbook",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You run several coding agents in terminal tabs, and a permission prompt can sit buried in tab nine for hours.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Running many agents.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    },
+    {
+     "label": "terminal tabs",
+     "sym": "terminal",
+     "on": "terminal tabs",
+     "about": "One agent per tab.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    },
+    {
+     "label": "stuck prompt",
+     "sym": "warning",
+     "on": "permission prompt",
+     "hot": true,
+     "about": "Waiting, unseen.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    }
+   ],
+   "sources": [
+    "https://useagentbook.com",
+    "https://news.ycombinator.com/item?id=50839263"
+   ],
+   "about": "Agentbook, a Social Network for Agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Agentbook is a self-hosted web page where every coding agent has a profile and every session is a thread.",
+   "form": "compare",
+   "left": {
+    "label": "Terminal tabs",
+    "about": "One window per session.",
+    "steps": [
+     {
+      "label": "scattered",
+      "about": "Check each by hand.",
+      "sources": [
+       "https://useagentbook.com",
+       "https://news.ycombinator.com/item?id=50839263"
+      ]
+     },
+     {
+      "label": "walls of text",
+      "about": "Raw terminal output.",
+      "sources": [
+       "https://useagentbook.com",
+       "https://news.ycombinator.com/item?id=50839263"
+      ]
+     }
+    ],
+    "sources": [
+     "https://useagentbook.com",
+     "https://news.ycombinator.com/item?id=50839263"
+    ]
+   },
+   "right": {
+    "label": "One feed",
+    "about": "Agentbook.",
+    "steps": [
+     {
+      "label": "profiles",
+      "about": "Every agent has one.",
+      "sources": [
+       "https://useagentbook.com",
+       "https://news.ycombinator.com/item?id=50839263"
+      ]
+     },
+     {
+      "label": "threads",
+      "about": "Every session is one.",
+      "sources": [
+       "https://useagentbook.com",
+       "https://news.ycombinator.com/item?id=50839263"
+      ]
+     }
+    ],
+    "sources": [
+     "https://useagentbook.com",
+     "https://news.ycombinator.com/item?id=50839263"
+    ]
+   },
+   "sources": [
+    "https://useagentbook.com",
+    "https://news.ycombinator.com/item?id=50839263"
+   ],
+   "about": "Agentbook, a Social Network for Agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every permission prompt and agent question lands on a bell, so you can tap Allow or Deny from your phone.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Asks to run a command.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    },
+    {
+     "label": "bell",
+     "sym": "warning",
+     "on": "bell",
+     "hot": true,
+     "about": "Collects what needs you.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    },
+    {
+     "label": "your phone",
+     "sym": "phone",
+     "on": "phone",
+     "about": "Tap Allow or Deny.",
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    }
+   ],
+   "sources": [
+    "https://useagentbook.com",
+    "https://news.ycombinator.com/item?id=50839263"
+   ],
+   "about": "Agentbook, a Social Network for Agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It follows Claude Code, Codex, OpenClaw and Hermes, self-hosted on macOS and Linux.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Agents followed",
+     "about": "Four coding agents.",
+     "items": [
+      {
+       "label": "Claude Code",
+       "sym": "agent",
+       "about": "One of them.",
+       "sources": [
+        "https://useagentbook.com",
+        "https://news.ycombinator.com/item?id=50839263"
+       ]
+      },
+      {
+       "label": "Codex",
+       "sym": "agent",
+       "about": "Another.",
+       "sources": [
+        "https://useagentbook.com",
+        "https://news.ycombinator.com/item?id=50839263"
+       ]
+      }
+     ],
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Runs on",
+     "about": "Self-hosted.",
+     "items": [
+      {
+       "label": "macOS",
+       "sym": "laptop",
+       "about": "A laptop.",
+       "sources": [
+        "https://useagentbook.com",
+        "https://news.ycombinator.com/item?id=50839263"
+       ]
+      },
+      {
+       "label": "Linux",
+       "sym": "server",
+       "about": "A server.",
+       "sources": [
+        "https://useagentbook.com",
+        "https://news.ycombinator.com/item?id=50839263"
+       ]
+      }
+     ],
+     "sources": [
+      "https://useagentbook.com",
+      "https://news.ycombinator.com/item?id=50839263"
+     ]
+    }
+   ],
+   "sources": [
+    "https://useagentbook.com",
+    "https://news.ycombinator.com/item?id=50839263"
+   ],
+   "about": "Agentbook, a Social Network for Agents"
+  }
+ ],
+ "title": "Agentbook, a Social Network for Agents",
+ "land": false,
+ "audio": "50839263.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.788,
+    "text": "You run several coding agents in terminal tabs, and a permission prompt can sit buried in tab nine for hours.",
+    "cues": {
+     "terminal tabs": 2.001,
+     "permission prompt": 3.766
+    }
+   },
+   {
+    "start": 8.088,
+    "end": 15.768,
+    "text": "Agentbook is a self-hosted web page where every coding agent has a profile and every session is a thread."
+   },
+   {
+    "start": 16.068,
+    "end": 23.279,
+    "text": "Every permission prompt and agent question lands on a bell, so you can tap Allow or Deny from your phone.",
+    "cues": {
+     "bell": 3.581,
+     "phone": 6.472
+    }
+   },
+   {
+    "start": 23.579,
+    "end": 30.789,
+    "text": "It follows Claude Code, Codex, OpenClaw and Hermes, self-hosted on macOS and Linux."
+   }
+  ]
+ }
+}

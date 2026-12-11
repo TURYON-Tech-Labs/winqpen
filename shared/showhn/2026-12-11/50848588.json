@@ -1,0 +1,275 @@
+{
+ "v": 3,
+ "id": "50848588",
+ "kicker": "Show HN · Amira Solo",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your server sits behind a router at home or in an office, so the internet cannot reach the sites on it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "visitor",
+     "sym": "globe",
+     "on": "internet",
+     "about": "On the internet.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    },
+    {
+     "label": "router",
+     "sym": "router",
+     "on": "behind a router",
+     "hot": true,
+     "about": "No public address.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    },
+    {
+     "label": "your server",
+     "sym": "server",
+     "on": "your server",
+     "about": "At home or the office.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AmiraPanel/amirapanelsolo",
+    "https://news.ycombinator.com/item?id=50848588"
+   ],
+   "about": "Amira Solo – an open-source hosting panel with a built-in MCP server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Amira Solo is a hosting panel for one server and one owner, running websites and email on your own machine.",
+   "form": "zoom",
+   "whole": {
+    "label": "Amira Solo",
+    "about": "One server, one owner.",
+    "parts": [
+     {
+      "label": "Websites",
+      "about": "Many kinds.",
+      "sources": [
+       "https://github.com/AmiraPanel/amirapanelsolo",
+       "https://news.ycombinator.com/item?id=50848588"
+      ]
+     },
+     {
+      "label": "Email",
+      "about": "On the same server.",
+      "sources": [
+       "https://github.com/AmiraPanel/amirapanelsolo",
+       "https://news.ycombinator.com/item?id=50848588"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/AmiraPanel/amirapanelsolo",
+     "https://news.ycombinator.com/item?id=50848588"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Websites",
+    "about": "Handled by the panel.",
+    "items": [
+     {
+      "label": "PHP and Node",
+      "about": "Plus Python and Docker.",
+      "sources": [
+       "https://github.com/AmiraPanel/amirapanelsolo",
+       "https://news.ycombinator.com/item?id=50848588"
+      ]
+     },
+     {
+      "label": "Auto SSL",
+      "about": "Let's Encrypt certificates.",
+      "sources": [
+       "https://github.com/AmiraPanel/amirapanelsolo",
+       "https://news.ycombinator.com/item?id=50848588"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/AmiraPanel/amirapanelsolo",
+     "https://news.ycombinator.com/item?id=50848588"
+    ]
+   },
+   "sources": [
+    "https://github.com/AmiraPanel/amirapanelsolo",
+    "https://news.ycombinator.com/item?id=50848588"
+   ],
+   "about": "Amira Solo – an open-source hosting panel with a built-in MCP server"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cloudflare Tunnel serves your sites from behind the router, and Cloudflare Access puts a login in front of admin areas.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "p",
+     "label": "Public",
+     "about": "Through the tunnel.",
+     "items": [
+      {
+       "label": "sites",
+       "sym": "globe",
+       "on": "Cloudflare Tunnel",
+       "about": "Served by Tunnel.",
+       "sources": [
+        "https://github.com/AmiraPanel/amirapanelsolo",
+        "https://news.ycombinator.com/item?id=50848588"
+       ]
+      },
+      {
+       "label": "webmail",
+       "sym": "mail",
+       "about": "Also tunneled.",
+       "sources": [
+        "https://github.com/AmiraPanel/amirapanelsolo",
+        "https://news.ycombinator.com/item?id=50848588"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    },
+    {
+     "id": "l",
+     "label": "Behind login",
+     "about": "Through Access.",
+     "items": [
+      {
+       "label": "admin areas",
+       "sym": "lock",
+       "on": "admin areas",
+       "about": "Need a login.",
+       "sources": [
+        "https://github.com/AmiraPanel/amirapanelsolo",
+        "https://news.ycombinator.com/item?id=50848588"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AmiraPanel/amirapanelsolo",
+    "https://news.ycombinator.com/item?id=50848588"
+   ],
+   "about": "Amira Solo – an open-source hosting panel with a built-in MCP server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Assistants can run the server through one hundred sixty three built in MCP tools, and this free edition has paid siblings.",
+   "form": "flow",
+   "via": [
+    "calls",
+    "runs"
+   ],
+   "steps": [
+    {
+     "label": "assistant",
+     "sym": "agent",
+     "on": "Assistants",
+     "about": "An AI agent.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    },
+    {
+     "label": "MCP tools",
+     "sym": "tool",
+     "on": "built in MCP tools",
+     "hot": true,
+     "about": "One hundred sixty three.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    },
+    {
+     "label": "server",
+     "sym": "server",
+     "on": "server",
+     "about": "Run for you.",
+     "sources": [
+      "https://github.com/AmiraPanel/amirapanelsolo",
+      "https://news.ycombinator.com/item?id=50848588"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AmiraPanel/amirapanelsolo",
+    "https://news.ycombinator.com/item?id=50848588"
+   ],
+   "about": "Amira Solo – an open-source hosting panel with a built-in MCP server"
+  }
+ ],
+ "title": "Amira Solo – an open-source hosting panel with a built-in MCP server",
+ "land": false,
+ "audio": "50848588.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.297,
+    "text": "Your server sits behind a router at home or in an office, so the internet cannot reach the sites on it.",
+    "cues": {
+     "internet": 4.196,
+     "behind a router": 1.057,
+     "your server": 0
+    }
+   },
+   {
+    "start": 7.597,
+    "end": 15.043,
+    "text": "Amira Solo is a hosting panel for one server and one owner, running websites and email on your own machine."
+   },
+   {
+    "start": 15.343,
+    "end": 22.895,
+    "text": "Cloudflare Tunnel serves your sites from behind the router, and Cloudflare Access puts a login in front of admin areas.",
+    "cues": {
+     "cloudflare tunnel": 0,
+     "admin areas": 6.303
+    }
+   },
+   {
+    "start": 23.195,
+    "end": 31.621,
+    "text": "Assistants can run the server through one hundred sixty three built in MCP tools, and this free edition has paid siblings.",
+    "cues": {
+     "assistants": 0,
+     "built in mcp tools": 3.397,
+     "server": 1.533
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show HN, explained</title>
+<style>
+@font-face{font-family:Kalam;src:url(../../fonts/Kalam-Bold.ttf);font-weight:700}
+:root{--bg:#181c25;--ink:#ece6d8;--dim:#a3a39b;--line:#2c3340;--hot:#f08c55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.3 system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:136px 1fr}
+#days{border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}#days b{font:700 20px Kalam,cursive;display:block;margin:0 8px 12px}#days a{display:block;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none}#days a small{display:block;color:var(--dim)}#days a[aria-current]{background:var(--line)}#days a[aria-current]::before{content:"";float:left;width:3px;height:36px;margin:0 8px 0 -8px;background:var(--hot)}
+#page{padding:14px 18px;min-width:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:4px}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:10px}h1,h2{font-family:Kalam,cursive;margin:0}h1{font-size:28px}header p{margin:0;color:var(--dim)}header p b{color:var(--hot)}
+header nav{margin-left:auto;display:flex;gap:8px}header button,.bar a,.bar button,#none button{border:1px solid var(--line);border-radius:8px;padding:6px 12px}header button[aria-pressed=true],#none button{background:var(--hot);border-color:var(--hot);color:#14171d;font-weight:600}
+main{columns:4;column-gap:10px}
+section{break-inside:avoid;margin-bottom:9px;border:1px solid var(--line);border-radius:12px;padding:7px 13px;transition:opacity .4s,border-color .4s;min-width:0}
+h2{font-size:20px;line-height:1.15;display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}h2 span{color:var(--dim)}
+.lone{display:flex;flex-wrap:wrap;gap:1px 14px;margin-bottom:5px}.lone button{color:var(--hot);font-weight:600;text-align:left}.lone button::before{content:"●";margin-right:5px;font-size:.8em}.lone button:hover{text-decoration:underline}
+.crowd{display:flex;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:14px}.crowd i{font-style:normal;margin-right:6px}
+.dot{width:18px;height:20px;display:grid;place-items:center}.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dim);transition:transform .1s}.dot:hover::before{transform:scale(1.5);background:var(--ink)}.seen{opacity:.45}.dot.undrawn::before{background:none;border:1.5px solid var(--dim)}.lone .undrawn{opacity:.7}
+body.solo .crowd{display:none}
+#tip{position:fixed;z-index:3;pointer-events:none;max-width:320px;background:#0d1016;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:1000px){main{columns:2}}@media(max-width:700px){body{grid-template-columns:1fr}#days{position:static;height:auto;border:0;display:flex;padding:8px 14px 0}#days b{display:none}.bar h3{flex-basis:100%;order:-1}main{columns:1}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{width:min(1220px,calc(100vw - 24px),calc((100vh - 170px) * 1.66));max-width:none;max-height:none;border:1px solid var(--line);border-radius:14px;padding:0;background:#0d1016;color:var(--ink);overflow:hidden}dialog::backdrop{background:#000b}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}.bar h3{font:700 20px/1.15 Kalam,cursive;margin:0 auto 0 0;flex:1 1 260px;min-width:0}.bar a{color:inherit;text-decoration:none}
+iframe{display:block;border:0;width:100%;height:calc(min(100vw - 24px,1220px,(100vh - 170px) * 1.66) * .6015 + 92px)}#none{padding:30px 40px 60px;font-size:18px}#none p{max-width:640px;color:var(--dim);overflow-wrap:anywhere}
+</style>
+<nav id="days" aria-label="Days"><b>Show HN</b></nav><div id="page"><header><h1>What people are fed up with</h1><p id="sum"></p><nav><button id="solo" aria-pressed="false">Only the one-offs</button><button id="all">▶ Play the one-offs</button></nav></header><main></main></div>
+<div id="tip" hidden></div>
+<dialog aria-labelledby="t"><div class="bar"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><h3 id="t"></h3><a id="src" target="_blank" rel="noopener">Open source ↗</a><a id="hn" target="_blank" rel="noopener">HN thread ↗</a><button id="x" aria-label="Close">✕</button></div>
+<iframe title="The story" allow="autoplay; fullscreen" hidden></iframe><div id="none" hidden><p></p><button id="draw">Draw it for me</button></div></dialog>
+<script>
+// Every Show HN post of a day on one map; a click plays its story here. days.json lists the days; <day>/day.json is
+// one map (skills/winqpen-showhn/map.py writes both); <day>/<hn id>.json is one post's story. #<day>/<hn id> opens one.
+const $=q=>document.querySelector(q),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const dlg=$('dialog'),frame=$('iframe'),tip=$('#tip'),local=/^(localhost|127\.|\[::1)/.test(location.host),get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()}
+const here=location.pathname.split('/').slice(-3,-1).join('/')  // this folder, as the player names it
+let D,day,order=[],at=null,list=[],auto=false,watch=0,seen=new Set(JSON.parse(localStorage.getItem('showhn.seen')||'[]'))
+const buttons={},id=i=>D.posts[i].id,drawn=i=>D.stories.includes(id(i)),safe=u=>/^https?:/.test(u)?u:'#'
+async function open(d){const n=await get(d+'/day.json');D=n;day=d;order=[];$('main').textContent='';$('#days').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.d===d))
+ const lone=D.clusters.reduce((s,c)=>s+c.lone.length,0);$('#sum').replaceChildren(`${D.posts.length} Show HN posts ${D.date}. `,el('b','',`● ${lone} one-offs`),D.stories.length<D.posts.length?` · ${D.stories.length} drawn so far`:' · grey dots are the crowd')
+ D.clusters.forEach(c=>{const s=el('section'),h=el('h2','',c.name);h.append(el('span','',c.count));s.append(h);const L=el('div','lone');c.lone.forEach(([i,l])=>L.append(btn(i,'',l)));s.append(L)
+  c.crowds.forEach(([name,ids])=>{const r=el('div','crowd');r.append(el('i','',name));ids.forEach(i=>r.append(btn(i,'dot')));s.append(r)});$('main').append(s)})}
+function btn(i,cls,label){const b=el('button',cls,label),p=D.posts[i];buttons[i]=b;order.push(i);b.setAttribute('aria-label',p.title);b.classList.toggle('seen',seen.has(p.id));b.classList.toggle('undrawn',!drawn(i));b.onclick=()=>play(i,order)
+ b.onmouseenter=b.onfocus=()=>{tip.textContent=p.title;tip.hidden=false;const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.bottom+tip.offsetHeight+12>innerHeight?r.top-tip.offsetHeight-6:r.bottom+6)+'px'}
+ b.onmouseleave=b.onblur=()=>tip.hidden=true;return b}
+// one post: its story plays over the map
+function play(i,within,on){at=i;list=within;auto=!!on;tip.hidden=true;const p=D.posts[i];seen.add(p.id);localStorage.setItem('showhn.seen',JSON.stringify([...seen].slice(-3000)));buttons[i].classList.add('seen')
+ $('#t').textContent=p.title;$('#src').href=safe(p.src);$('#src').hidden=p.src===p.hn;$('#hn').href=safe(p.hn);const k=list.indexOf(i);$('#prev').disabled=k<1;$('#next').disabled=k>list.length-2
+ frame.hidden=!drawn(i);$('#none').hidden=drawn(i);$('#none p').textContent=(p.text?p.text+' ':'')+'This one has no drawing yet.';$('#draw').hidden=!local;label(asked[i]||'Draw it for me')
+ clearInterval(watch);frame.src='about:blank';if(drawn(i)){frame.src='../../player.html?f='+encodeURIComponent(`${here}/${day}/${p.id}.json`)+'&embed=video&play';if(auto)follow()}
+ if(!dlg.open)dlg.showModal();frame.focus();history.replaceState(null,'',`#${day}/${p.id}`)}
+// playing through: when a story has ended, the next one starts
+function follow(){let ran=false;watch=setInterval(()=>{let s;try{s=frame.contentWindow.winqpenShow}catch{}if(!s)return;if(s.playing)ran=true;else if(ran&&s.time>=s.duration){clearInterval(watch);setTimeout(()=>dlg.open&&auto&&step(1),1200)}},300)}
+function step(n){const j=list[list.indexOf(at)+n];if(j!=null)play(j,list,auto)}
+dlg.onclose=()=>{clearInterval(watch);frame.src='about:blank';auto=false;history.replaceState(null,'','#'+day);buttons[at]&&buttons[at].focus();tip.hidden=true}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+frame.onload=()=>{try{frame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.close()})}catch{}}
+$('#x').onclick=()=>dlg.close();$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+$('#all').onclick=()=>{const l=D.clusters.flatMap(c=>c.lone.map(x=>x[0])).filter(drawn);if(l.length)play(l.find(i=>!seen.has(id(i)))??l[0],l,true)}
+$('#solo').onclick=()=>$('#solo').setAttribute('aria-pressed',document.body.classList.toggle('solo'))
+// not drawn yet, on a computer with an agent listening: ask it (the player's own POST /new)
+const asked={},label=t=>{$('#draw').textContent=t;$('#draw').disabled=!!asked[at]}
+$('#draw').onclick=async()=>{const i=at,p=D.posts[i],link=' '+p.hn,say=t=>{asked[i]=t;if(at===i)label(t)};say('Asking…')
+ try{const st=await get('/status'),r=await fetch('/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:('Show HN: '+p.title).slice(0,198-link.length)+link})});if(!r.ok)throw 0;const {answer}=await r.json();say(st.listening?'Drawing it…':'Waiting for an agent…')
+  const poll=async()=>{try{const a=await fetch('/'+answer);if(a.status===200){const j=await a.json();if(j.story){delete asked[i];if(at===i&&dlg.open){frame.hidden=false;$('#none').hidden=true;frame.src='../../player.html?f='+encodeURIComponent(j.story)+'&embed=video&play'}return}}}catch{}setTimeout(poll,1500)};poll()}catch{delete asked[i];if(at===i)label('Could not ask: try again')}}
+// the days, newest first
+async function route(){const [d,h]=location.hash.slice(1).split('/'),days=route.days;const want=days.some(x=>x.day===d)?d:days[0].day;if(want!==day)await open(want);const i=h?D.posts.findIndex(p=>p.id===h):-1;if(i>=0)play(i,order)}
+addEventListener('hashchange',route)
+get('days.json').then(days=>{route.days=days;days.forEach(x=>{const a=el('a','',new Date(x.day+'T12:00').toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'}));a.href='#'+x.day;a.dataset.d=x.day;a.append(el('small','',x.posts+' posts'));$('#days').append(a)});return route()}).catch(e=>{$('#sum').textContent='Could not load the map: '+e.message})
+</script></html>

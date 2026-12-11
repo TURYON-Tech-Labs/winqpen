@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50837892",
+ "kicker": "Show HN · Formal",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A coding agent says the code is correct, but nothing proves it. A bug can hide in an input nobody tried.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Wrote the code and says it works.",
+     "on": "coding agent",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "code",
+     "sym": "code",
+     "about": "Looks right on the tests it ran.",
+     "on": "the code",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "hidden bug",
+     "sym": "bug",
+     "about": "An input nobody tried.",
+     "on": "bug can hide",
+     "hot": true,
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yamafaktory.github.io/formal/",
+    "https://news.ycombinator.com/item?id=50837892"
+   ],
+   "about": "Formal – Counterexamples and Lean 4 proofs of any code, for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Formal has the agent write a specification and proofs in Lean, then hunts for counterexamples and checks the proofs.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "spec",
+     "sym": "file",
+     "about": "Written in Lean four by the agent.",
+     "on": "specification",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "counterexample",
+     "sym": "search",
+     "about": "A search for an input that breaks it.",
+     "on": "counterexamples",
+     "hot": true,
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "proof",
+     "sym": "check",
+     "about": "Checked by Lean.",
+     "on": "proofs",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yamafaktory.github.io/formal/",
+    "https://news.ycombinator.com/item?id=50837892"
+   ],
+   "about": "Formal – Counterexamples and Lean 4 proofs of any code, for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Formal itself uses no model and no API key. A separate kernel replays each proof the agent sends.",
+   "form": "territory",
+   "board": true,
+   "regions": [
+    {
+     "id": "a",
+     "label": "The agent",
+     "about": "Does the creative work.",
+     "items": [
+      {
+       "label": "agent",
+       "sym": "agent",
+       "about": "Writes specs and proofs.",
+       "sources": [
+        "https://yamafaktory.github.io/formal/",
+        "https://news.ycombinator.com/item?id=50837892"
+       ]
+      }
+     ],
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Formal",
+     "about": "Plain checking tools.",
+     "items": [
+      {
+       "label": "kernel",
+       "sym": "kernel",
+       "about": "Replays each proof independently.",
+       "on": "kernel",
+       "hot": true,
+       "sources": [
+        "https://yamafaktory.github.io/formal/",
+        "https://news.ycombinator.com/item?id=50837892"
+       ]
+      }
+     ],
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yamafaktory.github.io/formal/",
+    "https://news.ycombinator.com/item?id=50837892"
+   ],
+   "about": "Formal – Counterexamples and Lean 4 proofs of any code, for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs on Linux and macOS, and setup installs the pinned Lean version and a counterexample search called Plausible.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "formal",
+     "sym": "terminal",
+     "about": "The command line tool.",
+     "on": "setup",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "Lean",
+     "sym": "code",
+     "about": "A pinned version is installed.",
+     "on": "pinned Lean version",
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    },
+    {
+     "label": "Plausible",
+     "sym": "search",
+     "about": "Searches for counterexamples.",
+     "on": "Plausible",
+     "hot": true,
+     "sources": [
+      "https://yamafaktory.github.io/formal/",
+      "https://news.ycombinator.com/item?id=50837892"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yamafaktory.github.io/formal/",
+    "https://news.ycombinator.com/item?id=50837892"
+   ],
+   "about": "Formal – Counterexamples and Lean 4 proofs of any code, for agents"
+  }
+ ],
+ "title": "Formal – Counterexamples and Lean 4 proofs of any code, for agents",
+ "land": false,
+ "audio": "50837892.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.681,
+    "text": "A coding agent says the code is correct, but nothing proves it. A bug can hide in an input nobody tried.",
+    "cues": {
+     "coding agent": 0.478,
+     "the code": 1.45,
+     "bug can hide": 4.13
+    }
+   },
+   {
+    "start": 7.981,
+    "end": 15.491,
+    "text": "Formal has the agent write a specification and proofs in Lean, then hunts for counterexamples and checks the proofs.",
+    "cues": {
+     "specification": 1.823,
+     "counterexamples": 4.889,
+     "proofs": 2.98
+    }
+   },
+   {
+    "start": 15.791,
+    "end": 23.748,
+    "text": "Formal itself uses no model and no API key. A separate kernel replays each proof the agent sends.",
+    "cues": {
+     "kernel": 4.34
+    }
+   },
+   {
+    "start": 24.048,
+    "end": 32.624,
+    "text": "It runs on Linux and macOS, and setup installs the pinned Lean version and a counterexample search called Plausible.",
+    "cues": {
+     "setup": 2.498,
+     "pinned lean version": 3.898,
+     "plausible": 7.515
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "v": 3,
+ "id": "50836493",
+ "kicker": "Show HN · migr8",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Database changes pile up in a project, and everyone needs the same ones applied in the same order.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "changes",
+     "about": "Schema edits over time.",
+     "sym": "db",
+     "on": "Database changes",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "label": "same order",
+     "about": "Run in sequence.",
+     "sym": "queue",
+     "on": "same order",
+     "hot": true,
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mrbald/migr8",
+    "https://news.ycombinator.com/item?id=50836493"
+   ],
+   "about": "Migr8 – Flyway-inspired database migrations in Python"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Migrate eight is a small Python database migration tool, Flyway's idea in a Pythonic shape, with three commands, migrate, validate and status.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "migrate",
+     "about": "Applies the migrations.",
+     "sym": "gear",
+     "on": "migrate",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "label": "validate",
+     "about": "Checks what was applied.",
+     "sym": "check",
+     "on": "validate",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "label": "status",
+     "about": "Shows where things stand.",
+     "sym": "meter",
+     "on": "status",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mrbald/migr8",
+    "https://news.ycombinator.com/item?id=50836493"
+   ],
+   "about": "Migr8 – Flyway-inspired database migrations in Python"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Migrations are SQL files or Python functions. Their order is written in a TOML file, and checksums catch edits to ones already applied.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "TOML order",
+     "about": "Explicit execution order.",
+     "sym": "checklist",
+     "hot": true,
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "label": "migrations",
+     "about": "SQL files or Python functions.",
+     "sym": "file",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "label": "checksums",
+     "about": "Detect changed history.",
+     "sym": "hash",
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mrbald/migr8",
+    "https://news.ycombinator.com/item?id=50836493"
+   ],
+   "about": "Migr8 – Flyway-inspired database migrations in Python"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker's most opinionated choice: strictly forward-only. No undo, no history repair, and it supports SQLite, PostgreSQL, Oracle, MySQL and MariaDB.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Does",
+     "about": "Kept small.",
+     "items": [
+      {
+       "label": "forward",
+       "about": "Atomic or restartable.",
+       "sym": "rocket",
+       "sources": [
+        "https://github.com/mrbald/migr8",
+        "https://news.ycombinator.com/item?id=50836493"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Does not",
+     "about": "Left out.",
+     "items": [
+      {
+       "label": "undo",
+       "about": "No rollback.",
+       "sym": "loop",
+       "sources": [
+        "https://github.com/mrbald/migr8",
+        "https://news.ycombinator.com/item?id=50836493"
+       ]
+      },
+      {
+       "label": "repair",
+       "about": "No history repair.",
+       "sym": "tool",
+       "sources": [
+        "https://github.com/mrbald/migr8",
+        "https://news.ycombinator.com/item?id=50836493"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/mrbald/migr8",
+      "https://news.ycombinator.com/item?id=50836493"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mrbald/migr8",
+    "https://news.ycombinator.com/item?id=50836493"
+   ],
+   "about": "Migr8 – Flyway-inspired database migrations in Python"
+  }
+ ],
+ "title": "Migr8 – Flyway-inspired database migrations in Python",
+ "land": false,
+ "audio": "50836493.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.084,
+    "text": "Database changes pile up in a project, and everyone needs the same ones applied in the same order.",
+    "cues": {
+     "database changes": 0,
+     "same order": 5.691
+    }
+   },
+   {
+    "start": 7.384,
+    "end": 18.307,
+    "text": "Migrate eight is a small Python database migration tool, Flyway's idea in a Pythonic shape, with three commands, migrate, validate and status.",
+    "cues": {
+     "migrate": 0,
+     "validate": 8.818,
+     "status": 10.029
+    }
+   },
+   {
+    "start": 18.607,
+    "end": 28.761,
+    "text": "Migrations are SQL files or Python functions. Their order is written in a TOML file, and checksums catch edits to ones already applied."
+   },
+   {
+    "start": 29.061,
+    "end": 42.757,
+    "text": "Its maker's most opinionated choice: strictly forward-only. No undo, no history repair, and it supports SQLite, PostgreSQL, Oracle, MySQL and MariaDB."
+   }
+  ]
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "v": 3,
+ "id": "50838498",
+ "kicker": "Show HN · AI Slope",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your AI coding plan has limits that reset at different times, and you only learn you hit one mid task.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Coding with an AI agent.",
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    },
+    {
+     "label": "plan limits",
+     "sym": "meter",
+     "about": "Five hour, weekly and monthly caps.",
+     "on": "limits that reset",
+     "hot": true,
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    },
+    {
+     "label": "wall",
+     "sym": "lock",
+     "about": "The agent stops mid task.",
+     "on": "mid task",
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/erdemozkan/AISlope",
+    "https://news.ycombinator.com/item?id=50838498"
+   ],
+   "about": "AI Slope – A Mac menu bar app for AI coding plan limits and sessions"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "AI Slope is a Mac menu bar app that shows what is left of each plan for Claude Code, Codex and Antigravity.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "three tools",
+     "sym": "terminal",
+     "about": "Claude Code, Codex and Antigravity.",
+     "on": "Claude Code, Codex and Antigravity",
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    },
+    {
+     "label": "menu bar",
+     "sym": "laptop",
+     "about": "One small place.",
+     "on": "menu bar app",
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    },
+    {
+     "label": "what is left",
+     "sym": "meter",
+     "about": "Per plan, with an even pace tick.",
+     "on": "what is left of each plan",
+     "hot": true,
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/erdemozkan/AISlope",
+    "https://news.ycombinator.com/item?id=50838498"
+   ],
+   "about": "AI Slope – A Mac menu bar app for AI coding plan limits and sessions"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It reads the logs these tools already keep on your Mac, so nothing leaves your machine unless you turn sharing on.",
+   "form": "territory",
+   "board": true,
+   "regions": [
+    {
+     "id": "a",
+     "label": "On your Mac",
+     "about": "Where it works.",
+     "items": [
+      {
+       "label": "tool logs",
+       "sym": "file",
+       "about": "Already written by the tools.",
+       "on": "logs",
+       "sources": [
+        "https://github.com/erdemozkan/AISlope",
+        "https://news.ycombinator.com/item?id=50838498"
+       ]
+      },
+      {
+       "label": "AI Slope",
+       "sym": "meter",
+       "about": "Reads them locally.",
+       "sources": [
+        "https://github.com/erdemozkan/AISlope",
+        "https://news.ycombinator.com/item?id=50838498"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Left alone",
+     "about": "Off by default.",
+     "items": [
+      {
+       "label": "sharing",
+       "sym": "cloud",
+       "about": "Only if you turn it on.",
+       "on": "sharing",
+       "hot": true,
+       "sources": [
+        "https://github.com/erdemozkan/AISlope",
+        "https://news.ycombinator.com/item?id=50838498"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/erdemozkan/AISlope",
+      "https://news.ycombinator.com/item?id=50838498"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/erdemozkan/AISlope",
+    "https://news.ycombinator.com/item?id=50838498"
+   ],
+   "about": "AI Slope – A Mac menu bar app for AI coding plan limits and sessions"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A second view lists running sessions and the memory, CPU and disk they take, since AI tools can drain a Mac fast.",
+   "form": "zoom",
+   "whole": {
+    "label": "AI Slope",
+    "about": "Three views.",
+    "parts": [
+     {
+      "label": "usage",
+      "about": "Plan use and cost.",
+      "sources": [
+       "https://github.com/erdemozkan/AISlope",
+       "https://news.ycombinator.com/item?id=50838498"
+      ]
+     },
+     {
+      "label": "sessions",
+      "about": "Each running session.",
+      "sources": [
+       "https://github.com/erdemozkan/AISlope",
+       "https://news.ycombinator.com/item?id=50838498"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/erdemozkan/AISlope",
+     "https://news.ycombinator.com/item?id=50838498"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Sessions",
+    "about": "A task manager for AI.",
+    "items": [
+     {
+      "label": "memory",
+      "about": "What each one holds.",
+      "on": "memory",
+      "sources": [
+       "https://github.com/erdemozkan/AISlope",
+       "https://news.ycombinator.com/item?id=50838498"
+      ]
+     },
+     {
+      "label": "CPU",
+      "about": "Processor taken.",
+      "on": "CPU",
+      "sources": [
+       "https://github.com/erdemozkan/AISlope",
+       "https://news.ycombinator.com/item?id=50838498"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/erdemozkan/AISlope",
+     "https://news.ycombinator.com/item?id=50838498"
+    ]
+   },
+   "sources": [
+    "https://github.com/erdemozkan/AISlope",
+    "https://news.ycombinator.com/item?id=50838498"
+   ],
+   "about": "AI Slope – A Mac menu bar app for AI coding plan limits and sessions"
+  }
+ ],
+ "title": "AI Slope – A Mac menu bar app for AI coding plan limits and sessions",
+ "land": false,
+ "audio": "50838498.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.297,
+    "text": "Your AI coding plan has limits that reset at different times, and you only learn you hit one mid task.",
+    "cues": {
+     "limits that reset": 1.865,
+     "mid task": 5.838
+    }
+   },
+   {
+    "start": 7.597,
+    "end": 15.768,
+    "text": "AI Slope is a Mac menu bar app that shows what is left of each plan for Claude Code, Codex and Antigravity.",
+    "cues": {
+     "claude code, codex and antigravity": 5.304,
+     "menu bar app": 1.408,
+     "what is left of each plan": 3.144
+    }
+   },
+   {
+    "start": 16.068,
+    "end": 23.556,
+    "text": "It reads the logs these tools already keep on your Mac, so nothing leaves your machine unless you turn sharing on.",
+    "cues": {
+     "logs": 1,
+     "sharing": 6.235
+    }
+   },
+   {
+    "start": 23.856,
+    "end": 32.24,
+    "text": "A second view lists running sessions and the memory, CPU and disk they take, since AI tools can drain a Mac fast.",
+    "cues": {
+     "memory": 2.393,
+     "cpu": 2.855
+    }
+   }
+  ]
+ }
+}

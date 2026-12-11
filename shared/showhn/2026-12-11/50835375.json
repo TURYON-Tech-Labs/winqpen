@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50835375",
+ "kicker": "Show HN · design-interview",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A coding agent will happily invent a look for your app, and it will not be yours.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Has a taste but no design brief.",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "coding agent",
+     "sym": "agent",
+     "about": "Fills every blank with its own guess.",
+     "on": "coding agent",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "generic look",
+     "sym": "image",
+     "about": "A design nobody chose.",
+     "on": "not be yours",
+     "hot": true,
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Zazai840/design-interview",
+    "https://news.ycombinator.com/item?id=50835375"
+   ],
+   "about": "Design interview. Turn Claude into a senior product designer"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Design interview is a skill that asks you questions like a senior product designer, then writes your design system.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "interview",
+     "sym": "chat",
+     "about": "Thirteen rounds in four sittings.",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "design files",
+     "sym": "file",
+     "about": "Product and design notes written from your answers.",
+     "on": "design system",
+     "hot": true,
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "later agents",
+     "sym": "agent",
+     "about": "Every agent in the project reads them.",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Zazai840/design-interview",
+    "https://news.ycombinator.com/item?id=50835375"
+   ],
+   "about": "Design interview. Turn Claude into a senior product designer"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It goes from people and flows, to look and feel, to every screen, to a playback where you do the top tasks.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "understand",
+     "sym": "people",
+     "about": "People, tasks, flows, values and words.",
+     "on": "people",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "look and feel",
+     "sym": "image",
+     "about": "Colour, shape, motion and icons.",
+     "on": "look and feel",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "screens",
+     "sym": "window",
+     "about": "Every screen in every state.",
+     "on": "every screen",
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "label": "playback",
+     "sym": "check",
+     "about": "You do each top task in a prototype.",
+     "on": "playback",
+     "hot": true,
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Zazai840/design-interview",
+    "https://news.ycombinator.com/item?id=50835375"
+   ],
+   "about": "Design interview. Turn Claude into a senior product designer"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The agent never marks a favourite or fills in a value you did not give. Anything undecided is listed as open.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "You decide",
+     "about": "Only your answers count.",
+     "items": [
+      {
+       "label": "your answers",
+       "sym": "person",
+       "about": "Every line cites one.",
+       "sources": [
+        "https://github.com/Zazai840/design-interview",
+        "https://news.ycombinator.com/item?id=50835375"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Left open",
+     "about": "A builder asks you first.",
+     "items": [
+      {
+       "label": "open items",
+       "sym": "warning",
+       "about": "Listed, not guessed.",
+       "on": "open",
+       "sources": [
+        "https://github.com/Zazai840/design-interview",
+        "https://news.ycombinator.com/item?id=50835375"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Zazai840/design-interview",
+      "https://news.ycombinator.com/item?id=50835375"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Zazai840/design-interview",
+    "https://news.ycombinator.com/item?id=50835375"
+   ],
+   "about": "Design interview. Turn Claude into a senior product designer"
+  }
+ ],
+ "title": "Design interview. Turn Claude into a senior product designer",
+ "land": false,
+ "audio": "50835375.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.527,
+    "text": "A coding agent will happily invent a look for your app, and it will not be yours.",
+    "cues": {
+     "coding agent": 0.478,
+     "not be yours": 4.106
+    }
+   },
+   {
+    "start": 5.827,
+    "end": 13.549,
+    "text": "Design interview is a skill that asks you questions like a senior product designer, then writes your design system.",
+    "cues": {
+     "design system": 6.067
+    }
+   },
+   {
+    "start": 13.849,
+    "end": 20.953,
+    "text": "It goes from people and flows, to look and feel, to every screen, to a playback where you do the top tasks.",
+    "cues": {
+     "people": 0.921,
+     "look and feel": 2.184,
+     "every screen": 3.279,
+     "playback": 4.594
+    }
+   },
+   {
+    "start": 21.253,
+    "end": 29.467,
+    "text": "The agent never marks a favourite or fills in a value you did not give. Anything undecided is listed as open.",
+    "cues": {
+     "open": 7.571
+    }
+   }
+  ]
+ }
+}

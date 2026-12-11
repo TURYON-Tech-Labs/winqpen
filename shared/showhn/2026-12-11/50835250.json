@@ -1,0 +1,251 @@
+{
+ "v": 3,
+ "id": "50835250",
+ "kicker": "Show HN · Drive Clue",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Before buying a used car, you cannot easily see which model years went wrong for the owners.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "buyer",
+     "sym": "person",
+     "on": "you",
+     "about": "Someone choosing a used car.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "model years",
+     "sym": "calendar",
+     "on": "model years",
+     "about": "Each year of a model differs.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "owner problems",
+     "sym": "warning",
+     "on": "went wrong",
+     "hot": true,
+     "about": "Complaints are hard to see.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://driveclue.com",
+    "https://news.ycombinator.com/item?id=50835250"
+   ],
+   "about": "Used-car years to avoid, from 960k NHTSA complaints, with open data"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Drive Clue grades every model year from zero to one hundred, using owner complaints, recalls and crash tests.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "0 to 100 grade",
+     "sym": "chart",
+     "on": "grade",
+     "about": "The Lemon Score for each model year.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "recalls",
+     "sym": "shield",
+     "on": "recalls",
+     "about": "Safety recalls.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "complaints",
+     "sym": "chat",
+     "on": "owner complaints",
+     "about": "Owner complaints filed with NHTSA.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    }
+   ],
+   "sources": [
+    "https://driveclue.com",
+    "https://news.ycombinator.com/item?id=50835250"
+   ],
+   "about": "Used-car years to avoid, from 960k NHTSA complaints, with open data"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its data is official: owner complaints filed with the government are read, scored, and turned into a list of years to avoid.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "complaints",
+     "sym": "chat",
+     "on": "owner complaints",
+     "about": "Filed with NHTSA.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "score",
+     "sym": "meter",
+     "on": "scored",
+     "about": "A grade for each year.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    },
+    {
+     "label": "avoid list",
+     "sym": "checklist",
+     "on": "years to avoid",
+     "hot": true,
+     "about": "Years to avoid.",
+     "sources": [
+      "https://driveclue.com",
+      "https://news.ycombinator.com/item?id=50835250"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://driveclue.com",
+    "https://news.ycombinator.com/item?id=50835250"
+   ],
+   "about": "Used-car years to avoid, from 960k NHTSA complaints, with open data"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "For example, it says to avoid the Mazda C X five in two thousand fourteen, sixteen and nineteen.",
+   "form": "zoom",
+   "whole": {
+    "label": "Mazda CX-5",
+    "about": "Every model year gets a grade.",
+    "parts": [
+     {
+      "label": "Other years",
+      "about": "Not on the avoid list.",
+      "sources": [
+       "https://driveclue.com",
+       "https://news.ycombinator.com/item?id=50835250"
+      ]
+     },
+     {
+      "label": "Avoid years",
+      "about": "Flagged by the page.",
+      "sources": [
+       "https://driveclue.com",
+       "https://news.ycombinator.com/item?id=50835250"
+      ]
+     }
+    ],
+    "sources": [
+     "https://driveclue.com",
+     "https://news.ycombinator.com/item?id=50835250"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Avoid",
+    "about": "The page lists these years.",
+    "items": [
+     {
+      "label": "2014",
+      "about": "One flagged year.",
+      "sources": [
+       "https://driveclue.com",
+       "https://news.ycombinator.com/item?id=50835250"
+      ]
+     },
+     {
+      "label": "2016",
+      "about": "Another flagged year.",
+      "sources": [
+       "https://driveclue.com",
+       "https://news.ycombinator.com/item?id=50835250"
+      ]
+     }
+    ],
+    "sources": [
+     "https://driveclue.com",
+     "https://news.ycombinator.com/item?id=50835250"
+    ]
+   },
+   "sources": [
+    "https://driveclue.com",
+    "https://news.ycombinator.com/item?id=50835250"
+   ],
+   "about": "Used-car years to avoid, from 960k NHTSA complaints, with open data"
+  }
+ ],
+ "title": "Used-car years to avoid, from 960k NHTSA complaints, with open data",
+ "land": false,
+ "audio": "50835250.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.295,
+    "text": "Before buying a used car, you cannot easily see which model years went wrong for the owners.",
+    "cues": {
+     "you": 1.61,
+     "model years": 3.542,
+     "went wrong": 4.449
+    }
+   },
+   {
+    "start": 6.595,
+    "end": 14.381,
+    "text": "Drive Clue grades every model year from zero to one hundred, using owner complaints, recalls and crash tests.",
+    "cues": {
+     "grade": 0.894,
+     "recalls": 5.632,
+     "owner complaints": 4.307
+    }
+   },
+   {
+    "start": 14.681,
+    "end": 23.087,
+    "text": "Its data is official: owner complaints filed with the government are read, scored, and turned into a list of years to avoid.",
+    "cues": {
+     "owner complaints": 1.493,
+     "scored": 4.679,
+     "years to avoid": 7.013
+    }
+   },
+   {
+    "start": 23.387,
+    "end": 30.384,
+    "text": "For example, it says to avoid the Mazda C X five in two thousand fourteen, sixteen and nineteen."
+   }
+  ]
+ }
+}

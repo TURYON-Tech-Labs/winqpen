@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""map.py <posts.json> <map.json> <YYYY-MM-DD> "<since when>": a day of showcase/showhn/ (the library's folder): every Show HN post
+"""map.py <posts.json> <map.json> <YYYY-MM-DD> "<since when>": a day of shared/showhn/ (the library's folder): every Show HN post
 on one map, by what its maker is fed up with. Writes <day>/day.json and lists the day in days.json. Run it
 again when stories have been drawn: it counts those that have a voice.
 posts.json is delta.py --show's. map.json: [{"name": "It keeps forgetting", "lone": {"<post>": "two to four words"},
@@ -29,7 +29,7 @@ if __name__ == '__main__':
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', day): sys.exit('the day is YYYY-MM-DD')
     try: d = build(json.load(open(pf))['posts'], json.load(open(mf)))
     except ValueError as e: sys.exit(str(e))
-    show = Path(__file__).resolve().parents[2] / 'showcase' / 'showhn'; out = show / day; out.mkdir(parents=True, exist_ok=True)
+    show = Path(__file__).resolve().parents[2] / 'shared' / 'showhn'; out = show / day; out.mkdir(parents=True, exist_ok=True)
     d['date'] = since
     d['stories'] = [p['id'] for p in d['posts'] if (out / (p['id'] + '.m4a')).exists()]
     (out / 'day.json').write_text(json.dumps(d, ensure_ascii=False))

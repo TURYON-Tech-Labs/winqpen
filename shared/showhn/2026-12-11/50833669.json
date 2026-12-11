@@ -1,0 +1,205 @@
+{
+ "v": 3,
+ "id": "50833669",
+ "kicker": "Show HN · Isaac Quadron",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to learn how to train a four legged robot to move and compete, all inside a simulator.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "A learner writing a robot controller.",
+     "sym": "person",
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    },
+    {
+     "label": "quad robot",
+     "about": "A four legged robot, shown only in simulation.",
+     "sym": "robot",
+     "on": "four legged robot",
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    },
+    {
+     "label": "simulator",
+     "about": "Physics runs in a program, not on real hardware.",
+     "sym": "gpu",
+     "on": "simulator",
+     "hot": true,
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    }
+   ],
+   "sources": [
+    "https://isaacquadron.dev",
+    "https://news.ycombinator.com/item?id=50833669"
+   ],
+   "about": "Isaac SIM game for learning robot policy"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Isaac Quadron has you build a contender in Isaac Lab, test it in Isaac Sim, and review its matches.",
+   "form": "compare",
+   "left": {
+    "label": "Build",
+    "about": "Train a policy, the rule that decides what the robot does.",
+    "steps": [
+     {
+      "label": "Isaac Lab",
+      "about": "Where the contender is trained.",
+      "sources": [
+       "https://isaacquadron.dev",
+       "https://news.ycombinator.com/item?id=50833669"
+      ]
+     },
+     {
+      "label": "your policy",
+      "about": "The trained behaviour you submit.",
+      "sources": [
+       "https://isaacquadron.dev",
+       "https://news.ycombinator.com/item?id=50833669"
+      ]
+     }
+    ],
+    "sources": [
+     "https://isaacquadron.dev",
+     "https://news.ycombinator.com/item?id=50833669"
+    ]
+   },
+   "right": {
+    "label": "Test",
+    "about": "Matches run with full physics.",
+    "steps": [
+     {
+      "label": "Isaac Sim",
+      "about": "NVIDIA simulator that runs the matches.",
+      "sources": [
+       "https://isaacquadron.dev",
+       "https://news.ycombinator.com/item?id=50833669"
+      ]
+     },
+     {
+      "label": "match review",
+      "about": "You look back over how it did.",
+      "sources": [
+       "https://isaacquadron.dev",
+       "https://news.ycombinator.com/item?id=50833669"
+      ]
+     }
+    ],
+    "sources": [
+     "https://isaacquadron.dev",
+     "https://news.ycombinator.com/item?id=50833669"
+    ]
+   },
+   "sources": [
+    "https://isaacquadron.dev",
+    "https://news.ycombinator.com/item?id=50833669"
+   ],
+   "about": "Isaac SIM game for learning robot policy"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each submitted policy runs through a gauntlet and competes against other robots, with full physics in Isaac Sim.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your policy",
+     "about": "Locomotion and strategy, submitted by you.",
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    },
+    {
+     "label": "gauntlet",
+     "about": "The course every submission is run through.",
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    },
+    {
+     "label": "Isaac Sim",
+     "about": "Full physics simulation under every match.",
+     "sources": [
+      "https://isaacquadron.dev",
+      "https://news.ycombinator.com/item?id=50833669"
+     ]
+    }
+   ],
+   "sources": [
+    "https://isaacquadron.dev",
+    "https://news.ycombinator.com/item?id=50833669"
+   ],
+   "about": "Isaac SIM game for learning robot policy"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Underneath, every robot is the same Unitree B two fitted with a turret, so the trained policy is what differs.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    2
+   ],
+   "oddLabel": "your policy",
+   "shape": "robot",
+   "sources": [
+    "https://isaacquadron.dev",
+    "https://news.ycombinator.com/item?id=50833669"
+   ],
+   "about": "Isaac SIM game for learning robot policy"
+  }
+ ],
+ "title": "Isaac SIM game for learning robot policy",
+ "land": false,
+ "audio": "50833669.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.657,
+    "text": "You want to learn how to train a four legged robot to move and compete, all inside a simulator.",
+    "cues": {
+     "four legged robot": 1.769,
+     "simulator": 5.484
+    }
+   },
+   {
+    "start": 6.957,
+    "end": 14.125,
+    "text": "Isaac Quadron has you build a contender in Isaac Lab, test it in Isaac Sim, and review its matches."
+   },
+   {
+    "start": 14.425,
+    "end": 22.212,
+    "text": "Each submitted policy runs through a gauntlet and competes against other robots, with full physics in Isaac Sim."
+   },
+   {
+    "start": 22.512,
+    "end": 30.555,
+    "text": "Underneath, every robot is the same Unitree B two fitted with a turret, so the trained policy is what differs."
+   }
+  ]
+ }
+}

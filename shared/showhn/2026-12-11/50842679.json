@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50842679",
+ "kicker": "Show HN · VHS Effect",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most apps slap a filter on top of footage, and the maker wanted a more authentic retro look.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "footage",
+     "sym": "video",
+     "on": "footage",
+     "about": "Your video.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "filter",
+     "sym": "filter",
+     "on": "filter",
+     "hot": true,
+     "about": "Laid on top.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "retro look",
+     "sym": "tv",
+     "on": "retro look",
+     "about": "Less authentic.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://www.apposite.ai/vhs/",
+    "https://news.ycombinator.com/item?id=50842679"
+   ],
+   "about": "I made a VHS video effect app that simulates real tape and signal wear"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "VHS Effect instead plays your video through a simulated VCR, with a real four hundred eighty line N T S C signal.",
+   "form": "compare",
+   "left": {
+    "label": "A filter",
+    "about": "Look on top.",
+    "steps": [
+     {
+      "label": "Video",
+      "about": "Unchanged inside.",
+      "sources": [
+       "https://www.apposite.ai/vhs/",
+       "https://news.ycombinator.com/item?id=50842679"
+      ]
+     },
+     {
+      "label": "Overlay",
+      "about": "A look is added.",
+      "sources": [
+       "https://www.apposite.ai/vhs/",
+       "https://news.ycombinator.com/item?id=50842679"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.apposite.ai/vhs/",
+     "https://news.ycombinator.com/item?id=50842679"
+    ]
+   },
+   "right": {
+    "label": "A simulation",
+    "about": "Signal and tape.",
+    "steps": [
+     {
+      "label": "Signal",
+      "about": "Four eighty line NTSC.",
+      "sources": [
+       "https://www.apposite.ai/vhs/",
+       "https://news.ycombinator.com/item?id=50842679"
+      ]
+     },
+     {
+      "label": "Tape and deck",
+      "about": "Real wear.",
+      "sources": [
+       "https://www.apposite.ai/vhs/",
+       "https://news.ycombinator.com/item?id=50842679"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.apposite.ai/vhs/",
+     "https://news.ycombinator.com/item?id=50842679"
+    ]
+   },
+   "sources": [
+    "https://www.apposite.ai/vhs/",
+    "https://news.ycombinator.com/item?id=50842679"
+   ],
+   "about": "I made a VHS video effect app that simulates real tape and signal wear"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Three blank tapes and three decks shape the picture: lines drop, color bleeds, the tape wobbles and the audio hisses.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "deck",
+     "sym": "tv",
+     "on": "three decks",
+     "about": "Three styles.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "tape",
+     "sym": "disk",
+     "on": "Three blank tapes",
+     "about": "Three blank tapes.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "signal",
+     "sym": "wifi",
+     "on": "lines drop",
+     "about": "Lines drop, color bleeds.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://www.apposite.ai/vhs/",
+    "https://news.ycombinator.com/item?id=50842679"
+   ],
+   "about": "I made a VHS video effect app that simulates real tape and signal wear"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A timeline places glitches exactly where you want them. It costs four ninety nine once, with no subscription.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "timeline",
+     "sym": "clock",
+     "on": "timeline",
+     "about": "Frame accurate.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "glitch",
+     "sym": "bug",
+     "on": "glitches",
+     "hot": true,
+     "about": "Placed by you.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    },
+    {
+     "label": "buy once",
+     "sym": "coin",
+     "on": "no subscription",
+     "about": "No subscription.",
+     "sources": [
+      "https://www.apposite.ai/vhs/",
+      "https://news.ycombinator.com/item?id=50842679"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.apposite.ai/vhs/",
+    "https://news.ycombinator.com/item?id=50842679"
+   ],
+   "about": "I made a VHS video effect app that simulates real tape and signal wear"
+  }
+ ],
+ "title": "I made a VHS video effect app that simulates real tape and signal wear",
+ "land": false,
+ "audio": "50842679.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.401,
+    "text": "Most apps slap a filter on top of footage, and the maker wanted a more authentic retro look.",
+    "cues": {
+     "footage": 2.124,
+     "filter": 1.319,
+     "retro look": 5.014
+    }
+   },
+   {
+    "start": 6.701,
+    "end": 16.28,
+    "text": "VHS Effect instead plays your video through a simulated VCR, with a real four hundred eighty line N T S C signal."
+   },
+   {
+    "start": 16.58,
+    "end": 24.644,
+    "text": "Three blank tapes and three decks shape the picture: lines drop, color bleeds, the tape wobbles and the audio hisses.",
+    "cues": {
+     "three decks": 1.393,
+     "three blank tapes": 0,
+     "lines drop": 2.859
+    }
+   },
+   {
+    "start": 24.944,
+    "end": 32.752,
+    "text": "A timeline places glitches exactly where you want them. It costs four ninety nine once, with no subscription.",
+    "cues": {
+     "timeline": 0.478,
+     "glitches": 1.469,
+     "no subscription": 6.25
+    }
+   }
+  ]
+ }
+}

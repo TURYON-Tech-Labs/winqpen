@@ -1,0 +1,239 @@
+{
+ "v": 3,
+ "id": "50839370",
+ "kicker": "Show HN · OpenDQV Cloud",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Bad records get into a system first and are found by inspection afterwards, when the damage has spread.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "bad record",
+     "sym": "file",
+     "on": "Bad records",
+     "about": "Slips in.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    },
+    {
+     "label": "system",
+     "sym": "db",
+     "on": "system",
+     "about": "It is stored.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    },
+    {
+     "label": "inspection",
+     "sym": "search",
+     "on": "inspection afterwards",
+     "hot": true,
+     "about": "Finds it after.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://opendqv.com/",
+    "https://news.ycombinator.com/item?id=50839370"
+   ],
+   "about": "OpenDQV Cloud for Data Quality Validation"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "OpenDQV Cloud checks each record as it is written, against plain YAML contracts, instead of scanning afterward.",
+   "form": "compare",
+   "left": {
+    "label": "Inspect later",
+    "about": "Most tools today.",
+    "steps": [
+     {
+      "label": "Stored",
+      "about": "The record gets in.",
+      "sources": [
+       "https://opendqv.com/",
+       "https://news.ycombinator.com/item?id=50839370"
+      ]
+     },
+     {
+      "label": "Scanned",
+      "about": "Reported afterward.",
+      "sources": [
+       "https://opendqv.com/",
+       "https://news.ycombinator.com/item?id=50839370"
+      ]
+     }
+    ],
+    "sources": [
+     "https://opendqv.com/",
+     "https://news.ycombinator.com/item?id=50839370"
+    ]
+   },
+   "right": {
+    "label": "Check at write",
+    "about": "The bouncer at the door.",
+    "steps": [
+     {
+      "label": "Checked",
+      "about": "Against a contract.",
+      "sources": [
+       "https://opendqv.com/",
+       "https://news.ycombinator.com/item?id=50839370"
+      ]
+     },
+     {
+      "label": "Then stored",
+      "about": "Or stopped.",
+      "sources": [
+       "https://opendqv.com/",
+       "https://news.ycombinator.com/item?id=50839370"
+      ]
+     }
+    ],
+    "sources": [
+     "https://opendqv.com/",
+     "https://news.ycombinator.com/item?id=50839370"
+    ]
+   },
+   "sources": [
+    "https://opendqv.com/",
+    "https://news.ycombinator.com/item?id=50839370"
+   ],
+   "about": "OpenDQV Cloud for Data Quality Validation"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A record that breaks a rule is blocked or only counted, and every decision is sealed on a tamper evident audit chain.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "record",
+     "sym": "file",
+     "on": "record",
+     "about": "Arrives to be written.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    },
+    {
+     "label": "rules",
+     "sym": "checklist",
+     "on": "rule",
+     "about": "From your contract.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    },
+    {
+     "label": "blocked",
+     "sym": "gate",
+     "on": "blocked",
+     "hot": true,
+     "about": "Or counted.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://opendqv.com/",
+    "https://news.ycombinator.com/item?id=50839370"
+   ],
+   "about": "OpenDQV Cloud for Data Quality Validation"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The maker built it on Cloudflare over Amazon, Azure and Google clouds, so customers pick the cloud and region.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Cloudflare",
+     "sym": "cloud",
+     "on": "Cloudflare",
+     "about": "Sits on top.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    },
+    {
+     "label": "AWS Azure GCP",
+     "sym": "server",
+     "on": "Amazon, Azure and Google clouds",
+     "about": "Customers choose.",
+     "sources": [
+      "https://opendqv.com/",
+      "https://news.ycombinator.com/item?id=50839370"
+     ]
+    }
+   ],
+   "sources": [
+    "https://opendqv.com/",
+    "https://news.ycombinator.com/item?id=50839370"
+   ],
+   "about": "OpenDQV Cloud for Data Quality Validation"
+  }
+ ],
+ "title": "OpenDQV Cloud for Data Quality Validation",
+ "land": false,
+ "audio": "50839370.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.999,
+    "text": "Bad records get into a system first and are found by inspection afterwards, when the damage has spread.",
+    "cues": {
+     "bad records": 0,
+     "system": 1.567,
+     "inspection afterwards": 3.495
+    }
+   },
+   {
+    "start": 7.299,
+    "end": 15.875,
+    "text": "OpenDQV Cloud checks each record as it is written, against plain YAML contracts, instead of scanning afterward."
+   },
+   {
+    "start": 16.175,
+    "end": 24.196,
+    "text": "A record that breaks a rule is blocked or only counted, and every decision is sealed on a tamper evident audit chain.",
+    "cues": {
+     "record": 0.478,
+     "rule": 1.485,
+     "blocked": 1.938
+    }
+   },
+   {
+    "start": 24.496,
+    "end": 32.517,
+    "text": "The maker built it on Cloudflare over Amazon, Azure and Google clouds, so customers pick the cloud and region.",
+    "cues": {
+     "cloudflare": 1.372,
+     "amazon, azure and google clouds": 1.663
+    }
+   }
+  ]
+ }
+}

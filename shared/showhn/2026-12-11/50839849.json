@@ -1,0 +1,118 @@
+{
+ "v": 3,
+ "id": "50839849",
+ "kicker": "Show HN · 2027 Zodiac",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, you enter a birth date and get a Chinese zodiac chart for twenty twenty seven, the Fire Goat year.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "birth date",
+     "sym": "calendar",
+     "on": "birth date",
+     "about": "Optionally with the birth hour.",
+     "sources": [
+      "https://www.2027chinesezodiac.com",
+      "https://news.ycombinator.com/item?id=50839849"
+     ]
+    },
+    {
+     "label": "four pillars",
+     "sym": "chart",
+     "on": "Chinese zodiac chart",
+     "hot": true,
+     "about": "A Four Pillars BaZi chart from solar terms.",
+     "sources": [
+      "https://www.2027chinesezodiac.com",
+      "https://news.ycombinator.com/item?id=50839849"
+     ]
+    },
+    {
+     "label": "2027 outlook",
+     "sym": "star",
+     "on": "twenty twenty seven",
+     "about": "Tai Sui clashes and five elements balance.",
+     "sources": [
+      "https://www.2027chinesezodiac.com",
+      "https://news.ycombinator.com/item?id=50839849"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.2027chinesezodiac.com",
+    "https://news.ycombinator.com/item?id=50839849"
+   ],
+   "about": "2027 Chinese Zodiac and BaZi calculator using exact solar terms"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page also lists a paid sixteen page and thirty two page PDF, starting at nine ninety nine dollars.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Short book",
+     "about": "The smaller edition.",
+     "value": 16,
+     "show": "16 pages",
+     "on": "sixteen page",
+     "sources": [
+      "https://www.2027chinesezodiac.com",
+      "https://news.ycombinator.com/item?id=50839849"
+     ]
+    },
+    {
+     "label": "Long book",
+     "about": "The larger edition.",
+     "value": 32,
+     "show": "32 pages",
+     "on": "thirty two page",
+     "hot": true,
+     "sources": [
+      "https://www.2027chinesezodiac.com",
+      "https://news.ycombinator.com/item?id=50839849"
+     ]
+    }
+   ],
+   "label": "Pages",
+   "sources": [
+    "https://www.2027chinesezodiac.com",
+    "https://news.ycombinator.com/item?id=50839849"
+   ],
+   "about": "2027 Chinese Zodiac and BaZi calculator using exact solar terms"
+  }
+ ],
+ "title": "2027 Chinese Zodiac and BaZi calculator using exact solar terms",
+ "land": false,
+ "audio": "50839849.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.98,
+    "text": "By its page, you enter a birth date and get a Chinese zodiac chart for twenty twenty seven, the Fire Goat year.",
+    "cues": {
+     "birth date": 1.57,
+     "chinese zodiac chart": 2.612,
+     "twenty twenty seven": 4.739
+    }
+   },
+   {
+    "start": 8.28,
+    "end": 16.195,
+    "text": "Its page also lists a paid sixteen page and thirty two page PDF, starting at nine ninety nine dollars.",
+    "cues": {
+     "sixteen page": 1.912,
+     "thirty two page": 2.941
+    }
+   }
+  ]
+ }
+}

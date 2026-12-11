@@ -1,0 +1,221 @@
+{
+ "v": 3,
+ "id": "50840728",
+ "kicker": "Show HN · ThatSum",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Courses pile up with long recorded lectures, and you need the gist of one of them.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    2
+   ],
+   "oddLabel": "your lecture",
+   "shape": "video",
+   "sources": [
+    "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+    "https://news.ycombinator.com/item?id=50840728"
+   ],
+   "about": "ThatSum – Chrome extension to summarize videos in many supported sites"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ThatSum is a Chrome extension that turns a video into a PDF summary, and you can add slides for better results.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "video",
+     "about": "A lecture on sites like YouTube, Moodle or Panopto.",
+     "sym": "video",
+     "on": "video",
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    },
+    {
+     "label": "slides",
+     "about": "Optional PDF or PPTX files.",
+     "sym": "file",
+     "on": "slides",
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    },
+    {
+     "label": "PDF summary",
+     "about": "A downloadable summary.",
+     "sym": "page",
+     "on": "PDF summary",
+     "hot": true,
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    }
+   ],
+   "sources": [
+    "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+    "https://news.ycombinator.com/item?id=50840728"
+   ],
+   "about": "ThatSum – Chrome extension to summarize videos in many supported sites"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It works on sites that need a login without its backend getting your credentials or cookies, and gathers minimal data.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Stays with you",
+     "about": "Your login stays in your browser.",
+     "items": [
+      {
+       "label": "credentials",
+       "about": "Passwords for the site.",
+       "sym": "key",
+       "sources": [
+        "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+        "https://news.ycombinator.com/item?id=50840728"
+       ]
+      },
+      {
+       "label": "cookies",
+       "about": "Your logged in session.",
+       "sym": "browser",
+       "sources": [
+        "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+        "https://news.ycombinator.com/item?id=50840728"
+       ]
+      }
+     ],
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Sent along",
+     "about": "Only what summarizing needs.",
+     "items": [
+      {
+       "label": "minimal data",
+       "about": "Enough to write the summary.",
+       "sym": "packet",
+       "hot": true,
+       "sources": [
+        "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+        "https://news.ycombinator.com/item?id=50840728"
+       ]
+      }
+     ],
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    }
+   ],
+   "sources": [
+    "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+    "https://news.ycombinator.com/item?id=50840728"
+   ],
+   "about": "ThatSum – Chrome extension to summarize videos in many supported sites"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Summaries cost money: on average, its maker says, a three hour video costs about one dollar.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "three hour video",
+     "about": "A long lecture.",
+     "sym": "video",
+     "on": "three hour video",
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    },
+    {
+     "label": "summary",
+     "about": "Paid for per use.",
+     "sym": "page",
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    },
+    {
+     "label": "one dollar",
+     "about": "The average price, says its maker.",
+     "sym": "coin",
+     "on": "one dollar",
+     "hot": true,
+     "sources": [
+      "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+      "https://news.ycombinator.com/item?id=50840728"
+     ]
+    }
+   ],
+   "via": [
+    "makes",
+    "costs"
+   ],
+   "sources": [
+    "https://chromewebstore.google.com/detail/thats-summarized/ndlhomomkpconffcilgmgpjehibmcnol",
+    "https://news.ycombinator.com/item?id=50840728"
+   ],
+   "about": "ThatSum – Chrome extension to summarize videos in many supported sites"
+  }
+ ],
+ "audio": "50840728.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.655,
+    "text": "Courses pile up with long recorded lectures, and you need the gist of one of them."
+   },
+   {
+    "start": 5.955,
+    "end": 13.763,
+    "text": "ThatSum is a Chrome extension that turns a video into a PDF summary, and you can add slides for better results.",
+    "cues": {
+     "video": 2.39,
+     "slides": 5.613,
+     "pdf summary": 3.363
+    }
+   },
+   {
+    "start": 14.063,
+    "end": 21.977,
+    "text": "It works on sites that need a login without its backend getting your credentials or cookies, and gathers minimal data."
+   },
+   {
+    "start": 22.277,
+    "end": 28.955,
+    "text": "Summaries cost money: on average, its maker says, a three hour video costs about one dollar.",
+    "cues": {
+     "three hour video": 3.544,
+     "one dollar": 5.568
+    }
+   }
+  ]
+ },
+ "title": "ThatSum – Chrome extension to summarize videos in many supported sites",
+ "land": false
+}

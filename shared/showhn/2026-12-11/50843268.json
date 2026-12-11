@@ -1,0 +1,279 @@
+{
+ "v": 3,
+ "id": "50843268",
+ "kicker": "Show HN · pistograph",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You have two photographs you love and want them together. Normally a print can show only one picture.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "photo one",
+     "about": "Seen from the left.",
+     "sym": "image",
+     "on": "two photographs",
+     "sources": [
+      "https://pistograph.com",
+      "https://news.ycombinator.com/item?id=50843268"
+     ]
+    },
+    {
+     "label": "photo two",
+     "about": "Seen from the right.",
+     "sym": "image",
+     "on": "one picture",
+     "sources": [
+      "https://pistograph.com",
+      "https://news.ycombinator.com/item?id=50843268"
+     ]
+    },
+    {
+     "label": "one print",
+     "about": "Only one fits.",
+     "sym": "gear",
+     "on": "print",
+     "hot": true,
+     "sources": [
+      "https://pistograph.com",
+      "https://news.ycombinator.com/item?id=50843268"
+     ]
+    }
+   ],
+   "sources": [
+    "https://pistograph.com",
+    "https://news.ycombinator.com/item?id=50843268"
+   ],
+   "about": "pistograph - Design and 3D print a pyramid relief"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pistograph turns two photographs into one three D relief, where the image changes as you view it from the left or right.",
+   "form": "compare",
+   "left": {
+    "label": "Left view",
+    "about": "From one side.",
+    "steps": [
+     {
+      "label": "photo one",
+      "about": "Appears.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     },
+     {
+      "label": "photo two",
+      "about": "Hidden.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pistograph.com",
+     "https://news.ycombinator.com/item?id=50843268"
+    ]
+   },
+   "right": {
+    "label": "Right view",
+    "about": "From the other.",
+    "steps": [
+     {
+      "label": "photo two",
+      "about": "Appears.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     },
+     {
+      "label": "photo one",
+      "about": "Hidden.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pistograph.com",
+     "https://news.ycombinator.com/item?id=50843268"
+    ]
+   },
+   "sources": [
+    "https://pistograph.com",
+    "https://news.ycombinator.com/item?id=50843268"
+   ],
+   "about": "pistograph - Design and 3D print a pyramid relief"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Black and white areas on the pyramid faces create shades of gray. The image becomes part of the printed surface, in black and white filament.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "Relief",
+    "about": "A pyramid surface.",
+    "parts": [
+     {
+      "label": "left faces",
+      "about": "Carry one image.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     },
+     {
+      "label": "right faces",
+      "about": "Carry the other.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pistograph.com",
+     "https://news.ycombinator.com/item?id=50843268"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "A face",
+    "about": "Tone in the geometry.",
+    "items": [
+     {
+      "label": "black",
+      "about": "Dark filament.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     },
+     {
+      "label": "white",
+      "about": "Light filament.",
+      "sources": [
+       "https://pistograph.com",
+       "https://news.ycombinator.com/item?id=50843268"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pistograph.com",
+     "https://news.ycombinator.com/item?id=50843268"
+    ]
+   },
+   "sources": [
+    "https://pistograph.com",
+    "https://news.ycombinator.com/item?id=50843268"
+   ],
+   "about": "pistograph - Design and 3D print a pyramid relief"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You download separate STL files or one multi-material file, then print. Both images are made grayscale automatically.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "You provide",
+     "about": "Two photographs.",
+     "items": [
+      {
+       "label": "photos",
+       "about": "Cropped and flipped.",
+       "sym": "image",
+       "sources": [
+        "https://pistograph.com",
+        "https://news.ycombinator.com/item?id=50843268"
+       ]
+      }
+     ],
+     "sources": [
+      "https://pistograph.com",
+      "https://news.ycombinator.com/item?id=50843268"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "You get",
+     "about": "Files to print.",
+     "items": [
+      {
+       "label": "STL",
+       "about": "Separate files.",
+       "sym": "file",
+       "sources": [
+        "https://pistograph.com",
+        "https://news.ycombinator.com/item?id=50843268"
+       ]
+      },
+      {
+       "label": "3MF",
+       "about": "One multi-material file.",
+       "sym": "package",
+       "sources": [
+        "https://pistograph.com",
+        "https://news.ycombinator.com/item?id=50843268"
+       ]
+      }
+     ],
+     "sources": [
+      "https://pistograph.com",
+      "https://news.ycombinator.com/item?id=50843268"
+     ]
+    }
+   ],
+   "sources": [
+    "https://pistograph.com",
+    "https://news.ycombinator.com/item?id=50843268"
+   ],
+   "about": "pistograph - Design and 3D print a pyramid relief"
+  }
+ ],
+ "title": "pistograph - Design and 3D print a pyramid relief",
+ "land": false,
+ "audio": "50843268.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.956,
+    "text": "You have two photographs you love and want them together. Normally a print can show only one picture.",
+    "cues": {
+     "two photographs": 0.734,
+     "one picture": 5.584,
+     "print": 4.107
+    }
+   },
+   {
+    "start": 7.256,
+    "end": 15.235,
+    "text": "Pistograph turns two photographs into one three D relief, where the image changes as you view it from the left or right."
+   },
+   {
+    "start": 15.535,
+    "end": 25.199,
+    "text": "Black and white areas on the pyramid faces create shades of gray. The image becomes part of the printed surface, in black and white filament."
+   },
+   {
+    "start": 25.499,
+    "end": 35.013,
+    "text": "You download separate STL files or one multi-material file, then print. Both images are made grayscale automatically."
+   }
+  ]
+ }
+}

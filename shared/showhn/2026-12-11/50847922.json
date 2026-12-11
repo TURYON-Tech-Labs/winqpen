@@ -1,0 +1,232 @@
+{
+ "v": 3,
+ "id": "50847922",
+ "kicker": "Show HN · Zepp Watch Face Skill",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You have a photo you love and a round smartwatch face that shows only default designs.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "photo",
+     "about": "A picture you love.",
+     "sym": "image",
+     "on": "photo",
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    },
+    {
+     "label": "watch",
+     "about": "Round Amazfit face.",
+     "sym": "clock",
+     "on": "smartwatch",
+     "hot": true,
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/antann/WatchFaceSkill",
+    "https://news.ycombinator.com/item?id=50847922"
+   ],
+   "about": "Agent Skill that turns a photo into a Zepp OS watch face"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This is an agent skill that lets an A I assistant turn a photo into a Zepp OS watch face, with time, date, heart rate and steps.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "photo",
+     "about": "Or an illustration.",
+     "sym": "image",
+     "on": "photo",
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    },
+    {
+     "label": "agent skill",
+     "about": "A workflow the A I follows.",
+     "sym": "agent",
+     "on": "agent skill",
+     "hot": true,
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    },
+    {
+     "label": "watch face",
+     "about": "Ready to install.",
+     "sym": "clock",
+     "on": "Zepp OS watch face",
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/antann/WatchFaceSkill",
+    "https://news.ycombinator.com/item?id=50847922"
+   ],
+   "about": "Agent Skill that turns a photo into a Zepp OS watch face"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The skill measures the picture, places texts on readable areas, looks at previews, checks the Zepp rules, and builds the face.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "build",
+     "about": "Makes the face.",
+     "sym": "package",
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    },
+    {
+     "label": "check rules",
+     "about": "Zepp's rules.",
+     "sym": "check",
+     "hot": true,
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    },
+    {
+     "label": "measure",
+     "about": "The picture first.",
+     "sym": "search",
+     "sources": [
+      "https://github.com/antann/WatchFaceSkill",
+      "https://news.ycombinator.com/item?id=50847922"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/antann/WatchFaceSkill",
+    "https://news.ycombinator.com/item?id=50847922"
+   ],
+   "about": "Agent Skill that turns a photo into a Zepp OS watch face"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The Always-On Display variant keeps under ten percent of pixels lit, and animations include snowfall, flickering flame and twinkling lights.",
+   "form": "compare",
+   "left": {
+    "label": "Always on",
+    "about": "Low power screen.",
+    "steps": [
+     {
+      "label": "under ten percent",
+      "about": "Pixels lit.",
+      "sources": [
+       "https://github.com/antann/WatchFaceSkill",
+       "https://news.ycombinator.com/item?id=50847922"
+      ]
+     },
+     {
+      "label": "still image",
+      "about": "Dim.",
+      "sources": [
+       "https://github.com/antann/WatchFaceSkill",
+       "https://news.ycombinator.com/item?id=50847922"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/antann/WatchFaceSkill",
+     "https://news.ycombinator.com/item?id=50847922"
+    ]
+   },
+   "right": {
+    "label": "Animated",
+    "about": "Frame animations.",
+    "steps": [
+     {
+      "label": "snowfall",
+      "about": "And more.",
+      "sources": [
+       "https://github.com/antann/WatchFaceSkill",
+       "https://news.ycombinator.com/item?id=50847922"
+      ]
+     },
+     {
+      "label": "flickering flame",
+      "about": "Twinkling lights.",
+      "sources": [
+       "https://github.com/antann/WatchFaceSkill",
+       "https://news.ycombinator.com/item?id=50847922"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/antann/WatchFaceSkill",
+     "https://news.ycombinator.com/item?id=50847922"
+    ]
+   },
+   "sources": [
+    "https://github.com/antann/WatchFaceSkill",
+    "https://news.ycombinator.com/item?id=50847922"
+   ],
+   "about": "Agent Skill that turns a photo into a Zepp OS watch face"
+  }
+ ],
+ "title": "Agent Skill that turns a photo into a Zepp OS watch face",
+ "land": false,
+ "audio": "50847922.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.615,
+    "text": "You have a photo you love and a round smartwatch face that shows only default designs.",
+    "cues": {
+     "photo": 0.791,
+     "smartwatch": 2.293
+    }
+   },
+   {
+    "start": 6.915,
+    "end": 16.451,
+    "text": "This is an agent skill that lets an A I assistant turn a photo into a Zepp OS watch face, with time, date, heart rate and steps.",
+    "cues": {
+     "photo": 3.483,
+     "agent skill": 0.894,
+     "zepp os watch face": 4.495
+    }
+   },
+   {
+    "start": 16.751,
+    "end": 25.135,
+    "text": "The skill measures the picture, places texts on readable areas, looks at previews, checks the Zepp rules, and builds the face."
+   },
+   {
+    "start": 25.435,
+    "end": 35.141,
+    "text": "The Always-On Display variant keeps under ten percent of pixels lit, and animations include snowfall, flickering flame and twinkling lights."
+   }
+  ]
+ }
+}

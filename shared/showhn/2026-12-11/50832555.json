@@ -1,0 +1,110 @@
+{
+ "v": 3,
+ "id": "50832555",
+ "kicker": "Show HN · Free APIs directory",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, you need a free A P I for some job, such as maps or weather, and want one place to look.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone building something that needs outside data.",
+     "sym": "person",
+     "sources": [
+      "https://nexaiz.com/free-apis",
+      "https://news.ycombinator.com/item?id=50832555"
+     ]
+    },
+    {
+     "label": "a free API",
+     "about": "A service you can call without paying, at least on a free tier.",
+     "sym": "api",
+     "on": "free A P I",
+     "sources": [
+      "https://nexaiz.com/free-apis",
+      "https://news.ycombinator.com/item?id=50832555"
+     ]
+    },
+    {
+     "label": "one place",
+     "about": "A single directory instead of many separate searches.",
+     "sym": "search",
+     "on": "one place",
+     "hot": true,
+     "sources": [
+      "https://nexaiz.com/free-apis",
+      "https://news.ycombinator.com/item?id=50832555"
+     ]
+    }
+   ],
+   "sources": [
+    "https://nexaiz.com/free-apis",
+    "https://news.ycombinator.com/item?id=50832555"
+   ],
+   "about": "2,880 live-verified free public APIs and $0-token AI endpoints"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page lists two thousand nine hundred sixteen free and free tier A P Is by topic, and warns that free tiers change.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "listed",
+     "about": "Free and free tier APIs the page itself says it lists.",
+     "value": 2916,
+     "show": "2,916 listed",
+     "sources": [
+      "https://nexaiz.com/free-apis",
+      "https://news.ycombinator.com/item?id=50832555"
+     ]
+    },
+    {
+     "label": "live verified",
+     "about": "The count in the post title, which says each was checked live.",
+     "hot": true,
+     "value": 2880,
+     "show": "2,880 verified",
+     "sources": [
+      "https://nexaiz.com/free-apis",
+      "https://news.ycombinator.com/item?id=50832555"
+     ]
+    }
+   ],
+   "label": "APIs counted",
+   "sources": [
+    "https://nexaiz.com/free-apis",
+    "https://news.ycombinator.com/item?id=50832555"
+   ],
+   "about": "2,880 live-verified free public APIs and $0-token AI endpoints"
+  }
+ ],
+ "title": "2,880 live-verified free public APIs and $0-token AI endpoints",
+ "land": false,
+ "audio": "50832555.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.617,
+    "text": "By its title, you need a free A P I for some job, such as maps or weather, and want one place to look.",
+    "cues": {
+     "free a p i": 1.442,
+     "one place": 5.547
+    }
+   },
+   {
+    "start": 7.917,
+    "end": 15.96,
+    "text": "The page lists two thousand nine hundred sixteen free and free tier A P Is by topic, and warns that free tiers change."
+   }
+  ]
+ }
+}

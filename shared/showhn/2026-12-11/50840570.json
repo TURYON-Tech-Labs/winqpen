@@ -1,0 +1,248 @@
+{
+ "v": 3,
+ "id": "50840570",
+ "kicker": "Show HN · Fennec",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your coding agents run on your laptop, so closing the lid can end the session and heavy builds crowd one machine.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop",
+     "sym": "laptop",
+     "on": "your laptop",
+     "about": "Where the agents run.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "agents",
+     "sym": "agent",
+     "on": "coding agents",
+     "about": "Several at once.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "lid closed",
+     "sym": "power",
+     "on": "closing the lid",
+     "hot": true,
+     "about": "The session stops with it.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    }
+   ],
+   "sources": [
+    "https://runfennec.com/",
+    "https://news.ycombinator.com/item?id=50840570"
+   ],
+   "about": "Fennec – Open-source, self-hostable home for any coding agent"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Fennec gives your agents an always on cloud computer that still feels like localhost, with your own tools kept.",
+   "form": "compare",
+   "left": {
+    "label": "Laptop only",
+    "about": "What you had.",
+    "steps": [
+     {
+      "label": "sleeps",
+      "about": "Stops when closed.",
+      "sources": [
+       "https://runfennec.com/",
+       "https://news.ycombinator.com/item?id=50840570"
+      ]
+     },
+     {
+      "label": "one machine",
+      "about": "Takes every job.",
+      "sources": [
+       "https://runfennec.com/",
+       "https://news.ycombinator.com/item?id=50840570"
+      ]
+     }
+    ],
+    "sources": [
+     "https://runfennec.com/",
+     "https://news.ycombinator.com/item?id=50840570"
+    ]
+   },
+   "right": {
+    "label": "Fennec",
+    "about": "A cloud computer.",
+    "steps": [
+     {
+      "label": "always on",
+      "about": "Close the laptop, it keeps going.",
+      "sources": [
+       "https://runfennec.com/",
+       "https://news.ycombinator.com/item?id=50840570"
+      ]
+     },
+     {
+      "label": "same tools",
+      "about": "Your terminal and editor.",
+      "sources": [
+       "https://runfennec.com/",
+       "https://news.ycombinator.com/item?id=50840570"
+      ]
+     }
+    ],
+    "sources": [
+     "https://runfennec.com/",
+     "https://news.ycombinator.com/item?id=50840570"
+    ]
+   },
+   "sources": [
+    "https://runfennec.com/",
+    "https://news.ycombinator.com/item?id=50840570"
+   ],
+   "about": "Fennec – Open-source, self-hostable home for any coding agent"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Idle machines you own, like a spare MacBook or a Mac mini, become workers, and the cloud computer sends builds to whichever is free.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "spare Mac",
+     "sym": "laptop",
+     "on": "spare MacBook or a Mac mini",
+     "about": "Added as a worker computer.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "cloud computer",
+     "sym": "cloud",
+     "on": "cloud computer",
+     "about": "Hands out heavy jobs.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "free worker",
+     "sym": "server",
+     "on": "whichever is free",
+     "hot": true,
+     "about": "Takes the build, even iOS ones.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    }
+   ],
+   "sources": [
+    "https://runfennec.com/",
+    "https://news.ycombinator.com/item?id=50840570"
+   ],
+   "about": "Fennec – Open-source, self-hostable home for any coding agent"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Agents reach the files on your Mac only as far as you allow: ask for approval, approve for me, or full access.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "ask for approval",
+     "on": "ask for approval",
+     "about": "Asks before editing external files or using the internet.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "approve for me",
+     "on": "approve for me",
+     "about": "Asks only for actions detected as unsafe.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    },
+    {
+     "label": "full access",
+     "on": "full access",
+     "hot": true,
+     "about": "Unrestricted internet and files.",
+     "sources": [
+      "https://runfennec.com/",
+      "https://news.ycombinator.com/item?id=50840570"
+     ]
+    }
+   ],
+   "sources": [
+    "https://runfennec.com/",
+    "https://news.ycombinator.com/item?id=50840570"
+   ],
+   "about": "Fennec – Open-source, self-hostable home for any coding agent"
+  }
+ ],
+ "title": "Fennec – Open-source, self-hostable home for any coding agent",
+ "land": false,
+ "audio": "50840570.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.087,
+    "text": "Your coding agents run on your laptop, so closing the lid can end the session and heavy builds crowd one machine.",
+    "cues": {
+     "your laptop": 1.723,
+     "coding agents": 0.48,
+     "closing the lid": 2.666
+    }
+   },
+   {
+    "start": 8.387,
+    "end": 16.003,
+    "text": "Fennec gives your agents an always on cloud computer that still feels like localhost, with your own tools kept."
+   },
+   {
+    "start": 16.303,
+    "end": 25.945,
+    "text": "Idle machines you own, like a spare MacBook or a Mac mini, become workers, and the cloud computer sends builds to whichever is free.",
+    "cues": {
+     "spare macbook or a mac mini": 1.98,
+     "cloud computer": 5.591,
+     "whichever is free": 8.346
+    }
+   },
+   {
+    "start": 26.245,
+    "end": 34.139,
+    "text": "Agents reach the files on your Mac only as far as you allow: ask for approval, approve for me, or full access.",
+    "cues": {
+     "ask for approval": 3.986,
+     "approve for me": 5.237,
+     "full access": 6.64
+    }
+   }
+  ]
+ }
+}

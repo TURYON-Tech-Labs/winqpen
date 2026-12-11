@@ -1,0 +1,92 @@
+{
+ "v": 3,
+ "id": "50842188",
+ "kicker": "Show HN · Calibrated",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most daily games ask for words or trivia. This one uses no rulers, no clocks and no second looks.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "word games",
+     "sym": "book",
+     "about": "What most daily games test.",
+     "on": "words or trivia",
+     "sources": [
+      "https://denimlabs.xyz/calibrated/",
+      "https://news.ycombinator.com/item?id=50842188"
+     ]
+    },
+    {
+     "label": "no tools",
+     "sym": "tool",
+     "about": "No rulers or clocks to help.",
+     "on": "no rulers, no clocks",
+     "hot": true,
+     "sources": [
+      "https://denimlabs.xyz/calibrated/",
+      "https://news.ycombinator.com/item?id=50842188"
+     ]
+    },
+    {
+     "label": "your senses",
+     "sym": "eye",
+     "about": "Just what you perceive.",
+     "sources": [
+      "https://denimlabs.xyz/calibrated/",
+      "https://news.ycombinator.com/item?id=50842188"
+     ]
+    }
+   ],
+   "sources": [
+    "https://denimlabs.xyz/calibrated/",
+    "https://news.ycombinator.com/item?id=50842188"
+   ],
+   "about": "Calibrated – a daily game with no words or trivia, just your senses"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, Calibrated gives five quick challenges a day, each scored out of one hundred.",
+   "form": "multiples",
+   "n": 5,
+   "odd": [
+    2
+   ],
+   "oddLabel": "one challenge",
+   "shape": "gamepad",
+   "sources": [
+    "https://denimlabs.xyz/calibrated/",
+    "https://news.ycombinator.com/item?id=50842188"
+   ],
+   "about": "Calibrated – a daily game with no words or trivia, just your senses"
+  }
+ ],
+ "title": "Calibrated – a daily game with no words or trivia, just your senses",
+ "land": false,
+ "audio": "50842188.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.745,
+    "text": "Most daily games ask for words or trivia. This one uses no rulers, no clocks and no second looks.",
+    "cues": {
+     "words or trivia": 1.66,
+     "no rulers, no clocks": 4.155
+    }
+   },
+   {
+    "start": 8.045,
+    "end": 14.403,
+    "text": "By its page, Calibrated gives five quick challenges a day, each scored out of one hundred."
+   }
+  ]
+ }
+}

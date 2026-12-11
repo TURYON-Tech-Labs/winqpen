@@ -1,0 +1,219 @@
+{
+ "v": 3,
+ "id": "50844173",
+ "kicker": "Show HN · Meets Chat",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You RSVP to an event, but you arrive knowing nobody else who is going.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "Someone going to a Luma event.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    },
+    {
+     "label": "RSVP",
+     "sym": "calendar",
+     "on": "RSVP",
+     "about": "The sign up.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    },
+    {
+     "label": "strangers",
+     "sym": "people",
+     "on": "nobody",
+     "hot": true,
+     "about": "Nobody you know.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://meets.chat/",
+    "https://news.ycombinator.com/item?id=50844173"
+   ],
+   "about": "Let AI intro you to ppl going to the same Luma events"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Of everyone attending, its A I picks one person whose interests line up with yours.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    3
+   ],
+   "oddLabel": "your match",
+   "shape": "person",
+   "sources": [
+    "https://meets.chat/",
+    "https://news.ycombinator.com/item?id=50844173"
+   ],
+   "about": "Let AI intro you to ppl going to the same Luma events"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You text to sign up, link your Google Calendar, and each Luma RSVP makes it scan attendees who also use it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "text",
+     "sym": "phone",
+     "on": "text",
+     "about": "Sign up by message.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    },
+    {
+     "label": "calendar",
+     "sym": "calendar",
+     "on": "Google Calendar",
+     "about": "Google Calendar linked.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    },
+    {
+     "label": "scan",
+     "sym": "search",
+     "on": "scan attendees",
+     "hot": true,
+     "about": "Attendees also using it.",
+     "sources": [
+      "https://meets.chat/",
+      "https://news.ycombinator.com/item?id=50844173"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://meets.chat/",
+    "https://news.ycombinator.com/item?id=50844173"
+   ],
+   "about": "Let AI intro you to ppl going to the same Luma events"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It asks permission first. Only if you both opt in does it start a group chat explaining why you should meet.",
+   "form": "compare",
+   "left": {
+    "label": "One declines",
+    "about": "No intro.",
+    "steps": [
+     {
+      "label": "Asked",
+      "about": "Permission first.",
+      "sources": [
+       "https://meets.chat/",
+       "https://news.ycombinator.com/item?id=50844173"
+      ]
+     },
+     {
+      "label": "Stops",
+      "about": "No chat is made.",
+      "sources": [
+       "https://meets.chat/",
+       "https://news.ycombinator.com/item?id=50844173"
+      ]
+     }
+    ],
+    "sources": [
+     "https://meets.chat/",
+     "https://news.ycombinator.com/item?id=50844173"
+    ]
+   },
+   "right": {
+    "label": "Both agree",
+    "about": "Intro made.",
+    "steps": [
+     {
+      "label": "Both opt in",
+      "about": "Both say yes.",
+      "sources": [
+       "https://meets.chat/",
+       "https://news.ycombinator.com/item?id=50844173"
+      ]
+     },
+     {
+      "label": "Group chat",
+      "about": "With the reason to meet.",
+      "sources": [
+       "https://meets.chat/",
+       "https://news.ycombinator.com/item?id=50844173"
+      ]
+     }
+    ],
+    "sources": [
+     "https://meets.chat/",
+     "https://news.ycombinator.com/item?id=50844173"
+    ]
+   },
+   "sources": [
+    "https://meets.chat/",
+    "https://news.ycombinator.com/item?id=50844173"
+   ],
+   "about": "Let AI intro you to ppl going to the same Luma events"
+  }
+ ],
+ "title": "Let AI intro you to ppl going to the same Luma events",
+ "land": false,
+ "audio": "50844173.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.463,
+    "text": "You RSVP to an event, but you arrive knowing nobody else who is going.",
+    "cues": {
+     "you": 0,
+     "rsvp": 0.5,
+     "nobody": 3.206
+    }
+   },
+   {
+    "start": 5.763,
+    "end": 11.288,
+    "text": "Of everyone attending, its A I picks one person whose interests line up with yours."
+   },
+   {
+    "start": 11.588,
+    "end": 19.481,
+    "text": "You text to sign up, link your Google Calendar, and each Luma RSVP makes it scan attendees who also use it.",
+    "cues": {
+     "text": 0.5,
+     "google calendar": 1.737,
+     "scan attendees": 5.41
+    }
+   },
+   {
+    "start": 19.781,
+    "end": 27.099,
+    "text": "It asks permission first. Only if you both opt in does it start a group chat explaining why you should meet."
+   }
+  ]
+ }
+}

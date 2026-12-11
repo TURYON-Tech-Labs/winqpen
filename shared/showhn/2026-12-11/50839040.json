@@ -1,0 +1,110 @@
+{
+ "v": 3,
+ "id": "50839040",
+ "kicker": "Show HN · Postgres on demand",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, a Postgres database sleeps when idle and wakes when you connect with psql.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone who wants a database now.",
+     "sym": "person",
+     "sources": [
+      "https://postgres.hermitbox.dev",
+      "https://news.ycombinator.com/item?id=50839040"
+     ]
+    },
+    {
+     "label": "sleeping database",
+     "about": "Stopped when nobody is using it.",
+     "sym": "db",
+     "on": "sleeps when idle",
+     "sources": [
+      "https://postgres.hermitbox.dev",
+      "https://news.ycombinator.com/item?id=50839040"
+     ]
+    },
+    {
+     "label": "psql",
+     "about": "The connection line that wakes it.",
+     "sym": "terminal",
+     "on": "psql",
+     "hot": true,
+     "sources": [
+      "https://postgres.hermitbox.dev",
+      "https://news.ycombinator.com/item?id=50839040"
+     ]
+    }
+   ],
+   "sources": [
+    "https://postgres.hermitbox.dev",
+    "https://news.ycombinator.com/item?id=50839040"
+   ],
+   "about": "Postgres on demand that sleeps when idle and wakes on psql"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says it stops after a minute idle, and the next connection gets its rows in two to three seconds.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "idle stop",
+     "about": "Then it sleeps.",
+     "value": 60,
+     "show": "1 min",
+     "sources": [
+      "https://postgres.hermitbox.dev",
+      "https://news.ycombinator.com/item?id=50839040"
+     ]
+    },
+    {
+     "label": "wake up",
+     "about": "Next connection, no retry.",
+     "hot": true,
+     "value": 3,
+     "show": "2 to 3 s",
+     "sources": [
+      "https://postgres.hermitbox.dev",
+      "https://news.ycombinator.com/item?id=50839040"
+     ]
+    }
+   ],
+   "label": "time",
+   "sources": [
+    "https://postgres.hermitbox.dev",
+    "https://news.ycombinator.com/item?id=50839040"
+   ],
+   "about": "Postgres on demand that sleeps when idle and wakes on psql"
+  }
+ ],
+ "title": "Postgres on demand that sleeps when idle and wakes on psql",
+ "audio": "50839040.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.444,
+    "text": "By its title, a Postgres database sleeps when idle and wakes when you connect with psql.",
+    "cues": {
+     "sleeps when idle": 2.235,
+     "psql": 4.989
+    }
+   },
+   {
+    "start": 6.744,
+    "end": 13.528,
+    "text": "Its maker says it stops after a minute idle, and the next connection gets its rows in two to three seconds."
+   }
+  ]
+ },
+ "land": false
+}

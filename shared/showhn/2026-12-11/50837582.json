@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50837582",
+ "kicker": "Show HN · PDF Redaction Verifier",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You draw a black box over a name in a PDF. The text underneath is still there, and anyone can copy it.",
+   "form": "compare",
+   "board": true,
+   "left": {
+    "label": "What you see",
+    "about": "The page.",
+    "steps": [
+     {
+      "label": "black box",
+      "about": "Looks redacted.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     },
+     {
+      "label": "name hidden",
+      "about": "To the eye.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+     "https://news.ycombinator.com/item?id=50837582"
+    ]
+   },
+   "right": {
+    "label": "What is inside",
+    "about": "The file.",
+    "steps": [
+     {
+      "label": "text intact",
+      "about": "Still selectable.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     },
+     {
+      "label": "copied out",
+      "about": "Copy and paste.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+     "https://news.ycombinator.com/item?id=50837582"
+    ]
+   },
+   "sources": [
+    "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+    "https://news.ycombinator.com/item?id=50837582"
+   ],
+   "about": "PDF Redaction Verifier (MIT) – detect text hidden under black boxes"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This package checks a finished PDF to find redacted text that is still hiding in it, and it runs in the browser with zero upload.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "final PDF",
+     "about": "The file you plan to send.",
+     "sym": "page",
+     "on": "finished PDF",
+     "sources": [
+      "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+      "https://news.ycombinator.com/item?id=50837582"
+     ]
+    },
+    {
+     "label": "verifier",
+     "about": "Reopens the bytes.",
+     "sym": "search",
+     "on": "package",
+     "hot": true,
+     "sources": [
+      "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+      "https://news.ycombinator.com/item?id=50837582"
+     ]
+    },
+    {
+     "label": "leaks",
+     "about": "Text that survived.",
+     "sym": "warning",
+     "on": "still hiding",
+     "sources": [
+      "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+      "https://news.ycombinator.com/item?id=50837582"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+    "https://news.ycombinator.com/item?id=50837582"
+   ],
+   "about": "PDF Redaction Verifier (MIT) – detect text hidden under black boxes"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It reopens the final bytes and inspects many places a leak can sit: annotations, metadata, form fields, attachments, layers and older saved versions.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "PDF file",
+    "about": "The final bytes.",
+    "parts": [
+     {
+      "label": "page text",
+      "about": "What you see.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     },
+     {
+      "label": "hidden parts",
+      "about": "Where leaks hide.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+     "https://news.ycombinator.com/item?id=50837582"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Hidden parts",
+    "about": "Checked one by one.",
+    "items": [
+     {
+      "label": "metadata",
+      "about": "Info and XMP.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     },
+     {
+      "label": "attachments",
+      "about": "Embedded files.",
+      "sources": [
+       "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+       "https://news.ycombinator.com/item?id=50837582"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+     "https://news.ycombinator.com/item?id=50837582"
+    ]
+   },
+   "sources": [
+    "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+    "https://news.ycombinator.com/item?id=50837582"
+   ],
+   "about": "PDF Redaction Verifier (MIT) – detect text hidden under black boxes"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It fails closed: where it cannot be sure a surface is clean, it does not pass the file.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "unsure",
+     "about": "Cannot tell.",
+     "sym": "search",
+     "on": "cannot be sure",
+     "sources": [
+      "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+      "https://news.ycombinator.com/item?id=50837582"
+     ]
+    },
+    {
+     "label": "fail",
+     "about": "Does not pass.",
+     "sym": "lock",
+     "on": "fails closed",
+     "hot": true,
+     "sources": [
+      "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+      "https://news.ycombinator.com/item?id=50837582"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harish-anumula/origamitools-pdf-redaction-verifier",
+    "https://news.ycombinator.com/item?id=50837582"
+   ],
+   "about": "PDF Redaction Verifier (MIT) – detect text hidden under black boxes"
+  }
+ ],
+ "title": "PDF Redaction Verifier (MIT) – detect text hidden under black boxes",
+ "land": false,
+ "audio": "50837582.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.916,
+    "text": "You draw a black box over a name in a PDF. The text underneath is still there, and anyone can copy it."
+   },
+   {
+    "start": 8.216,
+    "end": 17.197,
+    "text": "This package checks a finished PDF to find redacted text that is still hiding in it, and it runs in the browser with zero upload.",
+    "cues": {
+     "finished pdf": 1.376,
+     "package": 0.505,
+     "still hiding": 4.571
+    }
+   },
+   {
+    "start": 17.497,
+    "end": 29.124,
+    "text": "It reopens the final bytes and inspects many places a leak can sit: annotations, metadata, form fields, attachments, layers and older saved versions."
+   },
+   {
+    "start": 29.424,
+    "end": 35.397,
+    "text": "It fails closed: where it cannot be sure a surface is clean, it does not pass the file.",
+    "cues": {
+     "cannot be sure": 1.739,
+     "fails closed": 0.327
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "v": 3,
+ "id": "50843203",
+ "kicker": "Show HN · gitlab-ci-sim",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Editing a GitLab pipeline means pushing, waiting and guessing what the real run will do.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "edit",
+     "sym": "editor",
+     "about": "Change the pipeline file.",
+     "on": "Editing a GitLab pipeline",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "push and wait",
+     "sym": "clock",
+     "about": "Only the real run shows the result.",
+     "on": "waiting",
+     "hot": true,
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "guess",
+     "sym": "warning",
+     "about": "Even a coding agent often gets it wrong.",
+     "on": "guessing",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/t2bhuyen/gitlab-ci-sim",
+    "https://news.ycombinator.com/item?id=50843203"
+   ],
+   "about": "Simulate GitLab pipeline creation and job processing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This tool simulates how GitLab creates a pipeline and processes its jobs, from a trigger event, and tells you what would happen.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "event",
+     "sym": "hook",
+     "about": "A push, variables, a changeset.",
+     "on": "trigger event",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "simulator",
+     "sym": "gear",
+     "about": "Follows GitLab seventeen semantics.",
+     "on": "simulates",
+     "hot": true,
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "what happens",
+     "sym": "checklist",
+     "about": "Which jobs would run.",
+     "on": "what would happen",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/t2bhuyen/gitlab-ci-sim",
+    "https://news.ycombinator.com/item?id=50843203"
+   ],
+   "about": "Simulate GitLab pipeline creation and job processing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The result comes out as text, JSON or a Mermaid diagram, so a coding agent can read a large pipeline.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "text",
+     "sym": "page",
+     "about": "Plain readable output.",
+     "on": "text",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "JSON",
+     "sym": "file",
+     "about": "Easy for an agent to parse.",
+     "on": "JSON",
+     "hot": true,
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "label": "Mermaid",
+     "sym": "diff",
+     "about": "A diagram of the pipeline.",
+     "on": "Mermaid diagram",
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/t2bhuyen/gitlab-ci-sim",
+    "https://news.ycombinator.com/item?id=50843203"
+   ],
+   "about": "Simulate GitLab pipeline creation and job processing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It makes no call to your GitLab unless you pass a flag, and then only to download pipeline files over web links.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Stays local",
+     "about": "The default.",
+     "items": [
+      {
+       "label": "simulation",
+       "sym": "laptop",
+       "about": "Runs on your machine.",
+       "on": "makes no call",
+       "sources": [
+        "https://github.com/t2bhuyen/gitlab-ci-sim",
+        "https://news.ycombinator.com/item?id=50843203"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Opt in",
+     "about": "Only with the flag.",
+     "items": [
+      {
+       "label": "remote files",
+       "sym": "globe",
+       "about": "Fetched over web links, not git.",
+       "on": "download pipeline files",
+       "hot": true,
+       "sources": [
+        "https://github.com/t2bhuyen/gitlab-ci-sim",
+        "https://news.ycombinator.com/item?id=50843203"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/t2bhuyen/gitlab-ci-sim",
+      "https://news.ycombinator.com/item?id=50843203"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/t2bhuyen/gitlab-ci-sim",
+    "https://news.ycombinator.com/item?id=50843203"
+   ],
+   "about": "Simulate GitLab pipeline creation and job processing"
+  }
+ ],
+ "title": "Simulate GitLab pipeline creation and job processing",
+ "land": false,
+ "audio": "50843203.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.188,
+    "text": "Editing a GitLab pipeline means pushing, waiting and guessing what the real run will do.",
+    "cues": {
+     "editing a gitlab pipeline": 0,
+     "waiting": 2.52,
+     "guessing": 3.411
+    }
+   },
+   {
+    "start": 6.488,
+    "end": 15.299,
+    "text": "This tool simulates how GitLab creates a pipeline and processes its jobs, from a trigger event, and tells you what would happen.",
+    "cues": {
+     "trigger event": 5.725,
+     "simulates": 0.806,
+     "what would happen": 7.782
+    }
+   },
+   {
+    "start": 15.599,
+    "end": 23.407,
+    "text": "The result comes out as text, JSON or a Mermaid diagram, so a coding agent can read a large pipeline.",
+    "cues": {
+     "text": 1.46,
+     "json": 1.629,
+     "mermaid diagram": 2.923
+    }
+   },
+   {
+    "start": 23.707,
+    "end": 31.6,
+    "text": "It makes no call to your GitLab unless you pass a flag, and then only to download pipeline files over web links.",
+    "cues": {
+     "makes no call": 0.327,
+     "download pipeline files": 4.753
+    }
+   }
+  ]
+ }
+}

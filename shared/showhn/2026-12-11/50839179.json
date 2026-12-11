@@ -1,0 +1,222 @@
+{
+ "v": 3,
+ "id": "50839179",
+ "kicker": "Show HN · compression_bench",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Language models can write code. But how small a program can one write that prints a file back exactly?",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "a file",
+     "sym": "file",
+     "about": "Text, audio, video or weights.",
+     "on": "a file",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "model",
+     "sym": "model",
+     "about": "Asked to write a program.",
+     "on": "Language models",
+     "hot": true,
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "tiny program",
+     "sym": "code",
+     "about": "It must print the file exactly.",
+     "on": "prints a file back",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    }
+   ],
+   "sources": [
+    "https://facebookresearch.github.io/compression_bench/",
+    "https://news.ycombinator.com/item?id=50839179"
+   ],
+   "about": "Compression_bench - Bounding Kolmogorov Complexity with WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In compression bench, an agent writes the smallest program it can, and the score is file size divided by program size.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "file",
+     "sym": "file",
+     "about": "The thing to reproduce.",
+     "on": "file size",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "program",
+     "sym": "code",
+     "about": "The shortest the agent can find.",
+     "on": "smallest program",
+     "hot": true,
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "ratio",
+     "sym": "meter",
+     "about": "Original size over program size.",
+     "on": "divided by program size",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    }
+   ],
+   "sources": [
+    "https://facebookresearch.github.io/compression_bench/",
+    "https://news.ycombinator.com/item?id=50839179"
+   ],
+   "about": "Compression_bench - Bounding Kolmogorov Complexity with WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On the leaderboard the top model reaches about four point three times, and the xz compressor reaches two point eight.",
+   "form": "quantity",
+   "board": true,
+   "label": "compression ratio",
+   "items": [
+    {
+     "label": "Top model",
+     "about": "GPT-6.2 Astra at max.",
+     "value": 4.305,
+     "show": "4.3x",
+     "hot": true,
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "Sonnet 5.5",
+     "about": "At its default setting.",
+     "value": 4.031,
+     "show": "4.0x",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "xz",
+     "about": "A standard compressor for comparison.",
+     "value": 2.799,
+     "show": "2.8x",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    }
+   ],
+   "sources": [
+    "https://facebookresearch.github.io/compression_bench/",
+    "https://news.ycombinator.com/item?id=50839179"
+   ],
+   "about": "Compression_bench - Bounding Kolmogorov Complexity with WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "There is no fixed best score, because nobody can compute the shortest program that prints a given file.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "shortest program",
+     "sym": "code",
+     "about": "The true limit of a file.",
+     "on": "shortest program",
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    },
+    {
+     "label": "cannot compute",
+     "sym": "warning",
+     "about": "No one can find it for sure.",
+     "on": "nobody can compute",
+     "hot": true,
+     "sources": [
+      "https://facebookresearch.github.io/compression_bench/",
+      "https://news.ycombinator.com/item?id=50839179"
+     ]
+    }
+   ],
+   "sources": [
+    "https://facebookresearch.github.io/compression_bench/",
+    "https://news.ycombinator.com/item?id=50839179"
+   ],
+   "about": "Compression_bench - Bounding Kolmogorov Complexity with WASM"
+  }
+ ],
+ "title": "Compression_bench - Bounding Kolmogorov Complexity with WASM",
+ "land": false,
+ "audio": "50839179.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.297,
+    "text": "Language models can write code. But how small a program can one write that prints a file back exactly?",
+    "cues": {
+     "a file": 5.408,
+     "language models": 0,
+     "prints a file back": 4.945
+    }
+   },
+   {
+    "start": 7.597,
+    "end": 16.323,
+    "text": "In compression bench, an agent writes the smallest program it can, and the score is file size divided by program size.",
+    "cues": {
+     "file size": 5.538,
+     "smallest program": 2.711,
+     "divided by program size": 6.476
+    }
+   },
+   {
+    "start": 16.623,
+    "end": 24.601,
+    "text": "On the leaderboard the top model reaches about four point three times, and the xz compressor reaches two point eight."
+   },
+   {
+    "start": 24.901,
+    "end": 31.643,
+    "text": "There is no fixed best score, because nobody can compute the shortest program that prints a given file.",
+    "cues": {
+     "shortest program": 3.799,
+     "nobody can compute": 2.097
+    }
+   }
+  ]
+ }
+}

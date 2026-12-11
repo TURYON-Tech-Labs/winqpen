@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50837790",
+ "kicker": "Show HN · Litz",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Firmware that drives real chips and parts is hard to test without a bench of boards.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "firmware",
+     "sym": "binary",
+     "on": "Firmware",
+     "about": "Code for a microcontroller.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "real parts",
+     "sym": "chip",
+     "on": "chips and parts",
+     "about": "Chips, sensors and displays.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "bench of boards",
+     "sym": "board",
+     "on": "bench of boards",
+     "hot": true,
+     "about": "Hard to set up for every test.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Litz-Sim/litz",
+    "https://news.ycombinator.com/item?id=50837790"
+   ],
+   "about": "Litz – Rust/WASM Firmware and MNA Circuit Simulator with MCP and CI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Litz simulates the board. A file lists the parts and wiring, and Litz boots your firmware on an emulated chip.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "diagram file",
+     "sym": "file",
+     "on": "A file",
+     "about": "Parts and wiring.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "firmware",
+     "sym": "binary",
+     "on": "firmware",
+     "about": "The image to boot.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "emulated chip",
+     "sym": "chip",
+     "on": "emulated chip",
+     "hot": true,
+     "about": "One of fourteen.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Litz-Sim/litz",
+    "https://news.ycombinator.com/item?id=50837790"
+   ],
+   "about": "Litz – Rust/WASM Firmware and MNA Circuit Simulator with MCP and CI"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "For analog circuits it solves the electrical nets with a math solver rather than lookup tables, and an ADC reads the result.",
+   "form": "zoom",
+   "whole": {
+    "label": "Litz",
+    "about": "A simulator.",
+    "parts": [
+     {
+      "label": "digital side",
+      "about": "Pins, buses and chips.",
+      "sources": [
+       "https://github.com/Litz-Sim/litz",
+       "https://news.ycombinator.com/item?id=50837790"
+      ]
+     },
+     {
+      "label": "analog side",
+      "about": "Voltages on nets.",
+      "sources": [
+       "https://github.com/Litz-Sim/litz",
+       "https://news.ycombinator.com/item?id=50837790"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Litz-Sim/litz",
+     "https://news.ycombinator.com/item?id=50837790"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "MNA solver",
+    "about": "Solves the whole circuit.",
+    "items": [
+     {
+      "label": "ADC reading",
+      "about": "Reads the solved voltage.",
+      "sources": [
+       "https://github.com/Litz-Sim/litz",
+       "https://news.ycombinator.com/item?id=50837790"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Litz-Sim/litz",
+     "https://news.ycombinator.com/item?id=50837790"
+    ]
+   },
+   "sources": [
+    "https://github.com/Litz-Sim/litz",
+    "https://news.ycombinator.com/item?id=50837790"
+   ],
+   "about": "Litz – Rust/WASM Firmware and MNA Circuit Simulator with MCP and CI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Fourteen different chips sit behind one common interface, so the same tests can check serial output and waveforms.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "tests",
+     "sym": "checklist",
+     "about": "Assert on serial output and waveforms.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "one interface",
+     "sym": "plug",
+     "on": "one common interface",
+     "hot": true,
+     "about": "The same for every chip.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    },
+    {
+     "label": "fourteen chips",
+     "sym": "chip",
+     "on": "Fourteen different chips",
+     "about": "ESP32, AVR, RP2040 and more.",
+     "sources": [
+      "https://github.com/Litz-Sim/litz",
+      "https://news.ycombinator.com/item?id=50837790"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Litz-Sim/litz",
+    "https://news.ycombinator.com/item?id=50837790"
+   ],
+   "about": "Litz – Rust/WASM Firmware and MNA Circuit Simulator with MCP and CI"
+  }
+ ],
+ "title": "Litz – Rust/WASM Firmware and MNA Circuit Simulator with MCP and CI",
+ "land": false,
+ "audio": "50837790.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.295,
+    "text": "Firmware that drives real chips and parts is hard to test without a bench of boards.",
+    "cues": {
+     "firmware": 0,
+     "chips and parts": 1.569,
+     "bench of boards": 4.463
+    }
+   },
+   {
+    "start": 6.595,
+    "end": 14.211,
+    "text": "Litz simulates the board. A file lists the parts and wiring, and Litz boots your firmware on an emulated chip.",
+    "cues": {
+     "a file": 1.619,
+     "firmware": 5.278,
+     "emulated chip": 6.27
+    }
+   },
+   {
+    "start": 14.511,
+    "end": 23.641,
+    "text": "For analog circuits it solves the electrical nets with a math solver rather than lookup tables, and an ADC reads the result."
+   },
+   {
+    "start": 23.941,
+    "end": 31.899,
+    "text": "Fourteen different chips sit behind one common interface, so the same tests can check serial output and waveforms.",
+    "cues": {
+     "one common interface": 2.093,
+     "fourteen different chips": 0
+    }
+   }
+  ]
+ }
+}

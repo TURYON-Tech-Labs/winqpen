@@ -1,0 +1,279 @@
+{
+ "v": 3,
+ "id": "50839155",
+ "kicker": "Show HN · Haven",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to share pictures with family, but big sites make money from ads and tracking.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "With pictures to share.",
+     "sources": [
+      "https://havenweb.org/",
+      "https://news.ycombinator.com/item?id=50839155"
+     ]
+    },
+    {
+     "label": "family",
+     "sym": "people",
+     "on": "family",
+     "about": "Chosen readers.",
+     "sources": [
+      "https://havenweb.org/",
+      "https://news.ycombinator.com/item?id=50839155"
+     ]
+    },
+    {
+     "label": "big site",
+     "sym": "eye",
+     "on": "ads and tracking",
+     "hot": true,
+     "about": "Ads and tracking.",
+     "sources": [
+      "https://havenweb.org/",
+      "https://news.ycombinator.com/item?id=50839155"
+     ]
+    }
+   ],
+   "sources": [
+    "https://havenweb.org/",
+    "https://news.ycombinator.com/item?id=50839155"
+   ],
+   "about": "Haven: Self-host a private blog and feed-reader instead of Facebook"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Haven is your own private website on your own server, where only the people you choose can read.",
+   "form": "compare",
+   "left": {
+    "label": "Big social site",
+    "about": "Run by a company.",
+    "steps": [
+     {
+      "label": "company decides",
+      "about": "Who gets access.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     },
+     {
+      "label": "ads",
+      "about": "Paid by tracking.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     }
+    ],
+    "sources": [
+     "https://havenweb.org/",
+     "https://news.ycombinator.com/item?id=50839155"
+    ]
+   },
+   "right": {
+    "label": "Haven",
+    "about": "Run by you.",
+    "steps": [
+     {
+      "label": "your server",
+      "about": "Your private site.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     },
+     {
+      "label": "chosen readers",
+      "about": "Nobody else.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     }
+    ],
+    "sources": [
+     "https://havenweb.org/",
+     "https://news.ycombinator.com/item?id=50839155"
+    ]
+   },
+   "sources": [
+    "https://havenweb.org/",
+    "https://news.ycombinator.com/item?id=50839155"
+   ],
+   "about": "Haven: Self-host a private blog and feed-reader instead of Facebook"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It has two sides: a blog where you post, and a reader that follows sites and other Havens in one private feed.",
+   "form": "zoom",
+   "whole": {
+    "label": "Haven",
+    "about": "Blog and reader.",
+    "parts": [
+     {
+      "label": "blog",
+      "about": "Posts and pictures.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     },
+     {
+      "label": "reader",
+      "about": "A private feed.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     }
+    ],
+    "sources": [
+     "https://havenweb.org/",
+     "https://news.ycombinator.com/item?id=50839155"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "reader",
+    "about": "Follows what you choose.",
+    "items": [
+     {
+      "label": "sites",
+      "about": "Websites you follow.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     },
+     {
+      "label": "other Havens",
+      "about": "Friends' sites.",
+      "sources": [
+       "https://havenweb.org/",
+       "https://news.ycombinator.com/item?id=50839155"
+      ]
+     }
+    ],
+    "sources": [
+     "https://havenweb.org/",
+     "https://news.ycombinator.com/item?id=50839155"
+    ]
+   },
+   "sources": [
+    "https://havenweb.org/",
+    "https://news.ycombinator.com/item?id=50839155"
+   ],
+   "about": "Haven: Self-host a private blog and feed-reader instead of Facebook"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You can run it free on your own server, on Amazon or a Raspberry Pi, or pay five dollars a month to be hosted.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "s",
+     "label": "Run it yourself",
+     "about": "Free, open source.",
+     "items": [
+      {
+       "label": "Amazon",
+       "sym": "cloud",
+       "about": "Easy setup.",
+       "sources": [
+        "https://havenweb.org/",
+        "https://news.ycombinator.com/item?id=50839155"
+       ]
+      },
+      {
+       "label": "Raspberry Pi",
+       "sym": "chip",
+       "about": "In your living room.",
+       "sources": [
+        "https://havenweb.org/",
+        "https://news.ycombinator.com/item?id=50839155"
+       ]
+      }
+     ],
+     "sources": [
+      "https://havenweb.org/",
+      "https://news.ycombinator.com/item?id=50839155"
+     ]
+    },
+    {
+     "id": "h",
+     "label": "Hosted",
+     "about": "By the makers.",
+     "items": [
+      {
+       "label": "five dollars",
+       "sym": "coin",
+       "about": "A month, dedicated server.",
+       "sources": [
+        "https://havenweb.org/",
+        "https://news.ycombinator.com/item?id=50839155"
+       ]
+      }
+     ],
+     "sources": [
+      "https://havenweb.org/",
+      "https://news.ycombinator.com/item?id=50839155"
+     ]
+    }
+   ],
+   "sources": [
+    "https://havenweb.org/",
+    "https://news.ycombinator.com/item?id=50839155"
+   ],
+   "about": "Haven: Self-host a private blog and feed-reader instead of Facebook"
+  }
+ ],
+ "title": "Haven: Self-host a private blog and feed-reader instead of Facebook",
+ "land": false,
+ "audio": "50839155.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.612,
+    "text": "You want to share pictures with family, but big sites make money from ads and tracking.",
+    "cues": {
+     "you": 0,
+     "family": 1.489,
+     "ads and tracking": 4.084
+    }
+   },
+   {
+    "start": 5.912,
+    "end": 12.099,
+    "text": "Haven is your own private website on your own server, where only the people you choose can read."
+   },
+   {
+    "start": 12.399,
+    "end": 19.951,
+    "text": "It has two sides: a blog where you post, and a reader that follows sites and other Havens in one private feed."
+   },
+   {
+    "start": 20.251,
+    "end": 28.229,
+    "text": "You can run it free on your own server, on Amazon or a Raspberry Pi, or pay five dollars a month to be hosted."
+   }
+  ]
+ }
+}

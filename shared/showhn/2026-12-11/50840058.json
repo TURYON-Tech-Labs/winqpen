@@ -1,0 +1,214 @@
+{
+ "v": 3,
+ "id": "50840058",
+ "kicker": "Show HN · EasyShell",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When a database host fills its disk at night, the clues are scattered: a dashboard, last night's check, and a runbook someone remembers.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "dashboard",
+     "about": "Has the metrics.",
+     "sym": "meter",
+     "on": "dashboard",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "night check",
+     "about": "Holds the first clue.",
+     "sym": "calendar",
+     "on": "last night's check",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "runbook",
+     "about": "Someone remembers it.",
+     "sym": "book",
+     "on": "runbook",
+     "hot": true,
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/easyshell-ai/easyshell",
+    "https://news.ycombinator.com/item?id=50840058"
+   ],
+   "about": "EasyShell – One AI chat for all your Linux servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "EasyShell is a self-hosted A I workspace for Linux servers. You start with a question in chat, and it investigates across hosts.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "question",
+     "about": "Asked in plain words.",
+     "sym": "chat",
+     "on": "question",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "EasyShell",
+     "about": "Self-hosted A I workspace.",
+     "sym": "agent",
+     "on": "EasyShell",
+     "hot": true,
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "servers",
+     "about": "Your Linux hosts.",
+     "sym": "server",
+     "on": "Linux servers",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/easyshell-ai/easyshell",
+    "https://news.ycombinator.com/item?id=50840058"
+   ],
+   "about": "EasyShell – One AI chat for all your Linux servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One small agent runs on each host and reports to one controller. Risky steps wait at a human approval gate.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "A I chat",
+     "about": "Tool calls and subagents.",
+     "sym": "chat",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "controller",
+     "about": "One per workspace.",
+     "sym": "server",
+     "hot": true,
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "host agents",
+     "about": "One on each Linux host.",
+     "sym": "chip",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/easyshell-ai/easyshell",
+    "https://news.ycombinator.com/item?id=50840058"
+   ],
+   "about": "EasyShell – One AI chat for all your Linux servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured one hundred containers online at once on a two processor controller, all answering a disk usage query.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "online",
+     "about": "Agents connected.",
+     "value": 100,
+     "show": "100",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    },
+    {
+     "label": "answered",
+     "about": "Disk usage query.",
+     "value": 100,
+     "show": "100",
+     "sources": [
+      "https://github.com/easyshell-ai/easyshell",
+      "https://news.ycombinator.com/item?id=50840058"
+     ]
+    }
+   ],
+   "label": "Hosts",
+   "sources": [
+    "https://github.com/easyshell-ai/easyshell",
+    "https://news.ycombinator.com/item?id=50840058"
+   ],
+   "about": "EasyShell – One AI chat for all your Linux servers"
+  }
+ ],
+ "title": "EasyShell – One AI chat for all your Linux servers",
+ "land": false,
+ "audio": "50840058.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.345,
+    "text": "When a database host fills its disk at night, the clues are scattered: a dashboard, last night's check, and a runbook someone remembers.",
+    "cues": {
+     "dashboard": 4.552,
+     "last night's check": 5.361,
+     "runbook": 6.982
+    }
+   },
+   {
+    "start": 9.645,
+    "end": 19.075,
+    "text": "EasyShell is a self-hosted A I workspace for Linux servers. You start with a question in chat, and it investigates across hosts.",
+    "cues": {
+     "question": 5.078,
+     "easyshell": 0,
+     "linux servers": 3.08
+    }
+   },
+   {
+    "start": 19.375,
+    "end": 27.46,
+    "text": "One small agent runs on each host and reports to one controller. Risky steps wait at a human approval gate."
+   },
+   {
+    "start": 27.76,
+    "end": 36.101,
+    "text": "Its maker measured one hundred containers online at once on a two processor controller, all answering a disk usage query."
+   }
+  ]
+ }
+}

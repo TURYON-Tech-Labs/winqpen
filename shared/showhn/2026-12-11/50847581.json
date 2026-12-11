@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50847581",
+ "kicker": "Show HN · Dpad",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You end up with docker ps in one terminal, stats in another, and logs in a third.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "containers",
+     "about": "What is running.",
+     "sym": "container",
+     "on": "docker ps",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "stats",
+     "about": "Cpu and memory.",
+     "sym": "meter",
+     "on": "stats",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "logs",
+     "about": "Messages from each.",
+     "sym": "file",
+     "on": "logs",
+     "hot": true,
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/spar/dpad",
+    "https://news.ycombinator.com/item?id=50847581"
+   ],
+   "about": "Dpad, a TUI for managing containers on Docker and Podman"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Dpad is one full screen terminal app for Docker and Podman, with live stats, logs and Compose controls together.",
+   "form": "compare",
+   "left": {
+    "label": "Before",
+    "about": "Three terminals.",
+    "steps": [
+     {
+      "label": "three windows",
+      "about": "Each shows a part.",
+      "sources": [
+       "https://github.com/spar/dpad",
+       "https://news.ycombinator.com/item?id=50847581"
+      ]
+     },
+     {
+      "label": "switching",
+      "about": "Back and forth.",
+      "sources": [
+       "https://github.com/spar/dpad",
+       "https://news.ycombinator.com/item?id=50847581"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/spar/dpad",
+     "https://news.ycombinator.com/item?id=50847581"
+    ]
+   },
+   "right": {
+    "label": "Dpad",
+    "about": "One screen.",
+    "steps": [
+     {
+      "label": "live stats",
+      "about": "With sparklines.",
+      "sources": [
+       "https://github.com/spar/dpad",
+       "https://news.ycombinator.com/item?id=50847581"
+      ]
+     },
+     {
+      "label": "logs and Compose",
+      "about": "Controls in the same place.",
+      "sources": [
+       "https://github.com/spar/dpad",
+       "https://news.ycombinator.com/item?id=50847581"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/spar/dpad",
+     "https://news.ycombinator.com/item?id=50847581"
+    ]
+   },
+   "sources": [
+    "https://github.com/spar/dpad",
+    "https://news.ycombinator.com/item?id=50847581"
+   ],
+   "about": "Dpad, a TUI for managing containers on Docker and Podman"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "What it does not enhance goes straight to the docker command, or to podman where Docker is not installed.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "dpad screen",
+     "about": "The full screen terminal app.",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "docker or podman",
+     "about": "The command line tool it hands off to.",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "your containers",
+     "about": "What actually runs.",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/spar/dpad",
+    "https://news.ycombinator.com/item?id=50847581"
+   ],
+   "about": "Dpad, a TUI for managing containers on Docker and Podman"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is a single binary that watches many hosts over SSH, and one button updates the images across every Compose stack.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "one binary",
+     "about": "Runs in a terminal.",
+     "sym": "terminal",
+     "on": "single binary",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "many hosts",
+     "about": "Reached over SSH.",
+     "sym": "server",
+     "on": "many hosts",
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    },
+    {
+     "label": "update all",
+     "about": "One button, every stack.",
+     "sym": "package",
+     "on": "updates the images",
+     "hot": true,
+     "sources": [
+      "https://github.com/spar/dpad",
+      "https://news.ycombinator.com/item?id=50847581"
+     ]
+    }
+   ],
+   "via": [
+    "ssh",
+    "pushes"
+   ],
+   "sources": [
+    "https://github.com/spar/dpad",
+    "https://news.ycombinator.com/item?id=50847581"
+   ],
+   "about": "Dpad, a TUI for managing containers on Docker and Podman"
+  }
+ ],
+ "audio": "50847581.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.145,
+    "text": "You end up with docker ps in one terminal, stats in another, and logs in a third.",
+    "cues": {
+     "docker ps": 1.072,
+     "stats": 2.779,
+     "logs": 4.298
+    }
+   },
+   {
+    "start": 6.445,
+    "end": 14.979,
+    "text": "Dpad is one full screen terminal app for Docker and Podman, with live stats, logs and Compose controls together."
+   },
+   {
+    "start": 15.279,
+    "end": 21.892,
+    "text": "What it does not enhance goes straight to the docker command, or to podman where Docker is not installed."
+   },
+   {
+    "start": 22.192,
+    "end": 31.195,
+    "text": "It is a single binary that watches many hosts over SSH, and one button updates the images across every Compose stack.",
+    "cues": {
+     "single binary": 0.875,
+     "many hosts": 2.236,
+     "updates the images": 4.755
+    }
+   }
+  ]
+ },
+ "title": "Dpad, a TUI for managing containers on Docker and Podman",
+ "land": false
+}

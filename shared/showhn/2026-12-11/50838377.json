@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50838377",
+ "kicker": "Show HN · bones",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your Rex session runs on another machine, and you want to open its files on your own computer.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "laptop",
+     "about": "At your own computer.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "remote machine",
+     "sym": "server",
+     "on": "another machine",
+     "about": "Where the Rex session runs.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "its files",
+     "sym": "folder",
+     "hot": true,
+     "about": "Out of easy reach.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/danielblignaut/rex-bones",
+    "https://news.ycombinator.com/item?id=50838377"
+   ],
+   "about": "A file finder for Superlogical's Rex"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Bones is a column file browser for Rex: browse the remote machine, then open what you find locally.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Rex session",
+     "sym": "terminal",
+     "about": "Bones starts in the terminal's folder.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "columns",
+     "sym": "table",
+     "on": "column file browser",
+     "hot": true,
+     "about": "Move with arrows or j and k.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "your computer",
+     "sym": "laptop",
+     "about": "Opens the file there.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/danielblignaut/rex-bones",
+    "https://news.ycombinator.com/item?id=50838377"
+   ],
+   "about": "A file finder for Superlogical's Rex"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Folders and code open in VS Code over SSH, while PDFs, images and media open in your default app.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "VS Code, SSH",
+     "about": "Remote-SSH.",
+     "items": [
+      {
+       "label": "folders",
+       "sym": "folder",
+       "about": "Opened remotely.",
+       "sources": [
+        "https://github.com/danielblignaut/rex-bones",
+        "https://news.ycombinator.com/item?id=50838377"
+       ]
+      },
+      {
+       "label": "code",
+       "sym": "code",
+       "about": "Opened remotely.",
+       "sources": [
+        "https://github.com/danielblignaut/rex-bones",
+        "https://news.ycombinator.com/item?id=50838377"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Default app",
+     "about": "On your computer.",
+     "items": [
+      {
+       "label": "PDFs",
+       "sym": "file",
+       "about": "Opened locally.",
+       "sources": [
+        "https://github.com/danielblignaut/rex-bones",
+        "https://news.ycombinator.com/item?id=50838377"
+       ]
+      },
+      {
+       "label": "images",
+       "sym": "image",
+       "about": "Opened locally.",
+       "sources": [
+        "https://github.com/danielblignaut/rex-bones",
+        "https://news.ycombinator.com/item?id=50838377"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/danielblignaut/rex-bones",
+    "https://news.ycombinator.com/item?id=50838377"
+   ],
+   "about": "A file finder for Superlogical's Rex"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "To find the machine, it tries a configured name first, then the Tailscale name, then the hostname.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "hostname",
+     "about": "Tried last.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "Tailscale name",
+     "sym": "network",
+     "about": "Tried second.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    },
+    {
+     "label": "configured name",
+     "sym": "key",
+     "hot": true,
+     "about": "Tried first.",
+     "sources": [
+      "https://github.com/danielblignaut/rex-bones",
+      "https://news.ycombinator.com/item?id=50838377"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/danielblignaut/rex-bones",
+    "https://news.ycombinator.com/item?id=50838377"
+   ],
+   "about": "A file finder for Superlogical's Rex"
+  }
+ ],
+ "title": "A file finder for Superlogical's Rex",
+ "land": false,
+ "audio": "50838377.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.423,
+    "text": "Your Rex session runs on another machine, and you want to open its files on your own computer.",
+    "cues": {
+     "another machine": 1.529
+    }
+   },
+   {
+    "start": 6.723,
+    "end": 14.168,
+    "text": "Bones is a column file browser for Rex: browse the remote machine, then open what you find locally.",
+    "cues": {
+     "column file browser": 0.945
+    }
+   },
+   {
+    "start": 14.468,
+    "end": 23.087,
+    "text": "Folders and code open in VS Code over SSH, while PDFs, images and media open in your default app."
+   },
+   {
+    "start": 23.387,
+    "end": 29.403,
+    "text": "To find the machine, it tries a configured name first, then the Tailscale name, then the hostname."
+   }
+  ]
+ }
+}

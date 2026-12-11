@@ -1,0 +1,278 @@
+{
+ "v": 3,
+ "id": "50837604",
+ "kicker": "Show HN · Fenshot",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Reading a chess book, you stop at every diagram to set that position up on a board by hand.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "A reader working through a chess book.",
+     "sym": "person",
+     "sources": [
+      "https://fenshot.com/read/",
+      "https://news.ycombinator.com/item?id=50837604"
+     ]
+    },
+    {
+     "label": "diagram",
+     "about": "A printed position in the book.",
+     "sym": "image",
+     "on": "diagram",
+     "sources": [
+      "https://fenshot.com/read/",
+      "https://news.ycombinator.com/item?id=50837604"
+     ]
+    },
+    {
+     "label": "by hand",
+     "about": "Placing pieces on a board yourself.",
+     "sym": "gamepad",
+     "on": "by hand",
+     "hot": true,
+     "sources": [
+      "https://fenshot.com/read/",
+      "https://news.ycombinator.com/item?id=50837604"
+     ]
+    }
+   ],
+   "sources": [
+    "https://fenshot.com/read/",
+    "https://news.ycombinator.com/item?id=50837604"
+   ],
+   "about": "Fenshot, a chess PDF reader where every diagram becomes a board"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Fenshot reads a chess book PDF in your browser, and each diagram you click becomes a board you can play.",
+   "form": "compare",
+   "left": {
+    "label": "Plain PDF",
+    "about": "The book as a file.",
+    "steps": [
+     {
+      "label": "see a diagram",
+      "about": "Only a picture.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     },
+     {
+      "label": "set it up",
+      "about": "By hand, elsewhere.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fenshot.com/read/",
+     "https://news.ycombinator.com/item?id=50837604"
+    ]
+   },
+   "right": {
+    "label": "Fenshot",
+    "about": "Reads the same PDF.",
+    "steps": [
+     {
+      "label": "click diagram",
+      "about": "It finds them on each page.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     },
+     {
+      "label": "play it",
+      "about": "On a board beside the page.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fenshot.com/read/",
+     "https://news.ycombinator.com/item?id=50837604"
+    ]
+   },
+   "sources": [
+    "https://fenshot.com/read/",
+    "https://news.ycombinator.com/item?id=50837604"
+   ],
+   "about": "Fenshot, a chess PDF reader where every diagram becomes a board"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The position opens on a board beside the page, with legal moves and Stockfish when you want it.",
+   "form": "zoom",
+   "whole": {
+    "label": "the reader",
+    "about": "One screen for book and board.",
+    "parts": [
+     {
+      "label": "book page",
+      "about": "Where you keep reading.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     },
+     {
+      "label": "board",
+      "about": "Opens beside the page.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fenshot.com/read/",
+     "https://news.ycombinator.com/item?id=50837604"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "the board",
+    "about": "What you can do with a position.",
+    "items": [
+     {
+      "label": "legal moves",
+      "about": "Play the moves the author writes about.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     },
+     {
+      "label": "Stockfish",
+      "about": "A chess engine, only when you ask.",
+      "sources": [
+       "https://fenshot.com/read/",
+       "https://news.ycombinator.com/item?id=50837604"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fenshot.com/read/",
+     "https://news.ycombinator.com/item?id=50837604"
+    ]
+   },
+   "sources": [
+    "https://fenshot.com/read/",
+    "https://news.ycombinator.com/item?id=50837604"
+   ],
+   "about": "Fenshot, a chess PDF reader where every diagram becomes a board"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The book is read in your browser and never uploaded, but scans of old printed books are harder than digital PDFs.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "stay",
+     "label": "Stays with you",
+     "about": "Kept on this device, reopened at your page.",
+     "items": [
+      {
+       "label": "your book",
+       "about": "Never leaves your computer.",
+       "sym": "file",
+       "sources": [
+        "https://fenshot.com/read/",
+        "https://news.ycombinator.com/item?id=50837604"
+       ]
+      },
+      {
+       "label": "your place",
+       "about": "Remembered between visits.",
+       "sym": "book",
+       "sources": [
+        "https://fenshot.com/read/",
+        "https://news.ycombinator.com/item?id=50837604"
+       ]
+      }
+     ],
+     "sources": [
+      "https://fenshot.com/read/",
+      "https://news.ycombinator.com/item?id=50837604"
+     ]
+    },
+    {
+     "id": "hard",
+     "label": "Harder",
+     "about": "You may draw a box or set the position by hand.",
+     "items": [
+      {
+       "label": "old scans",
+       "about": "Diagrams cannot always be read surely.",
+       "sym": "image",
+       "hot": true,
+       "sources": [
+        "https://fenshot.com/read/",
+        "https://news.ycombinator.com/item?id=50837604"
+       ]
+      }
+     ],
+     "sources": [
+      "https://fenshot.com/read/",
+      "https://news.ycombinator.com/item?id=50837604"
+     ]
+    }
+   ],
+   "sources": [
+    "https://fenshot.com/read/",
+    "https://news.ycombinator.com/item?id=50837604"
+   ],
+   "about": "Fenshot, a chess PDF reader where every diagram becomes a board"
+  }
+ ],
+ "title": "Fenshot, a chess PDF reader where every diagram becomes a board",
+ "land": false,
+ "audio": "50837604.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.551,
+    "text": "Reading a chess book, you stop at every diagram to set that position up on a board by hand.",
+    "cues": {
+     "diagram": 2.443,
+     "by hand": 5.398
+    }
+   },
+   {
+    "start": 6.851,
+    "end": 14.104,
+    "text": "Fenshot reads a chess book PDF in your browser, and each diagram you click becomes a board you can play."
+   },
+   {
+    "start": 14.404,
+    "end": 20.441,
+    "text": "The position opens on a board beside the page, with legal moves and Stockfish when you want it."
+   },
+   {
+    "start": 20.741,
+    "end": 28.571,
+    "text": "The book is read in your browser and never uploaded, but scans of old printed books are harder than digital PDFs."
+   }
+  ]
+ }
+}

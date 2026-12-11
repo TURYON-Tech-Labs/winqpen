@@ -1,0 +1,274 @@
+{
+ "v": 3,
+ "id": "50837017",
+ "kicker": "Show HN · Faster Fixes",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A client says the page looks wrong, over chat, with no link and no screenshot. The developer has to guess.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "client",
+     "sym": "person",
+     "about": "Reviewing a site before launch.",
+     "on": "A client",
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    },
+    {
+     "label": "vague message",
+     "sym": "chat",
+     "about": "A chat note with no page link.",
+     "on": "no link and no screenshot",
+     "hot": true,
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    },
+    {
+     "label": "developer",
+     "sym": "laptop",
+     "about": "Spends time working out what was meant.",
+     "on": "developer",
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/manucoffin/faster-fixes",
+    "https://news.ycombinator.com/item?id=50837017"
+   ],
+   "about": "Faster Fixes – Open-source Marker.io alternative with screen recordings"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Faster Fixes is a widget on the website. The reviewer records their screen and talks, and it lands in a dashboard.",
+   "form": "compare",
+   "left": {
+    "label": "Before",
+    "about": "Chat messages.",
+    "steps": [
+     {
+      "label": "vague note",
+      "about": "No page link.",
+      "hot": true,
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     },
+     {
+      "label": "guessing",
+      "about": "The developer decodes it.",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/manucoffin/faster-fixes",
+     "https://news.ycombinator.com/item?id=50837017"
+    ]
+   },
+   "right": {
+    "label": "Faster Fixes",
+    "about": "A recorded review.",
+    "steps": [
+     {
+      "label": "record and talk",
+      "about": "The reviewer speaks aloud.",
+      "hot": true,
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     },
+     {
+      "label": "dashboard",
+      "about": "Recording plus transcript.",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/manucoffin/faster-fixes",
+     "https://news.ycombinator.com/item?id=50837017"
+    ]
+   },
+   "sources": [
+    "https://github.com/manucoffin/faster-fixes",
+    "https://news.ycombinator.com/item?id=50837017"
+   ],
+   "about": "Faster Fixes – Open-source Marker.io alternative with screen recordings"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Along with the recording it captures the page address, the clicked element, console logs, network calls and the React component tree.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "Bug report",
+    "about": "What the developer receives.",
+    "parts": [
+     {
+      "label": "recording",
+      "about": "The moments before the feedback.",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     },
+     {
+      "label": "context",
+      "about": "Captured automatically.",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/manucoffin/faster-fixes",
+     "https://news.ycombinator.com/item?id=50837017"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Context",
+    "about": "Gathered without the reviewer doing anything.",
+    "items": [
+     {
+      "label": "console logs",
+      "about": "What the page printed.",
+      "on": "console logs",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     },
+     {
+      "label": "network calls",
+      "about": "Requests the page made.",
+      "on": "network calls",
+      "sources": [
+       "https://github.com/manucoffin/faster-fixes",
+       "https://news.ycombinator.com/item?id=50837017"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/manucoffin/faster-fixes",
+     "https://news.ycombinator.com/item?id=50837017"
+    ]
+   },
+   "sources": [
+    "https://github.com/manucoffin/faster-fixes",
+    "https://news.ycombinator.com/item?id=50837017"
+   ],
+   "about": "Faster Fixes – Open-source Marker.io alternative with screen recordings"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A server lets your own coding agent read the report and fix the bug. It is open source, and you can host it yourself.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "report",
+     "sym": "page",
+     "about": "The structured bug report.",
+     "on": "read the report",
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    },
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Asks for it through the server.",
+     "on": "coding agent",
+     "hot": true,
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    },
+    {
+     "label": "fix",
+     "sym": "patch",
+     "about": "A change to the code.",
+     "on": "fix the bug",
+     "sources": [
+      "https://github.com/manucoffin/faster-fixes",
+      "https://news.ycombinator.com/item?id=50837017"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/manucoffin/faster-fixes",
+    "https://news.ycombinator.com/item?id=50837017"
+   ],
+   "about": "Faster Fixes – Open-source Marker.io alternative with screen recordings"
+  }
+ ],
+ "title": "Faster Fixes – Open-source Marker.io alternative with screen recordings",
+ "land": false,
+ "audio": "50837017.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.767,
+    "text": "A client says the page looks wrong, over chat, with no link and no screenshot. The developer has to guess.",
+    "cues": {
+     "a client": 0,
+     "no link and no screenshot": 3.111,
+     "developer": 5.528
+    }
+   },
+   {
+    "start": 8.067,
+    "end": 15.725,
+    "text": "Faster Fixes is a widget on the website. The reviewer records their screen and talks, and it lands in a dashboard."
+   },
+   {
+    "start": 16.025,
+    "end": 25.199,
+    "text": "Along with the recording it captures the page address, the clicked element, console logs, network calls and the React component tree.",
+    "cues": {
+     "console logs": 4.263,
+     "network calls": 5.639
+    }
+   },
+   {
+    "start": 25.499,
+    "end": 33.627,
+    "text": "A server lets your own coding agent read the report and fix the bug. It is open source, and you can host it yourself.",
+    "cues": {
+     "read the report": 2.129,
+     "coding agent": 1.449,
+     "fix the bug": 3.611
+    }
+   }
+  ]
+ }
+}

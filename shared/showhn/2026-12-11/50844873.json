@@ -1,0 +1,259 @@
+{
+ "v": 3,
+ "id": "50844873",
+ "kicker": "Show HN · Aurral",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your music lives on a streaming service you rent, with its recommendations and playlists inside it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "Your music",
+     "about": "A listener.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    },
+    {
+     "label": "streaming service",
+     "sym": "cloud",
+     "on": "streaming service",
+     "about": "Like Spotify.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    },
+    {
+     "label": "playlists",
+     "sym": "chat",
+     "on": "playlists",
+     "hot": true,
+     "about": "Kept on their side.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/lklynet/aurral",
+    "https://news.ycombinator.com/item?id=50844873"
+   ],
+   "about": "Aurral – Open-source music server and desktop app to replace Spotify"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Aurral is an open source music server and desktop app that you run yourself to discover, download and play music.",
+   "form": "compare",
+   "left": {
+    "label": "Rented",
+    "about": "A streaming app.",
+    "steps": [
+     {
+      "label": "their library",
+      "about": "You can lose it.",
+      "sources": [
+       "https://github.com/lklynet/aurral",
+       "https://news.ycombinator.com/item?id=50844873"
+      ]
+     },
+     {
+      "label": "their picks",
+      "about": "Their algorithm.",
+      "sources": [
+       "https://github.com/lklynet/aurral",
+       "https://news.ycombinator.com/item?id=50844873"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lklynet/aurral",
+     "https://news.ycombinator.com/item?id=50844873"
+    ]
+   },
+   "right": {
+    "label": "Aurral",
+    "about": "Your own server.",
+    "steps": [
+     {
+      "label": "your library",
+      "about": "Tagged and checked.",
+      "sources": [
+       "https://github.com/lklynet/aurral",
+       "https://news.ycombinator.com/item?id=50844873"
+      ]
+     },
+     {
+      "label": "your picks",
+      "about": "With a reason each.",
+      "sources": [
+       "https://github.com/lklynet/aurral",
+       "https://news.ycombinator.com/item?id=50844873"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lklynet/aurral",
+     "https://news.ycombinator.com/item?id=50844873"
+    ]
+   },
+   "sources": [
+    "https://github.com/lklynet/aurral",
+    "https://news.ycombinator.com/item?id=50844873"
+   ],
+   "about": "Aurral – Open-source music server and desktop app to replace Spotify"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Flows turn your taste into scheduled playlists that fetch their own tracks and rotate on their own.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your taste",
+     "sym": "star",
+     "on": "your taste",
+     "about": "From what you play.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    },
+    {
+     "label": "flow",
+     "sym": "calendar",
+     "on": "scheduled playlists",
+     "hot": true,
+     "about": "A scheduled playlist.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    },
+    {
+     "label": "new tracks",
+     "sym": "disk",
+     "on": "fetch their own tracks",
+     "about": "Grabbed for you.",
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    }
+   ],
+   "via": [
+    "schedules",
+    "downloads"
+   ],
+   "sources": [
+    "https://github.com/lklynet/aurral",
+    "https://news.ycombinator.com/item?id=50844873"
+   ],
+   "about": "Aurral – Open-source music server and desktop app to replace Spotify"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Aurral Connect gives your server an address for five dollars a month. Your own domain or Tailscale does the same for free.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "p",
+     "label": "Paid",
+     "about": "Optional.",
+     "items": [
+      {
+       "label": "Connect",
+       "sym": "coin",
+       "about": "Five dollars a month.",
+       "sources": [
+        "https://github.com/lklynet/aurral",
+        "https://news.ycombinator.com/item?id=50844873"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "Free",
+     "about": "Same result.",
+     "items": [
+      {
+       "label": "own domain",
+       "sym": "globe",
+       "about": "Or Tailscale.",
+       "sources": [
+        "https://github.com/lklynet/aurral",
+        "https://news.ycombinator.com/item?id=50844873"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/lklynet/aurral",
+      "https://news.ycombinator.com/item?id=50844873"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/lklynet/aurral",
+    "https://news.ycombinator.com/item?id=50844873"
+   ],
+   "about": "Aurral – Open-source music server and desktop app to replace Spotify"
+  }
+ ],
+ "title": "Aurral – Open-source music server and desktop app to replace Spotify",
+ "land": false,
+ "audio": "50844873.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.679,
+    "text": "Your music lives on a streaming service you rent, with its recommendations and playlists inside it.",
+    "cues": {
+     "your music": 0,
+     "streaming service": 1.467,
+     "playlists": 4.788
+    }
+   },
+   {
+    "start": 6.979,
+    "end": 14.915,
+    "text": "Aurral is an open source music server and desktop app that you run yourself to discover, download and play music."
+   },
+   {
+    "start": 15.215,
+    "end": 21.401,
+    "text": "Flows turn your taste into scheduled playlists that fetch their own tracks and rotate on their own.",
+    "cues": {
+     "your taste": 0.952,
+     "scheduled playlists": 1.578,
+     "fetch their own tracks": 2.931
+    }
+   },
+   {
+    "start": 21.701,
+    "end": 30.064,
+    "text": "Aurral Connect gives your server an address for five dollars a month. Your own domain or Tailscale does the same for free."
+   }
+  ]
+ }
+}

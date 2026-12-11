@@ -1,0 +1,256 @@
+{
+ "v": 3,
+ "id": "50847798",
+ "kicker": "Show HN · Lingey Ping",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In Nepal a tall bamboo swing goes up for Dashain. This page lets you ride one in your browser.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "village",
+     "about": "Nepal at Dashain time.",
+     "sym": "house",
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    },
+    {
+     "label": "bamboo swing",
+     "about": "Four tall poles hold it up.",
+     "sym": "tool",
+     "on": "bamboo swing",
+     "hot": true,
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    },
+    {
+     "label": "browser",
+     "about": "Where you ride it.",
+     "sym": "browser",
+     "on": "your browser",
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    }
+   ],
+   "sources": [
+    "https://lingey-ping.vercel.app",
+    "https://news.ycombinator.com/item?id=50847798"
+   ],
+   "about": "Lingey Ping – A giant bamboo swing you can ride in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You can ride in first person or third person, and hold space to swing higher.",
+   "form": "compare",
+   "left": {
+    "label": "First person",
+    "about": "You see through the rider's eyes.",
+    "steps": [
+     {
+      "label": "eyes",
+      "about": "The rider's view.",
+      "sources": [
+       "https://lingey-ping.vercel.app",
+       "https://news.ycombinator.com/item?id=50847798"
+      ]
+     },
+     {
+      "label": "mountains",
+      "about": "Snow capped peaks ahead.",
+      "sources": [
+       "https://lingey-ping.vercel.app",
+       "https://news.ycombinator.com/item?id=50847798"
+      ]
+     }
+    ],
+    "sources": [
+     "https://lingey-ping.vercel.app",
+     "https://news.ycombinator.com/item?id=50847798"
+    ]
+   },
+   "right": {
+    "label": "Third person",
+    "about": "You watch the rider from outside.",
+    "steps": [
+     {
+      "label": "rider",
+      "about": "Seen on the swing.",
+      "sources": [
+       "https://lingey-ping.vercel.app",
+       "https://news.ycombinator.com/item?id=50847798"
+      ]
+     },
+     {
+      "label": "swing",
+      "about": "Rising higher as you hold space.",
+      "hot": true,
+      "sources": [
+       "https://lingey-ping.vercel.app",
+       "https://news.ycombinator.com/item?id=50847798"
+      ]
+     }
+    ],
+    "sources": [
+     "https://lingey-ping.vercel.app",
+     "https://news.ycombinator.com/item?id=50847798"
+    ]
+   },
+   "sources": [
+    "https://lingey-ping.vercel.app",
+    "https://news.ycombinator.com/item?id=50847798"
+   ],
+   "about": "Lingey Ping – A giant bamboo swing you can ride in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "No models, images or sound files are loaded. TypeScript code builds terrain, village, swing, rider and sky when the page opens.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "scene",
+     "about": "Terrain, village, swing, rider, sky and sound.",
+     "sym": "image",
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    },
+    {
+     "label": "TypeScript code",
+     "about": "Generates every part on load.",
+     "sym": "code",
+     "hot": true,
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    },
+    {
+     "label": "three.js",
+     "about": "The only library used.",
+     "sym": "layers",
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    }
+   ],
+   "sources": [
+    "https://lingey-ping.vercel.app",
+    "https://news.ycombinator.com/item?id=50847798"
+   ],
+   "about": "Lingey Ping – A giant bamboo swing you can ride in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says it is too heavy for phones, so use a laptop or desktop.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "ok",
+     "label": "Runs well",
+     "about": "What the maker built for.",
+     "items": [
+      {
+       "label": "laptop",
+       "about": "Mouse and keys.",
+       "sym": "laptop",
+       "hot": true,
+       "sources": [
+        "https://lingey-ping.vercel.app",
+        "https://news.ycombinator.com/item?id=50847798"
+       ]
+      },
+      {
+       "label": "desktop",
+       "about": "Up to four K.",
+       "sym": "chip",
+       "sources": [
+        "https://lingey-ping.vercel.app",
+        "https://news.ycombinator.com/item?id=50847798"
+       ]
+      }
+     ],
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Too heavy",
+     "about": "The maker advises against it.",
+     "items": [
+      {
+       "label": "phone",
+       "about": "Too heavy for it.",
+       "sym": "phone",
+       "sources": [
+        "https://lingey-ping.vercel.app",
+        "https://news.ycombinator.com/item?id=50847798"
+       ]
+      }
+     ],
+     "sources": [
+      "https://lingey-ping.vercel.app",
+      "https://news.ycombinator.com/item?id=50847798"
+     ]
+    }
+   ],
+   "sources": [
+    "https://lingey-ping.vercel.app",
+    "https://news.ycombinator.com/item?id=50847798"
+   ],
+   "about": "Lingey Ping – A giant bamboo swing you can ride in the browser"
+  }
+ ],
+ "title": "Lingey Ping – A giant bamboo swing you can ride in the browser",
+ "audio": "50847798.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.212,
+    "text": "In Nepal a tall bamboo swing goes up for Dashain. This page lets you ride one in your browser.",
+    "cues": {
+     "bamboo swing": 0.94,
+     "your browser": 5.646
+    }
+   },
+   {
+    "start": 7.512,
+    "end": 12.653,
+    "text": "You can ride in first person or third person, and hold space to swing higher."
+   },
+   {
+    "start": 12.953,
+    "end": 23.065,
+    "text": "No models, images or sound files are loaded. TypeScript code builds terrain, village, swing, rider and sky when the page opens."
+   },
+   {
+    "start": 23.365,
+    "end": 28.485,
+    "text": "Its maker says it is too heavy for phones, so use a laptop or desktop."
+   }
+  ]
+ },
+ "land": false
+}

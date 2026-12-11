@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50838219",
+ "kicker": "Show HN · Dulling Index",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Frontier labs may run models inside that the public never gets, and the size of that gap is hard to see.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Inside labs",
+     "about": "Models the labs run themselves.",
+     "items": [
+      {
+       "label": "internal model",
+       "sym": "model",
+       "about": "May be ahead of public ones.",
+       "sources": [
+        "https://callmeloui.github.io/dulling-index/",
+        "https://news.ycombinator.com/item?id=50838219"
+       ]
+      }
+     ],
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Public",
+     "about": "What the labs release.",
+     "items": [
+      {
+       "label": "public model",
+       "sym": "model",
+       "about": "What outsiders can test.",
+       "sources": [
+        "https://callmeloui.github.io/dulling-index/",
+        "https://news.ycombinator.com/item?id=50838219"
+       ]
+      }
+     ],
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://callmeloui.github.io/dulling-index/",
+    "https://news.ycombinator.com/item?id=50838219"
+   ],
+   "about": "The Dulling Index – Live tracker for the public/private AI gap"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The Dulling Index is a live tracker built on public Epoch A I data, updated every week, that measures that gap.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Epoch data",
+     "sym": "db",
+     "on": "Epoch A I data",
+     "about": "Public records.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "tracker",
+     "sym": "chart",
+     "on": "live tracker",
+     "about": "Updated every Monday.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "the gap",
+     "sym": "scales",
+     "on": "gap",
+     "hot": true,
+     "about": "Inside versus public.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    }
+   ],
+   "sources": [
+    "https://callmeloui.github.io/dulling-index/",
+    "https://news.ycombinator.com/item?id=50838219"
+   ],
+   "about": "The Dulling Index – Live tracker for the public/private AI gap"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It works in steps: the overhang first, then the release lag, then the dulling index, with confounders listed after.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "dulling index",
+     "sym": "meter",
+     "on": "dulling index",
+     "about": "Whether labs throttle public models.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "release lag",
+     "sym": "clock",
+     "on": "release lag",
+     "about": "How long before release.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "overhang",
+     "sym": "layers",
+     "on": "overhang",
+     "about": "The gap itself.",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://callmeloui.github.io/dulling-index/",
+    "https://news.ycombinator.com/item?id=50838219"
+   ],
+   "about": "The Dulling Index – Live tracker for the public/private AI gap"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A November audit put one lab's internal research speedup near one point nine times, within a range of one point five to two point eight.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "low",
+     "on": "one point five",
+     "about": "Low end of the range.",
+     "value": 1.5,
+     "show": "1.5 times",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "estimate",
+     "on": "one point nine",
+     "about": "The audit's central figure.",
+     "value": 1.9,
+     "show": "1.9 times",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    },
+    {
+     "label": "high",
+     "on": "two point eight",
+     "about": "High end of the range.",
+     "value": 2.8,
+     "show": "2.8 times",
+     "sources": [
+      "https://callmeloui.github.io/dulling-index/",
+      "https://news.ycombinator.com/item?id=50838219"
+     ]
+    }
+   ],
+   "label": "speedup",
+   "sources": [
+    "https://callmeloui.github.io/dulling-index/",
+    "https://news.ycombinator.com/item?id=50838219"
+   ],
+   "about": "The Dulling Index – Live tracker for the public/private AI gap"
+  }
+ ],
+ "title": "The Dulling Index – Live tracker for the public/private AI gap",
+ "land": false,
+ "audio": "50838219.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.511,
+    "text": "Frontier labs may run models inside that the public never gets, and the size of that gap is hard to see."
+   },
+   {
+    "start": 7.811,
+    "end": 15.704,
+    "text": "The Dulling Index is a live tracker built on public Epoch A I data, updated every week, that measures that gap.",
+    "cues": {
+     "epoch a i data": 3.259,
+     "live tracker": 1.473,
+     "gap": 7.284
+    }
+   },
+   {
+    "start": 16.004,
+    "end": 23.556,
+    "text": "It works in steps: the overhang first, then the release lag, then the dulling index, with confounders listed after.",
+    "cues": {
+     "dulling index": 4.302,
+     "release lag": 3.094,
+     "overhang": 1.647
+    }
+   },
+   {
+    "start": 23.856,
+    "end": 33.755,
+    "text": "A November audit put one lab's internal research speedup near one point nine times, within a range of one point five to two point eight.",
+    "cues": {
+     "one point five": 6.972,
+     "one point nine": 3.802,
+     "two point eight": 8.561
+    }
+   }
+  ]
+ }
+}

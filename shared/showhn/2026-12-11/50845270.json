@@ -1,0 +1,119 @@
+{
+ "v": 3,
+ "id": "50845270",
+ "kicker": "Show HN · The Last Waltz in Chinese",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By the post, this is a Mandarin version of The Last Waltz, its maker says, made in twelve days with three point three billion tokens.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "The Last Waltz",
+     "about": "A seventies concert film.",
+     "sym": "video",
+     "on": "The Last Waltz",
+     "sources": [
+      "https://twitter.com/aaaronwill/status/2131095971203620966",
+      "https://news.ycombinator.com/item?id=50845270"
+     ]
+    },
+    {
+     "label": "Mandarin",
+     "about": "New natural translation.",
+     "sym": "chat",
+     "on": "Mandarin version",
+     "hot": true,
+     "sources": [
+      "https://twitter.com/aaaronwill/status/2131095971203620966",
+      "https://news.ycombinator.com/item?id=50845270"
+     ]
+    }
+   ],
+   "sources": [
+    "https://twitter.com/aaaronwill/status/2131095971203620966",
+    "https://news.ycombinator.com/item?id=50845270"
+   ],
+   "about": "The Last Waltz, but in Chinese"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says Mandarin singers often join syllables together, a thing learned while making it, and hopes it brings new listeners to the band.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Learned",
+     "about": "In the making.",
+     "items": [
+      {
+       "label": "joined syllables",
+       "about": "Common in Mandarin singing.",
+       "sym": "sound",
+       "sources": [
+        "https://twitter.com/aaaronwill/status/2131095971203620966",
+        "https://news.ycombinator.com/item?id=50845270"
+       ]
+      }
+     ],
+     "sources": [
+      "https://twitter.com/aaaronwill/status/2131095971203620966",
+      "https://news.ycombinator.com/item?id=50845270"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Hoped",
+     "about": "The aim.",
+     "items": [
+      {
+       "label": "new listeners",
+       "about": "Mandarin speakers.",
+       "sym": "people",
+       "sources": [
+        "https://twitter.com/aaaronwill/status/2131095971203620966",
+        "https://news.ycombinator.com/item?id=50845270"
+       ]
+      }
+     ],
+     "sources": [
+      "https://twitter.com/aaaronwill/status/2131095971203620966",
+      "https://news.ycombinator.com/item?id=50845270"
+     ]
+    }
+   ],
+   "sources": [
+    "https://twitter.com/aaaronwill/status/2131095971203620966",
+    "https://news.ycombinator.com/item?id=50845270"
+   ],
+   "about": "The Last Waltz, but in Chinese"
+  }
+ ],
+ "title": "The Last Waltz, but in Chinese",
+ "land": false,
+ "audio": "50845270.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.729,
+    "text": "By the post, this is a Mandarin version of The Last Waltz, its maker says, made in twelve days with three point three billion tokens.",
+    "cues": {
+     "the last waltz": 2.727,
+     "mandarin version": 1.399
+    }
+   },
+   {
+    "start": 10.029,
+    "end": 19.331,
+    "text": "Its maker says Mandarin singers often join syllables together, a thing learned while making it, and hopes it brings new listeners to the band."
+   }
+  ]
+ }
+}

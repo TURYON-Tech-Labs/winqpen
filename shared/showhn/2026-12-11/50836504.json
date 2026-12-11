@@ -1,0 +1,270 @@
+{
+ "v": 3,
+ "id": "50836504",
+ "kicker": "Show HN · seek.rent",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Official rent data sits in many places, from statistics offices to housing ministries to tenancy bonds.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "statistics office",
+     "sym": "building",
+     "on": "statistics offices",
+     "about": "National figures.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    },
+    {
+     "label": "housing ministry",
+     "sym": "bank",
+     "on": "housing ministries",
+     "about": "Another publisher.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    },
+    {
+     "label": "tenancy bonds",
+     "sym": "file",
+     "on": "tenancy bonds",
+     "hot": true,
+     "about": "Deposit records.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seek.rent",
+    "https://news.ycombinator.com/item?id=50836504"
+   ],
+   "about": "Mapping official rent data for the US and globally, back to 2006"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "seek.rent maps what rent costs from official sources only, and a slider plays the map through every published period.",
+   "form": "zoom",
+   "whole": {
+    "label": "seek.rent",
+    "about": "Thirty three countries mapped.",
+    "parts": [
+     {
+      "label": "Rent map",
+      "about": "Counties and ZIP codes in the US.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     },
+     {
+      "label": "Time slider",
+      "about": "Plays through periods.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seek.rent",
+     "https://news.ycombinator.com/item?id=50836504"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Time slider",
+    "about": "Rent over time.",
+    "items": [
+     {
+      "label": "Published periods",
+      "about": "The US from two thousand six.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     },
+     {
+      "label": "Today's money",
+      "about": "Adjusted by official inflation.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seek.rent",
+     "https://news.ycombinator.com/item?id=50836504"
+    ]
+   },
+   "sources": [
+    "https://seek.rent",
+    "https://news.ycombinator.com/item?id=50836504"
+   ],
+   "about": "Mapping official rent data for the US and globally, back to 2006"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A calendar of one hundred eighty two scheduled publications drives a daily job that refetches, tests and publishes new files.",
+   "form": "flow",
+   "via": [
+    "due",
+    "runs"
+   ],
+   "steps": [
+    {
+     "label": "calendar",
+     "sym": "calendar",
+     "on": "calendar",
+     "about": "Scheduled publications across forty nine sources.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    },
+    {
+     "label": "daily job",
+     "sym": "gear",
+     "on": "daily job",
+     "hot": true,
+     "about": "A GitHub Action.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    },
+    {
+     "label": "new files",
+     "sym": "cache",
+     "on": "new files",
+     "about": "Immutable, named by vintage.",
+     "sources": [
+      "https://seek.rent",
+      "https://news.ycombinator.com/item?id=50836504"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seek.rent",
+    "https://news.ycombinator.com/item?id=50836504"
+   ],
+   "about": "Mapping official rent data for the US and globally, back to 2006"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "What cannot be fetched becomes an issue, and a Claude agent adapts the parser and opens a pull request for review.",
+   "form": "compare",
+   "left": {
+    "label": "Automatic",
+    "about": "When a fetch works.",
+    "steps": [
+     {
+      "label": "Daily action",
+      "about": "Refetch and rebuild.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     },
+     {
+      "label": "Data tests",
+      "about": "Gates before publishing.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seek.rent",
+     "https://news.ycombinator.com/item?id=50836504"
+    ]
+   },
+   "right": {
+    "label": "Agent",
+    "about": "When it does not.",
+    "steps": [
+     {
+      "label": "Data due issue",
+      "about": "Raised for the rest.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     },
+     {
+      "label": "Pull request",
+      "about": "The maker queues judgement calls.",
+      "sources": [
+       "https://seek.rent",
+       "https://news.ycombinator.com/item?id=50836504"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seek.rent",
+     "https://news.ycombinator.com/item?id=50836504"
+    ]
+   },
+   "sources": [
+    "https://seek.rent",
+    "https://news.ycombinator.com/item?id=50836504"
+   ],
+   "about": "Mapping official rent data for the US and globally, back to 2006"
+  }
+ ],
+ "title": "Mapping official rent data for the US and globally, back to 2006",
+ "land": false,
+ "audio": "50836504.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.023,
+    "text": "Official rent data sits in many places, from statistics offices to housing ministries to tenancy bonds.",
+    "cues": {
+     "statistics offices": 3.041,
+     "housing ministries": 4.796,
+     "tenancy bonds": 6.297
+    }
+   },
+   {
+    "start": 8.323,
+    "end": 16.109,
+    "text": "seek.rent maps what rent costs from official sources only, and a slider plays the map through every published period."
+   },
+   {
+    "start": 16.409,
+    "end": 25.732,
+    "text": "A calendar of one hundred eighty two scheduled publications drives a daily job that refetches, tests and publishes new files.",
+    "cues": {
+     "calendar": 0.478,
+     "daily job": 4.427,
+     "new files": 8.321
+    }
+   },
+   {
+    "start": 26.032,
+    "end": 33.925,
+    "text": "What cannot be fetched becomes an issue, and a Claude agent adapts the parser and opens a pull request for review."
+   }
+  ]
+ }
+}

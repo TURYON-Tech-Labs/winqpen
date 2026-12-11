@@ -1,0 +1,131 @@
+{
+ "v": 3,
+ "id": "50845482",
+ "kicker": "Show HN · palmOS.css",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this recreates the look of the old Palm OS in plain CSS, so it runs as a web page.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "old Palm",
+     "about": "A handheld from the early two thousands.",
+     "sym": "phone",
+     "on": "Palm OS",
+     "sources": [
+      "https://johnnywon.github.io/palmOS.css/duo/",
+      "https://news.ycombinator.com/item?id=50845482"
+     ]
+    },
+    {
+     "label": "CSS",
+     "about": "Styling written for the web.",
+     "sym": "code",
+     "on": "CSS",
+     "sources": [
+      "https://johnnywon.github.io/palmOS.css/duo/",
+      "https://news.ycombinator.com/item?id=50845482"
+     ]
+    },
+    {
+     "label": "web page",
+     "about": "Runs in a browser.",
+     "sym": "browser",
+     "on": "web page",
+     "hot": true,
+     "sources": [
+      "https://johnnywon.github.io/palmOS.css/duo/",
+      "https://news.ycombinator.com/item?id=50845482"
+     ]
+    }
+   ],
+   "sources": [
+    "https://johnnywon.github.io/palmOS.css/duo/",
+    "https://news.ycombinator.com/item?id=50845482"
+   ],
+   "about": "PalmOS.css – a faithful CSS recreation of the Palm OS for web"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The demo shows a foldable device with eighteen apps built in CSS, and says it is unaffiliated with Palm.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "made",
+     "label": "In the demo",
+     "about": "A foldable device with a three D skin.",
+     "items": [
+      {
+       "label": "eighteen apps",
+       "about": "Address book, calculator, memo pad and more.",
+       "sym": "phone",
+       "sources": [
+        "https://johnnywon.github.io/palmOS.css/duo/",
+        "https://news.ycombinator.com/item?id=50845482"
+       ]
+      }
+     ],
+     "sources": [
+      "https://johnnywon.github.io/palmOS.css/duo/",
+      "https://news.ycombinator.com/item?id=50845482"
+     ]
+    },
+    {
+     "id": "not",
+     "label": "Not claimed",
+     "about": "An independent project under the M I T license.",
+     "items": [
+      {
+       "label": "Palm itself",
+       "about": "No affiliation.",
+       "sym": "building",
+       "hot": true,
+       "sources": [
+        "https://johnnywon.github.io/palmOS.css/duo/",
+        "https://news.ycombinator.com/item?id=50845482"
+       ]
+      }
+     ],
+     "sources": [
+      "https://johnnywon.github.io/palmOS.css/duo/",
+      "https://news.ycombinator.com/item?id=50845482"
+     ]
+    }
+   ],
+   "sources": [
+    "https://johnnywon.github.io/palmOS.css/duo/",
+    "https://news.ycombinator.com/item?id=50845482"
+   ],
+   "about": "PalmOS.css – a faithful CSS recreation of the Palm OS for web"
+  }
+ ],
+ "audio": "50845482.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.3,
+    "text": "By its title, this recreates the look of the old Palm OS in plain CSS, so it runs as a web page.",
+    "cues": {
+     "palm os": 2.679,
+     "css": 4.471,
+     "web page": 6.797
+    }
+   },
+   {
+    "start": 8.6,
+    "end": 16.195,
+    "text": "The demo shows a foldable device with eighteen apps built in CSS, and says it is unaffiliated with Palm."
+   }
+  ]
+ },
+ "title": "PalmOS.css – a faithful CSS recreation of the Palm OS for web",
+ "land": false
+}

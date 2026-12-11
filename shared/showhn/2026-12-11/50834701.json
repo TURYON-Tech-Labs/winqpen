@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50834701",
+ "kicker": "Show HN · Offgrid",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this is an app for running open source language models on a phone with no connection.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "phone",
+     "sym": "phone",
+     "on": "phone",
+     "about": "Where the app runs.",
+     "sources": [
+      "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+      "https://news.ycombinator.com/item?id=50834701"
+     ]
+    },
+    {
+     "label": "open model",
+     "sym": "model",
+     "on": "open source language models",
+     "about": "A language model with open weights.",
+     "sources": [
+      "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+      "https://news.ycombinator.com/item?id=50834701"
+     ]
+    },
+    {
+     "label": "no connection",
+     "sym": "wifi",
+     "on": "no connection",
+     "hot": true,
+     "about": "Offline, by the title.",
+     "sources": [
+      "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+      "https://news.ycombinator.com/item?id=50834701"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+    "https://news.ycombinator.com/item?id=50834701"
+   ],
+   "about": "Use open source LLMs on your phone offline"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page could not be read, so how it works is unknown. The title says only that it runs offline.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "on",
+     "label": "On the phone",
+     "about": "What the title promises.",
+     "items": [
+      {
+       "label": "model",
+       "sym": "model",
+       "about": "Chats run here.",
+       "sources": [
+        "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+        "https://news.ycombinator.com/item?id=50834701"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+      "https://news.ycombinator.com/item?id=50834701"
+     ]
+    },
+    {
+     "id": "off",
+     "label": "Not needed",
+     "about": "By its title, no network.",
+     "items": [
+      {
+       "label": "cloud",
+       "sym": "cloud",
+       "about": "Not required.",
+       "sources": [
+        "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+        "https://news.ycombinator.com/item?id=50834701"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+      "https://news.ycombinator.com/item?id=50834701"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/sg/app/offgrid-local-ai-chat/id6839043851",
+    "https://news.ycombinator.com/item?id=50834701"
+   ],
+   "about": "Use open source LLMs on your phone offline"
+  }
+ ],
+ "title": "Use open source LLMs on your phone offline",
+ "land": false,
+ "audio": "50834701.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.041,
+    "text": "By its title, this is an app for running open source language models on a phone with no connection.",
+    "cues": {
+     "phone": 4.82,
+     "open source language models": 2.294,
+     "no connection": 5.316
+    }
+   },
+   {
+    "start": 7.341,
+    "end": 14.616,
+    "text": "The page could not be read, so how it works is unknown. The title says only that it runs offline."
+   }
+  ]
+ }
+}

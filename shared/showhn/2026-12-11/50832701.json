@@ -1,0 +1,133 @@
+{
+ "v": 3,
+ "id": "50832701",
+ "kicker": "Show HN · WorldIslands",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, WorldIslands is a geography game where you grow an island as you learn.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "geography game",
+     "sym": "globe",
+     "on": "geography game",
+     "about": "A game about places on the map.",
+     "sources": [
+      "https://worldislands.org",
+      "https://news.ycombinator.com/item?id=50832701"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "The player learns names as they play.",
+     "sources": [
+      "https://worldislands.org",
+      "https://news.ycombinator.com/item?id=50832701"
+     ]
+    },
+    {
+     "label": "your island",
+     "sym": "map",
+     "on": "grow an island",
+     "hot": true,
+     "about": "The island grows with what you learn.",
+     "sources": [
+      "https://worldislands.org",
+      "https://news.ycombinator.com/item?id=50832701"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://worldislands.org",
+    "https://news.ycombinator.com/item?id=50832701"
+   ],
+   "about": "WorldIslands, a geography game where you grow an island as you learn"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page adds that names stick when shapes click, with detailed coastlines and a world to explore.",
+   "form": "zoom",
+   "whole": {
+    "label": "The world",
+    "about": "The page promises a world to explore.",
+    "parts": [
+     {
+      "label": "Names",
+      "about": "Place names to learn.",
+      "sources": [
+       "https://worldislands.org",
+       "https://news.ycombinator.com/item?id=50832701"
+      ]
+     },
+     {
+      "label": "Shapes",
+      "about": "Coastlines drawn in detail.",
+      "sources": [
+       "https://worldislands.org",
+       "https://news.ycombinator.com/item?id=50832701"
+      ]
+     }
+    ],
+    "sources": [
+     "https://worldislands.org",
+     "https://news.ycombinator.com/item?id=50832701"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Coastlines",
+    "about": "The page says the coastlines are detailed.",
+    "items": [
+     {
+      "label": "Shape",
+      "about": "Shapes are how it says names stick.",
+      "sources": [
+       "https://worldislands.org",
+       "https://news.ycombinator.com/item?id=50832701"
+      ]
+     }
+    ],
+    "sources": [
+     "https://worldislands.org",
+     "https://news.ycombinator.com/item?id=50832701"
+    ]
+   },
+   "sources": [
+    "https://worldislands.org",
+    "https://news.ycombinator.com/item?id=50832701"
+   ],
+   "about": "WorldIslands, a geography game where you grow an island as you learn"
+  }
+ ],
+ "title": "WorldIslands, a geography game where you grow an island as you learn",
+ "land": false,
+ "audio": "50832701.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.529,
+    "text": "By its title, WorldIslands is a geography game where you grow an island as you learn.",
+    "cues": {
+     "geography game": 2.094,
+     "you": 3.613,
+     "grow an island": 3.74
+    }
+   },
+   {
+    "start": 6.829,
+    "end": 13.464,
+    "text": "Its page adds that names stick when shapes click, with detailed coastlines and a world to explore."
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50842035",
+ "kicker": "Show HN · Snapshot converter",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You saved a web page as a snapshot file, and now want clean text or a printable copy of it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "snapshot",
+     "sym": "page",
+     "on": "snapshot file",
+     "about": "A saved web page.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    },
+    {
+     "label": "messy file",
+     "sym": "file",
+     "about": "Not easy to reuse.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    },
+    {
+     "label": "clean copy",
+     "sym": "book",
+     "hot": true,
+     "about": "What you want.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    }
+   ],
+   "sources": [
+    "https://snapshot.hamsterbase.com/",
+    "https://news.ycombinator.com/item?id=50842035"
+   ],
+   "about": "Convert HTML, Mhtml, and WebArchive Snapshots to Markdown/PDF Locally"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The converter turns saved pages into clean Markdown, long PNG images or printable PDFs.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "snapshot",
+     "sym": "page",
+     "about": "HTML, MHTML or WebArchive.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    },
+    {
+     "label": "converter",
+     "sym": "gear",
+     "on": "converter",
+     "about": "Runs on the page.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    },
+    {
+     "label": "Markdown or PDF",
+     "sym": "file",
+     "on": "Markdown, long PNG images or printable PDFs",
+     "hot": true,
+     "about": "Or a long image.",
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    }
+   ],
+   "sources": [
+    "https://snapshot.hamsterbase.com/",
+    "https://news.ycombinator.com/item?id=50842035"
+   ],
+   "about": "Convert HTML, Mhtml, and WebArchive Snapshots to Markdown/PDF Locally"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Parsing, conversion and export all run inside your browser, and the page has no upload endpoint.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "In your browser",
+     "about": "Everything happens here.",
+     "items": [
+      {
+       "label": "parsing",
+       "sym": "browser",
+       "about": "Reads the snapshot.",
+       "sources": [
+        "https://snapshot.hamsterbase.com/",
+        "https://news.ycombinator.com/item?id=50842035"
+       ]
+      },
+      {
+       "label": "export",
+       "sym": "file",
+       "about": "Writes the files.",
+       "sources": [
+        "https://snapshot.hamsterbase.com/",
+        "https://news.ycombinator.com/item?id=50842035"
+       ]
+      }
+     ],
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "No server",
+     "about": "Nothing is uploaded.",
+     "items": [
+      {
+       "label": "upload",
+       "sym": "cloud",
+       "about": "There is no endpoint.",
+       "sources": [
+        "https://snapshot.hamsterbase.com/",
+        "https://news.ycombinator.com/item?id=50842035"
+       ]
+      }
+     ],
+     "sources": [
+      "https://snapshot.hamsterbase.com/",
+      "https://news.ycombinator.com/item?id=50842035"
+     ]
+    }
+   ],
+   "sources": [
+    "https://snapshot.hamsterbase.com/",
+    "https://news.ycombinator.com/item?id=50842035"
+   ],
+   "about": "Convert HTML, Mhtml, and WebArchive Snapshots to Markdown/PDF Locally"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It strips navigation bars, sidebars and ads, and keeps the title, headings, lists, code blocks and tables.",
+   "form": "compare",
+   "left": {
+    "label": "Saved page",
+    "about": "Everything on screen.",
+    "steps": [
+     {
+      "label": "navigation",
+      "about": "Menus and sidebars.",
+      "sources": [
+       "https://snapshot.hamsterbase.com/",
+       "https://news.ycombinator.com/item?id=50842035"
+      ]
+     },
+     {
+      "label": "ads",
+      "about": "Extras around the text.",
+      "sources": [
+       "https://snapshot.hamsterbase.com/",
+       "https://news.ycombinator.com/item?id=50842035"
+      ]
+     }
+    ],
+    "sources": [
+     "https://snapshot.hamsterbase.com/",
+     "https://news.ycombinator.com/item?id=50842035"
+    ]
+   },
+   "right": {
+    "label": "Markdown",
+    "about": "The main content.",
+    "steps": [
+     {
+      "label": "title and author",
+      "about": "When the page gives them.",
+      "sources": [
+       "https://snapshot.hamsterbase.com/",
+       "https://news.ycombinator.com/item?id=50842035"
+      ]
+     },
+     {
+      "label": "headings, tables",
+      "about": "The article itself.",
+      "sources": [
+       "https://snapshot.hamsterbase.com/",
+       "https://news.ycombinator.com/item?id=50842035"
+      ]
+     }
+    ],
+    "sources": [
+     "https://snapshot.hamsterbase.com/",
+     "https://news.ycombinator.com/item?id=50842035"
+    ]
+   },
+   "sources": [
+    "https://snapshot.hamsterbase.com/",
+    "https://news.ycombinator.com/item?id=50842035"
+   ],
+   "about": "Convert HTML, Mhtml, and WebArchive Snapshots to Markdown/PDF Locally"
+  }
+ ],
+ "title": "Convert HTML, Mhtml, and WebArchive Snapshots to Markdown/PDF Locally",
+ "land": false,
+ "audio": "50842035.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.785,
+    "text": "You saved a web page as a snapshot file, and now want clean text or a printable copy of it.",
+    "cues": {
+     "snapshot file": 1.74
+    }
+   },
+   {
+    "start": 7.085,
+    "end": 14.701,
+    "text": "The converter turns saved pages into clean Markdown, long PNG images or printable PDFs.",
+    "cues": {
+     "converter": 0.286,
+     "markdown, long png images or printable pdfs": 2.554
+    }
+   },
+   {
+    "start": 15.001,
+    "end": 22.02,
+    "text": "Parsing, conversion and export all run inside your browser, and the page has no upload endpoint."
+   },
+   {
+    "start": 22.32,
+    "end": 29.915,
+    "text": "It strips navigation bars, sidebars and ads, and keeps the title, headings, lists, code blocks and tables."
+   }
+  ]
+ }
+}

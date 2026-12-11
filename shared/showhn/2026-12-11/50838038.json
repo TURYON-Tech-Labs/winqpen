@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50838038",
+ "kicker": "Show HN · Isora",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You run pip install and it says no solution. Two packages want incompatible versions, and you are left guessing.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "pip install",
+     "about": "Your requirements.",
+     "sym": "terminal",
+     "on": "pip install",
+     "sources": [
+      "https://github.com/lmwmason/Isora",
+      "https://news.ycombinator.com/item?id=50838038"
+     ]
+    },
+    {
+     "label": "no solution",
+     "about": "Versions conflict.",
+     "sym": "warning",
+     "on": "no solution",
+     "hot": true,
+     "sources": [
+      "https://github.com/lmwmason/Isora",
+      "https://news.ycombinator.com/item?id=50838038"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/lmwmason/Isora",
+    "https://news.ycombinator.com/item?id=50838038"
+   ],
+   "about": "Isora – Python resolver that explains, repairs, and isolates conflicts"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Isora explains the conflict, then finds the smallest change that makes a solution, and checks it again.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "conflict",
+     "about": "Explained in plain terms.",
+     "sym": "warning",
+     "on": "explains the conflict",
+     "sources": [
+      "https://github.com/lmwmason/Isora",
+      "https://news.ycombinator.com/item?id=50838038"
+     ]
+    },
+    {
+     "label": "Isora",
+     "about": "Ranks minimal repairs.",
+     "sym": "tool",
+     "on": "Isora",
+     "hot": true,
+     "sources": [
+      "https://github.com/lmwmason/Isora",
+      "https://news.ycombinator.com/item?id=50838038"
+     ]
+    },
+    {
+     "label": "solution",
+     "about": "A change the resolver accepts.",
+     "sym": "check",
+     "on": "makes a solution",
+     "sources": [
+      "https://github.com/lmwmason/Isora",
+      "https://news.ycombinator.com/item?id=50838038"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/lmwmason/Isora",
+    "https://news.ycombinator.com/item?id=50838038"
+   ],
+   "about": "Isora – Python resolver that explains, repairs, and isolates conflicts"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It tries a chosen repair in a separate environment. If nothing fits one environment, it splits the requirements into the fewest consistent ones.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "Requirements",
+    "about": "What you asked for.",
+    "parts": [
+     {
+      "label": "group A",
+      "about": "Fits together.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     },
+     {
+      "label": "group B",
+      "about": "Conflicts with A.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lmwmason/Isora",
+     "https://news.ycombinator.com/item?id=50838038"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Separate env",
+    "about": "Run side by side.",
+    "items": [
+     {
+      "label": "env one",
+      "about": "First group.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     },
+     {
+      "label": "env two",
+      "about": "Second group.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lmwmason/Isora",
+     "https://news.ycombinator.com/item?id=50838038"
+    ]
+   },
+   "sources": [
+    "https://github.com/lmwmason/Isora",
+    "https://news.ycombinator.com/item?id=50838038"
+   ],
+   "about": "Isora – Python resolver that explains, repairs, and isolates conflicts"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured the optional native resolver faster than uv on eleven sets of requirements. It is release zero point one, and the API may change.",
+   "form": "compare",
+   "left": {
+    "label": "uv",
+    "about": "Compared against.",
+    "steps": [
+     {
+      "label": "slower",
+      "about": "Per its maker.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     },
+     {
+      "label": "same pins",
+      "about": "Identical results.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lmwmason/Isora",
+     "https://news.ycombinator.com/item?id=50838038"
+    ]
+   },
+   "right": {
+    "label": "Isora native",
+    "about": "Optional resolver.",
+    "steps": [
+     {
+      "label": "faster",
+      "about": "On eleven root sets.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     },
+     {
+      "label": "0.1.4",
+      "about": "Interface may change.",
+      "sources": [
+       "https://github.com/lmwmason/Isora",
+       "https://news.ycombinator.com/item?id=50838038"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/lmwmason/Isora",
+     "https://news.ycombinator.com/item?id=50838038"
+    ]
+   },
+   "sources": [
+    "https://github.com/lmwmason/Isora",
+    "https://news.ycombinator.com/item?id=50838038"
+   ],
+   "about": "Isora – Python resolver that explains, repairs, and isolates conflicts"
+  }
+ ],
+ "title": "Isora – Python resolver that explains, repairs, and isolates conflicts",
+ "land": false,
+ "audio": "50838038.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.428,
+    "text": "You run pip install and it says no solution. Two packages want incompatible versions, and you are left guessing.",
+    "cues": {
+     "pip install": 0.737,
+     "no solution": 1.903
+    }
+   },
+   {
+    "start": 8.728,
+    "end": 16.088,
+    "text": "Isora explains the conflict, then finds the smallest change that makes a solution, and checks it again.",
+    "cues": {
+     "explains the conflict": 0.868,
+     "isora": 0,
+     "makes a solution": 4.371
+    }
+   },
+   {
+    "start": 16.388,
+    "end": 26.137,
+    "text": "It tries a chosen repair in a separate environment. If nothing fits one environment, it splits the requirements into the fewest consistent ones."
+   },
+   {
+    "start": 26.437,
+    "end": 38.085,
+    "text": "Its maker measured the optional native resolver faster than uv on eleven sets of requirements. It is release zero point one, and the API may change."
+   }
+  ]
+ }
+}

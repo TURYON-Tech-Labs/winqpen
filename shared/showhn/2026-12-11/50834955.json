@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50834955",
+ "kicker": "Show HN · ReplayLens",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A coding agent session ends as a giant log of raw lines, which is hard to read back as a story.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "coding agent",
+     "about": "Claude Code or Codex.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "log file",
+     "sym": "file",
+     "on": "giant log",
+     "hot": true,
+     "about": "A JSONL file of events.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Trying to follow it.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sx4im/replaylens",
+    "https://news.ycombinator.com/item?id=50834955"
+   ],
+   "about": "ReplayLens – Local DevTools for Inspecting Claude Code Jsonl Sessions"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ReplayLens opens Claude Code and Codex logs on your own machine as a timeline, and you scrub file changes step by step.",
+   "form": "zoom",
+   "whole": {
+    "label": "ReplayLens",
+    "about": "Runs locally.",
+    "parts": [
+     {
+      "label": "Timeline",
+      "about": "The whole session.",
+      "sources": [
+       "https://github.com/sx4im/replaylens",
+       "https://news.ycombinator.com/item?id=50834955"
+      ]
+     },
+     {
+      "label": "Token check",
+      "about": "Finds wasted tokens.",
+      "sources": [
+       "https://github.com/sx4im/replaylens",
+       "https://news.ycombinator.com/item?id=50834955"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/sx4im/replaylens",
+     "https://news.ycombinator.com/item?id=50834955"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Timeline",
+    "about": "Handles very large logs.",
+    "items": [
+     {
+      "label": "Scrub",
+      "about": "Move through the session.",
+      "sources": [
+       "https://github.com/sx4im/replaylens",
+       "https://news.ycombinator.com/item?id=50834955"
+      ]
+     },
+     {
+      "label": "File diffs",
+      "about": "One step at a time.",
+      "sources": [
+       "https://github.com/sx4im/replaylens",
+       "https://news.ycombinator.com/item?id=50834955"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/sx4im/replaylens",
+     "https://news.ycombinator.com/item?id=50834955"
+    ]
+   },
+   "sources": [
+    "https://github.com/sx4im/replaylens",
+    "https://news.ycombinator.com/item?id=50834955"
+   ],
+   "about": "ReplayLens – Local DevTools for Inspecting Claude Code Jsonl Sessions"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It finds logs in the usual local folders, needs no outside runtime packages, and can export one session as an offline page.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Offline page",
+     "sym": "page",
+     "on": "offline page",
+     "about": "A standalone HTML replay.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "Reader",
+     "sym": "search",
+     "on": "It finds logs",
+     "hot": true,
+     "about": "Reads and shows sessions.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "Local logs",
+     "sym": "folder",
+     "on": "usual local folders",
+     "about": "In your own home folders.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sx4im/replaylens",
+    "https://news.ycombinator.com/item?id=50834955"
+   ],
+   "about": "ReplayLens – Local DevTools for Inspecting Claude Code Jsonl Sessions"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A terminal check reads your latest session for wasted tokens, and in a pipeline it exits with code two past your threshold.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "latest session",
+     "sym": "file",
+     "on": "latest session",
+     "about": "The newest log.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "check",
+     "sym": "checklist",
+     "on": "check",
+     "about": "Looks for waste.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    },
+    {
+     "label": "exit code two",
+     "sym": "warning",
+     "on": "exits with code two",
+     "hot": true,
+     "about": "Fails the pipeline.",
+     "sources": [
+      "https://github.com/sx4im/replaylens",
+      "https://news.ycombinator.com/item?id=50834955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sx4im/replaylens",
+    "https://news.ycombinator.com/item?id=50834955"
+   ],
+   "about": "ReplayLens – Local DevTools for Inspecting Claude Code Jsonl Sessions"
+  }
+ ],
+ "title": "ReplayLens – Local DevTools for Inspecting Claude Code Jsonl Sessions",
+ "land": false,
+ "audio": "50834955.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.617,
+    "text": "A coding agent session ends as a giant log of raw lines, which is hard to read back as a story.",
+    "cues": {
+     "coding agent": 0.478,
+     "giant log": 2.228
+    }
+   },
+   {
+    "start": 7.917,
+    "end": 16.792,
+    "text": "ReplayLens opens Claude Code and Codex logs on your own machine as a timeline, and you scrub file changes step by step."
+   },
+   {
+    "start": 17.092,
+    "end": 26.756,
+    "text": "It finds logs in the usual local folders, needs no outside runtime packages, and can export one session as an offline page.",
+    "cues": {
+     "offline page": 8.385,
+     "it finds logs": 0,
+     "usual local folders": 1.468
+    }
+   },
+   {
+    "start": 27.056,
+    "end": 35.419,
+    "text": "A terminal check reads your latest session for wasted tokens, and in a pipeline it exits with code two past your threshold.",
+    "cues": {
+     "latest session": 1.668,
+     "check": 0.89,
+     "exits with code two": 5.272
+    }
+   }
+  ]
+ }
+}

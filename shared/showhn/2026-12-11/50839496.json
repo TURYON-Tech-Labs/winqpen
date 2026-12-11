@@ -1,0 +1,231 @@
+{
+ "v": 3,
+ "id": "50839496",
+ "kicker": "Show HN · ElixiCAD",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to build a garden office, but you have little construction background and no way to see the parts.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "about": "Little building experience.",
+     "sym": "person",
+     "on": "you",
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "label": "garden office",
+     "about": "What you want to build.",
+     "sym": "house",
+     "on": "garden office",
+     "hot": true,
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    }
+   ],
+   "sources": [
+    "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+    "https://news.ycombinator.com/item?id=50839496"
+   ],
+   "about": "ElixiCAD – Turn a 2D floor plan into a constructible 3D building"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ElixiCAD turns a sketched floor plan into a three D building, broken into individual construction pieces, with steps and a bill of materials.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "floor plan",
+     "about": "Sketched, or drawn by an A I agent.",
+     "sym": "map",
+     "on": "floor plan",
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "label": "3D building",
+     "about": "Cut into components.",
+     "sym": "building",
+     "on": "three D building",
+     "hot": true,
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "label": "build steps",
+     "about": "And a bill of materials.",
+     "sym": "checklist",
+     "on": "bill of materials",
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    }
+   ],
+   "sources": [
+    "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+    "https://news.ycombinator.com/item?id=50839496"
+   ],
+   "about": "ElixiCAD – Turn a 2D floor plan into a constructible 3D building"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is built in Elixir and drives FreeCAD headlessly through its Python interface, so every project can be exported and opened in FreeCAD.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "ElixiCAD",
+     "about": "The web application, in Elixir.",
+     "sym": "browser",
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "label": "Python API",
+     "about": "How it calls FreeCAD.",
+     "sym": "api",
+     "hot": true,
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "label": "FreeCAD",
+     "about": "Runs with no window.",
+     "sym": "gear",
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    }
+   ],
+   "sources": [
+    "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+    "https://news.ycombinator.com/item?id=50839496"
+   ],
+   "about": "ElixiCAD – Turn a 2D floor plan into a constructible 3D building"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is experimental, and its maker says the designs are far from validated for construction. Each free account gets one project.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Works now",
+     "about": "What exists.",
+     "items": [
+      {
+       "label": "demo",
+       "about": "Open without signing up.",
+       "sym": "eye",
+       "sources": [
+        "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+        "https://news.ycombinator.com/item?id=50839496"
+       ]
+      },
+      {
+       "label": "one project",
+       "about": "Per free account.",
+       "sym": "folder",
+       "sources": [
+        "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+        "https://news.ycombinator.com/item?id=50839496"
+       ]
+      }
+     ],
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not yet",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "validated plans",
+       "about": "Not fit for building yet.",
+       "sym": "warning",
+       "sources": [
+        "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+        "https://news.ycombinator.com/item?id=50839496"
+       ]
+      }
+     ],
+     "sources": [
+      "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+      "https://news.ycombinator.com/item?id=50839496"
+     ]
+    }
+   ],
+   "sources": [
+    "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+    "https://news.ycombinator.com/item?id=50839496"
+   ],
+   "about": "ElixiCAD – Turn a 2D floor plan into a constructible 3D building"
+  }
+ ],
+ "title": "ElixiCAD – Turn a 2D floor plan into a constructible 3D building",
+ "land": false,
+ "audio": "50839496.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.956,
+    "text": "You want to build a garden office, but you have little construction background and no way to see the parts.",
+    "cues": {
+     "you": 0,
+     "garden office": 1.222
+    }
+   },
+   {
+    "start": 7.256,
+    "end": 18.093,
+    "text": "ElixiCAD turns a sketched floor plan into a three D building, broken into individual construction pieces, with steps and a bill of materials.",
+    "cues": {
+     "floor plan": 1.959,
+     "three d building": 3.33,
+     "bill of materials": 9.279
+    }
+   },
+   {
+    "start": 18.393,
+    "end": 28.633,
+    "text": "It is built in Elixir and drives FreeCAD headlessly through its Python interface, so every project can be exported and opened in FreeCAD."
+   },
+   {
+    "start": 28.933,
+    "end": 37.829,
+    "text": "It is experimental, and its maker says the designs are far from validated for construction. Each free account gets one project."
+   }
+  ]
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "v": 3,
+ "id": "50840701",
+ "kicker": "Show HN · Dotdot",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your old smart speaker still hears well. It just answers to the wrong assistant.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Anyone with an Echo Dot in a drawer.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    },
+    {
+     "label": "old speaker",
+     "sym": "mic",
+     "on": "smart speaker",
+     "about": "A second generation Echo Dot.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    },
+    {
+     "label": "Alexa only",
+     "sym": "lock",
+     "on": "wrong assistant",
+     "hot": true,
+     "about": "It normally talks only to Amazon's assistant.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/buddyh/dotdot",
+    "https://news.ycombinator.com/item?id=50840701"
+   ],
+   "about": "Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Dotdot turns a second generation Echo Dot into a voice satellite for ChatGPT or any open voice A I stack.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Echo Dot",
+     "sym": "mic",
+     "on": "Echo Dot",
+     "about": "Running postmarketOS.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    },
+    {
+     "label": "Dotdot",
+     "sym": "link",
+     "on": "Dotdot",
+     "hot": true,
+     "about": "A single Rust program.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    },
+    {
+     "label": "voice A I",
+     "sym": "model",
+     "on": "voice A I stack",
+     "about": "ChatGPT or an open stack.",
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/buddyh/dotdot",
+    "https://news.ycombinator.com/item?id=50840701"
+   ],
+   "about": "Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One Rust program runs both ends. The bridge side either drives your own Chrome for ChatGPT, or chains speech, model and voice.",
+   "form": "zoom",
+   "whole": {
+    "label": "Dotdot",
+    "about": "One binary.",
+    "parts": [
+     {
+      "label": "Dot side",
+      "about": "Mic, button, light ring.",
+      "sources": [
+       "https://github.com/buddyh/dotdot",
+       "https://news.ycombinator.com/item?id=50840701"
+      ]
+     },
+     {
+      "label": "Bridge side",
+      "about": "On a Linux host.",
+      "sources": [
+       "https://github.com/buddyh/dotdot",
+       "https://news.ycombinator.com/item?id=50840701"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/buddyh/dotdot",
+     "https://news.ycombinator.com/item?id=50840701"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Bridge side",
+    "about": "Two backends.",
+    "items": [
+     {
+      "label": "ChatGPT in Chrome",
+      "about": "Your own browser profile.",
+      "sources": [
+       "https://github.com/buddyh/dotdot",
+       "https://news.ycombinator.com/item?id=50840701"
+      ]
+     },
+     {
+      "label": "Speech pipeline",
+      "about": "Speech, model, voice.",
+      "sources": [
+       "https://github.com/buddyh/dotdot",
+       "https://news.ycombinator.com/item?id=50840701"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/buddyh/dotdot",
+     "https://news.ycombinator.com/item?id=50840701"
+    ]
+   },
+   "sources": [
+    "https://github.com/buddyh/dotdot",
+    "https://news.ycombinator.com/item?id=50840701"
+   ],
+   "about": "Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Audio leaves the Dot only when you press the Action button or say a wake word that is recognized on the device.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "s",
+     "label": "Sends audio",
+     "about": "Only on purpose.",
+     "items": [
+      {
+       "label": "Action button",
+       "sym": "switch",
+       "about": "Press to talk.",
+       "sources": [
+        "https://github.com/buddyh/dotdot",
+        "https://news.ycombinator.com/item?id=50840701"
+       ]
+      },
+      {
+       "label": "wake word",
+       "sym": "sound",
+       "about": "Heard on the device.",
+       "sources": [
+        "https://github.com/buddyh/dotdot",
+        "https://news.ycombinator.com/item?id=50840701"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    },
+    {
+     "id": "i",
+     "label": "Stays quiet",
+     "about": "The rest of the time.",
+     "items": [
+      {
+       "label": "idle mic",
+       "sym": "mic",
+       "about": "Zero idle streaming.",
+       "sources": [
+        "https://github.com/buddyh/dotdot",
+        "https://news.ycombinator.com/item?id=50840701"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/buddyh/dotdot",
+      "https://news.ycombinator.com/item?id=50840701"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/buddyh/dotdot",
+    "https://news.ycombinator.com/item?id=50840701"
+   ],
+   "about": "Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot"
+  }
+ ],
+ "title": "Dotdot – Talk to your OpenAI dot through an old $4 Echo Dot",
+ "land": false,
+ "audio": "50840701.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.505,
+    "text": "Your old smart speaker still hears well. It just answers to the wrong assistant.",
+    "cues": {
+     "smart speaker": 0.798,
+     "wrong assistant": 3.949
+    }
+   },
+   {
+    "start": 5.805,
+    "end": 14.509,
+    "text": "Dotdot turns a second generation Echo Dot into a voice satellite for ChatGPT or any open voice A I stack.",
+    "cues": {
+     "echo dot": 2.089,
+     "dotdot": 0,
+     "voice a i stack": 7.212
+    }
+   },
+   {
+    "start": 14.809,
+    "end": 24.793,
+    "text": "One Rust program runs both ends. The bridge side either drives your own Chrome for ChatGPT, or chains speech, model and voice."
+   },
+   {
+    "start": 25.093,
+    "end": 32.624,
+    "text": "Audio leaves the Dot only when you press the Action button or say a wake word that is recognized on the device."
+   }
+  ]
+ }
+}

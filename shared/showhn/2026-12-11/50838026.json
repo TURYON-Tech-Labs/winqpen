@@ -1,0 +1,240 @@
+{
+ "v": 3,
+ "id": "50838026",
+ "kicker": "Show HN · Gallium",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most interface parts are flat shapes. Gallium draws buttons and toggles as reflective liquid metal that still works by keyboard.",
+   "form": "compare",
+   "left": {
+    "label": "Flat CSS",
+    "about": "The usual look.",
+    "steps": [
+     {
+      "label": "plain button",
+      "about": "Flat fill.",
+      "sources": [
+       "https://galliumui.dev/",
+       "https://news.ycombinator.com/item?id=50838026"
+      ]
+     },
+     {
+      "label": "no depth",
+      "about": "No reflection.",
+      "sources": [
+       "https://galliumui.dev/",
+       "https://news.ycombinator.com/item?id=50838026"
+      ]
+     }
+    ],
+    "sources": [
+     "https://galliumui.dev/",
+     "https://news.ycombinator.com/item?id=50838026"
+    ]
+   },
+   "right": {
+    "label": "Gallium",
+    "about": "Liquid metal parts.",
+    "steps": [
+     {
+      "label": "metal button",
+      "about": "Reflective surface.",
+      "sources": [
+       "https://galliumui.dev/",
+       "https://news.ycombinator.com/item?id=50838026"
+      ]
+     },
+     {
+      "label": "keyboard works",
+      "about": "Every one is usable by keys.",
+      "sources": [
+       "https://galliumui.dev/",
+       "https://news.ycombinator.com/item?id=50838026"
+      ]
+     }
+    ],
+    "sources": [
+     "https://galliumui.dev/",
+     "https://news.ycombinator.com/item?id=50838026"
+    ]
+   },
+   "sources": [
+    "https://galliumui.dev/",
+    "https://news.ycombinator.com/item?id=50838026"
+   ],
+   "about": "Gallium – React components drawn as liquid metal by one WebGL2 shader"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Gallium takes forty two React components and draws them with one shared WebGL two renderer, as liquid metal.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "components",
+     "sym": "code",
+     "on": "forty two React components",
+     "about": "Buttons, toggles, tables and more.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    },
+    {
+     "label": "one renderer",
+     "sym": "gpu",
+     "on": "one shared WebGL two renderer",
+     "hot": true,
+     "about": "A single shared WebGL2 renderer.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    },
+    {
+     "label": "liquid metal",
+     "sym": "image",
+     "on": "liquid metal",
+     "about": "The finished look.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    }
+   ],
+   "sources": [
+    "https://galliumui.dev/",
+    "https://news.ycombinator.com/item?id=50838026"
+   ],
+   "about": "Gallium – React components drawn as liquid metal by one WebGL2 shader"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One renderer draws every component on the page, and it only runs while something moves. Without WebGL two, parts fall back to flat CSS.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "components",
+     "on": "every component",
+     "about": "Each hands over its shape.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    },
+    {
+     "label": "one renderer",
+     "on": "only runs while something moves",
+     "hot": true,
+     "about": "Draws them all, and sleeps when nothing moves.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    },
+    {
+     "label": "flat CSS",
+     "on": "flat CSS",
+     "about": "The fallback where WebGL2 is missing.",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    }
+   ],
+   "sources": [
+    "https://galliumui.dev/",
+    "https://news.ycombinator.com/item?id=50838026"
+   ],
+   "about": "Gallium – React components drawn as liquid metal by one WebGL2 shader"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The odd detail: gallium melts at twenty nine point eight degrees, and the page invites you to run your hand over the name.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Room reading",
+     "about": "The page starts at this temperature, solid.",
+     "value": 24,
+     "show": "24.0",
+     "on": "run your hand over the name",
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    },
+    {
+     "label": "Melting point",
+     "about": "Where the real metal turns liquid.",
+     "value": 29.8,
+     "show": "29.8",
+     "on": "twenty nine point eight degrees",
+     "hot": true,
+     "sources": [
+      "https://galliumui.dev/",
+      "https://news.ycombinator.com/item?id=50838026"
+     ]
+    }
+   ],
+   "label": "Degrees C",
+   "sources": [
+    "https://galliumui.dev/",
+    "https://news.ycombinator.com/item?id=50838026"
+   ],
+   "about": "Gallium – React components drawn as liquid metal by one WebGL2 shader"
+  }
+ ],
+ "title": "Gallium – React components drawn as liquid metal by one WebGL2 shader",
+ "land": false,
+ "audio": "50838026.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.175,
+    "text": "Most interface parts are flat shapes. Gallium draws buttons and toggles as reflective liquid metal that still works by keyboard."
+   },
+   {
+    "start": 9.475,
+    "end": 17.517,
+    "text": "Gallium takes forty two React components and draws them with one shared WebGL two renderer, as liquid metal.",
+    "cues": {
+     "forty two react components": 1.026,
+     "one shared webgl two renderer": 3.745,
+     "liquid metal": 7.182
+    }
+   },
+   {
+    "start": 17.817,
+    "end": 28.591,
+    "text": "One renderer draws every component on the page, and it only runs while something moves. Without WebGL two, parts fall back to flat CSS.",
+    "cues": {
+     "every component": 1.441,
+     "only runs while something moves": 3.558,
+     "flat css": 9.279
+    }
+   },
+   {
+    "start": 28.891,
+    "end": 37.232,
+    "text": "The odd detail: gallium melts at twenty nine point eight degrees, and the page invites you to run your hand over the name.",
+    "cues": {
+     "run your hand over the name": 6.31,
+     "twenty nine point eight degrees": 2.286
+    }
+   }
+  ]
+ }
+}

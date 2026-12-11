@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50844079",
+ "kicker": "Show HN · Black Hole",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In a browser game, you hold the mouse button to open a black hole and swallow every rock.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "hold the mouse button",
+     "about": "Holding the button.",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    },
+    {
+     "label": "black hole",
+     "sym": "galaxy",
+     "on": "black hole",
+     "about": "Pulls rocks in.",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    },
+    {
+     "label": "rocks",
+     "sym": "gear",
+     "on": "rock",
+     "about": "All must be swallowed.",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    }
+   ],
+   "sources": [
+    "https://blackhole.ndot.io/",
+    "https://news.ycombinator.com/item?id=50844079"
+   ],
+   "about": "Black Hole – a tiny browser game"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The catch is that you must save the green spark, so you cannot swallow everything.",
+   "form": "compare",
+   "left": {
+    "label": "Rocks",
+    "about": "Swallow them all.",
+    "steps": [
+     {
+      "label": "pulled in",
+      "about": "Good.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     },
+     {
+      "label": "every one",
+      "about": "The goal.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blackhole.ndot.io/",
+     "https://news.ycombinator.com/item?id=50844079"
+    ]
+   },
+   "right": {
+    "label": "Green spark",
+    "about": "Save this one.",
+    "steps": [
+     {
+      "label": "kept safe",
+      "about": "Not swallowed.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     },
+     {
+      "label": "the catch",
+      "about": "Hard to do.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blackhole.ndot.io/",
+     "https://news.ycombinator.com/item?id=50844079"
+    ]
+   },
+   "sources": [
+    "https://blackhole.ndot.io/",
+    "https://news.ycombinator.com/item?id=50844079"
+   ],
+   "about": "Black Hole – a tiny browser game"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Bond tension sets how well objects hold together. Weak tension lets the black hole's tidal pull tear them apart.",
+   "form": "zoom",
+   "whole": {
+    "label": "The simulation",
+    "about": "Six hundred particles by default.",
+    "parts": [
+     {
+      "label": "black hole",
+      "about": "Mass you can set.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     },
+     {
+      "label": "bonded rocks",
+      "about": "Held by tension.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blackhole.ndot.io/",
+     "https://news.ycombinator.com/item?id=50844079"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Bond tension",
+    "about": "One slider.",
+    "items": [
+     {
+      "label": "high",
+      "about": "Holds together.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     },
+     {
+      "label": "low",
+      "about": "Torn by tidal shear.",
+      "sources": [
+       "https://blackhole.ndot.io/",
+       "https://news.ycombinator.com/item?id=50844079"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blackhole.ndot.io/",
+     "https://news.ycombinator.com/item?id=50844079"
+    ]
+   },
+   "sources": [
+    "https://blackhole.ndot.io/",
+    "https://news.ycombinator.com/item?id=50844079"
+   ],
+   "about": "Black Hole – a tiny browser game"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A slider sets how many particles, from fifty up to twelve hundred, with six hundred by default.",
+   "form": "quantity",
+   "label": "particles",
+   "items": [
+    {
+     "label": "least",
+     "on": "fifty",
+     "about": "Lightest.",
+     "value": 50,
+     "show": "50",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    },
+    {
+     "label": "default",
+     "on": "six hundred",
+     "hot": true,
+     "about": "Starting value.",
+     "value": 600,
+     "show": "600",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    },
+    {
+     "label": "most",
+     "on": "twelve hundred",
+     "about": "Heaviest.",
+     "value": 1200,
+     "show": "1200",
+     "sources": [
+      "https://blackhole.ndot.io/",
+      "https://news.ycombinator.com/item?id=50844079"
+     ]
+    }
+   ],
+   "sources": [
+    "https://blackhole.ndot.io/",
+    "https://news.ycombinator.com/item?id=50844079"
+   ],
+   "about": "Black Hole – a tiny browser game"
+  }
+ ],
+ "title": "Black Hole – a tiny browser game",
+ "land": false,
+ "audio": "50844079.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.06,
+    "text": "In a browser game, you hold the mouse button to open a black hole and swallow every rock.",
+    "cues": {
+     "hold the mouse button": 1.521,
+     "black hole": 3.49,
+     "rock": 5.085
+    }
+   },
+   {
+    "start": 6.36,
+    "end": 11.501,
+    "text": "The catch is that you must save the green spark, so you cannot swallow everything."
+   },
+   {
+    "start": 11.801,
+    "end": 19.78,
+    "text": "Bond tension sets how well objects hold together. Weak tension lets the black hole's tidal pull tear them apart."
+   },
+   {
+    "start": 20.08,
+    "end": 26.565,
+    "text": "A slider sets how many particles, from fifty up to twelve hundred, with six hundred by default.",
+    "cues": {
+     "fifty": 2.477,
+     "six hundred": 4.584,
+     "twelve hundred": 3.422
+    }
+   }
+  ]
+ }
+}

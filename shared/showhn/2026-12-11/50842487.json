@@ -1,0 +1,238 @@
+{
+ "v": 3,
+ "id": "50842487",
+ "kicker": "Show HN · Merrai",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You juggle many assistants and tools, and each one holds only its own piece of what you told it.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    0
+   ],
+   "oddLabel": "all of it",
+   "shape": "chat",
+   "sources": [
+    "https://merrai.co/",
+    "https://news.ycombinator.com/item?id=50842487"
+   ],
+   "about": "Merrai – A General Interface for AI with Interoperable Context"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Merrai captures context from every tool you connect and keeps it in one shared memory your assistants can use.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your tools",
+     "about": "Gmail, Slack, Notion and chat apps.",
+     "sym": "window",
+     "on": "every tool",
+     "sources": [
+      "https://merrai.co/",
+      "https://news.ycombinator.com/item?id=50842487"
+     ]
+    },
+    {
+     "label": "shared memory",
+     "about": "Context kept in one place.",
+     "sym": "memory",
+     "on": "one shared memory",
+     "hot": true,
+     "sources": [
+      "https://merrai.co/",
+      "https://news.ycombinator.com/item?id=50842487"
+     ]
+    },
+    {
+     "label": "assistants",
+     "about": "Any connected agent or editor.",
+     "sym": "agent",
+     "on": "assistants",
+     "sources": [
+      "https://merrai.co/",
+      "https://news.ycombinator.com/item?id=50842487"
+     ]
+    }
+   ],
+   "via": [
+    "feed",
+    "serve"
+   ],
+   "sources": [
+    "https://merrai.co/",
+    "https://news.ycombinator.com/item?id=50842487"
+   ],
+   "about": "Merrai – A General Interface for AI with Interoperable Context"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The memory is a cloud store built as a hybrid graph, beside a voice assistant and an agent command center.",
+   "form": "zoom",
+   "whole": {
+    "label": "Merrai",
+    "about": "A voice first system on desktop and web.",
+    "parts": [
+     {
+      "label": "shared memory",
+      "about": "Cloud context, custom built.",
+      "sources": [
+       "https://merrai.co/",
+       "https://news.ycombinator.com/item?id=50842487"
+      ]
+     },
+     {
+      "label": "voice assistant",
+      "about": "Sees your screen and delegates tasks.",
+      "sources": [
+       "https://merrai.co/",
+       "https://news.ycombinator.com/item?id=50842487"
+      ]
+     }
+    ],
+    "sources": [
+     "https://merrai.co/",
+     "https://news.ycombinator.com/item?id=50842487"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "the memory",
+    "about": "How context is stored.",
+    "items": [
+     {
+      "label": "hybrid graph",
+      "about": "A custom built memory system.",
+      "sources": [
+       "https://merrai.co/",
+       "https://news.ycombinator.com/item?id=50842487"
+      ]
+     },
+     {
+      "label": "cloud",
+      "about": "Shared across tools.",
+      "sources": [
+       "https://merrai.co/",
+       "https://news.ycombinator.com/item?id=50842487"
+      ]
+     }
+    ],
+    "sources": [
+     "https://merrai.co/",
+     "https://news.ycombinator.com/item?id=50842487"
+    ]
+   },
+   "sources": [
+    "https://merrai.co/",
+    "https://news.ycombinator.com/item?id=50842487"
+   ],
+   "about": "Merrai – A General Interface for AI with Interoperable Context"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Today it supports Apple Silicon Macs and the web, free to start, with paid tiers for extra usage and teams.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "now",
+     "label": "Works today",
+     "about": "Free to sign up.",
+     "items": [
+      {
+       "label": "Mac app",
+       "about": "Apple Silicon only.",
+       "sym": "laptop",
+       "sources": [
+        "https://merrai.co/",
+        "https://news.ycombinator.com/item?id=50842487"
+       ]
+      },
+      {
+       "label": "web",
+       "about": "In a browser.",
+       "sym": "browser",
+       "sources": [
+        "https://merrai.co/",
+        "https://news.ycombinator.com/item?id=50842487"
+       ]
+      }
+     ],
+     "sources": [
+      "https://merrai.co/",
+      "https://news.ycombinator.com/item?id=50842487"
+     ]
+    },
+    {
+     "id": "paid",
+     "label": "Paid tiers",
+     "about": "For more use or a team.",
+     "items": [
+      {
+       "label": "extra usage",
+       "about": "Beyond the free level.",
+       "sym": "coin",
+       "hot": true,
+       "sources": [
+        "https://merrai.co/",
+        "https://news.ycombinator.com/item?id=50842487"
+       ]
+      }
+     ],
+     "sources": [
+      "https://merrai.co/",
+      "https://news.ycombinator.com/item?id=50842487"
+     ]
+    }
+   ],
+   "sources": [
+    "https://merrai.co/",
+    "https://news.ycombinator.com/item?id=50842487"
+   ],
+   "about": "Merrai – A General Interface for AI with Interoperable Context"
+  }
+ ],
+ "title": "Merrai – A General Interface for AI with Interoperable Context",
+ "land": false,
+ "audio": "50842487.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.551,
+    "text": "You juggle many assistants and tools, and each one holds only its own piece of what you told it."
+   },
+   {
+    "start": 6.851,
+    "end": 14.509,
+    "text": "Merrai captures context from every tool you connect and keeps it in one shared memory your assistants can use.",
+    "cues": {
+     "every tool": 1.868,
+     "one shared memory": 4.119,
+     "assistants": 5.629
+    }
+   },
+   {
+    "start": 14.809,
+    "end": 22.212,
+    "text": "The memory is a cloud store built as a hybrid graph, beside a voice assistant and an agent command center."
+   },
+   {
+    "start": 22.512,
+    "end": 30.277,
+    "text": "Today it supports Apple Silicon Macs and the web, free to start, with paid tiers for extra usage and teams."
+   }
+  ]
+ }
+}

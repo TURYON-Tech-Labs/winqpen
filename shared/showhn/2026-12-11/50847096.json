@@ -1,0 +1,191 @@
+{
+ "v": 3,
+ "id": "50847096",
+ "kicker": "Show HN · lean-ketubah",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A marriage contract is old law written in prose, and prose can hide a gap or a contradiction.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "old contract",
+     "sym": "page",
+     "about": "The Jewish marriage contract, the ketubah.",
+     "on": "marriage contract",
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    },
+    {
+     "label": "prose",
+     "sym": "book",
+     "about": "Legal clauses in Aramaic.",
+     "on": "written in prose",
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    },
+    {
+     "label": "hidden gap",
+     "sym": "bug",
+     "about": "A clause that fails somewhere.",
+     "on": "hide a gap",
+     "hot": true,
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/matanyall/lean-ketubah",
+    "https://news.ycombinator.com/item?id=50847096"
+   ],
+   "about": "Lean 4 formalization of the Ashkenazi Ketubah and Tanaim"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This project writes the ketubah in Lean, a proof language, so its rules can be proved and its examples checked.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "ketubah",
+     "sym": "page",
+     "about": "Amounts, lien, payout, witnesses.",
+     "on": "ketubah",
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    },
+    {
+     "label": "Lean",
+     "sym": "code",
+     "about": "A language that checks proofs.",
+     "on": "Lean",
+     "hot": true,
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    },
+    {
+     "label": "proved rules",
+     "sym": "check",
+     "about": "Each is a named theorem.",
+     "on": "proved",
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/matanyall/lean-ketubah",
+    "https://news.ycombinator.com/item?id=50847096"
+   ],
+   "about": "Lean 4 formalization of the Ashkenazi Ketubah and Tanaim"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One proof says every bride gets between one hundred and two hundred zuz base. Another says a valid ketubah is never dated on Shabbat.",
+   "form": "quantity",
+   "board": true,
+   "label": "zuz base",
+   "items": [
+    {
+     "label": "lowest",
+     "about": "The least a bride gets, from the Mishnah.",
+     "value": 100,
+     "show": "100",
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    },
+    {
+     "label": "highest",
+     "about": "The most as a base amount.",
+     "value": 200,
+     "show": "200",
+     "hot": true,
+     "sources": [
+      "https://github.com/matanyall/lean-ketubah",
+      "https://news.ycombinator.com/item?id=50847096"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/matanyall/lean-ketubah",
+    "https://news.ycombinator.com/item?id=50847096"
+   ],
+   "about": "Lean 4 formalization of the Ashkenazi Ketubah and Tanaim"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The examples include a fictional couple, edge cases such as widows and leap years, and things that fail on purpose.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    5
+   ],
+   "oddLabel": "fails",
+   "shape": "warning",
+   "sources": [
+    "https://github.com/matanyall/lean-ketubah",
+    "https://news.ycombinator.com/item?id=50847096"
+   ],
+   "about": "Lean 4 formalization of the Ashkenazi Ketubah and Tanaim"
+  }
+ ],
+ "title": "Lean 4 formalization of the Ashkenazi Ketubah and Tanaim",
+ "land": false,
+ "audio": "50847096.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.849,
+    "text": "A marriage contract is old law written in prose, and prose can hide a gap or a contradiction.",
+    "cues": {
+     "marriage contract": 0.478,
+     "written in prose": 2.059,
+     "hide a gap": 4.237
+    }
+   },
+   {
+    "start": 7.149,
+    "end": 14.723,
+    "text": "This project writes the ketubah in Lean, a proof language, so its rules can be proved and its examples checked.",
+    "cues": {
+     "ketubah": 1.428,
+     "lean": 1.576,
+     "proved": 5.161
+    }
+   },
+   {
+    "start": 15.023,
+    "end": 24.623,
+    "text": "One proof says every bride gets between one hundred and two hundred zuz base. Another says a valid ketubah is never dated on Shabbat."
+   },
+   {
+    "start": 24.923,
+    "end": 32.752,
+    "text": "The examples include a fictional couple, edge cases such as widows and leap years, and things that fail on purpose."
+   }
+  ]
+ }
+}

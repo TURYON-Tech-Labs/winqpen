@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50837907",
+ "kicker": "Show HN · Pharon",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A package you use is found compromised, and you read about it days later, from a newsletter that mentions it in passing.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "your package",
+     "about": "One of many you run.",
+     "sym": "package",
+     "on": "package",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "compromised",
+     "about": "A breach is found.",
+     "sym": "bug",
+     "on": "compromised",
+     "hot": true,
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "days later",
+     "about": "You hear late.",
+     "sym": "clock",
+     "on": "days later",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getpharon.com",
+    "https://news.ycombinator.com/item?id=50837907"
+   ],
+   "about": "Monitor security issues for every layer of your stack"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pharon watches your stack and alerts you within minutes when a compromised package, exploited flaw, vendor breach or end of life affects it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your stack",
+     "about": "What you actually run.",
+     "sym": "building",
+     "on": "your stack",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "Pharon",
+     "about": "Checks every five minutes.",
+     "sym": "search",
+     "on": "Pharon",
+     "hot": true,
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "alert",
+     "about": "Only what hits you.",
+     "sym": "mail",
+     "on": "alerts",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    }
+   ],
+   "via": [
+    "watches",
+    "tells"
+   ],
+   "sources": [
+    "https://getpharon.com",
+    "https://news.ycombinator.com/item?id=50837907"
+   ],
+   "about": "Monitor security issues for every layer of your stack"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It matches your stack against OSV, the CISA list of exploited flaws, end of life dates and security news.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "your stack",
+     "about": "Packages, images, runtimes.",
+     "sym": "package",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "matching",
+     "about": "Against public feeds.",
+     "sym": "filter",
+     "hot": true,
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "label": "feeds",
+     "about": "OSV, CISA KEV, endoflife.date.",
+     "sym": "globe",
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getpharon.com",
+    "https://news.ycombinator.com/item?id=50837907"
+   ],
+   "about": "Monitor security issues for every layer of your stack"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Scans run on your machine, and your code never leaves it.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Your machine",
+     "about": "Where scans run.",
+     "items": [
+      {
+       "label": "scan",
+       "about": "Reads your stack.",
+       "sym": "search",
+       "sources": [
+        "https://getpharon.com",
+        "https://news.ycombinator.com/item?id=50837907"
+       ]
+      },
+      {
+       "label": "code",
+       "about": "Stays here.",
+       "sym": "repo",
+       "sources": [
+        "https://getpharon.com",
+        "https://news.ycombinator.com/item?id=50837907"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Outside",
+     "about": "Never sent.",
+     "items": [
+      {
+       "label": "code copy",
+       "about": "Your code never leaves.",
+       "sym": "cloud",
+       "sources": [
+        "https://getpharon.com",
+        "https://news.ycombinator.com/item?id=50837907"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getpharon.com",
+      "https://news.ycombinator.com/item?id=50837907"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getpharon.com",
+    "https://news.ycombinator.com/item?id=50837907"
+   ],
+   "about": "Monitor security issues for every layer of your stack"
+  }
+ ],
+ "title": "Monitor security issues for every layer of your stack",
+ "land": false,
+ "audio": "50837907.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.215,
+    "text": "A package you use is found compromised, and you read about it days later, from a newsletter that mentions it in passing.",
+    "cues": {
+     "package": 0.478,
+     "compromised": 1.759,
+     "days later": 3.922
+    }
+   },
+   {
+    "start": 8.515,
+    "end": 17.88,
+    "text": "Pharon watches your stack and alerts you within minutes when a compromised package, exploited flaw, vendor breach or end of life affects it.",
+    "cues": {
+     "your stack": 1.135,
+     "pharon": 0,
+     "alerts": 1.602
+    }
+   },
+   {
+    "start": 18.18,
+    "end": 26.116,
+    "text": "It matches your stack against OSV, the CISA list of exploited flaws, end of life dates and security news."
+   },
+   {
+    "start": 26.416,
+    "end": 29.936,
+    "text": "Scans run on your machine, and your code never leaves it."
+   }
+  ]
+ }
+}

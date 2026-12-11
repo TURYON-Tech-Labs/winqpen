@@ -1,0 +1,137 @@
+{
+ "v": 3,
+ "id": "50844887",
+ "kicker": "Show HN · ShowStartup City",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A launch directory lists startups, and this one wraps a city around that list, where founders can drive or walk.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "directory",
+     "sym": "page",
+     "on": "launch directory",
+     "about": "A list of launches.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844887"
+     ]
+    },
+    {
+     "label": "city",
+     "sym": "building",
+     "on": "city",
+     "about": "Built around it.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844887"
+     ]
+    },
+    {
+     "label": "founders",
+     "sym": "people",
+     "on": "founders",
+     "hot": true,
+     "about": "Drive or walk.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844887"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844887"
+   ],
+   "about": "I made a city simulation for startups where founders can walk and meet"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When others are online, you can meet them on footpaths and in parks, to share, find clients or make friends.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Ways to move",
+     "about": "Drive or walk.",
+     "items": [
+      {
+       "label": "car",
+       "sym": "car",
+       "about": "Drive around.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50844887"
+       ]
+      },
+      {
+       "label": "walk",
+       "sym": "person",
+       "about": "Go on foot.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50844887"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844887"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Places to meet",
+     "about": "Where people can talk.",
+     "items": [
+      {
+       "label": "footpath",
+       "sym": "map",
+       "about": "Meet others.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50844887"
+       ]
+      },
+      {
+       "label": "park",
+       "sym": "star",
+       "about": "Meet others.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50844887"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844887"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844887"
+   ],
+   "about": "I made a city simulation for startups where founders can walk and meet"
+  }
+ ],
+ "title": "I made a city simulation for startups where founders can walk and meet",
+ "land": false,
+ "audio": "50844887.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.001,
+    "text": "A launch directory lists startups, and this one wraps a city around that list, where founders can drive or walk.",
+    "cues": {
+     "launch directory": 0.478,
+     "city": 3.559,
+     "founders": 5.174
+    }
+   },
+   {
+    "start": 8.301,
+    "end": 15.683,
+    "text": "When others are online, you can meet them on footpaths and in parks, to share, find clients or make friends."
+   }
+  ]
+ }
+}

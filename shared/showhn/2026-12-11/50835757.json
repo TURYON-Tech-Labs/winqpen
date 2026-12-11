@@ -1,0 +1,235 @@
+{
+ "v": 3,
+ "id": "50835757",
+ "kicker": "Show HN · JiffyLang",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A website written in one language loses visitors who read another, and translating every page by hand does not keep up.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your site",
+     "sym": "browser",
+     "on": "website",
+     "about": "Written in one language.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "visitors",
+     "sym": "people",
+     "on": "visitors",
+     "about": "Readers of other languages.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "by hand",
+     "sym": "editor",
+     "on": "by hand",
+     "hot": true,
+     "about": "Does not keep up as you write.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://jiffylang.com",
+    "https://news.ycombinator.com/item?id=50835757"
+   ],
+   "about": "JiffyLang – Website translation where the LLM never sees your HTML"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "JiffyLang translates your site with AI from one script line or a WordPress plugin, and keeps it current as you write.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "one line",
+     "sym": "code",
+     "on": "one script line",
+     "about": "A script tag, or the plugin.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "AI",
+     "sym": "model",
+     "on": "AI",
+     "hot": true,
+     "about": "Translates every page.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "every language",
+     "sym": "globe",
+     "on": "your site",
+     "about": "Unlimited languages on every plan.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    }
+   ],
+   "sources": [
+    "https://jiffylang.com",
+    "https://news.ycombinator.com/item?id=50835757"
+   ],
+   "about": "JiffyLang – Website translation where the LLM never sees your HTML"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A fast model translates at once, then a stronger one reviews and polishes in the background, and results are cached.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "cache",
+     "sym": "cache",
+     "on": "cached",
+     "about": "Repeat visits are instant.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "strong model",
+     "sym": "model",
+     "on": "stronger one reviews",
+     "about": "Reviews and polishes later.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "fast model",
+     "sym": "chip",
+     "on": "fast model",
+     "about": "Translates instantly.",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://jiffylang.com",
+    "https://news.ycombinator.com/item?id=50835757"
+   ],
+   "about": "JiffyLang – Website translation where the LLM never sees your HTML"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pricing counts words, not languages: free up to two thousand words a month, and unlimited languages on every plan.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "free",
+     "on": "free",
+     "about": "Euro zero a month.",
+     "value": 2000,
+     "show": "2,000",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "starter",
+     "about": "Nine euros a month.",
+     "value": 40000,
+     "show": "40,000",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    },
+    {
+     "label": "pro",
+     "about": "Seventy nine euros a month.",
+     "value": 500000,
+     "show": "500,000",
+     "sources": [
+      "https://jiffylang.com",
+      "https://news.ycombinator.com/item?id=50835757"
+     ]
+    }
+   ],
+   "label": "words a month",
+   "sources": [
+    "https://jiffylang.com",
+    "https://news.ycombinator.com/item?id=50835757"
+   ],
+   "about": "JiffyLang – Website translation where the LLM never sees your HTML"
+  }
+ ],
+ "title": "JiffyLang – Website translation where the LLM never sees your HTML",
+ "land": false,
+ "audio": "50835757.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.897,
+    "text": "A website written in one language loses visitors who read another, and translating every page by hand does not keep up.",
+    "cues": {
+     "website": 0.478,
+     "visitors": 2.611,
+     "by hand": 5.981
+    }
+   },
+   {
+    "start": 9.197,
+    "end": 17.389,
+    "text": "JiffyLang translates your site with AI from one script line or a WordPress plugin, and keeps it current as you write.",
+    "cues": {
+     "one script line": 2.773,
+     "ai": 1.97,
+     "your site": 1.446
+    }
+   },
+   {
+    "start": 17.689,
+    "end": 25.711,
+    "text": "A fast model translates at once, then a stronger one reviews and polishes in the background, and results are cached.",
+    "cues": {
+     "cached": 7.489,
+     "stronger one reviews": 2.987,
+     "fast model": 0.478
+    }
+   },
+   {
+    "start": 26.011,
+    "end": 34.437,
+    "text": "Pricing counts words, not languages: free up to two thousand words a month, and unlimited languages on every plan.",
+    "cues": {
+     "free": 2.567
+    }
+   }
+  ]
+ }
+}

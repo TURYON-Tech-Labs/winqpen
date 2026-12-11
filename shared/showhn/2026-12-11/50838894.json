@@ -1,0 +1,265 @@
+{
+ "v": 3,
+ "id": "50838894",
+ "kicker": "Show HN · HappyWan",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want a short clip with sound, but you only have an idea, a still image or a few references.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "idea",
+     "sym": "chat",
+     "on": "idea",
+     "about": "Described in words.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    },
+    {
+     "label": "still image",
+     "sym": "image",
+     "on": "still image",
+     "about": "A frame to start from.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    },
+    {
+     "label": "clip",
+     "sym": "video",
+     "on": "clip",
+     "hot": true,
+     "about": "With sound.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    }
+   ],
+   "sources": [
+    "https://happywana.com",
+    "https://news.ycombinator.com/item?id=50838894"
+   ],
+   "about": "HappyWan"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "HappyWan Studio makes two to forty five second clips with sound from text, a first or last frame, or references.",
+   "form": "zoom",
+   "whole": {
+    "label": "Studio",
+    "about": "Runs in the browser.",
+    "parts": [
+     {
+      "label": "Video modes",
+      "about": "Text, image or reference.",
+      "sources": [
+       "https://happywana.com",
+       "https://news.ycombinator.com/item?id=50838894"
+      ]
+     },
+     {
+      "label": "Models",
+      "about": "HappyWan and Prime.",
+      "sources": [
+       "https://happywana.com",
+       "https://news.ycombinator.com/item?id=50838894"
+      ]
+     }
+    ],
+    "sources": [
+     "https://happywana.com",
+     "https://news.ycombinator.com/item?id=50838894"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Video modes",
+    "about": "Up to ten eighty p.",
+    "items": [
+     {
+      "label": "Text to video",
+      "about": "Start from a prompt.",
+      "sources": [
+       "https://happywana.com",
+       "https://news.ycombinator.com/item?id=50838894"
+      ]
+     },
+     {
+      "label": "Image to video",
+      "about": "Set first or last frame.",
+      "sources": [
+       "https://happywana.com",
+       "https://news.ycombinator.com/item?id=50838894"
+      ]
+     }
+    ],
+    "sources": [
+     "https://happywana.com",
+     "https://news.ycombinator.com/item?id=50838894"
+    ]
+   },
+   "sources": [
+    "https://happywana.com",
+    "https://news.ycombinator.com/item?id=50838894"
+   ],
+   "about": "HappyWan"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Reference files guide it: images for characters and products, video for movement, audio for rhythm, each described in your prompt.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Audio",
+     "sym": "sound",
+     "on": "audio",
+     "about": "Sets rhythm.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    },
+    {
+     "label": "Video",
+     "sym": "video",
+     "on": "video",
+     "about": "Sets movement.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    },
+    {
+     "label": "Images",
+     "sym": "image",
+     "on": "images",
+     "hot": true,
+     "about": "Set character details.",
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    }
+   ],
+   "sources": [
+    "https://happywana.com",
+    "https://news.ycombinator.com/item?id=50838894"
+   ],
+   "about": "HappyWan"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The model is Alibaba's, but this studio is run by an independent third party, with sign in and credits.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "m",
+     "label": "The model",
+     "about": "Alibaba's HappyWan.",
+     "items": [
+      {
+       "label": "HappyWan",
+       "sym": "model",
+       "about": "Generates the video.",
+       "sources": [
+        "https://happywana.com",
+        "https://news.ycombinator.com/item?id=50838894"
+       ]
+      }
+     ],
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    },
+    {
+     "id": "s",
+     "label": "This studio",
+     "about": "Independent third party.",
+     "items": [
+      {
+       "label": "credits",
+       "sym": "coin",
+       "about": "You buy them.",
+       "sources": [
+        "https://happywana.com",
+        "https://news.ycombinator.com/item?id=50838894"
+       ]
+      },
+      {
+       "label": "sign in",
+       "sym": "key",
+       "about": "Required to generate.",
+       "sources": [
+        "https://happywana.com",
+        "https://news.ycombinator.com/item?id=50838894"
+       ]
+      }
+     ],
+     "sources": [
+      "https://happywana.com",
+      "https://news.ycombinator.com/item?id=50838894"
+     ]
+    }
+   ],
+   "sources": [
+    "https://happywana.com",
+    "https://news.ycombinator.com/item?id=50838894"
+   ],
+   "about": "HappyWan"
+  }
+ ],
+ "title": "HappyWan",
+ "land": false,
+ "audio": "50838894.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.508,
+    "text": "You want a short clip with sound, but you only have an idea, a still image or a few references.",
+    "cues": {
+     "idea": 3.222,
+     "still image": 3.709,
+     "clip": 1.045
+    }
+   },
+   {
+    "start": 6.808,
+    "end": 15.107,
+    "text": "HappyWan Studio makes two to forty five second clips with sound from text, a first or last frame, or references."
+   },
+   {
+    "start": 15.407,
+    "end": 24.644,
+    "text": "Reference files guide it: images for characters and products, video for movement, audio for rhythm, each described in your prompt.",
+    "cues": {
+     "audio": 5.501,
+     "video": 4.01,
+     "images": 1.472
+    }
+   },
+   {
+    "start": 24.944,
+    "end": 32.475,
+    "text": "The model is Alibaba's, but this studio is run by an independent third party, with sign in and credits."
+   }
+  ]
+ }
+}

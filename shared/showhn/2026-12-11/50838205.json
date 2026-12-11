@@ -1,0 +1,228 @@
+{
+ "v": 3,
+ "id": "50838205",
+ "kicker": "Show HN · EchoMention",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "People mention your product on Hacker News, YouTube and news sites, and nobody tells you.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your product",
+     "sym": "package",
+     "on": "your product",
+     "about": "Or your brand.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    },
+    {
+     "label": "mentions",
+     "sym": "chat",
+     "on": "Hacker News",
+     "about": "Posts and articles.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "nobody tells you",
+     "hot": true,
+     "about": "Unaware of them.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    }
+   ],
+   "sources": [
+    "https://echomention.com/",
+    "https://news.ycombinator.com/item?id=50838205"
+   ],
+   "about": "EchoMention – Daily digest of mentions on HN, Bluesky, YouTube and news"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "EchoMention watches those places for your keywords and sends one digest to Slack, Discord, Telegram or e-mail.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "keywords",
+     "sym": "search",
+     "on": "keywords",
+     "about": "Plus spelling variants and exclusions.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    },
+    {
+     "label": "sources",
+     "sym": "globe",
+     "on": "places",
+     "about": "News, social, video and feeds.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    },
+    {
+     "label": "digest",
+     "sym": "mail",
+     "on": "digest",
+     "hot": true,
+     "about": "Once a day.",
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    }
+   ],
+   "sources": [
+    "https://echomention.com/",
+    "https://news.ycombinator.com/item?id=50838205"
+   ],
+   "about": "EchoMention – Daily digest of mentions on HN, Bluesky, YouTube and news"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The digest groups mentions by keyword, scores each one positive, neutral or negative, and puts negatives first.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    2
+   ],
+   "oddLabel": "negative first",
+   "shape": "chat",
+   "label": "mentions",
+   "sources": [
+    "https://echomention.com/",
+    "https://news.ycombinator.com/item?id=50838205"
+   ],
+   "about": "EchoMention – Daily digest of mentions on HN, Bluesky, YouTube and news"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Reddit, X and LinkedIn are covered only partly, through public pages in a web search index.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "d",
+     "label": "Watched directly",
+     "about": "Checked on a schedule.",
+     "items": [
+      {
+       "label": "Hacker News",
+       "sym": "globe",
+       "about": "Stories and comments.",
+       "sources": [
+        "https://echomention.com/",
+        "https://news.ycombinator.com/item?id=50838205"
+       ]
+      },
+      {
+       "label": "Bluesky",
+       "sym": "chat",
+       "about": "Public posts.",
+       "sources": [
+        "https://echomention.com/",
+        "https://news.ycombinator.com/item?id=50838205"
+       ]
+      }
+     ],
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    },
+    {
+     "id": "p",
+     "label": "Partly, by search",
+     "about": "Public pages only.",
+     "items": [
+      {
+       "label": "Reddit",
+       "sym": "search",
+       "about": "Through the Brave index.",
+       "sources": [
+        "https://echomention.com/",
+        "https://news.ycombinator.com/item?id=50838205"
+       ]
+      },
+      {
+       "label": "X and LinkedIn",
+       "sym": "search",
+       "about": "Partial coverage.",
+       "sources": [
+        "https://echomention.com/",
+        "https://news.ycombinator.com/item?id=50838205"
+       ]
+      }
+     ],
+     "sources": [
+      "https://echomention.com/",
+      "https://news.ycombinator.com/item?id=50838205"
+     ]
+    }
+   ],
+   "sources": [
+    "https://echomention.com/",
+    "https://news.ycombinator.com/item?id=50838205"
+   ],
+   "about": "EchoMention – Daily digest of mentions on HN, Bluesky, YouTube and news"
+  }
+ ],
+ "title": "EchoMention – Daily digest of mentions on HN, Bluesky, YouTube and news",
+ "land": false,
+ "audio": "50838205.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.124,
+    "text": "People mention your product on Hacker News, YouTube and news sites, and nobody tells you.",
+    "cues": {
+     "your product": 0.969,
+     "hacker news": 1.698,
+     "nobody tells you": 4.453
+    }
+   },
+   {
+    "start": 6.424,
+    "end": 14.872,
+    "text": "EchoMention watches those places for your keywords and sends one digest to Slack, Discord, Telegram or e-mail.",
+    "cues": {
+     "keywords": 2.773,
+     "places": 1.869,
+     "digest": 3.982
+    }
+   },
+   {
+    "start": 15.172,
+    "end": 23.407,
+    "text": "The digest groups mentions by keyword, scores each one positive, neutral or negative, and puts negatives first."
+   },
+   {
+    "start": 23.707,
+    "end": 30.32,
+    "text": "Reddit, X and LinkedIn are covered only partly, through public pages in a web search index."
+   }
+  ]
+ }
+}

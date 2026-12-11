@@ -1,0 +1,227 @@
+{
+ "v": 3,
+ "id": "50838319",
+ "kicker": "Show HN · DockReceipt",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A buyer's security team asks what your app really ships, and your manifests may not say.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "buyer",
+     "sym": "person",
+     "about": "A company reviewing your software.",
+     "on": "buyer's security team",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "questions",
+     "sym": "warning",
+     "about": "What hosts, SDKs and permissions are inside.",
+     "on": "what your app really ships",
+     "hot": true,
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "manifests",
+     "sym": "file",
+     "about": "Declared lists that can be incomplete.",
+     "on": "manifests",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getdockreceipt.com",
+    "https://news.ycombinator.com/item?id=50838319"
+   ],
+   "about": "DockReceipt – Static release attestation and buyer security packets"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "DockReceipt reads the finished release file, not the manifests, and lists every host, SDK, package and permission.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "release file",
+     "sym": "package",
+     "about": "The build you actually ship.",
+     "on": "release file",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "DockReceipt",
+     "sym": "search",
+     "about": "Reads it without running it.",
+     "on": "DockReceipt",
+     "hot": true,
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "inventory",
+     "sym": "checklist",
+     "about": "Hosts, SDKs, packages, permissions.",
+     "on": "every host",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getdockreceipt.com",
+    "https://news.ycombinator.com/item?id=50838319"
+   ],
+   "about": "DockReceipt – Static release attestation and buyer security packets"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It also compares releases in CI, flags leaked secrets and risky settings, and signs the result so buyers can verify it offline.",
+   "form": "flow",
+   "board": true,
+   "via": [
+    "diff",
+    "sign"
+   ],
+   "steps": [
+    {
+     "label": "compare",
+     "sym": "diff",
+     "about": "Release against release.",
+     "on": "compares releases",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "flag",
+     "sym": "warning",
+     "about": "Secrets and risky settings.",
+     "on": "leaked secrets",
+     "hot": true,
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "signed packet",
+     "sym": "certificate",
+     "about": "Buyers can check it offline.",
+     "on": "signs",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getdockreceipt.com",
+    "https://news.ycombinator.com/item?id=50838319"
+   ],
+   "about": "DockReceipt – Static release attestation and buyer security packets"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In its sample, a scan of an Electron app failed the policy with eight findings and a grade of F.",
+   "form": "quantity",
+   "label": "findings",
+   "items": [
+    {
+     "label": "Findings",
+     "about": "Policy failures in the sample scan.",
+     "value": 8,
+     "show": "eight",
+     "hot": true,
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    },
+    {
+     "label": "Unknowns",
+     "about": "Listed openly, not hidden.",
+     "value": 117,
+     "show": "117",
+     "sources": [
+      "https://getdockreceipt.com",
+      "https://news.ycombinator.com/item?id=50838319"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getdockreceipt.com",
+    "https://news.ycombinator.com/item?id=50838319"
+   ],
+   "about": "DockReceipt – Static release attestation and buyer security packets"
+  }
+ ],
+ "title": "DockReceipt – Static release attestation and buyer security packets",
+ "land": false,
+ "audio": "50838319.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.252,
+    "text": "A buyer's security team asks what your app really ships, and your manifests may not say.",
+    "cues": {
+     "buyer's security team": 0.478,
+     "what your app really ships": 1.928,
+     "manifests": 3.927
+    }
+   },
+   {
+    "start": 6.552,
+    "end": 14.68,
+    "text": "DockReceipt reads the finished release file, not the manifests, and lists every host, SDK, package and permission.",
+    "cues": {
+     "release file": 1.792,
+     "dockreceipt": 0,
+     "every host": 4.605
+    }
+   },
+   {
+    "start": 14.98,
+    "end": 24.665,
+    "text": "It also compares releases in CI, flags leaked secrets and risky settings, and signs the result so buyers can verify it offline.",
+    "cues": {
+     "compares releases": 0.853,
+     "leaked secrets": 3.106,
+     "signs": 5.769
+    }
+   },
+   {
+    "start": 24.965,
+    "end": 31.707,
+    "text": "In its sample, a scan of an Electron app failed the policy with eight findings and a grade of F."
+   }
+  ]
+ }
+}

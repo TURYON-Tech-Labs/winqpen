@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50846433",
+ "kicker": "Show HN · llmutils",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every project that calls an LLM stores its prompts and schemas in its own way, tangled with the code.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "project",
+     "sym": "repo",
+     "on": "project",
+     "about": "Calls a model.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "prompts",
+     "sym": "file",
+     "on": "prompts",
+     "about": "And schemas, documents.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "tangled",
+     "sym": "loop",
+     "on": "own way",
+     "hot": true,
+     "about": "Done in its own way.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Fohlen/llmutils",
+    "https://news.ycombinator.com/item?id=50846433"
+   ],
+   "about": "Llmutils – Unix Coreutils for LLMs in Rust"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "llmutils is a set of small Rust commands, like Unix coreutils, that build a request, send it and filter the reply.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your pipeline",
+     "sym": "terminal",
+     "about": "Shell, any language.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "llmutils",
+     "sym": "tool",
+     "on": "small Rust commands",
+     "hot": true,
+     "about": "Small commands.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "any model",
+     "sym": "model",
+     "about": "Several wire formats.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Fohlen/llmutils",
+    "https://news.ycombinator.com/item?id=50846433"
+   ],
+   "about": "Llmutils – Unix Coreutils for LLMs in Rust"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each command does one step. lattach adds a file, lmsg a message, lschema a schema, and lchat sends it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "attach, message",
+     "sym": "file",
+     "on": "lattach",
+     "about": "lattach and lmsg.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "schema",
+     "sym": "checklist",
+     "on": "lschema",
+     "about": "The shape of the answer.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "label": "lchat",
+     "sym": "chat",
+     "on": "lchat",
+     "hot": true,
+     "about": "Sends it to the model.",
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    }
+   ],
+   "via": [
+    "pipe",
+    "pipe"
+   ],
+   "sources": [
+    "https://github.com/Fohlen/llmutils",
+    "https://news.ycombinator.com/item?id=50846433"
+   ],
+   "about": "Llmutils – Unix Coreutils for LLMs in Rust"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Prompts and schemas stay as plain text or JSON files, kept apart from the run that calls the model.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "s",
+     "label": "Stored",
+     "about": "As plain files.",
+     "items": [
+      {
+       "label": "prompts",
+       "sym": "file",
+       "about": "Text or JSON.",
+       "sources": [
+        "https://github.com/Fohlen/llmutils",
+        "https://news.ycombinator.com/item?id=50846433"
+       ]
+      },
+      {
+       "label": "schemas",
+       "sym": "checklist",
+       "about": "Kept as artefacts.",
+       "sources": [
+        "https://github.com/Fohlen/llmutils",
+        "https://news.ycombinator.com/item?id=50846433"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    },
+    {
+     "id": "r",
+     "label": "Executed",
+     "about": "By a command.",
+     "items": [
+      {
+       "label": "lchat",
+       "sym": "chat",
+       "about": "Sends the request.",
+       "sources": [
+        "https://github.com/Fohlen/llmutils",
+        "https://news.ycombinator.com/item?id=50846433"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Fohlen/llmutils",
+      "https://news.ycombinator.com/item?id=50846433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Fohlen/llmutils",
+    "https://news.ycombinator.com/item?id=50846433"
+   ],
+   "about": "Llmutils – Unix Coreutils for LLMs in Rust"
+  }
+ ],
+ "title": "Llmutils – Unix Coreutils for LLMs in Rust",
+ "land": false,
+ "audio": "50846433.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.617,
+    "text": "Every project that calls an LLM stores its prompts and schemas in its own way, tangled with the code.",
+    "cues": {
+     "project": 0.66,
+     "prompts": 2.984,
+     "own way": 4.743
+    }
+   },
+   {
+    "start": 7.917,
+    "end": 16.28,
+    "text": "llmutils is a set of small Rust commands, like Unix coreutils, that build a request, send it and filter the reply.",
+    "cues": {
+     "small rust commands": 1.589
+    }
+   },
+   {
+    "start": 16.58,
+    "end": 24.559,
+    "text": "Each command does one step. lattach adds a file, lmsg a message, lschema a schema, and lchat sends it.",
+    "cues": {
+     "lattach": 1.76,
+     "lschema": 5.01,
+     "lchat": 6.552
+    }
+   },
+   {
+    "start": 24.859,
+    "end": 32.219,
+    "text": "Prompts and schemas stay as plain text or JSON files, kept apart from the run that calls the model."
+   }
+  ]
+ }
+}

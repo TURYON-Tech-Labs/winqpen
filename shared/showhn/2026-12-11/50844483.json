@@ -1,0 +1,221 @@
+{
+ "v": 3,
+ "id": "50844483",
+ "kicker": "Show HN · cadr-doom",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A nineteen eighties Lisp machine had a one bit screen and no thought of games. Could it run Doom?",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "Lisp machine",
+     "sym": "terminal",
+     "about": "The MIT CADR from the nineteen eighties.",
+     "on": "Lisp machine",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "one bit screen",
+     "sym": "tv",
+     "about": "Only black or white pixels.",
+     "on": "one bit screen",
+     "hot": true,
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "Doom",
+     "sym": "gamepad",
+     "about": "A game built for far more.",
+     "on": "Doom",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/stass/cadr-doom/",
+    "https://news.ycombinator.com/item?id=50844483"
+   ],
+   "about": "Doom for a 1980s MIT CADR Lisp Machine, runs in browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cadr Doom is a playable outline Doom written in Lisp, using the original renderer ideas and free level files, run in a browser emulator.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Lisp port",
+     "sym": "code",
+     "about": "The Doom renderer rewritten in Zetalisp.",
+     "on": "written in Lisp",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "emulator",
+     "sym": "browser",
+     "about": "A microcode level simulator in the page.",
+     "on": "browser emulator",
+     "hot": true,
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "white edges",
+     "sym": "image",
+     "about": "Walls drawn as edges on black.",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/stass/cadr-doom/",
+    "https://news.ycombinator.com/item?id=50844483"
+   ],
+   "about": "Doom for a 1980s MIT CADR Lisp Machine, runs in browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "To stay playable it draws wireframes, uses three pixel columns, and preprocesses the level files into a form Lisp reads easily.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "wireframe",
+     "sym": "image",
+     "about": "Textures would look bad in one bit.",
+     "on": "wireframes",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "wide columns",
+     "sym": "table",
+     "about": "Three pixels fit the display.",
+     "on": "three pixel columns",
+     "hot": true,
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "prepared levels",
+     "sym": "file",
+     "about": "Easy for Lisp to read.",
+     "on": "preprocesses",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/stass/cadr-doom/",
+    "https://news.ycombinator.com/item?id=50844483"
+   ],
+   "about": "Doom for a 1980s MIT CADR Lisp Machine, runs in browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs at fourteen frames a second in the emulator, which its maker estimates is about one on the original machine.",
+   "form": "quantity",
+   "label": "frames a second",
+   "items": [
+    {
+     "label": "Emulator",
+     "about": "As measured by its maker.",
+     "value": 14,
+     "show": "14",
+     "hot": true,
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    },
+    {
+     "label": "Original",
+     "about": "Its maker's estimate.",
+     "value": 1,
+     "show": "about 1",
+     "sources": [
+      "https://github.com/stass/cadr-doom/",
+      "https://news.ycombinator.com/item?id=50844483"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/stass/cadr-doom/",
+    "https://news.ycombinator.com/item?id=50844483"
+   ],
+   "about": "Doom for a 1980s MIT CADR Lisp Machine, runs in browser"
+  }
+ ],
+ "title": "Doom for a 1980s MIT CADR Lisp Machine, runs in browser",
+ "land": false,
+ "audio": "50844483.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.487,
+    "text": "A nineteen eighties Lisp machine had a one bit screen and no thought of games. Could it run Doom?",
+    "cues": {
+     "lisp machine": 1.352,
+     "one bit screen": 2.165,
+     "doom": 5.576
+    }
+   },
+   {
+    "start": 6.787,
+    "end": 17.155,
+    "text": "Cadr Doom is a playable outline Doom written in Lisp, using the original renderer ideas and free level files, run in a browser emulator.",
+    "cues": {
+     "written in lisp": 2.269,
+     "browser emulator": 8.773
+    }
+   },
+   {
+    "start": 17.455,
+    "end": 27.14,
+    "text": "To stay playable it draws wireframes, uses three pixel columns, and preprocesses the level files into a form Lisp reads easily.",
+    "cues": {
+     "wireframes": 1.579,
+     "three pixel columns": 3.13,
+     "preprocesses": 4.708
+    }
+   },
+   {
+    "start": 27.44,
+    "end": 35.504,
+    "text": "It runs at fourteen frames a second in the emulator, which its maker estimates is about one on the original machine."
+   }
+  ]
+ }
+}

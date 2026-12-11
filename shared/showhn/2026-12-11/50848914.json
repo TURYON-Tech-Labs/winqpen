@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50848914",
+ "kicker": "Show HN · BrapAI",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An agent job crashes at step twenty three, and you cannot tell which steps finished and which are uncertain.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent job",
+     "sym": "agent",
+     "on": "agent job",
+     "about": "Runs many steps.",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    },
+    {
+     "label": "crash",
+     "sym": "warning",
+     "on": "crashes",
+     "hot": true,
+     "about": "At step twenty three.",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    },
+    {
+     "label": "uncertain",
+     "sym": "search",
+     "on": "uncertain",
+     "about": "Which steps finished?",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/BrapAi/brapai",
+    "https://news.ycombinator.com/item?id=50848914"
+   ],
+   "about": "BrapAI – Crash-safe memory and action guards for Python agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "BrapAI records every step in a local database, and after a crash it plans a careful resume instead of rerunning.",
+   "form": "compare",
+   "left": {
+    "label": "Blind rerun",
+    "about": "Repeats work.",
+    "steps": [
+     {
+      "label": "Start over",
+      "about": "Repeats everything.",
+      "sources": [
+       "https://github.com/BrapAi/brapai",
+       "https://news.ycombinator.com/item?id=50848914"
+      ]
+     },
+     {
+      "label": "Duplicates",
+      "about": "Actions may run twice.",
+      "sources": [
+       "https://github.com/BrapAi/brapai",
+       "https://news.ycombinator.com/item?id=50848914"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/BrapAi/brapai",
+     "https://news.ycombinator.com/item?id=50848914"
+    ]
+   },
+   "right": {
+    "label": "Careful resume",
+    "about": "Uses the record.",
+    "steps": [
+     {
+      "label": "Read events",
+      "about": "Steps and results.",
+      "sources": [
+       "https://github.com/BrapAi/brapai",
+       "https://news.ycombinator.com/item?id=50848914"
+      ]
+     },
+     {
+      "label": "Resume",
+      "about": "Continue from the right place.",
+      "sources": [
+       "https://github.com/BrapAi/brapai",
+       "https://news.ycombinator.com/item?id=50848914"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/BrapAi/brapai",
+     "https://news.ycombinator.com/item?id=50848914"
+    ]
+   },
+   "sources": [
+    "https://github.com/BrapAi/brapai",
+    "https://news.ycombinator.com/item?id=50848914"
+   ],
+   "about": "BrapAI – Crash-safe memory and action guards for Python agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Text from an untrusted file is tracked as tainted, and a rule blocks an email action that tries to send it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "untrusted file",
+     "sym": "file",
+     "on": "untrusted file",
+     "about": "Hidden text inside.",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    },
+    {
+     "label": "taint",
+     "sym": "warning",
+     "on": "tracked as tainted",
+     "about": "Followed along.",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    },
+    {
+     "label": "blocked",
+     "sym": "gate",
+     "on": "blocks an email action",
+     "hot": true,
+     "about": "The email is stopped.",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/BrapAi/brapai",
+    "https://news.ycombinator.com/item?id=50848914"
+   ],
+   "about": "BrapAI – Crash-safe memory and action guards for Python agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In its demo, forty steps finish with none left uncertain, and one attack is stopped.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "done",
+     "on": "forty steps",
+     "about": "Steps finished.",
+     "value": 40,
+     "show": "40",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    },
+    {
+     "label": "uncertain",
+     "on": "none left uncertain",
+     "about": "Left unsure.",
+     "value": 0,
+     "show": "0",
+     "sources": [
+      "https://github.com/BrapAi/brapai",
+      "https://news.ycombinator.com/item?id=50848914"
+     ]
+    }
+   ],
+   "label": "steps",
+   "sources": [
+    "https://github.com/BrapAi/brapai",
+    "https://news.ycombinator.com/item?id=50848914"
+   ],
+   "about": "BrapAI – Crash-safe memory and action guards for Python agents"
+  }
+ ],
+ "title": "BrapAI – Crash-safe memory and action guards for Python agents",
+ "land": false,
+ "audio": "50848914.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.319,
+    "text": "An agent job crashes at step twenty three, and you cannot tell which steps finished and which are uncertain.",
+    "cues": {
+     "agent job": 0.412,
+     "crashes": 1.138,
+     "uncertain": 5.913
+    }
+   },
+   {
+    "start": 7.619,
+    "end": 15.811,
+    "text": "BrapAI records every step in a local database, and after a crash it plans a careful resume instead of rerunning."
+   },
+   {
+    "start": 16.111,
+    "end": 23.449,
+    "text": "Text from an untrusted file is tracked as tainted, and a rule blocks an email action that tries to send it.",
+    "cues": {
+     "untrusted file": 0.88,
+     "tracked as tainted": 1.933,
+     "blocks an email action": 3.876
+    }
+   },
+   {
+    "start": 23.749,
+    "end": 29.253,
+    "text": "In its demo, forty steps finish with none left uncertain, and one attack is stopped.",
+    "cues": {
+     "forty steps": 0.994,
+     "none left uncertain": 2.21
+    }
+   }
+  ]
+ }
+}

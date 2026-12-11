@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "id": "50835777",
+ "kicker": "Show HN · LiteMatte",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On a video call you want the background swapped out, with the person cut out cleanly, frame after frame.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "camera",
+     "sym": "camera",
+     "on": "video call",
+     "about": "Your webcam, frame after frame.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "person cutout",
+     "sym": "person",
+     "on": "person cut out cleanly",
+     "hot": true,
+     "about": "Only you, without the background.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "new background",
+     "sym": "image",
+     "on": "background swapped out",
+     "about": "Blurred or replaced.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/discipulab/LiteMatte",
+    "https://news.ycombinator.com/item?id=50835777"
+   ],
+   "about": "LiteMatte – Background removal for real-time calls, runs in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "LiteMatte cuts the person out of each webcam frame right in the browser, so the background can be blurred or replaced.",
+   "form": "compare",
+   "left": {
+    "label": "Raw frame",
+    "about": "What the camera sees.",
+    "steps": [
+     {
+      "label": "you",
+      "about": "In your room.",
+      "sources": [
+       "https://github.com/discipulab/LiteMatte",
+       "https://news.ycombinator.com/item?id=50835777"
+      ]
+     },
+     {
+      "label": "room behind",
+      "about": "Stays visible.",
+      "sources": [
+       "https://github.com/discipulab/LiteMatte",
+       "https://news.ycombinator.com/item?id=50835777"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/discipulab/LiteMatte",
+     "https://news.ycombinator.com/item?id=50835777"
+    ]
+   },
+   "right": {
+    "label": "With LiteMatte",
+    "about": "Cut out in the browser.",
+    "steps": [
+     {
+      "label": "you",
+      "about": "Separated by a mask.",
+      "sources": [
+       "https://github.com/discipulab/LiteMatte",
+       "https://news.ycombinator.com/item?id=50835777"
+      ]
+     },
+     {
+      "label": "new backdrop",
+      "about": "Blur or an image.",
+      "sources": [
+       "https://github.com/discipulab/LiteMatte",
+       "https://news.ycombinator.com/item?id=50835777"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/discipulab/LiteMatte",
+     "https://news.ycombinator.com/item?id=50835777"
+    ]
+   },
+   "sources": [
+    "https://github.com/discipulab/LiteMatte",
+    "https://news.ycombinator.com/item?id=50835777"
+   ],
+   "about": "LiteMatte – Background removal for real-time calls, runs in the browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A light network reads the whole frame and adapts the segmenter to the lighting, and each frame reuses the previous mask.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "webcam frame",
+     "sym": "camera",
+     "on": "whole frame",
+     "about": "The whole picture.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "scene reader",
+     "sym": "model",
+     "on": "light network",
+     "hot": true,
+     "about": "A lightweight mapping network.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "segmenter",
+     "sym": "model",
+     "on": "segmenter",
+     "about": "Adapted to the lighting, and reuses the last mask.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    }
+   ],
+   "via": [
+    "reads",
+    "adapts"
+   ],
+   "sources": [
+    "https://github.com/discipulab/LiteMatte",
+    "https://news.ycombinator.com/item?id=50835777"
+   ],
+   "about": "LiteMatte – Background removal for real-time calls, runs in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It ships small: a three megabyte model file, run by TensorFlow J S on WebAssembly, then composited with WebGL.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "WebGL",
+     "on": "composited with WebGL",
+     "about": "Composites the result.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "TensorFlow.js",
+     "on": "TensorFlow J S on WebAssembly",
+     "hot": true,
+     "about": "Runs inference on WebAssembly.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    },
+    {
+     "label": "3 MB model",
+     "on": "three megabyte model file",
+     "about": "Seven hundred fifty six thousand parameters, its maker says.",
+     "sources": [
+      "https://github.com/discipulab/LiteMatte",
+      "https://news.ycombinator.com/item?id=50835777"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/discipulab/LiteMatte",
+    "https://news.ycombinator.com/item?id=50835777"
+   ],
+   "about": "LiteMatte – Background removal for real-time calls, runs in the browser"
+  }
+ ],
+ "title": "LiteMatte – Background removal for real-time calls, runs in the browser",
+ "land": false,
+ "audio": "50835777.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.127,
+    "text": "On a video call you want the background swapped out, with the person cut out cleanly, frame after frame.",
+    "cues": {
+     "video call": 0.748,
+     "person cut out cleanly": 3.519,
+     "background swapped out": 1.691
+    }
+   },
+   {
+    "start": 7.427,
+    "end": 15.085,
+    "text": "LiteMatte cuts the person out of each webcam frame right in the browser, so the background can be blurred or replaced."
+   },
+   {
+    "start": 15.385,
+    "end": 23.556,
+    "text": "A light network reads the whole frame and adapts the segmenter to the lighting, and each frame reuses the previous mask.",
+    "cues": {
+     "whole frame": 1.597,
+     "light network": 0.478,
+     "segmenter": 3.013
+    }
+   },
+   {
+    "start": 23.856,
+    "end": 33.2,
+    "text": "It ships small: a three megabyte model file, run by TensorFlow J S on WebAssembly, then composited with WebGL.",
+    "cues": {
+     "composited with webgl": 6.737,
+     "tensorflow j s on webassembly": 3.704,
+     "three megabyte model file": 1.544
+    }
+   }
+  ]
+ }
+}

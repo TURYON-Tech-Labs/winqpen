@@ -1,0 +1,225 @@
+{
+ "v": 3,
+ "id": "50838686",
+ "kicker": "Show HN · HomeButler",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most homelab tools show a graph of right now, and leave you to decide whether any of it matters.",
+   "form": "compare",
+   "left": {
+    "label": "A graph",
+    "about": "The usual dashboard.",
+    "steps": [
+     {
+      "label": "shows now",
+      "about": "The current state.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     },
+     {
+      "label": "you decide",
+      "about": "Is it important?",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Higangssh/homebutler",
+     "https://news.ycombinator.com/item?id=50838686"
+    ]
+   },
+   "right": {
+    "label": "HomeButler",
+    "about": "Remembers the last look.",
+    "steps": [
+     {
+      "label": "remembers",
+      "about": "Last snapshot.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     },
+     {
+      "label": "says what moved",
+      "about": "Only the changes.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Higangssh/homebutler",
+     "https://news.ycombinator.com/item?id=50838686"
+    ]
+   },
+   "sources": [
+    "https://github.com/Higangssh/homebutler",
+    "https://news.ycombinator.com/item?id=50838686"
+   ],
+   "about": "Homebutler – My homelab agent can read without asking, but not change"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "HomeButler is a single Go binary that saves a snapshot of your server and reports what changed since the last one.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "snapshot",
+     "sym": "disk",
+     "on": "snapshot",
+     "about": "Saved on each run.",
+     "sources": [
+      "https://github.com/Higangssh/homebutler",
+      "https://news.ycombinator.com/item?id=50838686"
+     ]
+    },
+    {
+     "label": "compare",
+     "sym": "diff",
+     "about": "Against the latest one.",
+     "sources": [
+      "https://github.com/Higangssh/homebutler",
+      "https://news.ycombinator.com/item?id=50838686"
+     ]
+    },
+    {
+     "label": "report",
+     "sym": "mail",
+     "on": "reports what changed",
+     "hot": true,
+     "about": "A short butler-style summary.",
+     "sources": [
+      "https://github.com/Higangssh/homebutler",
+      "https://news.ycombinator.com/item?id=50838686"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Higangssh/homebutler",
+    "https://news.ycombinator.com/item?id=50838686"
+   ],
+   "about": "Homebutler – My homelab agent can read without asking, but not change"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each change line has three columns: the kind, what it happened to, and what happened, and the kind is one of eight words.",
+   "form": "zoom",
+   "whole": {
+    "label": "Change line",
+    "about": "Three columns.",
+    "parts": [
+     {
+      "label": "kind",
+      "about": "One of eight words.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     },
+     {
+      "label": "target and detail",
+      "about": "What and how.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Higangssh/homebutler",
+     "https://news.ycombinator.com/item?id=50838686"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Kind",
+    "about": "Same word in J S O N.",
+    "items": [
+     {
+      "label": "one word",
+      "hot": true,
+      "about": "An agent can branch on it.",
+      "sources": [
+       "https://github.com/Higangssh/homebutler",
+       "https://news.ycombinator.com/item?id=50838686"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Higangssh/homebutler",
+     "https://news.ycombinator.com/item?id=50838686"
+    ]
+   },
+   "sources": [
+    "https://github.com/Higangssh/homebutler",
+    "https://news.ycombinator.com/item?id=50838686"
+   ],
+   "about": "Homebutler – My homelab agent can read without asking, but not change"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Six containers before and six after is not no change when one of them is a different container.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    5
+   ],
+   "oddLabel": "odd one",
+   "shape": "container",
+   "sources": [
+    "https://github.com/Higangssh/homebutler",
+    "https://news.ycombinator.com/item?id=50838686"
+   ],
+   "about": "Homebutler – My homelab agent can read without asking, but not change"
+  }
+ ],
+ "title": "Homebutler – My homelab agent can read without asking, but not change",
+ "land": false,
+ "audio": "50838686.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.401,
+    "text": "Most homelab tools show a graph of right now, and leave you to decide whether any of it matters."
+   },
+   {
+    "start": 6.701,
+    "end": 14.915,
+    "text": "HomeButler is a single Go binary that saves a snapshot of your server and reports what changed since the last one.",
+    "cues": {
+     "snapshot": 3.202,
+     "reports what changed": 4.998
+    }
+   },
+   {
+    "start": 15.215,
+    "end": 23.087,
+    "text": "Each change line has three columns: the kind, what it happened to, and what happened, and the kind is one of eight words."
+   },
+   {
+    "start": 23.387,
+    "end": 30.192,
+    "text": "Six containers before and six after is not no change when one of them is a different container."
+   }
+  ]
+ }
+}

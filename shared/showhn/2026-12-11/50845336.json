@@ -1,0 +1,273 @@
+{
+ "v": 3,
+ "id": "50845336",
+ "kicker": "Show HN · Detour",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A team needs shared access to many servers, and a shared drive cannot set permissions per record.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "team",
+     "sym": "people",
+     "on": "team",
+     "about": "Several people.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    },
+    {
+     "label": "servers",
+     "sym": "server",
+     "on": "many servers",
+     "about": "Constant use of many.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    },
+    {
+     "label": "shared drive",
+     "sym": "folder",
+     "on": "shared drive",
+     "hot": true,
+     "about": "No per record permissions.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    }
+   ],
+   "sources": [
+    "https://detourssh.com/",
+    "https://news.ycombinator.com/item?id=50845336"
+   ],
+   "about": "Detour – Free open-source SSH/SFTP client for Teams"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Detour is an SSH and SFTP client that keeps your hosts in a Git repo, a cloud drive or an SMB folder.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "SSH client",
+     "sym": "terminal",
+     "on": "SSH and SFTP client",
+     "about": "Terminal and SFTP.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    },
+    {
+     "label": "host list",
+     "sym": "table",
+     "on": "hosts",
+     "hot": true,
+     "about": "Stored encrypted.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    },
+    {
+     "label": "your storage",
+     "sym": "folder",
+     "on": "Git repo",
+     "about": "Git, cloud drive or SMB.",
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    }
+   ],
+   "sources": [
+    "https://detourssh.com/",
+    "https://news.ycombinator.com/item?id=50845336"
+   ],
+   "about": "Detour – Free open-source SSH/SFTP client for Teams"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Permissions are encryption based, so a modified client gets no more than granted, and removing a member moves everyone to new keys.",
+   "form": "compare",
+   "left": {
+    "label": "Member added",
+    "about": "Within what the owner grants.",
+    "steps": [
+     {
+      "label": "Gets keys",
+      "about": "Only for granted hosts.",
+      "sources": [
+       "https://detourssh.com/",
+       "https://news.ycombinator.com/item?id=50845336"
+      ]
+     },
+     {
+      "label": "Modified client",
+      "about": "Still gets no more.",
+      "sources": [
+       "https://detourssh.com/",
+       "https://news.ycombinator.com/item?id=50845336"
+      ]
+     }
+    ],
+    "sources": [
+     "https://detourssh.com/",
+     "https://news.ycombinator.com/item?id=50845336"
+    ]
+   },
+   "right": {
+    "label": "Member removed",
+    "about": "Keys rotate.",
+    "steps": [
+     {
+      "label": "New keys",
+      "about": "Everyone moves to them.",
+      "sources": [
+       "https://detourssh.com/",
+       "https://news.ycombinator.com/item?id=50845336"
+      ]
+     },
+     {
+      "label": "Old data only",
+      "about": "All they can read.",
+      "sources": [
+       "https://detourssh.com/",
+       "https://news.ycombinator.com/item?id=50845336"
+      ]
+     }
+    ],
+    "sources": [
+     "https://detourssh.com/",
+     "https://news.ycombinator.com/item?id=50845336"
+    ]
+   },
+   "sources": [
+    "https://detourssh.com/",
+    "https://news.ycombinator.com/item?id=50845336"
+   ],
+   "about": "Detour – Free open-source SSH/SFTP client for Teams"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Coding agents get access through MCP, but never your passwords or keys, and you can revoke that access instantly.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Agent gets",
+     "about": "Only what you allow.",
+     "items": [
+      {
+       "label": "host access",
+       "sym": "server",
+       "about": "Pre allocated or requested.",
+       "sources": [
+        "https://detourssh.com/",
+        "https://news.ycombinator.com/item?id=50845336"
+       ]
+      },
+      {
+       "label": "actions",
+       "sym": "tool",
+       "about": "Permissioned.",
+       "sources": [
+        "https://detourssh.com/",
+        "https://news.ycombinator.com/item?id=50845336"
+       ]
+      }
+     ],
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    },
+    {
+     "id": "n",
+     "label": "Never",
+     "about": "Kept out of reach.",
+     "items": [
+      {
+       "label": "passwords, keys",
+       "sym": "key",
+       "about": "No agent access.",
+       "sources": [
+        "https://detourssh.com/",
+        "https://news.ycombinator.com/item?id=50845336"
+       ]
+      },
+      {
+       "label": "members",
+       "sym": "people",
+       "about": "Team management.",
+       "sources": [
+        "https://detourssh.com/",
+        "https://news.ycombinator.com/item?id=50845336"
+       ]
+      }
+     ],
+     "sources": [
+      "https://detourssh.com/",
+      "https://news.ycombinator.com/item?id=50845336"
+     ]
+    }
+   ],
+   "sources": [
+    "https://detourssh.com/",
+    "https://news.ycombinator.com/item?id=50845336"
+   ],
+   "about": "Detour – Free open-source SSH/SFTP client for Teams"
+  }
+ ],
+ "title": "Detour – Free open-source SSH/SFTP client for Teams",
+ "land": false,
+ "audio": "50845336.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.849,
+    "text": "A team needs shared access to many servers, and a shared drive cannot set permissions per record.",
+    "cues": {
+     "team": 0.478,
+     "many servers": 1.947,
+     "shared drive": 3.362
+    }
+   },
+   {
+    "start": 7.149,
+    "end": 15.981,
+    "text": "Detour is an SSH and SFTP client that keeps your hosts in a Git repo, a cloud drive or an SMB folder.",
+    "cues": {
+     "ssh and sftp client": 1.01,
+     "hosts": 3.805,
+     "git repo": 4.27
+    }
+   },
+   {
+    "start": 16.281,
+    "end": 25.54,
+    "text": "Permissions are encryption based, so a modified client gets no more than granted, and removing a member moves everyone to new keys."
+   },
+   {
+    "start": 25.84,
+    "end": 34.309,
+    "text": "Coding agents get access through MCP, but never your passwords or keys, and you can revoke that access instantly."
+   }
+  ]
+ }
+}

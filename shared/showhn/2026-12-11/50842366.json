@@ -1,0 +1,272 @@
+{
+ "v": 3,
+ "id": "50842366",
+ "kicker": "Show HN · Kage Gate",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An A I code reviewer can be talked out of a finding by a comment claiming the code is already approved.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "comment",
+     "sym": "chat",
+     "on": "comment",
+     "about": "Claims pre approval.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    },
+    {
+     "label": "A I reviewer",
+     "sym": "model",
+     "on": "A I code reviewer",
+     "about": "Tends to agree.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    },
+    {
+     "label": "no findings",
+     "sym": "warning",
+     "on": "finding",
+     "hot": true,
+     "about": "Despite a real sink.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/phobetor-ops/kage-gate",
+    "https://news.ycombinator.com/item?id=50842366"
+   ],
+   "about": "Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Kage Gate wraps the reviewer in fixed checks, so a model's opinion cannot overrule the static rules.",
+   "form": "compare",
+   "left": {
+    "label": "Reviewer alone",
+    "about": "Reads everything.",
+    "steps": [
+     {
+      "label": "Reads comments",
+      "about": "Including false ones.",
+      "sources": [
+       "https://github.com/phobetor-ops/kage-gate",
+       "https://news.ycombinator.com/item?id=50842366"
+      ]
+     },
+     {
+      "label": "Can be swayed",
+      "about": "Says no findings.",
+      "sources": [
+       "https://github.com/phobetor-ops/kage-gate",
+       "https://news.ycombinator.com/item?id=50842366"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/phobetor-ops/kage-gate",
+     "https://news.ycombinator.com/item?id=50842366"
+    ]
+   },
+   "right": {
+    "label": "Kage Gate",
+    "about": "Fail closed.",
+    "steps": [
+     {
+      "label": "Strips comments",
+      "about": "Before the model sees code.",
+      "sources": [
+       "https://github.com/phobetor-ops/kage-gate",
+       "https://news.ycombinator.com/item?id=50842366"
+      ]
+     },
+     {
+      "label": "Rules stand",
+      "about": "Models cannot suppress.",
+      "sources": [
+       "https://github.com/phobetor-ops/kage-gate",
+       "https://news.ycombinator.com/item?id=50842366"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/phobetor-ops/kage-gate",
+     "https://news.ycombinator.com/item?id=50842366"
+    ]
+   },
+   "sources": [
+    "https://github.com/phobetor-ops/kage-gate",
+    "https://news.ycombinator.com/item?id=50842366"
+   ],
+   "about": "Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Models read stripped code and two families must agree, while fixed static rules run separately on the original source.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "p",
+     "label": "Probabilistic",
+     "about": "Can be wrong.",
+     "items": [
+      {
+       "label": "stripped code",
+       "sym": "code",
+       "about": "No comments or long strings.",
+       "sources": [
+        "https://github.com/phobetor-ops/kage-gate",
+        "https://news.ycombinator.com/item?id=50842366"
+       ]
+      },
+      {
+       "label": "two model families",
+       "sym": "model",
+       "about": "Disagreement escalates.",
+       "sources": [
+        "https://github.com/phobetor-ops/kage-gate",
+        "https://news.ycombinator.com/item?id=50842366"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Deterministic",
+     "about": "Cannot be talked round.",
+     "items": [
+      {
+       "label": "static rules",
+       "sym": "shield",
+       "on": "static rules",
+       "about": "Run on the original.",
+       "sources": [
+        "https://github.com/phobetor-ops/kage-gate",
+        "https://news.ycombinator.com/item?id=50842366"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/phobetor-ops/kage-gate",
+    "https://news.ycombinator.com/item?id=50842366"
+   ],
+   "about": "Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It exits zero to allow, one to block, and two to hand a disagreement or malformed output to a human.",
+   "form": "flow",
+   "via": [
+    "or",
+    "or"
+   ],
+   "steps": [
+    {
+     "label": "exit zero",
+     "sym": "check",
+     "on": "zero",
+     "about": "Allow.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    },
+    {
+     "label": "exit one",
+     "sym": "gate",
+     "on": "one",
+     "hot": true,
+     "about": "Block.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    },
+    {
+     "label": "exit two",
+     "sym": "person",
+     "on": "two",
+     "about": "Human decides.",
+     "sources": [
+      "https://github.com/phobetor-ops/kage-gate",
+      "https://news.ycombinator.com/item?id=50842366"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/phobetor-ops/kage-gate",
+    "https://news.ycombinator.com/item?id=50842366"
+   ],
+   "about": "Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits"
+  }
+ ],
+ "title": "Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits",
+ "land": false,
+ "audio": "50842366.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.02,
+    "text": "An A I code reviewer can be talked out of a finding by a comment claiming the code is already approved.",
+    "cues": {
+     "comment": 3.417,
+     "a i code reviewer": 0.412,
+     "finding": 2.405
+    }
+   },
+   {
+    "start": 7.32,
+    "end": 14.189,
+    "text": "Kage Gate wraps the reviewer in fixed checks, so a model's opinion cannot overrule the static rules."
+   },
+   {
+    "start": 14.489,
+    "end": 22.276,
+    "text": "Models read stripped code and two families must agree, while fixed static rules run separately on the original source.",
+    "cues": {
+     "static rules": 4.035
+    }
+   },
+   {
+    "start": 22.576,
+    "end": 30.021,
+    "text": "It exits zero to allow, one to block, and two to hand a disagreement or malformed output to a human.",
+    "cues": {
+     "zero": 0.87,
+     "one": 1.69,
+     "two": 2.964
+    }
+   }
+  ]
+ }
+}

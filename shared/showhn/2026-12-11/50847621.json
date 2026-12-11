@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50847621",
+ "kicker": "Show HN · headless-anywhere",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A headless AI workstation in a hotel has no monitor, no keyboard and new Wi-Fi every night.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "workstation",
+     "sym": "gpu",
+     "on": "headless AI workstation",
+     "about": "A box with a lot of memory.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    },
+    {
+     "label": "no screen",
+     "sym": "tv",
+     "about": "No monitor or keyboard.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    },
+    {
+     "label": "new Wi-Fi",
+     "sym": "wifi",
+     "hot": true,
+     "about": "Different every night.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/victorqribeiro/headless-anywhere",
+    "https://news.ycombinator.com/item?id=50847621"
+   ],
+   "about": "Take your headless AI server on the road"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The phone's hotspot becomes the one network the machine always knows, and it leaves it to join hotel Wi-Fi.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Home base",
+     "about": "Default at boot.",
+     "items": [
+      {
+       "label": "phone hotspot",
+       "sym": "phone",
+       "about": "The way home.",
+       "sources": [
+        "https://github.com/victorqribeiro/headless-anywhere",
+        "https://news.ycombinator.com/item?id=50847621"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Each night",
+     "about": "Joined, then left.",
+     "items": [
+      {
+       "label": "hotel Wi-Fi",
+       "sym": "wifi",
+       "about": "Guest network.",
+       "sources": [
+        "https://github.com/victorqribeiro/headless-anywhere",
+        "https://news.ycombinator.com/item?id=50847621"
+       ]
+      },
+      {
+       "label": "login portal",
+       "sym": "browser",
+       "about": "Needs a login.",
+       "sources": [
+        "https://github.com/victorqribeiro/headless-anywhere",
+        "https://news.ycombinator.com/item?id=50847621"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/victorqribeiro/headless-anywhere",
+    "https://news.ycombinator.com/item?id=50847621"
+   ],
+   "about": "Take your headless AI server on the road"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A laptop sends a join command over SSH, a detached job joins the hotel Wi-Fi, and a headless browser handles the login portal.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop",
+     "sym": "laptop",
+     "on": "laptop",
+     "about": "Sends the command.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    },
+    {
+     "label": "detached job",
+     "sym": "gear",
+     "on": "detached job",
+     "about": "Joins guest Wi-Fi.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    },
+    {
+     "label": "headless browser",
+     "sym": "browser",
+     "on": "headless browser",
+     "hot": true,
+     "about": "Logs into the portal.",
+     "sources": [
+      "https://github.com/victorqribeiro/headless-anywhere",
+      "https://news.ycombinator.com/item?id=50847621"
+     ]
+    }
+   ],
+   "via": [
+    "over SSH",
+    "then"
+   ],
+   "sources": [
+    "https://github.com/victorqribeiro/headless-anywhere",
+    "https://news.ycombinator.com/item?id=50847621"
+   ],
+   "about": "Take your headless AI server on the road"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The first time a portal defeated the script, the machine came back to the hotspot, which showed why the idea worked.",
+   "form": "compare",
+   "left": {
+    "label": "Portal wins",
+    "about": "The script fails.",
+    "steps": [
+     {
+      "label": "login fails",
+      "about": "The script is defeated.",
+      "sources": [
+       "https://github.com/victorqribeiro/headless-anywhere",
+       "https://news.ycombinator.com/item?id=50847621"
+      ]
+     },
+     {
+      "label": "no internet",
+      "about": "Cannot reach out.",
+      "sources": [
+       "https://github.com/victorqribeiro/headless-anywhere",
+       "https://news.ycombinator.com/item?id=50847621"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/victorqribeiro/headless-anywhere",
+     "https://news.ycombinator.com/item?id=50847621"
+    ]
+   },
+   "right": {
+    "label": "Fallback",
+    "about": "The design.",
+    "steps": [
+     {
+      "label": "back to hotspot",
+      "about": "The known network.",
+      "sources": [
+       "https://github.com/victorqribeiro/headless-anywhere",
+       "https://news.ycombinator.com/item?id=50847621"
+      ]
+     },
+     {
+      "label": "still reachable",
+      "about": "From your laptop.",
+      "sources": [
+       "https://github.com/victorqribeiro/headless-anywhere",
+       "https://news.ycombinator.com/item?id=50847621"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/victorqribeiro/headless-anywhere",
+     "https://news.ycombinator.com/item?id=50847621"
+    ]
+   },
+   "sources": [
+    "https://github.com/victorqribeiro/headless-anywhere",
+    "https://news.ycombinator.com/item?id=50847621"
+   ],
+   "about": "Take your headless AI server on the road"
+  }
+ ],
+ "title": "Take your headless AI server on the road",
+ "land": false,
+ "audio": "50847621.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.617,
+    "text": "A headless AI workstation in a hotel has no monitor, no keyboard and new Wi-Fi every night.",
+    "cues": {
+     "headless ai workstation": 0.478
+    }
+   },
+   {
+    "start": 7.917,
+    "end": 15.192,
+    "text": "The phone's hotspot becomes the one network the machine always knows, and it leaves it to join hotel Wi-Fi."
+   },
+   {
+    "start": 15.492,
+    "end": 25.775,
+    "text": "A laptop sends a join command over SSH, a detached job joins the hotel Wi-Fi, and a headless browser handles the login portal.",
+    "cues": {
+     "laptop": 0.478,
+     "detached job": 3.501,
+     "headless browser": 7.165
+    }
+   },
+   {
+    "start": 26.075,
+    "end": 33.627,
+    "text": "The first time a portal defeated the script, the machine came back to the hotspot, which showed why the idea worked."
+   }
+  ]
+ }
+}

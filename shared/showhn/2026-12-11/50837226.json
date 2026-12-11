@@ -1,0 +1,106 @@
+{
+ "v": 3,
+ "id": "50837226",
+ "kicker": "Show HN · 3D arena FPS",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this is a three D arena shooter that runs inside a phone browser.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "phone",
+     "about": "Where it is played.",
+     "sym": "phone",
+     "on": "phone",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    },
+    {
+     "label": "browser",
+     "about": "No app, only a web page.",
+     "sym": "browser",
+     "on": "browser",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    },
+    {
+     "label": "arena shooter",
+     "about": "A three D first person game.",
+     "sym": "gamepad",
+     "on": "arena shooter",
+     "hot": true,
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50837226"
+   ],
+   "about": "I built a 3D arena FPS that hits 90 FPS in mobile browsers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The post says nothing more, but its title claims ninety frames every second on mobile browsers.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "arena shooter",
+     "about": "The game itself, by its title.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    },
+    {
+     "label": "mobile browser",
+     "about": "What it is said to run in.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    },
+    {
+     "label": "ninety frames",
+     "about": "The speed claimed in the title.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50837226"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50837226"
+   ],
+   "about": "I built a 3D arena FPS that hits 90 FPS in mobile browsers"
+  }
+ ],
+ "title": "I built a 3D arena FPS that hits 90 FPS in mobile browsers",
+ "land": false,
+ "audio": "50837226.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.825,
+    "text": "By its title, this is a three D arena shooter that runs inside a phone browser.",
+    "cues": {
+     "phone": 4.24,
+     "browser": 4.091,
+     "arena shooter": 1.976
+    }
+   },
+   {
+    "start": 6.125,
+    "end": 12.483,
+    "text": "The post says nothing more, but its title claims ninety frames every second on mobile browsers."
+   }
+  ]
+ }
+}

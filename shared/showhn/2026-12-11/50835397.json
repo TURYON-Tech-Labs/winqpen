@@ -1,0 +1,254 @@
+{
+ "v": 3,
+ "id": "50835397",
+ "kicker": "Show HN · Folio",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A team keeps its knowledge in a wiki. Then coding agents arrive, and the old wiki is hard for them to use.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "team wiki",
+     "about": "Pages in Confluence.",
+     "sym": "book",
+     "on": "team",
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    },
+    {
+     "label": "coding agents",
+     "about": "Newcomers to the team.",
+     "sym": "agent",
+     "on": "coding agents",
+     "hot": true,
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/evergreen-it-dev/folio",
+    "https://news.ycombinator.com/item?id=50835397"
+   ],
+   "about": "FolioWiki – LLM wiki in Git with real-time editing and MCP for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Folio is a self-hosted team workspace where every page, table and whiteboard is a file in a Git repository.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "page",
+     "about": "Pages, tables, whiteboards.",
+     "sym": "page",
+     "on": "page, table and whiteboard",
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    },
+    {
+     "label": "file",
+     "about": "Each one a file.",
+     "sym": "file",
+     "on": "a file",
+     "hot": true,
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    },
+    {
+     "label": "Git repo",
+     "about": "They live together.",
+     "sym": "repo",
+     "on": "Git repository",
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/evergreen-it-dev/folio",
+    "https://news.ycombinator.com/item?id=50835397"
+   ],
+   "about": "FolioWiki – LLM wiki in Git with real-time editing and MCP for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You and your agents edit in real time, and every change becomes a Git commit. You can also edit the same Markdown in your IDE and push.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "Folio",
+    "about": "The workspace.",
+    "parts": [
+     {
+      "label": "editors",
+      "about": "People and agents together.",
+      "sources": [
+       "https://github.com/evergreen-it-dev/folio",
+       "https://news.ycombinator.com/item?id=50835397"
+      ]
+     },
+     {
+      "label": "repository",
+      "about": "Every change a commit.",
+      "sources": [
+       "https://github.com/evergreen-it-dev/folio",
+       "https://news.ycombinator.com/item?id=50835397"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/evergreen-it-dev/folio",
+     "https://news.ycombinator.com/item?id=50835397"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Repository",
+    "about": "Plain files with history.",
+    "items": [
+     {
+      "label": "commit",
+      "about": "One per change.",
+      "sources": [
+       "https://github.com/evergreen-it-dev/folio",
+       "https://news.ycombinator.com/item?id=50835397"
+      ]
+     },
+     {
+      "label": "Markdown",
+      "about": "Also editable in an IDE.",
+      "sources": [
+       "https://github.com/evergreen-it-dev/folio",
+       "https://news.ycombinator.com/item?id=50835397"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/evergreen-it-dev/folio",
+     "https://news.ycombinator.com/item?id=50835397"
+    ]
+   },
+   "sources": [
+    "https://github.com/evergreen-it-dev/folio",
+    "https://news.ycombinator.com/item?id=50835397"
+   ],
+   "about": "FolioWiki – LLM wiki in Git with real-time editing and MCP for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Agents connect with one command and a personal token. It also reads Obsidian vaults, so it can act as a multi-user Obsidian.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Connects",
+     "about": "Who can join.",
+     "items": [
+      {
+       "label": "agents",
+       "about": "Claude Code and others.",
+       "sym": "agent",
+       "sources": [
+        "https://github.com/evergreen-it-dev/folio",
+        "https://news.ycombinator.com/item?id=50835397"
+       ]
+      },
+      {
+       "label": "Obsidian vaults",
+       "about": "Read as they are.",
+       "sym": "book",
+       "sources": [
+        "https://github.com/evergreen-it-dev/folio",
+        "https://news.ycombinator.com/item?id=50835397"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Needed",
+     "about": "Just two things.",
+     "items": [
+      {
+       "label": "token",
+       "about": "A personal token.",
+       "sym": "key",
+       "sources": [
+        "https://github.com/evergreen-it-dev/folio",
+        "https://news.ycombinator.com/item?id=50835397"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/evergreen-it-dev/folio",
+      "https://news.ycombinator.com/item?id=50835397"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/evergreen-it-dev/folio",
+    "https://news.ycombinator.com/item?id=50835397"
+   ],
+   "about": "FolioWiki – LLM wiki in Git with real-time editing and MCP for agents"
+  }
+ ],
+ "title": "FolioWiki – LLM wiki in Git with real-time editing and MCP for agents",
+ "land": false,
+ "audio": "50835397.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.831,
+    "text": "A team keeps its knowledge in a wiki. Then coding agents arrive, and the old wiki is hard for them to use.",
+    "cues": {
+     "team": 0.478,
+     "coding agents": 2.833
+    }
+   },
+   {
+    "start": 8.131,
+    "end": 16.685,
+    "text": "Folio is a self-hosted team workspace where every page, table and whiteboard is a file in a Git repository.",
+    "cues": {
+     "page, table and whiteboard": 3.214,
+     "a file": 5.507,
+     "git repository": 6.516
+    }
+   },
+   {
+    "start": 16.985,
+    "end": 26.884,
+    "text": "You and your agents edit in real time, and every change becomes a Git commit. You can also edit the same Markdown in your IDE and push."
+   },
+   {
+    "start": 27.184,
+    "end": 36.4,
+    "text": "Agents connect with one command and a personal token. It also reads Obsidian vaults, so it can act as a multi-user Obsidian."
+   }
+  ]
+ }
+}

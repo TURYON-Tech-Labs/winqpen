@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50838363",
+ "kicker": "Show HN · Skiva",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Kids want to play more video games, but tablet games bring ads, shaky parental controls and a fight to stop.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "kids",
+     "about": "Wanting more game time.",
+     "sym": "people",
+     "on": "Kids",
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    },
+    {
+     "label": "tablet games",
+     "about": "Full of ads, with unreliable controls.",
+     "sym": "phone",
+     "on": "tablet",
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    },
+    {
+     "label": "stopping",
+     "about": "Getting them to put it down.",
+     "sym": "clock",
+     "on": "stop",
+     "hot": true,
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    }
+   ],
+   "sources": [
+    "https://simedw.com/2026/12/10/skiva-retro-console/",
+    "https://news.ycombinator.com/item?id=50838363"
+   ],
+   "about": "I built a retro game console for my kids"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Skiva is a Raspberry Pi console: a child places a character token, then a mini vinyl, and the game starts.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "character token",
+     "about": "Logs the child in, with their own time and saves.",
+     "sym": "badge",
+     "on": "character token",
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    },
+    {
+     "label": "mini vinyl",
+     "about": "A three D printed disc for one game.",
+     "sym": "disk",
+     "on": "mini vinyl",
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    },
+    {
+     "label": "game on TV",
+     "about": "Lifting the vinyl saves the game.",
+     "sym": "tv",
+     "on": "game starts",
+     "hot": true,
+     "sources": [
+      "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "https://news.ycombinator.com/item?id=50838363"
+     ]
+    }
+   ],
+   "sources": [
+    "https://simedw.com/2026/12/10/skiva-retro-console/",
+    "https://news.ycombinator.com/item?id=50838363"
+   ],
+   "about": "I built a retro game console for my kids"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Two NFC readers read each tag's unique number, and the console looks up the game or player it belongs to.",
+   "form": "zoom",
+   "whole": {
+    "label": "console",
+    "about": "A Raspberry Pi five running a custom Rust app.",
+    "parts": [
+     {
+      "label": "Raspberry Pi",
+      "about": "The computer inside.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     },
+     {
+      "label": "NFC readers",
+      "about": "One for players, one for games.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     }
+    ],
+    "sources": [
+     "https://simedw.com/2026/12/10/skiva-retro-console/",
+     "https://news.ycombinator.com/item?id=50838363"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "a tag",
+    "about": "Holds nothing interesting.",
+    "items": [
+     {
+      "label": "unique ID",
+      "about": "Looked up to find a game or a player.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     }
+    ],
+    "sources": [
+     "https://simedw.com/2026/12/10/skiva-retro-console/",
+     "https://news.ycombinator.com/item?id=50838363"
+    ]
+   },
+   "sources": [
+    "https://simedw.com/2026/12/10/skiva-retro-console/",
+    "https://news.ycombinator.com/item?id=50838363"
+   ],
+   "about": "I built a retro game console for my kids"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When a child's daily minutes run out, the console saves a snapshot and stops, while the LED ring lights fewer lamps.",
+   "form": "compare",
+   "left": {
+    "label": "Time left",
+    "about": "Each child has a fixed daily allowance.",
+    "steps": [
+     {
+      "label": "game plays",
+      "about": "With the LED ring lit.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     },
+     {
+      "label": "lamps go out",
+      "about": "One by one as time passes.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     }
+    ],
+    "sources": [
+     "https://simedw.com/2026/12/10/skiva-retro-console/",
+     "https://news.ycombinator.com/item?id=50838363"
+    ]
+   },
+   "right": {
+    "label": "Time up",
+    "about": "The console steps in.",
+    "steps": [
+     {
+      "label": "snapshot saved",
+      "about": "So tomorrow starts there.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     },
+     {
+      "label": "game stops",
+      "about": "Without an argument.",
+      "sources": [
+       "https://simedw.com/2026/12/10/skiva-retro-console/",
+       "https://news.ycombinator.com/item?id=50838363"
+      ]
+     }
+    ],
+    "sources": [
+     "https://simedw.com/2026/12/10/skiva-retro-console/",
+     "https://news.ycombinator.com/item?id=50838363"
+    ]
+   },
+   "sources": [
+    "https://simedw.com/2026/12/10/skiva-retro-console/",
+    "https://news.ycombinator.com/item?id=50838363"
+   ],
+   "about": "I built a retro game console for my kids"
+  }
+ ],
+ "title": "I built a retro game console for my kids",
+ "land": false,
+ "audio": "50838363.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.895,
+    "text": "Kids want to play more video games, but tablet games bring ads, shaky parental controls and a fight to stop.",
+    "cues": {
+     "kids": 0,
+     "tablet": 2.273,
+     "stop": 7.016
+    }
+   },
+   {
+    "start": 8.195,
+    "end": 16.408,
+    "text": "Skiva is a Raspberry Pi console: a child places a character token, then a mini vinyl, and the game starts.",
+    "cues": {
+     "character token": 3.91,
+     "mini vinyl": 5.441,
+     "game starts": 6.896
+    }
+   },
+   {
+    "start": 16.708,
+    "end": 24.409,
+    "text": "Two NFC readers read each tag's unique number, and the console looks up the game or player it belongs to."
+   },
+   {
+    "start": 24.709,
+    "end": 32.688,
+    "text": "When a child's daily minutes run out, the console saves a snapshot and stops, while the LED ring lights fewer lamps."
+   }
+  ]
+ }
+}

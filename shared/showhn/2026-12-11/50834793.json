@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50834793",
+ "kicker": "Show HN · Fardesk",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You start Claude Code sessions on several computers, then walk away. One of them is waiting for your answer.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "sessions",
+     "about": "Claude Code on many computers.",
+     "sym": "terminal",
+     "on": "Claude Code sessions",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "you away",
+     "about": "Not at the desk.",
+     "sym": "person",
+     "on": "walk away",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "waiting",
+     "about": "One needs an answer.",
+     "sym": "clock",
+     "on": "waiting for your answer",
+     "hot": true,
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/franzenzenhofer/fardesk-open-source",
+    "https://news.ycombinator.com/item?id=50834793"
+   ],
+   "about": "Fardesk – WhatsApp for your local Claude Code tabs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Fardesk is an iPhone and Mac app that lists every session on all your computers, says when one needs you, and lets you reply.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "every session",
+     "about": "One list across computers.",
+     "sym": "terminal",
+     "on": "lists every session",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "Fardesk",
+     "about": "The iPhone and Mac app.",
+     "sym": "phone",
+     "on": "Fardesk",
+     "hot": true,
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "your reply",
+     "about": "Answer from your phone.",
+     "sym": "chat",
+     "on": "lets you reply",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    }
+   ],
+   "via": [
+    "shows",
+    "sends"
+   ],
+   "sources": [
+    "https://github.com/franzenzenhofer/fardesk-open-source",
+    "https://news.ycombinator.com/item?id=50834793"
+   ],
+   "about": "Fardesk – WhatsApp for your local Claude Code tabs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A small daemon on each computer does the work. The phone talks to those daemons over your own Tailscale network.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "phone app",
+     "about": "Where you read and reply.",
+     "sym": "phone",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "Tailscale",
+     "about": "Your own private network.",
+     "sym": "network",
+     "hot": true,
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "label": "daemon",
+     "about": "One small program per computer.",
+     "sym": "server",
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/franzenzenhofer/fardesk-open-source",
+    "https://news.ycombinator.com/item?id=50834793"
+   ],
+   "about": "Fardesk – WhatsApp for your local Claude Code tabs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Everything runs on your own machines. Nothing in the design hands your sessions to a cloud service.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Your machines",
+     "about": "Where it all runs.",
+     "items": [
+      {
+       "label": "daemon",
+       "about": "On each computer.",
+       "sym": "server",
+       "sources": [
+        "https://github.com/franzenzenhofer/fardesk-open-source",
+        "https://news.ycombinator.com/item?id=50834793"
+       ]
+      },
+      {
+       "label": "phone",
+       "about": "Your iPhone.",
+       "sym": "phone",
+       "sources": [
+        "https://github.com/franzenzenhofer/fardesk-open-source",
+        "https://news.ycombinator.com/item?id=50834793"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Outside",
+     "about": "Left out.",
+     "items": [
+      {
+       "label": "outside cloud",
+       "about": "Not part of the design.",
+       "sym": "cloud",
+       "sources": [
+        "https://github.com/franzenzenhofer/fardesk-open-source",
+        "https://news.ycombinator.com/item?id=50834793"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/franzenzenhofer/fardesk-open-source",
+      "https://news.ycombinator.com/item?id=50834793"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/franzenzenhofer/fardesk-open-source",
+    "https://news.ycombinator.com/item?id=50834793"
+   ],
+   "about": "Fardesk – WhatsApp for your local Claude Code tabs"
+  }
+ ],
+ "title": "Fardesk – WhatsApp for your local Claude Code tabs",
+ "land": false,
+ "audio": "50834793.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.745,
+    "text": "You start Claude Code sessions on several computers, then walk away. One of them is waiting for your answer.",
+    "cues": {
+     "claude code sessions": 0.729,
+     "walk away": 3.611,
+     "waiting for your answer": 5.649
+    }
+   },
+   {
+    "start": 8.045,
+    "end": 16.728,
+    "text": "Fardesk is an iPhone and Mac app that lists every session on all your computers, says when one needs you, and lets you reply.",
+    "cues": {
+     "lists every session": 2.352,
+     "fardesk": 0,
+     "lets you reply": 7.301
+    }
+   },
+   {
+    "start": 17.028,
+    "end": 24.836,
+    "text": "A small daemon on each computer does the work. The phone talks to those daemons over your own Tailscale network."
+   },
+   {
+    "start": 25.136,
+    "end": 31.621,
+    "text": "Everything runs on your own machines. Nothing in the design hands your sessions to a cloud service."
+   }
+  ]
+ }
+}

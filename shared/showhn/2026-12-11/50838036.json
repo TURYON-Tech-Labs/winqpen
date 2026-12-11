@@ -1,0 +1,263 @@
+{
+ "v": 3,
+ "id": "50838036",
+ "kicker": "Show HN · Cactorial",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A tutorial video goes out of date the day the app changes, and nobody wants to record it again.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "app",
+     "sym": "window",
+     "about": "Software that keeps changing.",
+     "on": "the app changes",
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    },
+    {
+     "label": "old video",
+     "sym": "video",
+     "about": "Shows screens that no longer exist.",
+     "on": "out of date",
+     "hot": true,
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    },
+    {
+     "label": "re-record",
+     "sym": "clock",
+     "about": "A chore nobody wants.",
+     "on": "record it again",
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    }
+   ],
+   "sources": [
+    "https://cactorial.com/",
+    "https://news.ycombinator.com/item?id=50838036"
+   ],
+   "about": "Cactorial, a Mac app that lets your AI agent make video tutorials"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cactorial is a Mac app that lets your coding agent plan, record, narrate and render a tutorial of real software.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Claude Code, Codex and others.",
+     "on": "coding agent",
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    },
+    {
+     "label": "Cactorial",
+     "sym": "laptop",
+     "about": "A Mac app for Apple silicon.",
+     "on": "Cactorial",
+     "hot": true,
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    },
+    {
+     "label": "tutorial",
+     "sym": "video",
+     "about": "Video plus screenshots.",
+     "on": "tutorial",
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    }
+   ],
+   "sources": [
+    "https://cactorial.com/",
+    "https://news.ycombinator.com/item?id=50838036"
+   ],
+   "about": "Cactorial, a Mac app that lets your AI agent make video tutorials"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When the interface changes, you ask the agent again, and it makes the video and the screenshots anew.",
+   "form": "compare",
+   "board": true,
+   "left": {
+    "label": "Before",
+    "about": "The old way.",
+    "steps": [
+     {
+      "label": "UI changes",
+      "about": "The software is updated.",
+      "sources": [
+       "https://cactorial.com/",
+       "https://news.ycombinator.com/item?id=50838036"
+      ]
+     },
+     {
+      "label": "video stale",
+      "about": "The old tutorial is wrong.",
+      "hot": true,
+      "sources": [
+       "https://cactorial.com/",
+       "https://news.ycombinator.com/item?id=50838036"
+      ]
+     }
+    ],
+    "sources": [
+     "https://cactorial.com/",
+     "https://news.ycombinator.com/item?id=50838036"
+    ]
+   },
+   "right": {
+    "label": "With it",
+    "about": "The agent redoes it.",
+    "steps": [
+     {
+      "label": "UI changes",
+      "about": "The software is updated.",
+      "sources": [
+       "https://cactorial.com/",
+       "https://news.ycombinator.com/item?id=50838036"
+      ]
+     },
+     {
+      "label": "ask again",
+      "about": "A fresh video appears.",
+      "hot": true,
+      "sources": [
+       "https://cactorial.com/",
+       "https://news.ycombinator.com/item?id=50838036"
+      ]
+     }
+    ],
+    "sources": [
+     "https://cactorial.com/",
+     "https://news.ycombinator.com/item?id=50838036"
+    ]
+   },
+   "sources": [
+    "https://cactorial.com/",
+    "https://news.ycombinator.com/item?id=50838036"
+   ],
+   "about": "Cactorial, a Mac app that lets your AI agent make video tutorials"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It needs macOS fifteen or newer on Apple silicon. A Windows version is listed as coming later.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Now",
+     "about": "Supported today.",
+     "items": [
+      {
+       "label": "Mac",
+       "sym": "laptop",
+       "about": "Apple silicon, macOS fifteen or newer.",
+       "on": "Apple silicon",
+       "sources": [
+        "https://cactorial.com/",
+        "https://news.ycombinator.com/item?id=50838036"
+       ]
+      }
+     ],
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Later",
+     "about": "Not yet.",
+     "items": [
+      {
+       "label": "Windows",
+       "sym": "window",
+       "about": "Listed as coming later.",
+       "on": "Windows",
+       "sources": [
+        "https://cactorial.com/",
+        "https://news.ycombinator.com/item?id=50838036"
+       ]
+      }
+     ],
+     "sources": [
+      "https://cactorial.com/",
+      "https://news.ycombinator.com/item?id=50838036"
+     ]
+    }
+   ],
+   "sources": [
+    "https://cactorial.com/",
+    "https://news.ycombinator.com/item?id=50838036"
+   ],
+   "about": "Cactorial, a Mac app that lets your AI agent make video tutorials"
+  }
+ ],
+ "title": "Cactorial, a Mac app that lets your AI agent make video tutorials",
+ "land": false,
+ "audio": "50838036.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.849,
+    "text": "A tutorial video goes out of date the day the app changes, and nobody wants to record it again.",
+    "cues": {
+     "the app changes": 2.509,
+     "out of date": 1.728,
+     "record it again": 5.196
+    }
+   },
+   {
+    "start": 7.149,
+    "end": 15.555,
+    "text": "Cactorial is a Mac app that lets your coding agent plan, record, narrate and render a tutorial of real software.",
+    "cues": {
+     "coding agent": 2.176,
+     "cactorial": 0,
+     "tutorial": 6.136
+    }
+   },
+   {
+    "start": 15.855,
+    "end": 22.425,
+    "text": "When the interface changes, you ask the agent again, and it makes the video and the screenshots anew."
+   },
+   {
+    "start": 22.725,
+    "end": 30.32,
+    "text": "It needs macOS fifteen or newer on Apple silicon. A Windows version is listed as coming later.",
+    "cues": {
+     "apple silicon": 2.55,
+     "windows": 4.192
+    }
+   }
+  ]
+ }
+}

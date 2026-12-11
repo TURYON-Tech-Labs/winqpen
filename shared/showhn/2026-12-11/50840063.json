@@ -1,0 +1,268 @@
+{
+ "v": 3,
+ "id": "50840063",
+ "kicker": "Show HN · go-dst-kit",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A distributed lock breaks only when a delayed reply and a crash line up, and you cannot make it happen again.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "delayed reply",
+     "sym": "clock",
+     "on": "delayed reply",
+     "about": "Arrives late.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    },
+    {
+     "label": "two writers",
+     "sym": "people",
+     "about": "Both think they hold it.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    },
+    {
+     "label": "broken lock",
+     "sym": "lock",
+     "on": "distributed lock breaks",
+     "hot": true,
+     "about": "Seen once, then gone.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    }
+   ],
+   "sources": [
+    "https://go-dst-kit.prince776.dev/",
+    "https://news.ycombinator.com/item?id=50840063"
+   ],
+   "about": "Go-DST-Kit Deterministic Simulation Testing for Ordinary Go"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "go-dst-kit runs your real Go services as a whole cluster inside one go test, through crashes and clock skew.",
+   "form": "zoom",
+   "whole": {
+    "label": "One go test",
+    "about": "Everything in one process.",
+    "parts": [
+     {
+      "label": "Cluster",
+      "about": "Hosts, links and clocks.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     },
+     {
+      "label": "Faults",
+      "about": "Crashes and partitions.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     }
+    ],
+    "sources": [
+     "https://go-dst-kit.prince776.dev/",
+     "https://news.ycombinator.com/item?id=50840063"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Cluster",
+    "about": "On virtual time.",
+    "items": [
+     {
+      "label": "Real services",
+      "about": "Your own Go code.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     },
+     {
+      "label": "Virtual clock",
+      "about": "Timeouts cost no wall time.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     }
+    ],
+    "sources": [
+     "https://go-dst-kit.prince776.dev/",
+     "https://news.ycombinator.com/item?id=50840063"
+    ]
+   },
+   "sources": [
+    "https://go-dst-kit.prince776.dev/",
+    "https://news.ycombinator.com/item?id=50840063"
+   ],
+   "about": "Go-DST-Kit Deterministic Simulation Testing for Ordinary Go"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One seed decides every choice, so a failing seed replays with the same interleaving, faults and clock readings.",
+   "form": "flow",
+   "via": [
+    "decides",
+    "replays"
+   ],
+   "steps": [
+    {
+     "label": "one seed",
+     "sym": "key",
+     "on": "One seed",
+     "about": "A single number.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    },
+    {
+     "label": "every choice",
+     "sym": "switch",
+     "on": "every choice",
+     "about": "Order, faults, time.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    },
+    {
+     "label": "exact replay",
+     "sym": "loop",
+     "on": "replays",
+     "hot": true,
+     "about": "Step for step.",
+     "sources": [
+      "https://go-dst-kit.prince776.dev/",
+      "https://news.ycombinator.com/item?id=50840063"
+     ]
+    }
+   ],
+   "sources": [
+    "https://go-dst-kit.prince776.dev/",
+    "https://news.ycombinator.com/item?id=50840063"
+   ],
+   "about": "Go-DST-Kit Deterministic Simulation Testing for Ordinary Go"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Seed two exposed two workers writing under one lease. With fencing tokens, a hundred seeds pass in under a second.",
+   "form": "compare",
+   "left": {
+    "label": "Before fix",
+    "about": "The quickstart bug.",
+    "steps": [
+     {
+      "label": "Seed two fails",
+      "about": "A delayed reply.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     },
+     {
+      "label": "Two writers",
+      "about": "One lease.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     }
+    ],
+    "sources": [
+     "https://go-dst-kit.prince776.dev/",
+     "https://news.ycombinator.com/item?id=50840063"
+    ]
+   },
+   "right": {
+    "label": "Fencing tokens",
+    "about": "The fix.",
+    "steps": [
+     {
+      "label": "Hundred seeds",
+      "about": "All pass.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     },
+     {
+      "label": "Under a second",
+      "about": "With every fault on.",
+      "sources": [
+       "https://go-dst-kit.prince776.dev/",
+       "https://news.ycombinator.com/item?id=50840063"
+      ]
+     }
+    ],
+    "sources": [
+     "https://go-dst-kit.prince776.dev/",
+     "https://news.ycombinator.com/item?id=50840063"
+    ]
+   },
+   "sources": [
+    "https://go-dst-kit.prince776.dev/",
+    "https://news.ycombinator.com/item?id=50840063"
+   ],
+   "about": "Go-DST-Kit Deterministic Simulation Testing for Ordinary Go"
+  }
+ ],
+ "title": "Go-DST-Kit Deterministic Simulation Testing for Ordinary Go",
+ "land": false,
+ "audio": "50840063.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.553,
+    "text": "A distributed lock breaks only when a delayed reply and a crash line up, and you cannot make it happen again.",
+    "cues": {
+     "delayed reply": 2.431,
+     "distributed lock breaks": 0.478
+    }
+   },
+   {
+    "start": 7.853,
+    "end": 16.387,
+    "text": "go-dst-kit runs your real Go services as a whole cluster inside one go test, through crashes and clock skew."
+   },
+   {
+    "start": 16.687,
+    "end": 24.431,
+    "text": "One seed decides every choice, so a failing seed replays with the same interleaving, faults and clock readings.",
+    "cues": {
+     "one seed": 0,
+     "every choice": 1.371,
+     "replays": 3.229
+    }
+   },
+   {
+    "start": 24.731,
+    "end": 32.987,
+    "text": "Seed two exposed two workers writing under one lease. With fencing tokens, a hundred seeds pass in under a second."
+   }
+  ]
+ }
+}

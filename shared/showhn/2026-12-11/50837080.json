@@ -1,0 +1,235 @@
+{
+ "v": 3,
+ "id": "50837080",
+ "kicker": "Show HN · Trio",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A voice model that listens while it speaks must answer on a clock, and a late step is a stutter you hear.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "caller",
+     "sym": "person",
+     "about": "Someone talking.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    },
+    {
+     "label": "live model",
+     "sym": "model",
+     "on": "voice model",
+     "about": "Listens while it speaks.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    },
+    {
+     "label": "late step",
+     "sym": "clock",
+     "on": "late step",
+     "hot": true,
+     "about": "Heard as a stutter.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/triody-ai/trio",
+    "https://news.ycombinator.com/item?id=50837080"
+   ],
+   "about": "Trio, realtime-native inference engine for live models"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Trio is an inference engine for live models, aiming for more calls and lower latency on the same hardware.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "live models",
+     "sym": "model",
+     "on": "live models",
+     "about": "Voice now, video and robots next.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    },
+    {
+     "label": "Trio",
+     "sym": "server",
+     "on": "Trio",
+     "hot": true,
+     "about": "The engine.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    },
+    {
+     "label": "same hardware",
+     "sym": "gpu",
+     "on": "same hardware",
+     "about": "One GPU card.",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/triody-ai/trio",
+    "https://news.ycombinator.com/item?id=50837080"
+   ],
+   "about": "Trio, realtime-native inference engine for live models"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Today's engines split the work into stages, each with its own scheduler and memory. Trio puts every stage under one deadline scheduler.",
+   "form": "compare",
+   "left": {
+    "label": "Chain of stages",
+    "about": "Today's engines.",
+    "steps": [
+     {
+      "label": "Own scheduler",
+      "about": "Per stage.",
+      "sources": [
+       "https://github.com/triody-ai/trio",
+       "https://news.ycombinator.com/item?id=50837080"
+      ]
+     },
+     {
+      "label": "Own memory",
+      "about": "A slice of the GPU each.",
+      "sources": [
+       "https://github.com/triody-ai/trio",
+       "https://news.ycombinator.com/item?id=50837080"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/triody-ai/trio",
+     "https://news.ycombinator.com/item?id=50837080"
+    ]
+   },
+   "right": {
+    "label": "Trio",
+    "about": "One plan for all.",
+    "steps": [
+     {
+      "label": "One scheduler",
+      "about": "Works to deadlines.",
+      "sources": [
+       "https://github.com/triody-ai/trio",
+       "https://news.ycombinator.com/item?id=50837080"
+      ]
+     },
+     {
+      "label": "One arena",
+      "about": "Shared GPU memory.",
+      "sources": [
+       "https://github.com/triody-ai/trio",
+       "https://news.ycombinator.com/item?id=50837080"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/triody-ai/trio",
+     "https://news.ycombinator.com/item?id=50837080"
+    ]
+   },
+   "sources": [
+    "https://github.com/triody-ai/trio",
+    "https://news.ycombinator.com/item?id=50837080"
+   ],
+   "about": "Trio, realtime-native inference engine for live models"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On one H one hundred, its maker measured one hundred twenty eight calls in process, and sixty four through the server.",
+   "form": "quantity",
+   "label": "calls kept",
+   "items": [
+    {
+     "label": "In process",
+     "about": "Engine run directly.",
+     "value": 128,
+     "show": "128",
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    },
+    {
+     "label": "Via server",
+     "about": "Through trio serve.",
+     "value": 64,
+     "show": "64",
+     "hot": true,
+     "sources": [
+      "https://github.com/triody-ai/trio",
+      "https://news.ycombinator.com/item?id=50837080"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/triody-ai/trio",
+    "https://news.ycombinator.com/item?id=50837080"
+   ],
+   "about": "Trio, realtime-native inference engine for live models"
+  }
+ ],
+ "title": "Trio, realtime-native inference engine for live models",
+ "land": false,
+ "audio": "50837080.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.233,
+    "text": "A voice model that listens while it speaks must answer on a clock, and a late step is a stutter you hear.",
+    "cues": {
+     "voice model": 0.478,
+     "late step": 4.786
+    }
+   },
+   {
+    "start": 7.533,
+    "end": 15,
+    "text": "Trio is an inference engine for live models, aiming for more calls and lower latency on the same hardware.",
+    "cues": {
+     "live models": 2.038,
+     "trio": 0,
+     "same hardware": 6.189
+    }
+   },
+   {
+    "start": 15.3,
+    "end": 25.135,
+    "text": "Today's engines split the work into stages, each with its own scheduler and memory. Trio puts every stage under one deadline scheduler."
+   },
+   {
+    "start": 25.435,
+    "end": 33.669,
+    "text": "On one H one hundred, its maker measured one hundred twenty eight calls in process, and sixty four through the server."
+   }
+  ]
+ }
+}

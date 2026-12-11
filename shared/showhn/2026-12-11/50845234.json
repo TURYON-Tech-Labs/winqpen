@@ -1,0 +1,253 @@
+{
+ "v": 3,
+ "id": "50845234",
+ "kicker": "Show HN · Hyperion-Zero VSTE",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Tiny devices have no operating system and no spare memory, yet still need to prove their data was not changed.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "tiny device",
+     "sym": "chip",
+     "about": "Bare metal, no operating system.",
+     "on": "no operating system",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "no heap",
+     "sym": "memory",
+     "about": "Everything must fit on the stack.",
+     "on": "no spare memory",
+     "hot": true,
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "tamper proof",
+     "sym": "lock",
+     "about": "Data must be verifiable.",
+     "on": "not changed",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cypher-security-labs/hyperion-zero-vste",
+    "https://news.ycombinator.com/item?id=50845234"
+   ],
+   "about": "Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Hyperion Zero is a Rust library for such devices, with matrix maths and a seal that binds state into a SHA two fifty six digest.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "matrix engine",
+     "sym": "chip",
+     "about": "Matrix maths on stack arrays.",
+     "on": "matrix maths",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "sealing engine",
+     "sym": "hash",
+     "about": "Binds state into a digest.",
+     "on": "SHA two fifty six digest",
+     "hot": true,
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "manifest",
+     "sym": "file",
+     "about": "An unchangeable record to verify.",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cypher-security-labs/hyperion-zero-vste",
+    "https://news.ycombinator.com/item?id=50845234"
+   ],
+   "about": "Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The crate forbids unsafe code, needs no standard library, and never allocates, so it runs entirely on the stack.",
+   "form": "territory",
+   "board": true,
+   "regions": [
+    {
+     "id": "a",
+     "label": "Allowed",
+     "about": "What the crate uses.",
+     "items": [
+      {
+       "label": "safe Rust",
+       "sym": "shield",
+       "about": "Unsafe code is forbidden.",
+       "on": "forbids unsafe code",
+       "hot": true,
+       "sources": [
+        "https://github.com/cypher-security-labs/hyperion-zero-vste",
+        "https://news.ycombinator.com/item?id=50845234"
+       ]
+      },
+      {
+       "label": "the stack",
+       "sym": "memory",
+       "about": "All work happens here.",
+       "on": "entirely on the stack",
+       "sources": [
+        "https://github.com/cypher-security-labs/hyperion-zero-vste",
+        "https://news.ycombinator.com/item?id=50845234"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Left out",
+     "about": "Never used.",
+     "items": [
+      {
+       "label": "heap",
+       "sym": "cloud",
+       "about": "Zero allocation.",
+       "on": "never allocates",
+       "sources": [
+        "https://github.com/cypher-security-labs/hyperion-zero-vste",
+        "https://news.ycombinator.com/item?id=50845234"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cypher-security-labs/hyperion-zero-vste",
+    "https://news.ycombinator.com/item?id=50845234"
+   ],
+   "about": "Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker's benchmark puts a four by four matrix multiply near four nanoseconds, and sealing a sixteen by sixteen near five microseconds.",
+   "form": "quantity",
+   "label": "nanoseconds",
+   "items": [
+    {
+     "label": "4x4 multiply",
+     "about": "Its maker's measure.",
+     "value": 4.21,
+     "show": "4 ns",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "4x4 seal",
+     "about": "Matrix and digest.",
+     "value": 523,
+     "show": "523 ns",
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    },
+    {
+     "label": "16x16 seal",
+     "about": "About four point eight microseconds.",
+     "value": 4780,
+     "show": "4,780 ns",
+     "hot": true,
+     "sources": [
+      "https://github.com/cypher-security-labs/hyperion-zero-vste",
+      "https://news.ycombinator.com/item?id=50845234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cypher-security-labs/hyperion-zero-vste",
+    "https://news.ycombinator.com/item?id=50845234"
+   ],
+   "about": "Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing"
+  }
+ ],
+ "title": "Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing",
+ "land": false,
+ "audio": "50845234.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.172,
+    "text": "Tiny devices have no operating system and no spare memory, yet still need to prove their data was not changed.",
+    "cues": {
+     "no operating system": 1.305,
+     "no spare memory": 2.948,
+     "not changed": 6.771
+    }
+   },
+   {
+    "start": 8.472,
+    "end": 19.395,
+    "text": "Hyperion Zero is a Rust library for such devices, with matrix maths and a seal that binds state into a SHA two fifty six digest.",
+    "cues": {
+     "matrix maths": 4.264,
+     "sha two fifty six digest": 7.865
+    }
+   },
+   {
+    "start": 19.695,
+    "end": 27.972,
+    "text": "The crate forbids unsafe code, needs no standard library, and never allocates, so it runs entirely on the stack.",
+    "cues": {
+     "forbids unsafe code": 0.708,
+     "entirely on the stack": 6.217,
+     "never allocates": 4.083
+    }
+   },
+   {
+    "start": 28.272,
+    "end": 38.533,
+    "text": "Its maker's benchmark puts a four by four matrix multiply near four nanoseconds, and sealing a sixteen by sixteen near five microseconds."
+   }
+  ]
+ }
+}

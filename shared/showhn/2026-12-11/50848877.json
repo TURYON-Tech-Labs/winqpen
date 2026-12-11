@@ -1,0 +1,268 @@
+{
+ "v": 3,
+ "id": "50848877",
+ "kicker": "Show HN · Gleanash",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You save an image on a laptop or a video on your phone, and need it on your main PC later.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop or phone",
+     "sym": "phone",
+     "on": "laptop",
+     "about": "Where it was saved.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    },
+    {
+     "label": "reference",
+     "sym": "image",
+     "on": "video",
+     "hot": true,
+     "about": "An image or clip.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    },
+    {
+     "label": "main PC",
+     "sym": "laptop",
+     "on": "main PC",
+     "about": "Where you work.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    }
+   ],
+   "sources": [
+    "https://gleanash.ninthcellstudio.com/",
+    "https://news.ycombinator.com/item?id=50848877"
+   ],
+   "about": "Gleanash - Personal reference scrapbook across PC, phone and tablet"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Gleanash is a personal scrapbook that collects images, videos and links, and builds mood boards and looping clips.",
+   "form": "compare",
+   "left": {
+    "label": "Scattered",
+    "about": "Across devices.",
+    "steps": [
+     {
+      "label": "photos",
+      "about": "On the phone.",
+      "sources": [
+       "https://gleanash.ninthcellstudio.com/",
+       "https://news.ycombinator.com/item?id=50848877"
+      ]
+     },
+     {
+      "label": "links",
+      "about": "In tabs.",
+      "sources": [
+       "https://gleanash.ninthcellstudio.com/",
+       "https://news.ycombinator.com/item?id=50848877"
+      ]
+     }
+    ],
+    "sources": [
+     "https://gleanash.ninthcellstudio.com/",
+     "https://news.ycombinator.com/item?id=50848877"
+    ]
+   },
+   "right": {
+    "label": "Scrapbook",
+    "about": "One place.",
+    "steps": [
+     {
+      "label": "mood board",
+      "about": "From what you collect.",
+      "sources": [
+       "https://gleanash.ninthcellstudio.com/",
+       "https://news.ycombinator.com/item?id=50848877"
+      ]
+     },
+     {
+      "label": "search by colour",
+      "about": "Find by range.",
+      "sources": [
+       "https://gleanash.ninthcellstudio.com/",
+       "https://news.ycombinator.com/item?id=50848877"
+      ]
+     }
+    ],
+    "sources": [
+     "https://gleanash.ninthcellstudio.com/",
+     "https://news.ycombinator.com/item?id=50848877"
+    ]
+   },
+   "sources": [
+    "https://gleanash.ninthcellstudio.com/",
+    "https://news.ycombinator.com/item?id=50848877"
+   ],
+   "about": "Gleanash - Personal reference scrapbook across PC, phone and tablet"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You create the scrapbook on a Windows PC, then connect a phone or tablet with a Q R code, and the devices sync directly.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Windows PC",
+     "sym": "laptop",
+     "on": "Windows PC",
+     "about": "Holds the scrapbook.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    },
+    {
+     "label": "Q R code",
+     "sym": "phone",
+     "on": "Q R code",
+     "hot": true,
+     "about": "Scanned by the phone.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    },
+    {
+     "label": "phone or tablet",
+     "sym": "browser",
+     "on": "phone or tablet",
+     "about": "Opens it in a browser.",
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    }
+   ],
+   "via": [
+    "shows",
+    "pairs"
+   ],
+   "sources": [
+    "https://gleanash.ninthcellstudio.com/",
+    "https://news.ycombinator.com/item?id=50848877"
+   ],
+   "about": "Gleanash - Personal reference scrapbook across PC, phone and tablet"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It has no cloud: your devices sync directly and are encrypted. The Windows app is free, and Apple apps are planned.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "n",
+     "label": "Now",
+     "about": "Public beta.",
+     "items": [
+      {
+       "label": "Windows app",
+       "sym": "laptop",
+       "about": "Free, no ads.",
+       "sources": [
+        "https://gleanash.ninthcellstudio.com/",
+        "https://news.ycombinator.com/item?id=50848877"
+       ]
+      },
+      {
+       "label": "Gleanash Go",
+       "sym": "browser",
+       "about": "Any browser.",
+       "sources": [
+        "https://gleanash.ninthcellstudio.com/",
+        "https://news.ycombinator.com/item?id=50848877"
+       ]
+      }
+     ],
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    },
+    {
+     "id": "s",
+     "label": "Planned",
+     "about": "One purchase.",
+     "items": [
+      {
+       "label": "Apple apps",
+       "sym": "phone",
+       "about": "Mac, iPhone, iPad.",
+       "sources": [
+        "https://gleanash.ninthcellstudio.com/",
+        "https://news.ycombinator.com/item?id=50848877"
+       ]
+      }
+     ],
+     "sources": [
+      "https://gleanash.ninthcellstudio.com/",
+      "https://news.ycombinator.com/item?id=50848877"
+     ]
+    }
+   ],
+   "sources": [
+    "https://gleanash.ninthcellstudio.com/",
+    "https://news.ycombinator.com/item?id=50848877"
+   ],
+   "about": "Gleanash - Personal reference scrapbook across PC, phone and tablet"
+  }
+ ],
+ "title": "Gleanash - Personal reference scrapbook across PC, phone and tablet",
+ "land": false,
+ "audio": "50848877.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.679,
+    "text": "You save an image on a laptop or a video on your phone, and need it on your main PC later.",
+    "cues": {
+     "laptop": 1.591,
+     "video": 2.358,
+     "main pc": 4.681
+    }
+   },
+   {
+    "start": 6.979,
+    "end": 14.573,
+    "text": "Gleanash is a personal scrapbook that collects images, videos and links, and builds mood boards and looping clips."
+   },
+   {
+    "start": 14.873,
+    "end": 23.876,
+    "text": "You create the scrapbook on a Windows PC, then connect a phone or tablet with a Q R code, and the devices sync directly.",
+    "cues": {
+     "windows pc": 1.767,
+     "q r code": 5.011,
+     "phone or tablet": 3.486
+    }
+   },
+   {
+    "start": 24.176,
+    "end": 32.261,
+    "text": "It has no cloud: your devices sync directly and are encrypted. The Windows app is free, and Apple apps are planned."
+   }
+  ]
+ }
+}

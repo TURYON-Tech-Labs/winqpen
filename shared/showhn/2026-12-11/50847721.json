@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50847721",
+ "kicker": "Show HN · TikTok Transcript",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want the words of a TikTok clip as text with times, not by scrubbing back and forth.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "clip",
+     "sym": "video",
+     "on": "TikTok clip",
+     "about": "A public TikTok video.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    },
+    {
+     "label": "spoken words",
+     "sym": "sound",
+     "about": "Heard, not written down.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    },
+    {
+     "label": "timed text",
+     "sym": "file",
+     "on": "text with times",
+     "hot": true,
+     "about": "Each line with a start time.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tiktoktranscript.net/",
+    "https://news.ycombinator.com/item?id=50847721"
+   ],
+   "about": "TikTok Transcript – timestamped transcript of a public TikTok link"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Paste a public TikTok link, or add the saved video, and get timestamped lines back as text, S R T or V T T.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "link",
+     "sym": "link",
+     "on": "public TikTok link",
+     "about": "One public video.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    },
+    {
+     "label": "transcriber",
+     "sym": "mic",
+     "hot": true,
+     "about": "Reads the spoken audio.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    },
+    {
+     "label": "files",
+     "sym": "file",
+     "on": "text, S R T or V T T",
+     "about": "Plain text or caption files.",
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tiktoktranscript.net/",
+    "https://news.ycombinator.com/item?id=50847721"
+   ],
+   "about": "TikTok Transcript – timestamped transcript of a public TikTok link"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On the free path the work stays on your device and the file is never uploaded. A paid plan sends audio to a cloud model.",
+   "form": "compare",
+   "left": {
+    "label": "Free",
+    "about": "On your device.",
+    "steps": [
+     {
+      "label": "local",
+      "about": "Work stays here.",
+      "sources": [
+       "https://tiktoktranscript.net/",
+       "https://news.ycombinator.com/item?id=50847721"
+      ]
+     },
+     {
+      "label": "never uploaded",
+      "about": "The file stays put.",
+      "sources": [
+       "https://tiktoktranscript.net/",
+       "https://news.ycombinator.com/item?id=50847721"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tiktoktranscript.net/",
+     "https://news.ycombinator.com/item?id=50847721"
+    ]
+   },
+   "right": {
+    "label": "Paid",
+    "about": "Cloud path.",
+    "steps": [
+     {
+      "label": "audio sent",
+      "about": "Per cloud minute.",
+      "sources": [
+       "https://tiktoktranscript.net/",
+       "https://news.ycombinator.com/item?id=50847721"
+      ]
+     },
+     {
+      "label": "stronger model",
+      "about": "For long or messy clips.",
+      "sources": [
+       "https://tiktoktranscript.net/",
+       "https://news.ycombinator.com/item?id=50847721"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tiktoktranscript.net/",
+     "https://news.ycombinator.com/item?id=50847721"
+    ]
+   },
+   "sources": [
+    "https://tiktoktranscript.net/",
+    "https://news.ycombinator.com/item?id=50847721"
+   ],
+   "about": "TikTok Transcript – timestamped transcript of a public TikTok link"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The result is a machine draft to read through. Private posts, paywalled ones and photo posts return no transcript.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "ok",
+     "label": "Works",
+     "about": "Public video with speech.",
+     "items": [
+      {
+       "label": "public video",
+       "sym": "video",
+       "on": "machine draft",
+       "hot": true,
+       "about": "With spoken audio.",
+       "sources": [
+        "https://tiktoktranscript.net/",
+        "https://news.ycombinator.com/item?id=50847721"
+       ]
+      }
+     ],
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Refused",
+     "about": "No transcript comes back.",
+     "items": [
+      {
+       "label": "locked posts",
+       "sym": "lock",
+       "on": "Private posts, paywalled ones",
+       "about": "Behind a login.",
+       "sources": [
+        "https://tiktoktranscript.net/",
+        "https://news.ycombinator.com/item?id=50847721"
+       ]
+      },
+      {
+       "label": "photo post",
+       "sym": "image",
+       "on": "photo posts",
+       "about": "No spoken audio.",
+       "sources": [
+        "https://tiktoktranscript.net/",
+        "https://news.ycombinator.com/item?id=50847721"
+       ]
+      }
+     ],
+     "sources": [
+      "https://tiktoktranscript.net/",
+      "https://news.ycombinator.com/item?id=50847721"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tiktoktranscript.net/",
+    "https://news.ycombinator.com/item?id=50847721"
+   ],
+   "about": "TikTok Transcript – timestamped transcript of a public TikTok link"
+  }
+ ],
+ "title": "TikTok Transcript – timestamped transcript of a public TikTok link",
+ "land": false,
+ "audio": "50847721.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.167,
+    "text": "You want the words of a TikTok clip as text with times, not by scrubbing back and forth.",
+    "cues": {
+     "tiktok clip": 1.362,
+     "text with times": 2.564
+    }
+   },
+   {
+    "start": 6.467,
+    "end": 15.085,
+    "text": "Paste a public TikTok link, or add the saved video, and get timestamped lines back as text, S R T or V T T.",
+    "cues": {
+     "public tiktok link": 0.826,
+     "text, s r t or v t t": 5.764
+    }
+   },
+   {
+    "start": 15.385,
+    "end": 24.367,
+    "text": "On the free path the work stays on your device and the file is never uploaded. A paid plan sends audio to a cloud model."
+   },
+   {
+    "start": 24.667,
+    "end": 32.709,
+    "text": "The result is a machine draft to read through. Private posts, paywalled ones and photo posts return no transcript.",
+    "cues": {
+     "machine draft": 1.101,
+     "private posts, paywalled ones": 2.606,
+     "photo posts": 5.146
+    }
+   }
+  ]
+ }
+}

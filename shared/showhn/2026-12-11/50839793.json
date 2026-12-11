@@ -1,0 +1,238 @@
+{
+ "v": 3,
+ "id": "50839793",
+ "kicker": "Show HN · ProbPing",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The same bet trades on two prediction markets at slightly different prices, and fees eat into the difference.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "market one",
+     "sym": "chart",
+     "on": "two prediction markets",
+     "about": "Polymarket.",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    },
+    {
+     "label": "market two",
+     "sym": "chart",
+     "on": "slightly different prices",
+     "about": "Kalshi.",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    },
+    {
+     "label": "fees",
+     "sym": "coin",
+     "on": "fees",
+     "hot": true,
+     "about": "Taker fees.",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://probping.com/spreads/",
+    "https://news.ycombinator.com/item?id=50839793"
+   ],
+   "about": "ProbPing – Polymarket vs. Kalshi fee-adjusted spreads and resolution"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ProbPing lists Polymarket against Kalshi prices and shows the net edge left after each venue's taker fees.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "cost",
+     "on": "prices",
+     "about": "One listed hedged pair.",
+     "value": 99.1,
+     "show": "99.10 cents",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    },
+    {
+     "label": "fees",
+     "on": "taker fees",
+     "about": "Estimated fees on that pair.",
+     "value": 0.07,
+     "show": "0.07 cents",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    },
+    {
+     "label": "net edge",
+     "on": "net edge",
+     "about": "What is left.",
+     "value": 0.83,
+     "show": "0.83 cents",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    }
+   ],
+   "label": "cents",
+   "sources": [
+    "https://probping.com/spreads/",
+    "https://news.ycombinator.com/item?id=50839793"
+   ],
+   "about": "ProbPing – Polymarket vs. Kalshi fee-adjusted spreads and resolution"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Rules can differ between venues, so unverified pairs are matched by title, and a Rule Diff shows the exact settlement clauses.",
+   "form": "zoom",
+   "whole": {
+    "label": "A matched pair",
+    "about": "Matched by title only.",
+    "parts": [
+     {
+      "label": "Polymarket rule",
+      "about": "Its settlement clause.",
+      "sources": [
+       "https://probping.com/spreads/",
+       "https://news.ycombinator.com/item?id=50839793"
+      ]
+     },
+     {
+      "label": "Kalshi rule",
+      "about": "Its settlement clause.",
+      "sources": [
+       "https://probping.com/spreads/",
+       "https://news.ycombinator.com/item?id=50839793"
+      ]
+     }
+    ],
+    "sources": [
+     "https://probping.com/spreads/",
+     "https://news.ycombinator.com/item?id=50839793"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Rule Diff",
+    "about": "Shows the exact clauses.",
+    "items": [
+     {
+      "label": "Differences",
+      "about": "Check before sizing.",
+      "sources": [
+       "https://probping.com/spreads/",
+       "https://news.ycombinator.com/item?id=50839793"
+      ]
+     }
+    ],
+    "sources": [
+     "https://probping.com/spreads/",
+     "https://news.ycombinator.com/item?id=50839793"
+    ]
+   },
+   "board": true,
+   "sources": [
+    "https://probping.com/spreads/",
+    "https://news.ycombinator.com/item?id=50839793"
+   ],
+   "about": "ProbPing – Polymarket vs. Kalshi fee-adjusted spreads and resolution"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says real two cent spreads vanish in under ninety seconds, while paid alerts scan every fifteen to twenty seconds.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "alert scan",
+     "on": "fifteen to twenty seconds",
+     "about": "How often paid alerts scan.",
+     "value": 20,
+     "show": "15 to 20 s",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    },
+    {
+     "label": "spread lasts",
+     "on": "under ninety seconds",
+     "about": "Its maker's claim.",
+     "value": 90,
+     "show": "under 90 s",
+     "sources": [
+      "https://probping.com/spreads/",
+      "https://news.ycombinator.com/item?id=50839793"
+     ]
+    }
+   ],
+   "label": "seconds",
+   "sources": [
+    "https://probping.com/spreads/",
+    "https://news.ycombinator.com/item?id=50839793"
+   ],
+   "about": "ProbPing – Polymarket vs. Kalshi fee-adjusted spreads and resolution"
+  }
+ ],
+ "title": "ProbPing – Polymarket vs. Kalshi fee-adjusted spreads and resolution",
+ "land": false,
+ "audio": "50839793.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.297,
+    "text": "The same bet trades on two prediction markets at slightly different prices, and fees eat into the difference.",
+    "cues": {
+     "two prediction markets": 1.435,
+     "slightly different prices": 2.603,
+     "fees": 4.966
+    }
+   },
+   {
+    "start": 7.597,
+    "end": 15.256,
+    "text": "ProbPing lists Polymarket against Kalshi prices and shows the net edge left after each venue's taker fees.",
+    "cues": {
+     "prices": 2.517,
+     "taker fees": 6.58,
+     "net edge": 4.008
+    }
+   },
+   {
+    "start": 15.556,
+    "end": 24.751,
+    "text": "Rules can differ between venues, so unverified pairs are matched by title, and a Rule Diff shows the exact settlement clauses."
+   },
+   {
+    "start": 25.051,
+    "end": 33.627,
+    "text": "Its maker says real two cent spreads vanish in under ninety seconds, while paid alerts scan every fifteen to twenty seconds.",
+    "cues": {
+     "fifteen to twenty seconds": 6.234,
+     "under ninety seconds": 2.938
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50837061",
+ "kicker": "Show HN · cmd_op",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An AI agent can write a slide deck, but it cannot see the slide. Titles overflow and shapes overlap, and nobody notices.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "agent",
+     "about": "Writes the document.",
+     "sym": "agent",
+     "on": "AI agent",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "blind",
+     "about": "It never looks at it.",
+     "sym": "eye",
+     "on": "cannot see",
+     "hot": true,
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "flawed slide",
+     "about": "Overflow and overlap.",
+     "sym": "warning",
+     "on": "overflow",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/karlmoriaty/office-command-operate",
+    "https://news.ycombinator.com/item?id=50837061"
+   ],
+   "about": "Cmd_op – An Office suite for AI agents that lets them see their output"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Command op gives an agent control of Word, Excel and PowerPoint files from one open-source binary, answering each command in JSON.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "agent",
+     "about": "Sends commands.",
+     "sym": "agent",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "cmd_op",
+     "about": "One binary, Apache-2.0.",
+     "sym": "terminal",
+     "hot": true,
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "documents",
+     "about": "docx, xlsx, pptx.",
+     "sym": "file",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/karlmoriaty/office-command-operate",
+    "https://news.ycombinator.com/item?id=50837061"
+   ],
+   "about": "Cmd_op – An Office suite for AI agents that lets them see their output"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A built-in rendering engine turns documents into pictures, so the agent looks at its own output, spots the flaw and fixes it.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "render",
+     "about": "Document becomes a picture.",
+     "sym": "image",
+     "on": "rendering engine",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "look",
+     "about": "The agent inspects it.",
+     "sym": "eye",
+     "on": "looks at its own output",
+     "hot": true,
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "label": "fix",
+     "about": "Then edits again.",
+     "sym": "tool",
+     "on": "fixes it",
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    }
+   ],
+   "via": [
+    "shows",
+    "finds"
+   ],
+   "sources": [
+    "https://github.com/karlmoriaty/office-command-operate",
+    "https://news.ycombinator.com/item?id=50837061"
+   ],
+   "about": "Cmd_op – An Office suite for AI agents that lets them see their output"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs headless on Linux and Windows and needs no Microsoft Office installed.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Runs on",
+     "about": "Where it works.",
+     "items": [
+      {
+       "label": "Linux",
+       "about": "Headless.",
+       "sym": "terminal",
+       "sources": [
+        "https://github.com/karlmoriaty/office-command-operate",
+        "https://news.ycombinator.com/item?id=50837061"
+       ]
+      },
+      {
+       "label": "Windows",
+       "about": "Headless too.",
+       "sym": "laptop",
+       "sources": [
+        "https://github.com/karlmoriaty/office-command-operate",
+        "https://news.ycombinator.com/item?id=50837061"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not needed",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "Office",
+       "about": "No Microsoft Office.",
+       "sym": "window",
+       "sources": [
+        "https://github.com/karlmoriaty/office-command-operate",
+        "https://news.ycombinator.com/item?id=50837061"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/karlmoriaty/office-command-operate",
+      "https://news.ycombinator.com/item?id=50837061"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/karlmoriaty/office-command-operate",
+    "https://news.ycombinator.com/item?id=50837061"
+   ],
+   "about": "Cmd_op – An Office suite for AI agents that lets them see their output"
+  }
+ ],
+ "title": "Cmd_op – An Office suite for AI agents that lets them see their output",
+ "land": false,
+ "audio": "50837061.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.729,
+    "text": "An AI agent can write a slide deck, but it cannot see the slide. Titles overflow and shapes overlap, and nobody notices.",
+    "cues": {
+     "ai agent": 0.412,
+     "cannot see": 2.8,
+     "overflow": 5.17
+    }
+   },
+   {
+    "start": 10.029,
+    "end": 20.483,
+    "text": "Command op gives an agent control of Word, Excel and PowerPoint files from one open-source binary, answering each command in JSON."
+   },
+   {
+    "start": 20.783,
+    "end": 29.487,
+    "text": "A built-in rendering engine turns documents into pictures, so the agent looks at its own output, spots the flaw and fixes it.",
+    "cues": {
+     "rendering engine": 0.878,
+     "looks at its own output": 4.654,
+     "fixes it": 7.843
+    }
+   },
+   {
+    "start": 29.787,
+    "end": 35.333,
+    "text": "It runs headless on Linux and Windows and needs no Microsoft Office installed."
+   }
+  ]
+ }
+}

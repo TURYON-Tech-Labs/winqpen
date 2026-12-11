@@ -1,0 +1,237 @@
+{
+ "v": 3,
+ "id": "50838343",
+ "kicker": "Show HN · VoxNexus models",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want speech turned into text, or translated, on your own device instead of on a server.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "speech",
+     "sym": "mic",
+     "on": "speech",
+     "about": "Someone talking.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    },
+    {
+     "label": "your device",
+     "sym": "phone",
+     "on": "your own device",
+     "hot": true,
+     "about": "Runs the model.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    },
+    {
+     "label": "text",
+     "sym": "page",
+     "on": "text",
+     "about": "Written or translated.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    }
+   ],
+   "sources": [
+    "https://huggingface.co/voxnexusai",
+    "https://news.ycombinator.com/item?id=50838343"
+   ],
+   "about": "24M open-weight on-device voice ASR and MT models for any device"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "VoxNexus lists small speech models: English recognition at twenty four million parameters, Chinese at twenty eight million.",
+   "form": "quantity",
+   "label": "parameters",
+   "items": [
+    {
+     "label": "English ASR",
+     "about": "Version one.",
+     "value": 24,
+     "show": "24M",
+     "hot": true,
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    },
+    {
+     "label": "Chinese ASR",
+     "about": "Version one.",
+     "value": 28,
+     "show": "28M",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    }
+   ],
+   "sources": [
+    "https://huggingface.co/voxnexusai",
+    "https://news.ycombinator.com/item?id=50838343"
+   ],
+   "about": "24M open-weight on-device voice ASR and MT models for any device"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Two jobs: recognition turns speech into text, and a separate six hundred million parameter model translates text.",
+   "form": "compare",
+   "left": {
+    "label": "Recognition",
+    "about": "The small models.",
+    "steps": [
+     {
+      "label": "Speech in",
+      "about": "Audio.",
+      "sources": [
+       "https://huggingface.co/voxnexusai",
+       "https://news.ycombinator.com/item?id=50838343"
+      ]
+     },
+     {
+      "label": "Text out",
+      "about": "Same language.",
+      "sources": [
+       "https://huggingface.co/voxnexusai",
+       "https://news.ycombinator.com/item?id=50838343"
+      ]
+     }
+    ],
+    "sources": [
+     "https://huggingface.co/voxnexusai",
+     "https://news.ycombinator.com/item?id=50838343"
+    ]
+   },
+   "right": {
+    "label": "Translation",
+    "about": "Another model.",
+    "steps": [
+     {
+      "label": "Text in",
+      "about": "One language.",
+      "sources": [
+       "https://huggingface.co/voxnexusai",
+       "https://news.ycombinator.com/item?id=50838343"
+      ]
+     },
+     {
+      "label": "Text out",
+      "about": "Another language.",
+      "sources": [
+       "https://huggingface.co/voxnexusai",
+       "https://news.ycombinator.com/item?id=50838343"
+      ]
+     }
+    ],
+    "sources": [
+     "https://huggingface.co/voxnexusai",
+     "https://news.ycombinator.com/item?id=50838343"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/voxnexusai",
+    "https://news.ycombinator.com/item?id=50838343"
+   ],
+   "about": "24M open-weight on-device voice ASR and MT models for any device"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each has a hosted demo page on Hugging Face, and the translator also comes as a G G U F file.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "model",
+     "sym": "model",
+     "on": "Each",
+     "about": "Open weights.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    },
+    {
+     "label": "demo",
+     "sym": "browser",
+     "on": "demo page",
+     "hot": true,
+     "about": "Try it in a browser.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    },
+    {
+     "label": "GGUF file",
+     "sym": "file",
+     "on": "G G U F file",
+     "about": "For the translator.",
+     "sources": [
+      "https://huggingface.co/voxnexusai",
+      "https://news.ycombinator.com/item?id=50838343"
+     ]
+    }
+   ],
+   "sources": [
+    "https://huggingface.co/voxnexusai",
+    "https://news.ycombinator.com/item?id=50838343"
+   ],
+   "about": "24M open-weight on-device voice ASR and MT models for any device"
+  }
+ ],
+ "title": "24M open-weight on-device voice ASR and MT models for any device",
+ "land": false,
+ "audio": "50838343.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.487,
+    "text": "You want speech turned into text, or translated, on your own device instead of on a server.",
+    "cues": {
+     "speech": 0.697,
+     "your own device": 3.314,
+     "text": 1.617
+    }
+   },
+   {
+    "start": 6.787,
+    "end": 15.597,
+    "text": "VoxNexus lists small speech models: English recognition at twenty four million parameters, Chinese at twenty eight million."
+   },
+   {
+    "start": 15.897,
+    "end": 24.004,
+    "text": "Two jobs: recognition turns speech into text, and a separate six hundred million parameter model translates text."
+   },
+   {
+    "start": 24.304,
+    "end": 31.835,
+    "text": "Each has a hosted demo page on Hugging Face, and the translator also comes as a G G U F file.",
+    "cues": {
+     "each": 0,
+     "demo page": 1.169,
+     "g g u f file": 5.612
+    }
+   }
+  ]
+ }
+}

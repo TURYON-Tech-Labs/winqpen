@@ -1,0 +1,259 @@
+{
+ "v": 3,
+ "id": "50847636",
+ "kicker": "Show HN · Versions of You",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want a styled picture of yourself, but most tools make you train a model or install an app first.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "Wanting a cartoon self.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    },
+    {
+     "label": "training",
+     "sym": "clock",
+     "on": "train a model",
+     "hot": true,
+     "about": "Waiting on a model.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    },
+    {
+     "label": "app",
+     "sym": "phone",
+     "on": "install an app",
+     "about": "To install.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    }
+   ],
+   "sources": [
+    "https://versionsofyou.org/",
+    "https://news.ycombinator.com/item?id=50847636"
+   ],
+   "about": "Versions of You – AI versions of you in 19 styles from one photo"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Versions of You turns one photo into styled versions, such as action figure, cartoon and anime, with no training wait.",
+   "form": "compare",
+   "left": {
+    "label": "One photo",
+    "about": "A clear photo of yourself.",
+    "steps": [
+     {
+      "label": "upload",
+      "about": "Any pose.",
+      "sources": [
+       "https://versionsofyou.org/",
+       "https://news.ycombinator.com/item?id=50847636"
+      ]
+     },
+     {
+      "label": "no props",
+      "about": "One photo only.",
+      "sources": [
+       "https://versionsofyou.org/",
+       "https://news.ycombinator.com/item?id=50847636"
+      ]
+     }
+    ],
+    "sources": [
+     "https://versionsofyou.org/",
+     "https://news.ycombinator.com/item?id=50847636"
+    ]
+   },
+   "right": {
+    "label": "Many versions",
+    "about": "Nineteen styles by its title.",
+    "steps": [
+     {
+      "label": "action figure",
+      "about": "One style.",
+      "sources": [
+       "https://versionsofyou.org/",
+       "https://news.ycombinator.com/item?id=50847636"
+      ]
+     },
+     {
+      "label": "anime",
+      "about": "Another style.",
+      "sources": [
+       "https://versionsofyou.org/",
+       "https://news.ycombinator.com/item?id=50847636"
+      ]
+     }
+    ],
+    "sources": [
+     "https://versionsofyou.org/",
+     "https://news.ycombinator.com/item?id=50847636"
+    ]
+   },
+   "sources": [
+    "https://versionsofyou.org/",
+    "https://news.ycombinator.com/item?id=50847636"
+   ],
+   "about": "Versions of You – AI versions of you in 19 styles from one photo"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You upload a photo, tap the style cards you want, and the gallery generates your versions in seconds.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "upload",
+     "sym": "image",
+     "on": "upload a photo",
+     "about": "JPEG, PNG or WebP.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    },
+    {
+     "label": "pick styles",
+     "sym": "checklist",
+     "on": "style cards",
+     "about": "Tap the cards.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    },
+    {
+     "label": "versions",
+     "sym": "star",
+     "on": "generates your versions",
+     "hot": true,
+     "about": "Ready in seconds.",
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    }
+   ],
+   "via": [
+    "choose",
+    "generate"
+   ],
+   "sources": [
+    "https://versionsofyou.org/",
+    "https://news.ycombinator.com/item?id=50847636"
+   ],
+   "about": "Versions of You – AI versions of you in 19 styles from one photo"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your photo is used only to make the versions and is deleted within a day.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "k",
+     "label": "Kept",
+     "about": "For you.",
+     "items": [
+      {
+       "label": "your versions",
+       "sym": "image",
+       "about": "The styled results.",
+       "sources": [
+        "https://versionsofyou.org/",
+        "https://news.ycombinator.com/item?id=50847636"
+       ]
+      }
+     ],
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    },
+    {
+     "id": "g",
+     "label": "Gone in a day",
+     "about": "Per its page.",
+     "items": [
+      {
+       "label": "your photo",
+       "sym": "lock",
+       "about": "Deleted within 24 hours.",
+       "sources": [
+        "https://versionsofyou.org/",
+        "https://news.ycombinator.com/item?id=50847636"
+       ]
+      }
+     ],
+     "sources": [
+      "https://versionsofyou.org/",
+      "https://news.ycombinator.com/item?id=50847636"
+     ]
+    }
+   ],
+   "sources": [
+    "https://versionsofyou.org/",
+    "https://news.ycombinator.com/item?id=50847636"
+   ],
+   "about": "Versions of You – AI versions of you in 19 styles from one photo"
+  }
+ ],
+ "title": "Versions of You – AI versions of you in 19 styles from one photo",
+ "land": false,
+ "audio": "50847636.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.127,
+    "text": "You want a styled picture of yourself, but most tools make you train a model or install an app first.",
+    "cues": {
+     "you": 0,
+     "train a model": 3.807,
+     "install an app": 5.058
+    }
+   },
+   {
+    "start": 7.427,
+    "end": 15.981,
+    "text": "Versions of You turns one photo into styled versions, such as action figure, cartoon and anime, with no training wait."
+   },
+   {
+    "start": 16.281,
+    "end": 23.151,
+    "text": "You upload a photo, tap the style cards you want, and the gallery generates your versions in seconds.",
+    "cues": {
+     "upload a photo": 0.5,
+     "style cards": 1.772,
+     "generates your versions": 3.942
+    }
+   },
+   {
+    "start": 23.451,
+    "end": 28.464,
+    "text": "Your photo is used only to make the versions and is deleted within a day."
+   }
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "v": 3,
+ "id": "50836046",
+ "kicker": "Show HN · OWASP DecodeBox",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Odd looking text in a log or a message might be encoded, and finding out how takes guesswork.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "odd text",
+     "sym": "file",
+     "about": "A string you cannot read.",
+     "on": "Odd looking text",
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    },
+    {
+     "label": "which encoding",
+     "sym": "search",
+     "about": "Guessing the format by hand.",
+     "on": "encoded",
+     "hot": true,
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    },
+    {
+     "label": "meaning",
+     "sym": "check",
+     "about": "What it actually says.",
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    }
+   ],
+   "sources": [
+    "https://decodebox.owasp.org/",
+    "https://news.ycombinator.com/item?id=50836046"
+   ],
+   "about": "OWASP DecodeBox – A Workbench for Decoding and Security Analysis"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title and its page, OWASP DecodeBox is a workbench to encode, decode and identify data for security analysis.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "encode",
+     "sym": "lock",
+     "about": "Turn text into another form.",
+     "on": "encode",
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    },
+    {
+     "label": "decode",
+     "sym": "key",
+     "about": "Turn it back.",
+     "on": "decode",
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    },
+    {
+     "label": "identify",
+     "sym": "search",
+     "about": "Say what kind of encoding it is.",
+     "on": "identify",
+     "hot": true,
+     "sources": [
+      "https://decodebox.owasp.org/",
+      "https://news.ycombinator.com/item?id=50836046"
+     ]
+    }
+   ],
+   "sources": [
+    "https://decodebox.owasp.org/",
+    "https://news.ycombinator.com/item?id=50836046"
+   ],
+   "about": "OWASP DecodeBox – A Workbench for Decoding and Security Analysis"
+  }
+ ],
+ "title": "OWASP DecodeBox – A Workbench for Decoding and Security Analysis",
+ "land": false,
+ "audio": "50836046.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.465,
+    "text": "Odd looking text in a log or a message might be encoded, and finding out how takes guesswork.",
+    "cues": {
+     "odd looking text": 0,
+     "encoded": 3.272
+    }
+   },
+   {
+    "start": 6.765,
+    "end": 16.003,
+    "text": "By its title and its page, OWASP DecodeBox is a workbench to encode, decode and identify data for security analysis.",
+    "cues": {
+     "encode": 4.357,
+     "decode": 2.35,
+     "identify": 6.051
+    }
+   }
+  ]
+ }
+}

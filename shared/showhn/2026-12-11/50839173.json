@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "id": "50839173",
+ "kicker": "Show HN · I hate audio",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You just want to trim an audio file, not sign up somewhere or hand your recording to a stranger's server.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "With one recording.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "audio file",
+     "sym": "file",
+     "on": "audio file",
+     "about": "A voice note, a song, an interview.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "upload and signup",
+     "sym": "cloud",
+     "on": "sign up somewhere",
+     "hot": true,
+     "about": "What many sites ask for first.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ihateaudio.com/",
+    "https://news.ycombinator.com/item?id=50839173"
+   ],
+   "about": "Audio tools in the browser – 55KB pages, ffmpeg.wasm only if needed"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "I hate audio offers forty nine free audio tools that run in your browser. Drop a file in, get it back fixed.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your file",
+     "sym": "file",
+     "on": "Drop a file in",
+     "about": "Dropped onto the page.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "your browser",
+     "sym": "browser",
+     "on": "run in your browser",
+     "hot": true,
+     "about": "Where the tool runs.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "fixed file",
+     "sym": "check",
+     "on": "get it back fixed",
+     "about": "Trimmed, converted or louder.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ihateaudio.com/",
+    "https://news.ycombinator.com/item?id=50839173"
+   ],
+   "about": "Audio tools in the browser – 55KB pages, ffmpeg.wasm only if needed"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each page is about fifty five kilobytes. The heavy converter, F F mpeg in WebAssembly, loads only if a tool needs it.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "light page",
+     "on": "about fifty five kilobytes",
+     "about": "About fifty five kilobytes.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "converter",
+     "on": "F F mpeg in WebAssembly",
+     "hot": true,
+     "about": "F F mpeg compiled to WebAssembly.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "label": "your browser",
+     "about": "Everything runs here.",
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ihateaudio.com/",
+    "https://news.ycombinator.com/item?id=50839173"
+   ],
+   "about": "Audio tools in the browser – 55KB pages, ffmpeg.wasm only if needed"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The odd part: nothing you open is uploaded, and there is no signup, even for tools like the vocal remover.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "stays",
+     "label": "Stays with you",
+     "about": "On your device.",
+     "items": [
+      {
+       "label": "your audio",
+       "sym": "file",
+       "on": "nothing you open is uploaded",
+       "hot": true,
+       "about": "Never leaves the browser.",
+       "sources": [
+        "https://ihateaudio.com/",
+        "https://news.ycombinator.com/item?id=50839173"
+       ]
+      },
+      {
+       "label": "the work",
+       "sym": "gear",
+       "on": "vocal remover",
+       "about": "Even the A I tools.",
+       "sources": [
+        "https://ihateaudio.com/",
+        "https://news.ycombinator.com/item?id=50839173"
+       ]
+      }
+     ],
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Never asked",
+     "about": "What it skips.",
+     "items": [
+      {
+       "label": "signup",
+       "sym": "badge",
+       "on": "no signup",
+       "about": "No account.",
+       "sources": [
+        "https://ihateaudio.com/",
+        "https://news.ycombinator.com/item?id=50839173"
+       ]
+      }
+     ],
+     "sources": [
+      "https://ihateaudio.com/",
+      "https://news.ycombinator.com/item?id=50839173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ihateaudio.com/",
+    "https://news.ycombinator.com/item?id=50839173"
+   ],
+   "about": "Audio tools in the browser – 55KB pages, ffmpeg.wasm only if needed"
+  }
+ ],
+ "title": "Audio tools in the browser – 55KB pages, ffmpeg.wasm only if needed",
+ "land": false,
+ "audio": "50839173.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.127,
+    "text": "You just want to trim an audio file, not sign up somewhere or hand your recording to a stranger's server.",
+    "cues": {
+     "audio file": 1.46,
+     "sign up somewhere": 2.412
+    }
+   },
+   {
+    "start": 7.427,
+    "end": 15.448,
+    "text": "I hate audio offers forty nine free audio tools that run in your browser. Drop a file in, get it back fixed.",
+    "cues": {
+     "drop a file in": 5.173,
+     "run in your browser": 3.821,
+     "get it back fixed": 6.414
+    }
+   },
+   {
+    "start": 15.748,
+    "end": 24.836,
+    "text": "Each page is about fifty five kilobytes. The heavy converter, F F mpeg in WebAssembly, loads only if a tool needs it.",
+    "cues": {
+     "about fifty five kilobytes": 1.111,
+     "f f mpeg in webassembly": 4.212
+    }
+   },
+   {
+    "start": 25.136,
+    "end": 32.88,
+    "text": "The odd part: nothing you open is uploaded, and there is no signup, even for tools like the vocal remover.",
+    "cues": {
+     "nothing you open is uploaded": 0.969,
+     "vocal remover": 6.179,
+     "no signup": 3.737
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50836987",
+ "kicker": "Show HN · confly",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Merge conflicts in a big repo get messy, and picking one side or the other rarely fits what you need.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your side",
+     "sym": "file",
+     "about": "What you changed.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    },
+    {
+     "label": "their side",
+     "sym": "file",
+     "about": "What came in.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    },
+    {
+     "label": "conflict",
+     "sym": "warning",
+     "on": "messy",
+     "hot": true,
+     "about": "Neither side is quite right.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AndresDuque/confly",
+    "https://news.ycombinator.com/item?id=50836987"
+   ],
+   "about": "Confly, Neovim plugin to resolve Git conflicts"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Confly is a Neovim plugin that gives you a picker of conflicted files and a three pane view to resolve them.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "file picker",
+     "sym": "checklist",
+     "on": "picker of conflicted files",
+     "about": "Lists conflicted files, resolved ones get a check.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    },
+    {
+     "label": "three panes",
+     "sym": "window",
+     "on": "three pane view",
+     "hot": true,
+     "about": "Compare both sides.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    },
+    {
+     "label": "result",
+     "sym": "check",
+     "on": "resolve them",
+     "about": "Resolved and saved.",
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AndresDuque/confly",
+    "https://news.ycombinator.com/item?id=50836987"
+   ],
+   "about": "Confly, Neovim plugin to resolve Git conflicts"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The current version sits on the left, the incoming one on the right, and your editable result in the middle.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "sides",
+     "label": "Left and right",
+     "about": "The two versions to compare.",
+     "items": [
+      {
+       "label": "current",
+       "sym": "file",
+       "on": "current version",
+       "about": "Your version.",
+       "sources": [
+        "https://github.com/AndresDuque/confly",
+        "https://news.ycombinator.com/item?id=50836987"
+       ]
+      },
+      {
+       "label": "incoming",
+       "sym": "file",
+       "on": "incoming one",
+       "about": "The other version.",
+       "sources": [
+        "https://github.com/AndresDuque/confly",
+        "https://news.ycombinator.com/item?id=50836987"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    },
+    {
+     "id": "mid",
+     "label": "Middle",
+     "about": "Where you build the answer.",
+     "items": [
+      {
+       "label": "your result",
+       "sym": "editor",
+       "on": "editable result",
+       "hot": true,
+       "about": "Editable, highlighted only at conflicts.",
+       "sources": [
+        "https://github.com/AndresDuque/confly",
+        "https://news.ycombinator.com/item?id=50836987"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/AndresDuque/confly",
+      "https://news.ycombinator.com/item?id=50836987"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/AndresDuque/confly",
+    "https://news.ycombinator.com/item?id=50836987"
+   ],
+   "about": "Confly, Neovim plugin to resolve Git conflicts"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Take a whole side with one key, or open the file and edit the middle by hand. It needs only Neovim and Git.",
+   "form": "compare",
+   "left": {
+    "label": "One key",
+    "about": "Whole side at once.",
+    "steps": [
+     {
+      "label": "l key",
+      "about": "Takes the entire left version.",
+      "sources": [
+       "https://github.com/AndresDuque/confly",
+       "https://news.ycombinator.com/item?id=50836987"
+      ]
+     },
+     {
+      "label": "r key",
+      "about": "Takes the entire right version.",
+      "sources": [
+       "https://github.com/AndresDuque/confly",
+       "https://news.ycombinator.com/item?id=50836987"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/AndresDuque/confly",
+     "https://news.ycombinator.com/item?id=50836987"
+    ]
+   },
+   "right": {
+    "label": "By hand",
+    "about": "Edit directly.",
+    "steps": [
+     {
+      "label": "open with Enter",
+      "about": "Into the three panes.",
+      "sources": [
+       "https://github.com/AndresDuque/confly",
+       "https://news.ycombinator.com/item?id=50836987"
+      ]
+     },
+     {
+      "label": "edit middle",
+      "about": "Adjust the code yourself.",
+      "sources": [
+       "https://github.com/AndresDuque/confly",
+       "https://news.ycombinator.com/item?id=50836987"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/AndresDuque/confly",
+     "https://news.ycombinator.com/item?id=50836987"
+    ]
+   },
+   "sources": [
+    "https://github.com/AndresDuque/confly",
+    "https://news.ycombinator.com/item?id=50836987"
+   ],
+   "about": "Confly, Neovim plugin to resolve Git conflicts"
+  }
+ ],
+ "title": "Confly, Neovim plugin to resolve Git conflicts",
+ "land": false,
+ "audio": "50836987.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.148,
+    "text": "Merge conflicts in a big repo get messy, and picking one side or the other rarely fits what you need.",
+    "cues": {
+     "messy": 2.176
+    }
+   },
+   {
+    "start": 7.448,
+    "end": 15.235,
+    "text": "Confly is a Neovim plugin that gives you a picker of conflicted files and a three pane view to resolve them.",
+    "cues": {
+     "picker of conflicted files": 2.864,
+     "three pane view": 4.987,
+     "resolve them": 6.606
+    }
+   },
+   {
+    "start": 15.535,
+    "end": 22.148,
+    "text": "The current version sits on the left, the incoming one on the right, and your editable result in the middle.",
+    "cues": {
+     "current version": 0.286,
+     "incoming one": 2.221,
+     "editable result": 4.291
+    }
+   },
+   {
+    "start": 22.448,
+    "end": 30.384,
+    "text": "Take a whole side with one key, or open the file and edit the middle by hand. It needs only Neovim and Git."
+   }
+  ]
+ }
+}

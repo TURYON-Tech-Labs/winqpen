@@ -1,0 +1,148 @@
+{
+ "v": 3,
+ "id": "50837862",
+ "kicker": "Show HN · State Diagram Verifier",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, you paste a state diagram, it becomes a model, and the Spin model checker looks for trouble in your browser.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "state diagram",
+     "sym": "file",
+     "on": "state diagram",
+     "about": "Written in D two, Mermaid or PlantUML.",
+     "sources": [
+      "https://achilds.github.io/state-diagram-model-checker/",
+      "https://news.ycombinator.com/item?id=50837862"
+     ]
+    },
+    {
+     "label": "model",
+     "sym": "code",
+     "on": "becomes a model",
+     "about": "A generated Promela model, shown beside it.",
+     "sources": [
+      "https://achilds.github.io/state-diagram-model-checker/",
+      "https://news.ycombinator.com/item?id=50837862"
+     ]
+    },
+    {
+     "label": "Spin",
+     "sym": "search",
+     "on": "Spin model checker",
+     "hot": true,
+     "about": "The model checker that does the checking.",
+     "sources": [
+      "https://achilds.github.io/state-diagram-model-checker/",
+      "https://news.ycombinator.com/item?id=50837862"
+     ]
+    }
+   ],
+   "sources": [
+    "https://achilds.github.io/state-diagram-model-checker/",
+    "https://news.ycombinator.com/item?id=50837862"
+   ],
+   "about": "State Diagram Verification for Mermaid, D2, and PlantUML"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It reports deadlocks and unreachable states, and checks rules you add in L T L, such as always or eventually.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "finds",
+     "label": "It reports",
+     "about": "What it finds on its own.",
+     "items": [
+      {
+       "label": "deadlock",
+       "sym": "warning",
+       "on": "deadlocks",
+       "hot": true,
+       "about": "A state where nothing can move on.",
+       "sources": [
+        "https://achilds.github.io/state-diagram-model-checker/",
+        "https://news.ycombinator.com/item?id=50837862"
+       ]
+      },
+      {
+       "label": "unreachable",
+       "sym": "eye",
+       "on": "unreachable states",
+       "about": "A state nothing leads to.",
+       "sources": [
+        "https://achilds.github.io/state-diagram-model-checker/",
+        "https://news.ycombinator.com/item?id=50837862"
+       ]
+      }
+     ],
+     "sources": [
+      "https://achilds.github.io/state-diagram-model-checker/",
+      "https://news.ycombinator.com/item?id=50837862"
+     ]
+    },
+    {
+     "id": "adds",
+     "label": "You add",
+     "about": "Rules for the checker.",
+     "items": [
+      {
+       "label": "L T L rule",
+       "sym": "checklist",
+       "on": "rules you add in L T L",
+       "about": "For example, always or eventually.",
+       "sources": [
+        "https://achilds.github.io/state-diagram-model-checker/",
+        "https://news.ycombinator.com/item?id=50837862"
+       ]
+      }
+     ],
+     "sources": [
+      "https://achilds.github.io/state-diagram-model-checker/",
+      "https://news.ycombinator.com/item?id=50837862"
+     ]
+    }
+   ],
+   "sources": [
+    "https://achilds.github.io/state-diagram-model-checker/",
+    "https://news.ycombinator.com/item?id=50837862"
+   ],
+   "about": "State Diagram Verification for Mermaid, D2, and PlantUML"
+  }
+ ],
+ "title": "State Diagram Verification for Mermaid, D2, and PlantUML",
+ "land": false,
+ "audio": "50837862.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.705,
+    "text": "By its page, you paste a state diagram, it becomes a model, and the Spin model checker looks for trouble in your browser.",
+    "cues": {
+     "state diagram": 1.594,
+     "becomes a model": 2.726,
+     "spin model checker": 4.275
+    }
+   },
+   {
+    "start": 9.005,
+    "end": 17.197,
+    "text": "It reports deadlocks and unreachable states, and checks rules you add in L T L, such as always or eventually.",
+    "cues": {
+     "deadlocks": 0.931,
+     "unreachable states": 1.568,
+     "rules you add in l t l": 3.526
+    }
+   }
+  ]
+ }
+}

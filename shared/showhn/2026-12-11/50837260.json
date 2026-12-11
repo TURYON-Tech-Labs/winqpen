@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50837260",
+ "kicker": "Show HN · Pare",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A company pays for GitHub Actions minutes, and some of them run jobs that nobody needed.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "company",
+     "sym": "building",
+     "on": "company",
+     "about": "Pays by the minute.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    },
+    {
+     "label": "Actions minutes",
+     "sym": "clock",
+     "on": "Actions minutes",
+     "about": "Billed at GitHub's rates.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    },
+    {
+     "label": "wasted jobs",
+     "sym": "coin",
+     "on": "nobody needed",
+     "hot": true,
+     "about": "Runs nobody used.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/ilachlan627-lgtm/pare",
+    "https://news.ycombinator.com/item?id=50837260"
+   ],
+   "about": "Pare – Finds what companies are wasting money on via GitHub Actions."
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pare reads your workflow run history, prices every job, and shows the waste as an itemised bill.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "run history",
+     "sym": "repo",
+     "on": "run history",
+     "about": "Read from the GitHub A P I.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    },
+    {
+     "label": "price",
+     "sym": "coin",
+     "on": "prices",
+     "about": "Each job at GitHub's rates.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    },
+    {
+     "label": "itemised bill",
+     "sym": "table",
+     "on": "itemised bill",
+     "hot": true,
+     "about": "Each line links to the proving runs.",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/ilachlan627-lgtm/pare",
+    "https://news.ycombinator.com/item?id=50837260"
+   ],
+   "about": "Pare – Finds what companies are wasting money on via GitHub Actions."
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It finds old runs that kept billing after a newer commit, and commits tested twice, once on push and once on pull request.",
+   "form": "compare",
+   "left": {
+    "label": "Superseded runs",
+    "about": "Nothing cancels them.",
+    "steps": [
+     {
+      "label": "newer commit",
+      "about": "Starts the same workflow.",
+      "sources": [
+       "https://github.com/ilachlan627-lgtm/pare",
+       "https://news.ycombinator.com/item?id=50837260"
+      ]
+     },
+     {
+      "label": "old run",
+      "about": "Keeps running and billing.",
+      "sources": [
+       "https://github.com/ilachlan627-lgtm/pare",
+       "https://news.ycombinator.com/item?id=50837260"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/ilachlan627-lgtm/pare",
+     "https://news.ycombinator.com/item?id=50837260"
+    ]
+   },
+   "right": {
+    "label": "Tested twice",
+    "about": "Two triggers.",
+    "steps": [
+     {
+      "label": "push run",
+      "about": "One build.",
+      "sources": [
+       "https://github.com/ilachlan627-lgtm/pare",
+       "https://news.ycombinator.com/item?id=50837260"
+      ]
+     },
+     {
+      "label": "pull request run",
+      "about": "The same build again.",
+      "sources": [
+       "https://github.com/ilachlan627-lgtm/pare",
+       "https://news.ycombinator.com/item?id=50837260"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/ilachlan627-lgtm/pare",
+     "https://news.ycombinator.com/item?id=50837260"
+    ]
+   },
+   "sources": [
+    "https://github.com/ilachlan627-lgtm/pare",
+    "https://news.ycombinator.com/item?id=50837260"
+   ],
+   "about": "Pare – Finds what companies are wasting money on via GitHub Actions."
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On the Black project its scan proved twenty two dollars of waste in a month, out of about eight hundred in spend.",
+   "form": "quantity",
+   "label": "dollars a month",
+   "items": [
+    {
+     "label": "CI spend",
+     "on": "eight hundred",
+     "about": "At list prices.",
+     "value": 806.48,
+     "show": "$806",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    },
+    {
+     "label": "proved waste",
+     "on": "twenty two dollars",
+     "hot": true,
+     "about": "Measured, not estimated.",
+     "value": 21.86,
+     "show": "$22",
+     "sources": [
+      "https://github.com/ilachlan627-lgtm/pare",
+      "https://news.ycombinator.com/item?id=50837260"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/ilachlan627-lgtm/pare",
+    "https://news.ycombinator.com/item?id=50837260"
+   ],
+   "about": "Pare – Finds what companies are wasting money on via GitHub Actions."
+  }
+ ],
+ "title": "Pare – Finds what companies are wasting money on via GitHub Actions.",
+ "land": false,
+ "audio": "50837260.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.465,
+    "text": "A company pays for GitHub Actions minutes, and some of them run jobs that nobody needed.",
+    "cues": {
+     "company": 0.478,
+     "actions minutes": 1.758,
+     "nobody needed": 4.82
+    }
+   },
+   {
+    "start": 6.765,
+    "end": 13.677,
+    "text": "Pare reads your workflow run history, prices every job, and shows the waste as an itemised bill.",
+    "cues": {
+     "run history": 1.418,
+     "prices": 2.057,
+     "itemised bill": 5.446
+    }
+   },
+   {
+    "start": 13.977,
+    "end": 22.703,
+    "text": "It finds old runs that kept billing after a newer commit, and commits tested twice, once on push and once on pull request."
+   },
+   {
+    "start": 23.003,
+    "end": 30.128,
+    "text": "On the Black project its scan proved twenty two dollars of waste in a month, out of about eight hundred in spend.",
+    "cues": {
+     "eight hundred": 5.583,
+     "twenty two dollars": 2.262
+    }
+   }
+  ]
+ }
+}

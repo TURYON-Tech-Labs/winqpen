@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50846153",
+ "kicker": "Show HN · Sigmita",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, Sigmita puts news sentiment, macro context and portfolio risk for FX, gold, oil, crypto and indices in one terminal.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "news sentiment",
+     "sym": "chat",
+     "on": "news sentiment",
+     "about": "Model readings.",
+     "sources": [
+      "https://sigmita.com/",
+      "https://news.ycombinator.com/item?id=50846153"
+     ]
+    },
+    {
+     "label": "macro context",
+     "sym": "globe",
+     "on": "macro context",
+     "about": "The wider picture.",
+     "sources": [
+      "https://sigmita.com/",
+      "https://news.ycombinator.com/item?id=50846153"
+     ]
+    },
+    {
+     "label": "portfolio risk",
+     "sym": "meter",
+     "on": "portfolio risk",
+     "hot": true,
+     "about": "Risk analytics.",
+     "sources": [
+      "https://sigmita.com/",
+      "https://news.ycombinator.com/item?id=50846153"
+     ]
+    }
+   ],
+   "sources": [
+    "https://sigmita.com/",
+    "https://news.ycombinator.com/item?id=50846153"
+   ],
+   "about": "Sigmita – An ML-based market research terminal"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page calls it research only, not investment advice, and does not explain how its forecasts are made.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "s",
+     "label": "Stated",
+     "about": "On the page.",
+     "items": [
+      {
+       "label": "research only",
+       "sym": "flag",
+       "about": "Not investment advice.",
+       "sources": [
+        "https://sigmita.com/",
+        "https://news.ycombinator.com/item?id=50846153"
+       ]
+      }
+     ],
+     "sources": [
+      "https://sigmita.com/",
+      "https://news.ycombinator.com/item?id=50846153"
+     ]
+    },
+    {
+     "id": "n",
+     "label": "Not stated",
+     "about": "No detail given.",
+     "items": [
+      {
+       "label": "how forecasts work",
+       "sym": "model",
+       "about": "Left unexplained.",
+       "sources": [
+        "https://sigmita.com/",
+        "https://news.ycombinator.com/item?id=50846153"
+       ]
+      }
+     ],
+     "sources": [
+      "https://sigmita.com/",
+      "https://news.ycombinator.com/item?id=50846153"
+     ]
+    }
+   ],
+   "sources": [
+    "https://sigmita.com/",
+    "https://news.ycombinator.com/item?id=50846153"
+   ],
+   "about": "Sigmita – An ML-based market research terminal"
+  }
+ ],
+ "title": "Sigmita – An ML-based market research terminal",
+ "land": false,
+ "audio": "50846153.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 10.881,
+    "text": "By its page, Sigmita puts news sentiment, macro context and portfolio risk for FX, gold, oil, crypto and indices in one terminal.",
+    "cues": {
+     "news sentiment": 1.78,
+     "macro context": 2.691,
+     "portfolio risk": 4.246
+    }
+   },
+   {
+    "start": 11.181,
+    "end": 18.755,
+    "text": "The page calls it research only, not investment advice, and does not explain how its forecasts are made."
+   }
+  ]
+ }
+}

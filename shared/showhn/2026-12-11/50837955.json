@@ -1,0 +1,223 @@
+{
+ "v": 3,
+ "id": "50837955",
+ "kicker": "Show HN · MyVPN",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want your traffic to go through a server you own, not a service someone else runs for you.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone who wants a private tunnel.",
+     "sym": "person",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "label": "your server",
+     "about": "Deployed in your own Azure account.",
+     "sym": "server",
+     "on": "a server you own",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "label": "the internet",
+     "about": "Everything you send goes out from there.",
+     "sym": "globe",
+     "on": "service",
+     "hot": true,
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/b-draoui/myvpn",
+    "https://news.ycombinator.com/item?id=50837955"
+   ],
+   "about": "MyVPN – an opinionated WireGuard VPN deployment automation recipe"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "MyVPN is a WireGuard VPN on Azure, deployed with Terraform and cloud init, so the server rebuilds itself from its files.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Terraform",
+     "about": "Describes the cloud pieces as files.",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "label": "cloud init",
+     "about": "Sets up the server on first boot.",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "label": "WireGuard",
+     "about": "The VPN that carries your traffic.",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/b-draoui/myvpn",
+    "https://news.ycombinator.com/item?id=50837955"
+   ],
+   "about": "MyVPN – an opinionated WireGuard VPN deployment automation recipe"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Only one UDP port is open, and a second firewall on the server drops everything else, even if the cloud rules are opened by mistake.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Let in",
+     "about": "The only way in from outside.",
+     "items": [
+      {
+       "label": "UDP 51820",
+       "about": "The WireGuard port.",
+       "sym": "gate",
+       "sources": [
+        "https://github.com/b-draoui/myvpn",
+        "https://news.ycombinator.com/item?id=50837955"
+       ]
+      },
+      {
+       "label": "admin SSH",
+       "about": "Only through the tunnel.",
+       "sym": "terminal",
+       "sources": [
+        "https://github.com/b-draoui/myvpn",
+        "https://news.ycombinator.com/item?id=50837955"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Kept out",
+     "about": "A host firewall drops it even if the cloud rules are opened.",
+     "items": [
+      {
+       "label": "all else",
+       "about": "Other ports, mail and Windows file sharing.",
+       "sym": "firewall",
+       "hot": true,
+       "sources": [
+        "https://github.com/b-draoui/myvpn",
+        "https://news.ycombinator.com/item?id=50837955"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/b-draoui/myvpn",
+    "https://news.ycombinator.com/item?id=50837955"
+   ],
+   "about": "MyVPN – an opinionated WireGuard VPN deployment automation recipe"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A nightly timer removes clients after seven days by default, up to ninety, and the server never keeps their private keys.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "default",
+     "about": "Clients expire on their own.",
+     "value": 7,
+     "show": "7 days",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    },
+    {
+     "label": "longest",
+     "about": "The most a client can last.",
+     "hot": true,
+     "value": 90,
+     "show": "90 days",
+     "sources": [
+      "https://github.com/b-draoui/myvpn",
+      "https://news.ycombinator.com/item?id=50837955"
+     ]
+    }
+   ],
+   "label": "Client lifetime",
+   "sources": [
+    "https://github.com/b-draoui/myvpn",
+    "https://news.ycombinator.com/item?id=50837955"
+   ],
+   "about": "MyVPN – an opinionated WireGuard VPN deployment automation recipe"
+  }
+ ],
+ "title": "MyVPN – an opinionated WireGuard VPN deployment automation recipe",
+ "land": false,
+ "audio": "50837955.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.953,
+    "text": "You want your traffic to go through a server you own, not a service someone else runs for you.",
+    "cues": {
+     "a server you own": 1.81,
+     "service": 3.272
+    }
+   },
+   {
+    "start": 6.253,
+    "end": 15.917,
+    "text": "MyVPN is a WireGuard VPN on Azure, deployed with Terraform and cloud init, so the server rebuilds itself from its files."
+   },
+   {
+    "start": 16.217,
+    "end": 26.585,
+    "text": "Only one UDP port is open, and a second firewall on the server drops everything else, even if the cloud rules are opened by mistake."
+   },
+   {
+    "start": 26.885,
+    "end": 35.461,
+    "text": "A nightly timer removes clients after seven days by default, up to ninety, and the server never keeps their private keys."
+   }
+  ]
+ }
+}

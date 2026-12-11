@@ -1,0 +1,244 @@
+{
+ "v": 3,
+ "id": "50835696",
+ "kicker": "Show HN · Lancet",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Go programmers often need small helpers, like reversing a string, and write them again for each project.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "programmer",
+     "sym": "person",
+     "on": "Go programmers",
+     "about": "Writing a Go program.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    },
+    {
+     "label": "small helper",
+     "sym": "tool",
+     "on": "small helpers",
+     "about": "Reverse a string, sort a slice.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    },
+    {
+     "label": "rewritten again",
+     "sym": "loop",
+     "on": "again",
+     "hot": true,
+     "about": "The same code, project after project.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/duke-git/lancet",
+    "https://news.ycombinator.com/item?id=50835696"
+   ],
+   "about": "A comprehensive, efficient, and reusable util function library of Go"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Lancet is a library of over seven hundred Go functions for strings, slices, dates, networking and encryption.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your code",
+     "sym": "code",
+     "about": "Calls what it needs.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    },
+    {
+     "label": "Lancet",
+     "sym": "package",
+     "on": "Lancet",
+     "hot": true,
+     "about": "Over seven hundred functions.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    },
+    {
+     "label": "Go std library",
+     "sym": "gear",
+     "about": "Its main dependency.",
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/duke-git/lancet",
+    "https://news.ycombinator.com/item?id=50835696"
+   ],
+   "about": "A comprehensive, efficient, and reusable util function library of Go"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Functions live in packages, so for strings you import strutil, then call Reverse on a word.",
+   "form": "zoom",
+   "whole": {
+    "label": "Lancet",
+    "about": "Organised as packages.",
+    "parts": [
+     {
+      "label": "strutil",
+      "about": "String helpers.",
+      "sources": [
+       "https://github.com/duke-git/lancet",
+       "https://news.ycombinator.com/item?id=50835696"
+      ]
+     },
+     {
+      "label": "other packages",
+      "about": "Slices, dates, crypt and more.",
+      "sources": [
+       "https://github.com/duke-git/lancet",
+       "https://news.ycombinator.com/item?id=50835696"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/duke-git/lancet",
+     "https://news.ycombinator.com/item?id=50835696"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "strutil",
+    "about": "The string package.",
+    "items": [
+     {
+      "label": "Reverse",
+      "about": "Turns hello into olleh.",
+      "sources": [
+       "https://github.com/duke-git/lancet",
+       "https://news.ycombinator.com/item?id=50835696"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/duke-git/lancet",
+     "https://news.ycombinator.com/item?id=50835696"
+    ]
+   },
+   "sources": [
+    "https://github.com/duke-git/lancet",
+    "https://news.ycombinator.com/item?id=50835696"
+   ],
+   "about": "A comprehensive, efficient, and reusable util function library of Go"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It depends only on the Go standard library and the official x packages, and every exported function has a unit test.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "d",
+     "label": "Depends on",
+     "about": "Nothing else.",
+     "items": [
+      {
+       "label": "standard library",
+       "sym": "code",
+       "about": "Plus the x packages.",
+       "sources": [
+        "https://github.com/duke-git/lancet",
+        "https://news.ycombinator.com/item?id=50835696"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    },
+    {
+     "id": "t",
+     "label": "Checked by",
+     "about": "Every exported function.",
+     "items": [
+      {
+       "label": "unit tests",
+       "sym": "check",
+       "about": "One for each.",
+       "sources": [
+        "https://github.com/duke-git/lancet",
+        "https://news.ycombinator.com/item?id=50835696"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/duke-git/lancet",
+      "https://news.ycombinator.com/item?id=50835696"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/duke-git/lancet",
+    "https://news.ycombinator.com/item?id=50835696"
+   ],
+   "about": "A comprehensive, efficient, and reusable util function library of Go"
+  }
+ ],
+ "title": "A comprehensive, efficient, and reusable util function library of Go",
+ "land": false,
+ "audio": "50835696.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.468,
+    "text": "Go programmers often need small helpers, like reversing a string, and write them again for each project.",
+    "cues": {
+     "go programmers": 0,
+     "small helpers": 1.695,
+     "again": 5.302
+    }
+   },
+   {
+    "start": 7.768,
+    "end": 15.981,
+    "text": "Lancet is a library of over seven hundred Go functions for strings, slices, dates, networking and encryption.",
+    "cues": {
+     "lancet": 0
+    }
+   },
+   {
+    "start": 16.281,
+    "end": 22.852,
+    "text": "Functions live in packages, so for strings you import strutil, then call Reverse on a word."
+   },
+   {
+    "start": 23.152,
+    "end": 31.109,
+    "text": "It depends only on the Go standard library and the official x packages, and every exported function has a unit test."
+   }
+  ]
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50837918",
+ "kicker": "Show HN · Caviar",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A screenshot of an invoice holds emails, account numbers and addresses, and you are about to paste it into a chatbot.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "screenshot",
+     "sym": "image",
+     "on": "screenshot",
+     "about": "Personal details in view.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "details",
+     "sym": "badge",
+     "on": "emails, account numbers and addresses",
+     "hot": true,
+     "about": "Emails, IBANs, names.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "chatbot",
+     "sym": "chat",
+     "on": "chatbot",
+     "about": "Hosted somewhere unknown.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    }
+   ],
+   "sources": [
+    "https://caviar-app.com/en",
+    "https://news.ycombinator.com/item?id=50837918"
+   ],
+   "about": "Caviar – Redact screenshots locally before sending them to ChatGPT"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Caviar is a Mac app that finds those details and blacks them out for good, before you share the image or PDF.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "document",
+     "sym": "file",
+     "on": "image or PDF",
+     "about": "Image, screenshot or PDF.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "Caviar",
+     "sym": "shield",
+     "on": "Caviar",
+     "hot": true,
+     "about": "Finds and covers details.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "redacted copy",
+     "sym": "check",
+     "on": "blacks them out",
+     "about": "Ready to paste.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    }
+   ],
+   "sources": [
+    "https://caviar-app.com/en",
+    "https://news.ycombinator.com/item?id=50837918"
+   ],
+   "about": "Caviar – Redact screenshots locally before sending them to ChatGPT"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It finds the details on your Mac with Apple's data detector and Vision, then rasterizes at three hundred dpi so redaction cannot be undone.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Flat image",
+     "sym": "image",
+     "on": "rasterizes",
+     "hot": true,
+     "about": "Rasterized at three hundred dpi.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "Detected areas",
+     "sym": "search",
+     "on": "finds the details",
+     "about": "Emails, IBANs, names and more.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "label": "Your Mac",
+     "sym": "laptop",
+     "on": "Vision",
+     "about": "Detector and Vision run here.",
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    }
+   ],
+   "sources": [
+    "https://caviar-app.com/en",
+    "https://news.ycombinator.com/item?id=50837918"
+   ],
+   "about": "Caviar – Redact screenshots locally before sending them to ChatGPT"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The app has no network access at all, and hidden text is destroyed, so nothing leaves your Mac.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "mac",
+     "label": "Stays on Mac",
+     "about": "All processing.",
+     "items": [
+      {
+       "label": "document",
+       "sym": "file",
+       "about": "Never uploaded.",
+       "sources": [
+        "https://caviar-app.com/en",
+        "https://news.ycombinator.com/item?id=50837918"
+       ]
+      },
+      {
+       "label": "detection",
+       "sym": "search",
+       "about": "Done locally.",
+       "sources": [
+        "https://caviar-app.com/en",
+        "https://news.ycombinator.com/item?id=50837918"
+       ]
+      }
+     ],
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    },
+    {
+     "id": "net",
+     "label": "Blocked",
+     "about": "No access at all.",
+     "items": [
+      {
+       "label": "network",
+       "sym": "globe",
+       "about": "The app has none.",
+       "sources": [
+        "https://caviar-app.com/en",
+        "https://news.ycombinator.com/item?id=50837918"
+       ]
+      }
+     ],
+     "sources": [
+      "https://caviar-app.com/en",
+      "https://news.ycombinator.com/item?id=50837918"
+     ]
+    }
+   ],
+   "sources": [
+    "https://caviar-app.com/en",
+    "https://news.ycombinator.com/item?id=50837918"
+   ],
+   "about": "Caviar – Redact screenshots locally before sending them to ChatGPT"
+  }
+ ],
+ "title": "Caviar – Redact screenshots locally before sending them to ChatGPT",
+ "land": false,
+ "audio": "50837918.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.641,
+    "text": "A screenshot of an invoice holds emails, account numbers and addresses, and you are about to paste it into a chatbot.",
+    "cues": {
+     "screenshot": 0.478,
+     "emails, account numbers and addresses": 2.046,
+     "chatbot": 7.581
+    }
+   },
+   {
+    "start": 8.941,
+    "end": 16.728,
+    "text": "Caviar is a Mac app that finds those details and blacks them out for good, before you share the image or PDF.",
+    "cues": {
+     "image or pdf": 5.977,
+     "caviar": 0,
+     "blacks them out": 3.134
+    }
+   },
+   {
+    "start": 17.028,
+    "end": 27.631,
+    "text": "It finds the details on your Mac with Apple's data detector and Vision, then rasterizes at three hundred dpi so redaction cannot be undone.",
+    "cues": {
+     "rasterizes": 4.893,
+     "finds the details": 0.327,
+     "vision": 4.123
+    }
+   },
+   {
+    "start": 27.931,
+    "end": 34.309,
+    "text": "The app has no network access at all, and hidden text is destroyed, so nothing leaves your Mac."
+   }
+  ]
+ }
+}

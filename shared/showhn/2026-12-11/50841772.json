@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "id": "50841772",
+ "kicker": "Show HN · DevLab MCP Scanner",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An MCP server hands an AI agent tools, and a careless one can let an attacker run commands or read files.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "AI agent",
+     "sym": "agent",
+     "on": "AI agent",
+     "about": "Calls the tools.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "MCP server",
+     "sym": "server",
+     "on": "MCP server",
+     "about": "Offers tools.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "attacker",
+     "sym": "attacker",
+     "on": "attacker",
+     "hot": true,
+     "about": "Reaches the tools.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/devlab-group/mcp-scanner",
+    "https://news.ycombinator.com/item?id=50841772"
+   ],
+   "about": "DevLab MCP Scanner – open-source security scanner for MCP servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "DevLab MCP Scanner checks a source tree, a published package or a live server, and shows what an attacker could do.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "target",
+     "sym": "package",
+     "on": "source tree",
+     "about": "Source, package or server.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "scanner",
+     "sym": "search",
+     "on": "MCP Scanner",
+     "hot": true,
+     "about": "Analyzes the tools.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "attacker view",
+     "sym": "attacker",
+     "on": "what an attacker could do",
+     "about": "What could be done.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/devlab-group/mcp-scanner",
+    "https://news.ycombinator.com/item?id=50841772"
+   ],
+   "about": "DevLab MCP Scanner – open-source security scanner for MCP servers"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It finds command injection, path traversal, open listeners and poisoned tool descriptions, and reports what it could not check.",
+   "form": "zoom",
+   "whole": {
+    "label": "Scanner",
+    "about": "Two halves of the job.",
+    "parts": [
+     {
+      "label": "What it scans",
+      "about": "Go, Python, JS, Java, Rust.",
+      "sources": [
+       "https://github.com/devlab-group/mcp-scanner",
+       "https://news.ycombinator.com/item?id=50841772"
+      ]
+     },
+     {
+      "label": "What it finds",
+      "about": "Weak spots in tools.",
+      "sources": [
+       "https://github.com/devlab-group/mcp-scanner",
+       "https://news.ycombinator.com/item?id=50841772"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/devlab-group/mcp-scanner",
+     "https://news.ycombinator.com/item?id=50841772"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "What it finds",
+    "about": "Reachable from tool inputs.",
+    "items": [
+     {
+      "label": "Injection",
+      "about": "Commands and paths.",
+      "sources": [
+       "https://github.com/devlab-group/mcp-scanner",
+       "https://news.ycombinator.com/item?id=50841772"
+      ]
+     },
+     {
+      "label": "Poisoned text",
+      "about": "Hidden instructions.",
+      "sources": [
+       "https://github.com/devlab-group/mcp-scanner",
+       "https://news.ycombinator.com/item?id=50841772"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/devlab-group/mcp-scanner",
+     "https://news.ycombinator.com/item?id=50841772"
+    ]
+   },
+   "sources": [
+    "https://github.com/devlab-group/mcp-scanner",
+    "https://news.ycombinator.com/item?id=50841772"
+   ],
+   "about": "DevLab MCP Scanner – open-source security scanner for MCP servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Over four thousand public servers are scanned, and a person confirms each finding in the code before it is reported.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Person confirms",
+     "sym": "person",
+     "on": "person confirms",
+     "hot": true,
+     "about": "In the code itself.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "Scanner finding",
+     "sym": "bug",
+     "on": "finding",
+     "about": "A possible flaw.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    },
+    {
+     "label": "Public catalog",
+     "sym": "db",
+     "on": "four thousand public servers",
+     "about": "More than four thousand servers.",
+     "sources": [
+      "https://github.com/devlab-group/mcp-scanner",
+      "https://news.ycombinator.com/item?id=50841772"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/devlab-group/mcp-scanner",
+    "https://news.ycombinator.com/item?id=50841772"
+   ],
+   "about": "DevLab MCP Scanner – open-source security scanner for MCP servers"
+  }
+ ],
+ "title": "DevLab MCP Scanner – open-source security scanner for MCP servers",
+ "land": false,
+ "audio": "50841772.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.599,
+    "text": "An MCP server hands an AI agent tools, and a careless one can let an attacker run commands or read files.",
+    "cues": {
+     "ai agent": 2.062,
+     "mcp server": 0.412,
+     "attacker": 5.203
+    }
+   },
+   {
+    "start": 8.899,
+    "end": 17.155,
+    "text": "DevLab MCP Scanner checks a source tree, a published package or a live server, and shows what an attacker could do.",
+    "cues": {
+     "source tree": 2.236,
+     "mcp scanner": 0.78,
+     "what an attacker could do": 6.438
+    }
+   },
+   {
+    "start": 17.455,
+    "end": 26.479,
+    "text": "It finds command injection, path traversal, open listeners and poisoned tool descriptions, and reports what it could not check."
+   },
+   {
+    "start": 26.779,
+    "end": 34.715,
+    "text": "Over four thousand public servers are scanned, and a person confirms each finding in the code before it is reported.",
+    "cues": {
+     "person confirms": 3.492,
+     "finding": 5.003,
+     "four thousand public servers": 0.632
+    }
+   }
+  ]
+ }
+}

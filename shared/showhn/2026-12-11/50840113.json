@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50840113",
+ "kicker": "Show HN · PgStack",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Coding agents are good at debugging, but sometimes they need production data, and permanent database credentials are a risk.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "coding agent",
+     "about": "Debugs an application for you.",
+     "sym": "agent",
+     "on": "Coding agents",
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    },
+    {
+     "label": "permanent key",
+     "about": "A password that never expires.",
+     "sym": "key",
+     "on": "permanent database credentials",
+     "hot": true,
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    },
+    {
+     "label": "production data",
+     "about": "The live database.",
+     "sym": "db",
+     "on": "production data",
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    }
+   ],
+   "sources": [
+    "https://pgstack.io/?product=access",
+    "https://news.ycombinator.com/item?id=50840113"
+   ],
+   "about": "PgStack – Temporary Postgres access for AI coding agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "PgStack gives an agent a temporary, recorded Postgres session instead of lasting credentials.",
+   "form": "compare",
+   "left": {
+    "label": "Permanent",
+    "about": "What the founder avoided.",
+    "steps": [
+     {
+      "label": "never expires",
+      "about": "Stays with the agent.",
+      "sources": [
+       "https://pgstack.io/?product=access",
+       "https://news.ycombinator.com/item?id=50840113"
+      ]
+     },
+     {
+      "label": "no record",
+      "about": "Nothing tracks use.",
+      "sources": [
+       "https://pgstack.io/?product=access",
+       "https://news.ycombinator.com/item?id=50840113"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pgstack.io/?product=access",
+     "https://news.ycombinator.com/item?id=50840113"
+    ]
+   },
+   "right": {
+    "label": "PgStack",
+    "about": "A session you start.",
+    "steps": [
+     {
+      "label": "expires",
+      "about": "Ends on its own.",
+      "sources": [
+       "https://pgstack.io/?product=access",
+       "https://news.ycombinator.com/item?id=50840113"
+      ]
+     },
+     {
+      "label": "recorded",
+      "about": "Every query kept.",
+      "sources": [
+       "https://pgstack.io/?product=access",
+       "https://news.ycombinator.com/item?id=50840113"
+      ]
+     }
+    ],
+    "sources": [
+     "https://pgstack.io/?product=access",
+     "https://news.ycombinator.com/item?id=50840113"
+    ]
+   },
+   "sources": [
+    "https://pgstack.io/?product=access",
+    "https://news.ycombinator.com/item?id=50840113"
+   ],
+   "about": "PgStack – Temporary Postgres access for AI coding agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You start a session from the CLI and hand the agent a standard Postgres URL, and a managed proxy does the rest.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "CLI",
+     "about": "Starts a session, optionally read only.",
+     "sym": "terminal",
+     "on": "CLI",
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    },
+    {
+     "label": "proxy",
+     "about": "Issues temporary credentials and records queries.",
+     "sym": "firewall",
+     "on": "proxy",
+     "hot": true,
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    },
+    {
+     "label": "database",
+     "about": "Active connections close when the session expires or is revoked.",
+     "sym": "db",
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    }
+   ],
+   "via": [
+    "issues",
+    "forwards"
+   ],
+   "sources": [
+    "https://pgstack.io/?product=access",
+    "https://news.ycombinator.com/item?id=50840113"
+   ],
+   "about": "PgStack – Temporary Postgres access for AI coding agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The CLI is open source under M I T, while the proxy is fully managed by PgStack, and there is a free tier.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "open",
+     "label": "Open source",
+     "about": "You can read and run it.",
+     "items": [
+      {
+       "label": "the CLI",
+       "about": "Starts and revokes sessions.",
+       "sym": "terminal",
+       "sources": [
+        "https://pgstack.io/?product=access",
+        "https://news.ycombinator.com/item?id=50840113"
+       ]
+      }
+     ],
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    },
+    {
+     "id": "managed",
+     "label": "Managed",
+     "about": "Run for you, with a free tier.",
+     "items": [
+      {
+       "label": "the proxy",
+       "about": "Sits between agent and database.",
+       "sym": "cloud",
+       "hot": true,
+       "sources": [
+        "https://pgstack.io/?product=access",
+        "https://news.ycombinator.com/item?id=50840113"
+       ]
+      }
+     ],
+     "sources": [
+      "https://pgstack.io/?product=access",
+      "https://news.ycombinator.com/item?id=50840113"
+     ]
+    }
+   ],
+   "sources": [
+    "https://pgstack.io/?product=access",
+    "https://news.ycombinator.com/item?id=50840113"
+   ],
+   "about": "PgStack – Temporary Postgres access for AI coding agents"
+  }
+ ],
+ "audio": "50840113.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.62,
+    "text": "Coding agents are good at debugging, but sometimes they need production data, and permanent database credentials are a risk.",
+    "cues": {
+     "coding agents": 0,
+     "permanent database credentials": 5.235,
+     "production data": 3.708
+    }
+   },
+   {
+    "start": 8.92,
+    "end": 16.152,
+    "text": "PgStack gives an agent a temporary, recorded Postgres session instead of lasting credentials."
+   },
+   {
+    "start": 16.452,
+    "end": 24.687,
+    "text": "You start a session from the CLI and hand the agent a standard Postgres URL, and a managed proxy does the rest.",
+    "cues": {
+     "cli": 1.457,
+     "proxy": 6.697
+    }
+   },
+   {
+    "start": 24.987,
+    "end": 33.52,
+    "text": "The CLI is open source under M I T, while the proxy is fully managed by PgStack, and there is a free tier."
+   }
+  ]
+ },
+ "title": "PgStack – Temporary Postgres access for AI coding agents",
+ "land": false
+}

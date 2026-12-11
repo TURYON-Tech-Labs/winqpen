@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50849295",
+ "kicker": "Show HN · Forth Pro",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "News aggregators link to articles, so they lag minutes behind an event, because the article had to be written first.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "event",
+     "sym": "warning",
+     "about": "Something happens.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    },
+    {
+     "label": "article written",
+     "sym": "page",
+     "on": "article had to be written first",
+     "hot": true,
+     "about": "Needs research and writing.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    },
+    {
+     "label": "aggregator",
+     "sym": "globe",
+     "on": "News aggregators",
+     "about": "Links to what is published.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50849295"
+   ],
+   "about": "Forth Pro – Finding news before it is a headline"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Forth Pro starts from the alerts that begin a story: press lists, official social posts and wireless emergency alerts, published as they arrive.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "press lists",
+     "sym": "mail",
+     "on": "press lists",
+     "about": "Emails from officials and PR.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    },
+    {
+     "label": "social posts",
+     "sym": "chat",
+     "on": "official social posts",
+     "about": "From accounts it follows.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    },
+    {
+     "label": "published",
+     "sym": "globe",
+     "on": "published as they arrive",
+     "hot": true,
+     "about": "Posted as they arrive.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50849295"
+   ],
+   "about": "Forth Pro – Finding news before it is a headline"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Articles are the output, not the input. A reporter sees an alert, investigates, and only then does an article exist.",
+   "form": "compare",
+   "left": {
+    "label": "Aggregators",
+    "about": "Start at the article.",
+    "steps": [
+     {
+      "label": "wait for it",
+      "about": "Article first.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50849295"
+      ]
+     },
+     {
+      "label": "then link",
+      "about": "Minutes later.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50849295"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50849295"
+    ]
+   },
+   "right": {
+    "label": "Forth Pro",
+    "about": "Start at the alert.",
+    "steps": [
+     {
+      "label": "alert first",
+      "about": "Before any article.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50849295"
+      ]
+     },
+     {
+      "label": "story follows",
+      "about": "After reporting.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50849295"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50849295"
+    ]
+   },
+   "sources": [
+    "https://news.ycombinator.com/item?id=50849295"
+   ],
+   "about": "Forth Pro – Finding news before it is a headline"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One source is IPAWS, the system behind wireless alerts on a phone in the US, which has not always been user friendly.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "usual",
+     "label": "Everyday",
+     "about": "Sources that arrive plainly.",
+     "items": [
+      {
+       "label": "press email",
+       "sym": "mail",
+       "about": "Statements and advisories.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50849295"
+       ]
+      },
+      {
+       "label": "social post",
+       "sym": "chat",
+       "about": "Officials posting.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50849295"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    },
+    {
+     "id": "hard",
+     "label": "Harder to use",
+     "about": "Not always user friendly.",
+     "items": [
+      {
+       "label": "IPAWS",
+       "sym": "antenna",
+       "on": "IPAWS",
+       "hot": true,
+       "about": "Behind US phone alerts.",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50849295"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50849295"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50849295"
+   ],
+   "about": "Forth Pro – Finding news before it is a headline"
+  }
+ ],
+ "title": "Forth Pro – Finding news before it is a headline",
+ "land": false,
+ "audio": "50849295.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.215,
+    "text": "News aggregators link to articles, so they lag minutes behind an event, because the article had to be written first.",
+    "cues": {
+     "article had to be written first": 5.537,
+     "news aggregators": 0
+    }
+   },
+   {
+    "start": 8.515,
+    "end": 18.819,
+    "text": "Forth Pro starts from the alerts that begin a story: press lists, official social posts and wireless emergency alerts, published as they arrive.",
+    "cues": {
+     "press lists": 3.095,
+     "official social posts": 4.088,
+     "published as they arrive": 8.224
+    }
+   },
+   {
+    "start": 19.119,
+    "end": 27.695,
+    "text": "Articles are the output, not the input. A reporter sees an alert, investigates, and only then does an article exist."
+   },
+   {
+    "start": 27.995,
+    "end": 36.869,
+    "text": "One source is IPAWS, the system behind wireless alerts on a phone in the US, which has not always been user friendly.",
+    "cues": {
+     "ipaws": 1.111
+    }
+   }
+  ]
+ }
+}

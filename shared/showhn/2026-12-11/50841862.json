@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "id": "50841862",
+ "kicker": "Show HN · LLMtrack",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A customer pays you a flat price, yet their A I use may cost you more, and you cannot tell which ones.",
+   "form": "multiples",
+   "n": 8,
+   "odd": [
+    3
+   ],
+   "oddLabel": "costs more than it pays",
+   "shape": "people",
+   "sources": [
+    "https://llm-track.com/demo",
+    "https://news.ycombinator.com/item?id=50841862"
+   ],
+   "about": "LLMtrack – see which customer's LLM usage costs more than they pay"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "LLMtrack breaks OpenAI, Anthropic and Gemini costs down by feature, model and user, as each request is sent.",
+   "form": "compare",
+   "left": {
+    "label": "Provider bill",
+    "about": "Where costs show up normally.",
+    "steps": [
+     {
+      "label": "one total",
+      "about": "No split by customer.",
+      "sources": [
+       "https://llm-track.com/demo",
+       "https://news.ycombinator.com/item?id=50841862"
+      ]
+     },
+     {
+      "label": "a day or two late",
+      "about": "Twenty four to forty eight hours.",
+      "sources": [
+       "https://llm-track.com/demo",
+       "https://news.ycombinator.com/item?id=50841862"
+      ]
+     }
+    ],
+    "sources": [
+     "https://llm-track.com/demo",
+     "https://news.ycombinator.com/item?id=50841862"
+    ]
+   },
+   "right": {
+    "label": "LLMtrack",
+    "about": "What it shows.",
+    "steps": [
+     {
+      "label": "by feature, user",
+      "about": "Each cost has an owner.",
+      "sources": [
+       "https://llm-track.com/demo",
+       "https://news.ycombinator.com/item?id=50841862"
+      ]
+     },
+     {
+      "label": "when sent",
+      "about": "Spend appears at once.",
+      "sources": [
+       "https://llm-track.com/demo",
+       "https://news.ycombinator.com/item?id=50841862"
+      ]
+     }
+    ],
+    "sources": [
+     "https://llm-track.com/demo",
+     "https://news.ycombinator.com/item?id=50841862"
+    ]
+   },
+   "sources": [
+    "https://llm-track.com/demo",
+    "https://news.ycombinator.com/item?id=50841862"
+   ],
+   "about": "LLMtrack – see which customer's LLM usage costs more than they pay"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, you add its Node or Python S D K, and each request is counted the moment it is sent.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your app",
+     "about": "Calls an A I provider.",
+     "sym": "code",
+     "sources": [
+      "https://llm-track.com/demo",
+      "https://news.ycombinator.com/item?id=50841862"
+     ]
+    },
+    {
+     "label": "SDK",
+     "about": "Official Node and Python versions.",
+     "sym": "package",
+     "on": "S D K",
+     "hot": true,
+     "sources": [
+      "https://llm-track.com/demo",
+      "https://news.ycombinator.com/item?id=50841862"
+     ]
+    },
+    {
+     "label": "dashboard",
+     "about": "Costs by feature, model and user.",
+     "sym": "chart",
+     "sources": [
+      "https://llm-track.com/demo",
+      "https://news.ycombinator.com/item?id=50841862"
+     ]
+    }
+   ],
+   "via": [
+    "wraps",
+    "reports"
+   ],
+   "sources": [
+    "https://llm-track.com/demo",
+    "https://news.ycombinator.com/item?id=50841862"
+   ],
+   "about": "LLMtrack – see which customer's LLM usage costs more than they pay"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The free plan covers three thousand requests a month without a card, and the demo shows made up data.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "free",
+     "label": "Free plan",
+     "about": "Three thousand requests a month.",
+     "items": [
+      {
+       "label": "3000 requests",
+       "about": "A monthly allowance.",
+       "sym": "meter",
+       "sources": [
+        "https://llm-track.com/demo",
+        "https://news.ycombinator.com/item?id=50841862"
+       ]
+      },
+      {
+       "label": "no card",
+       "about": "Nothing to enter.",
+       "sym": "check",
+       "sources": [
+        "https://llm-track.com/demo",
+        "https://news.ycombinator.com/item?id=50841862"
+       ]
+      }
+     ],
+     "sources": [
+      "https://llm-track.com/demo",
+      "https://news.ycombinator.com/item?id=50841862"
+     ]
+    },
+    {
+     "id": "demo",
+     "label": "The demo",
+     "about": "A seeded workspace, not real usage.",
+     "items": [
+      {
+       "label": "synthetic data",
+       "about": "Made up requests.",
+       "sym": "warning",
+       "hot": true,
+       "sources": [
+        "https://llm-track.com/demo",
+        "https://news.ycombinator.com/item?id=50841862"
+       ]
+      }
+     ],
+     "sources": [
+      "https://llm-track.com/demo",
+      "https://news.ycombinator.com/item?id=50841862"
+     ]
+    }
+   ],
+   "sources": [
+    "https://llm-track.com/demo",
+    "https://news.ycombinator.com/item?id=50841862"
+   ],
+   "about": "LLMtrack – see which customer's LLM usage costs more than they pay"
+  }
+ ],
+ "title": "LLMtrack – see which customer's LLM usage costs more than they pay",
+ "land": false,
+ "audio": "50841862.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.233,
+    "text": "A customer pays you a flat price, yet their A I use may cost you more, and you cannot tell which ones."
+   },
+   {
+    "start": 7.533,
+    "end": 17.005,
+    "text": "LLMtrack breaks OpenAI, Anthropic and Gemini costs down by feature, model and user, as each request is sent."
+   },
+   {
+    "start": 17.305,
+    "end": 24.644,
+    "text": "By its page, you add its Node or Python S D K, and each request is counted the moment it is sent.",
+    "cues": {
+     "s d k": 2.517
+    }
+   },
+   {
+    "start": 24.944,
+    "end": 31.6,
+    "text": "The free plan covers three thousand requests a month without a card, and the demo shows made up data."
+   }
+  ]
+ }
+}

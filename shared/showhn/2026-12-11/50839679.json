@@ -1,0 +1,268 @@
+{
+ "v": 3,
+ "id": "50839679",
+ "kicker": "Show HN · Halfdesk",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A chat with an A I turns into a wall of text once a job has several steps, and you lose track.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "a job",
+     "about": "Running a multi step job.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    },
+    {
+     "label": "A I chat",
+     "sym": "chat",
+     "on": "chat",
+     "about": "Flexible but messy.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    },
+    {
+     "label": "lost track",
+     "sym": "warning",
+     "on": "lose track",
+     "hot": true,
+     "about": "Running, waiting, finished.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/ArtKeyAi/halfdesk",
+    "https://news.ycombinator.com/item?id=50839679"
+   ],
+   "about": "Halfdesk – An app for each of your AI workflows, on your own agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Halfdesk turns each A I workflow into its own app, with pages, records, buttons and approvals.",
+   "form": "compare",
+   "left": {
+    "label": "A I chat",
+    "about": "Flexible, messy.",
+    "steps": [
+     {
+      "label": "wall of text",
+      "about": "Hard to follow.",
+      "sources": [
+       "https://github.com/ArtKeyAi/halfdesk",
+       "https://news.ycombinator.com/item?id=50839679"
+      ]
+     },
+     {
+      "label": "lost work",
+      "about": "Where is last week's?",
+      "sources": [
+       "https://github.com/ArtKeyAi/halfdesk",
+       "https://news.ycombinator.com/item?id=50839679"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/ArtKeyAi/halfdesk",
+     "https://news.ycombinator.com/item?id=50839679"
+    ]
+   },
+   "right": {
+    "label": "AI Suite",
+    "about": "An app per workflow.",
+    "steps": [
+     {
+      "label": "pages and tables",
+      "about": "Calendars, previews.",
+      "sources": [
+       "https://github.com/ArtKeyAi/halfdesk",
+       "https://news.ycombinator.com/item?id=50839679"
+      ]
+     },
+     {
+      "label": "buttons",
+      "about": "Write a post, Make redline.",
+      "sources": [
+       "https://github.com/ArtKeyAi/halfdesk",
+       "https://news.ycombinator.com/item?id=50839679"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/ArtKeyAi/halfdesk",
+     "https://news.ycombinator.com/item?id=50839679"
+    ]
+   },
+   "sources": [
+    "https://github.com/ArtKeyAi/halfdesk",
+    "https://news.ycombinator.com/item?id=50839679"
+   ],
+   "about": "Halfdesk – An app for each of your AI workflows, on your own agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You connect your own A I, bring in a workflow, and click Create, and your agent builds the app.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your A I",
+     "sym": "agent",
+     "on": "your own A I",
+     "about": "Claude Code, Codex or local.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    },
+    {
+     "label": "workflow",
+     "sym": "folder",
+     "on": "workflow",
+     "about": "A folder, repo or plugin.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    },
+    {
+     "label": "suite",
+     "sym": "window",
+     "on": "Create",
+     "hot": true,
+     "about": "Built by your agent.",
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    }
+   ],
+   "via": [
+    "import",
+    "builds"
+   ],
+   "sources": [
+    "https://github.com/ArtKeyAi/halfdesk",
+    "https://news.ycombinator.com/item?id=50839679"
+   ],
+   "about": "Halfdesk – An app for each of your AI workflows, on your own agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your own A I does the work on your computer, and day to day you click buttons and approve.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "you",
+     "label": "On your computer",
+     "about": "Your agent works here.",
+     "items": [
+      {
+       "label": "your agent",
+       "sym": "agent",
+       "about": "Signed in by you.",
+       "sources": [
+        "https://github.com/ArtKeyAi/halfdesk",
+        "https://news.ycombinator.com/item?id=50839679"
+       ]
+      },
+      {
+       "label": "the app",
+       "sym": "window",
+       "about": "Free, open source.",
+       "sources": [
+        "https://github.com/ArtKeyAi/halfdesk",
+        "https://news.ycombinator.com/item?id=50839679"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    },
+    {
+     "id": "by",
+     "label": "By your hand",
+     "about": "The daily part.",
+     "items": [
+      {
+       "label": "buttons",
+       "sym": "check",
+       "about": "Click and approve.",
+       "sources": [
+        "https://github.com/ArtKeyAi/halfdesk",
+        "https://news.ycombinator.com/item?id=50839679"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/ArtKeyAi/halfdesk",
+      "https://news.ycombinator.com/item?id=50839679"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/ArtKeyAi/halfdesk",
+    "https://news.ycombinator.com/item?id=50839679"
+   ],
+   "about": "Halfdesk – An app for each of your AI workflows, on your own agents"
+  }
+ ],
+ "title": "Halfdesk – An app for each of your AI workflows, on your own agents",
+ "land": false,
+ "audio": "50839679.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.361,
+    "text": "A chat with an A I turns into a wall of text once a job has several steps, and you lose track.",
+    "cues": {
+     "a job": 3.667,
+     "chat": 0.478,
+     "lose track": 5.907
+    }
+   },
+   {
+    "start": 7.661,
+    "end": 14.488,
+    "text": "Halfdesk turns each A I workflow into its own app, with pages, records, buttons and approvals."
+   },
+   {
+    "start": 14.788,
+    "end": 20.996,
+    "text": "You connect your own A I, bring in a workflow, and click Create, and your agent builds the app.",
+    "cues": {
+     "your own a i": 0.792,
+     "workflow": 2.433,
+     "create": 3.334
+    }
+   },
+   {
+    "start": 21.296,
+    "end": 26.885,
+    "text": "Your own A I does the work on your computer, and day to day you click buttons and approve."
+   }
+  ]
+ }
+}

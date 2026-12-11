@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50837433",
+ "kicker": "Show HN · Motion SDK",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Ask an AI agent for an animation and it can only change one finished file. It cannot build from pieces.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Wants something that moves.",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Works from a finished animation.",
+     "on": "AI agent",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "stuck",
+     "sym": "lock",
+     "about": "Hard to build something new.",
+     "on": "cannot build from pieces",
+     "hot": true,
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://motionsdk.dev",
+    "https://news.ycombinator.com/item?id=50837433"
+   ],
+   "about": "Motion SDK – a 3D engine for AI agents, written in Rust"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Motion SDK, written in Rust, gives agents the pieces: a scene, materials, a timeline and a camera.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "scene",
+     "sym": "image",
+     "about": "The world the agent describes.",
+     "on": "a scene",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "pieces",
+     "sym": "tool",
+     "about": "Materials, a timeline and a camera.",
+     "on": "materials",
+     "hot": true,
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "engine",
+     "sym": "gear",
+     "about": "Written in Rust.",
+     "on": "Rust",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://motionsdk.dev",
+    "https://news.ycombinator.com/item?id=50837433"
+   ],
+   "about": "Motion SDK – a 3D engine for AI agents, written in Rust"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The agent writes a small typed scene. The engine validates it, then plays it in the browser or renders a video.",
+   "form": "flow",
+   "board": true,
+   "via": [
+    "check",
+    "play"
+   ],
+   "steps": [
+    {
+     "label": "typed scene",
+     "sym": "code",
+     "about": "A short declarative file.",
+     "on": "small typed scene",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "validate",
+     "sym": "check",
+     "about": "The engine rejects a broken scene.",
+     "on": "validates it",
+     "hot": true,
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    },
+    {
+     "label": "video",
+     "sym": "video",
+     "about": "Or live in a browser.",
+     "on": "renders a video",
+     "sources": [
+      "https://motionsdk.dev",
+      "https://news.ycombinator.com/item?id=50837433"
+     ]
+    }
+   ],
+   "sources": [
+    "https://motionsdk.dev",
+    "https://news.ycombinator.com/item?id=50837433"
+   ],
+   "about": "Motion SDK – a 3D engine for AI agents, written in Rust"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its sample prompt tells the agent to render key frames and not to claim the result is correct without checking it.",
+   "form": "compare",
+   "left": {
+    "label": "Unchecked",
+    "about": "Trusting the result.",
+    "steps": [
+     {
+      "label": "render",
+      "about": "A video is made.",
+      "sources": [
+       "https://motionsdk.dev",
+       "https://news.ycombinator.com/item?id=50837433"
+      ]
+     },
+     {
+      "label": "claim done",
+      "about": "No inspection.",
+      "hot": true,
+      "sources": [
+       "https://motionsdk.dev",
+       "https://news.ycombinator.com/item?id=50837433"
+      ]
+     }
+    ],
+    "sources": [
+     "https://motionsdk.dev",
+     "https://news.ycombinator.com/item?id=50837433"
+    ]
+   },
+   "right": {
+    "label": "Motion SDK",
+    "about": "What its prompt asks.",
+    "steps": [
+     {
+      "label": "key frames",
+      "about": "Rendered for inspection.",
+      "sources": [
+       "https://motionsdk.dev",
+       "https://news.ycombinator.com/item?id=50837433"
+      ]
+     },
+     {
+      "label": "check first",
+      "about": "The agent verifies the motion.",
+      "hot": true,
+      "sources": [
+       "https://motionsdk.dev",
+       "https://news.ycombinator.com/item?id=50837433"
+      ]
+     }
+    ],
+    "sources": [
+     "https://motionsdk.dev",
+     "https://news.ycombinator.com/item?id=50837433"
+    ]
+   },
+   "sources": [
+    "https://motionsdk.dev",
+    "https://news.ycombinator.com/item?id=50837433"
+   ],
+   "about": "Motion SDK – a 3D engine for AI agents, written in Rust"
+  }
+ ],
+ "title": "Motion SDK – a 3D engine for AI agents, written in Rust",
+ "land": false,
+ "audio": "50837433.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.556,
+    "text": "Ask an AI agent for an animation and it can only change one finished file. It cannot build from pieces.",
+    "cues": {
+     "ai agent": 0.796,
+     "cannot build from pieces": 6.177
+    }
+   },
+   {
+    "start": 8.856,
+    "end": 16.28,
+    "text": "Motion SDK, written in Rust, gives agents the pieces: a scene, materials, a timeline and a camera.",
+    "cues": {
+     "a scene": 3.978,
+     "materials": 4.702,
+     "rust": 1.846
+    }
+   },
+   {
+    "start": 16.58,
+    "end": 24.196,
+    "text": "The agent writes a small typed scene. The engine validates it, then plays it in the browser or renders a video.",
+    "cues": {
+     "small typed scene": 1.276,
+     "validates it": 3.176,
+     "renders a video": 6.199
+    }
+   },
+   {
+    "start": 24.496,
+    "end": 31.664,
+    "text": "Its sample prompt tells the agent to render key frames and not to claim the result is correct without checking it."
+   }
+  ]
+ }
+}

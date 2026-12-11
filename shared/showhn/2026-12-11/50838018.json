@@ -1,0 +1,227 @@
+{
+ "v": 3,
+ "id": "50838018",
+ "kicker": "Show HN · Contextwaise",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A price list says which model is cheapest per token, but your real bill depends on much more.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "Choosing a model.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "price list",
+     "sym": "table",
+     "on": "price list",
+     "about": "Prices per token.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "real bill",
+     "sym": "money",
+     "on": "real bill",
+     "hot": true,
+     "about": "Depends on the workload.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://contextwaise.com/cheapest-llm-api",
+    "https://news.ycombinator.com/item?id=50838018"
+   ],
+   "about": "The Cheapest LLM APIs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It ranks forty four models three ways: per token, per same text, and per task, using only each provider's own prices.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "per token",
+     "sym": "coin",
+     "on": "per token",
+     "about": "The plain price list.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "same text",
+     "sym": "page",
+     "on": "per same text",
+     "about": "Counted on the same text.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "per task",
+     "sym": "checklist",
+     "on": "per task",
+     "about": "Priced on a real workload.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    }
+   ],
+   "sources": [
+    "https://contextwaise.com/cheapest-llm-api",
+    "https://news.ycombinator.com/item?id=50838018"
+   ],
+   "about": "The Cheapest LLM APIs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Claude counts the same English text as about one point six times the tokens, so the same price costs more.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "same text",
+     "sym": "page",
+     "on": "same English text",
+     "about": "English text.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "Claude tokenizer",
+     "sym": "chip",
+     "on": "Claude",
+     "hot": true,
+     "about": "Splits it into more tokens.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "bigger bill",
+     "sym": "money",
+     "on": "costs more",
+     "about": "Same price, more tokens.",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://contextwaise.com/cheapest-llm-api",
+    "https://news.ycombinator.com/item?id=50838018"
+   ],
+   "about": "The Cheapest LLM APIs"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The same support agent costs two hundred ninety three times more on the priciest listed model than on the cheapest.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "cheapest",
+     "on": "cheapest",
+     "about": "Per month for the support agent.",
+     "value": 38.79,
+     "show": "$38.79",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    },
+    {
+     "label": "priciest",
+     "on": "priciest",
+     "about": "Per month on the dearest model.",
+     "value": 11381,
+     "show": "$11,381",
+     "sources": [
+      "https://contextwaise.com/cheapest-llm-api",
+      "https://news.ycombinator.com/item?id=50838018"
+     ]
+    }
+   ],
+   "label": "monthly cost",
+   "sources": [
+    "https://contextwaise.com/cheapest-llm-api",
+    "https://news.ycombinator.com/item?id=50838018"
+   ],
+   "about": "The Cheapest LLM APIs"
+  }
+ ],
+ "title": "The Cheapest LLM APIs",
+ "land": false,
+ "audio": "50838018.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.508,
+    "text": "A price list says which model is cheapest per token, but your real bill depends on much more.",
+    "cues": {
+     "you": 3.505,
+     "price list": 0.478,
+     "real bill": 3.803
+    }
+   },
+   {
+    "start": 6.808,
+    "end": 15.704,
+    "text": "It ranks forty four models three ways: per token, per same text, and per task, using only each provider's own prices.",
+    "cues": {
+     "per token": 2.32,
+     "per same text": 3.361,
+     "per task": 4.674
+    }
+   },
+   {
+    "start": 16.004,
+    "end": 23.577,
+    "text": "Claude counts the same English text as about one point six times the tokens, so the same price costs more.",
+    "cues": {
+     "same english text": 1.181,
+     "claude": 0,
+     "costs more": 6.52
+    }
+   },
+   {
+    "start": 23.877,
+    "end": 31.387,
+    "text": "The same support agent costs two hundred ninety three times more on the priciest listed model than on the cheapest.",
+    "cues": {
+     "cheapest": 6.688,
+     "priciest": 4.436
+    }
+   }
+  ]
+ }
+}

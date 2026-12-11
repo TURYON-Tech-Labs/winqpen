@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50842167",
+ "kicker": "Show HN · TikoNote",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page says making notes by hand takes over three hours a chapter, and re-reading leaves you forgetting.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "chapter",
+     "sym": "book",
+     "on": "a chapter",
+     "about": "Material to study.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    },
+    {
+     "label": "notes by hand",
+     "sym": "editor",
+     "on": "making notes by hand",
+     "about": "Over three hours.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    },
+    {
+     "label": "forgetting",
+     "sym": "warning",
+     "on": "forgetting",
+     "hot": true,
+     "about": "Re-reading does not stick.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://tikonote.app/en/",
+    "https://news.ycombinator.com/item?id=50842167"
+   ],
+   "about": "TikoNote – Notes from PDFs (even scanned), audio, YouTube, then recall"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "TikoNote turns PDFs, slides, photos and videos into study notes, flashcards, quizzes and mind maps.",
+   "form": "compare",
+   "left": {
+    "label": "Goes in",
+    "about": "Your material.",
+    "steps": [
+     {
+      "label": "PDFs, slides",
+      "about": "Lecture material.",
+      "sources": [
+       "https://tikonote.app/en/",
+       "https://news.ycombinator.com/item?id=50842167"
+      ]
+     },
+     {
+      "label": "Photos, video",
+      "about": "Even scanned pages.",
+      "sources": [
+       "https://tikonote.app/en/",
+       "https://news.ycombinator.com/item?id=50842167"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tikonote.app/en/",
+     "https://news.ycombinator.com/item?id=50842167"
+    ]
+   },
+   "right": {
+    "label": "Comes out",
+    "about": "Study aids.",
+    "steps": [
+     {
+      "label": "Notes, cards",
+      "about": "Flashcards and notes.",
+      "sources": [
+       "https://tikonote.app/en/",
+       "https://news.ycombinator.com/item?id=50842167"
+      ]
+     },
+     {
+      "label": "Quizzes, maps",
+      "about": "Quizzes and mind maps.",
+      "sources": [
+       "https://tikonote.app/en/",
+       "https://news.ycombinator.com/item?id=50842167"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tikonote.app/en/",
+     "https://news.ycombinator.com/item?id=50842167"
+    ]
+   },
+   "sources": [
+    "https://tikonote.app/en/",
+    "https://news.ycombinator.com/item?id=50842167"
+   ],
+   "about": "TikoNote – Notes from PDFs (even scanned), audio, YouTube, then recall"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Instead of re-reading, you test yourself with flashcards and quizzes, which the page calls active recall.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "flashcards",
+     "sym": "cache",
+     "on": "flashcards",
+     "about": "Questions to answer.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    },
+    {
+     "label": "quiz",
+     "sym": "checklist",
+     "on": "quizzes",
+     "about": "Test yourself.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    },
+    {
+     "label": "recall",
+     "sym": "memory",
+     "on": "active recall",
+     "hot": true,
+     "about": "Active recall.",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://tikonote.app/en/",
+    "https://news.ycombinator.com/item?id=50842167"
+   ],
+   "about": "TikoNote – Notes from PDFs (even scanned), audio, YouTube, then recall"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page claims notes in thirty seconds, against more than three hours a chapter when made by hand.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "TikoNote",
+     "on": "thirty seconds",
+     "about": "Its page's claim.",
+     "value": 0.5,
+     "show": "30 seconds",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    },
+    {
+     "label": "by hand",
+     "on": "three hours",
+     "about": "Its page's figure.",
+     "value": 180,
+     "show": "3+ hours",
+     "sources": [
+      "https://tikonote.app/en/",
+      "https://news.ycombinator.com/item?id=50842167"
+     ]
+    }
+   ],
+   "label": "per chapter",
+   "sources": [
+    "https://tikonote.app/en/",
+    "https://news.ycombinator.com/item?id=50842167"
+   ],
+   "about": "TikoNote – Notes from PDFs (even scanned), audio, YouTube, then recall"
+  }
+ ],
+ "title": "TikoNote – Notes from PDFs (even scanned), audio, YouTube, then recall",
+ "land": false,
+ "audio": "50842167.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.404,
+    "text": "Its page says making notes by hand takes over three hours a chapter, and re-reading leaves you forgetting.",
+    "cues": {
+     "a chapter": 4.035,
+     "making notes by hand": 1.142,
+     "forgetting": 6.278
+    }
+   },
+   {
+    "start": 7.704,
+    "end": 15.875,
+    "text": "TikoNote turns PDFs, slides, photos and videos into study notes, flashcards, quizzes and mind maps."
+   },
+   {
+    "start": 16.175,
+    "end": 23.108,
+    "text": "Instead of re-reading, you test yourself with flashcards and quizzes, which the page calls active recall.",
+    "cues": {
+     "flashcards": 2.646,
+     "quizzes": 3.602,
+     "active recall": 5.613
+    }
+   },
+   {
+    "start": 23.408,
+    "end": 30.149,
+    "text": "The page claims notes in thirty seconds, against more than three hours a chapter when made by hand.",
+    "cues": {
+     "thirty seconds": 1.592,
+     "three hours": 3.604
+    }
+   }
+  ]
+ }
+}

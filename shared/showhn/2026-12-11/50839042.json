@@ -1,0 +1,90 @@
+{
+ "v": 3,
+ "id": "50839042",
+ "kicker": "Show HN · FocusED",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, FocusED is a study workspace for SAT, IELTS, A levels, AP and I G C S E exams.",
+   "form": "multiples",
+   "n": 5,
+   "odd": [
+    0
+   ],
+   "oddLabel": "SAT",
+   "shape": "book",
+   "sources": [
+    "https://focused-edu.vercel.app",
+    "https://news.ycombinator.com/item?id=50839042"
+   ],
+   "about": "FocusED"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You choose a goal, follow lessons and worked examples, then practise with feedback and plan for university.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "choose goal",
+     "sym": "flag",
+     "about": "Pick an exam or subject.",
+     "sources": [
+      "https://focused-edu.vercel.app",
+      "https://news.ycombinator.com/item?id=50839042"
+     ]
+    },
+    {
+     "label": "lessons",
+     "sym": "book",
+     "about": "Worked examples and revision.",
+     "sources": [
+      "https://focused-edu.vercel.app",
+      "https://news.ycombinator.com/item?id=50839042"
+     ]
+    },
+    {
+     "label": "practice",
+     "sym": "checklist",
+     "hot": true,
+     "about": "Feedback and university plans.",
+     "sources": [
+      "https://focused-edu.vercel.app",
+      "https://news.ycombinator.com/item?id=50839042"
+     ]
+    }
+   ],
+   "via": [
+    "learn",
+    "test"
+   ],
+   "sources": [
+    "https://focused-edu.vercel.app",
+    "https://news.ycombinator.com/item?id=50839042"
+   ],
+   "about": "FocusED"
+  }
+ ],
+ "title": "FocusED",
+ "land": false,
+ "audio": "50839042.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.452,
+    "text": "By its page, FocusED is a study workspace for SAT, IELTS, A levels, AP and I G C S E exams."
+   },
+   {
+    "start": 9.752,
+    "end": 16.813,
+    "text": "You choose a goal, follow lessons and worked examples, then practise with feedback and plan for university."
+   }
+  ]
+ }
+}

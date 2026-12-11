@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "id": "50840628",
+ "kicker": "Show HN · Cekura",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Teams building voice agents keep asking which model to use. Task completion alone does not show how human the agent feels.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "voice teams",
+     "about": "Choosing a model.",
+     "sym": "people",
+     "on": "Teams building voice agents",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    },
+    {
+     "label": "which model",
+     "about": "The biggest question.",
+     "sym": "search",
+     "on": "which model to use",
+     "hot": true,
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "about": "Cekura – Benchmarking emotional intelligence in voice AI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cekura adds an emotional intelligence benchmark for voice A I, named C K E Q, next to its task benchmark.",
+   "form": "compare",
+   "left": {
+    "label": "Task",
+    "about": "Does it finish the job.",
+    "steps": [
+     {
+      "label": "C K Task",
+      "about": "Uses real call recordings.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50840628"
+      ]
+     },
+     {
+      "label": "done or not",
+      "about": "Task completion.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50840628"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50840628"
+    ]
+   },
+   "right": {
+    "label": "Emotional",
+    "about": "How human it is.",
+    "steps": [
+     {
+      "label": "C K E Q",
+      "about": "The new benchmark.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50840628"
+      ]
+     },
+     {
+      "label": "naturalness",
+      "about": "Under stress.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50840628"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50840628"
+    ]
+   },
+   "sources": [
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "about": "Cekura – Benchmarking emotional intelligence in voice AI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Real callers put leading voice models under stressful scenarios, with no simulations. Human annotators then judge each conversation against a rubric.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "real callers",
+     "about": "No simulated ones.",
+     "sym": "person",
+     "on": "Real callers",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    },
+    {
+     "label": "voice model",
+     "about": "Under stress.",
+     "sym": "mic",
+     "on": "stressful scenarios",
+     "hot": true,
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    },
+    {
+     "label": "annotators",
+     "about": "Score with a rubric.",
+     "sym": "checklist",
+     "on": "Human annotators",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "about": "Cekura – Benchmarking emotional intelligence in voice AI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every agent starts from a standard prompt and tools, one setup per industry, so the model is what differs.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Held fixed",
+     "about": "The same for all.",
+     "items": [
+      {
+       "label": "prompt",
+       "about": "A standard prompt.",
+       "sym": "file",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50840628"
+       ]
+      },
+      {
+       "label": "tools",
+       "about": "The same tools.",
+       "sym": "tool",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50840628"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Varies",
+     "about": "What is compared.",
+     "items": [
+      {
+       "label": "voice model",
+       "about": "The one thing changing.",
+       "sym": "model",
+       "sources": [
+        "https://news.ycombinator.com/item?id=50840628"
+       ]
+      }
+     ],
+     "sources": [
+      "https://news.ycombinator.com/item?id=50840628"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50840628"
+   ],
+   "about": "Cekura – Benchmarking emotional intelligence in voice AI"
+  }
+ ],
+ "title": "Cekura – Benchmarking emotional intelligence in voice AI",
+ "land": false,
+ "audio": "50840628.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.303,
+    "text": "Teams building voice agents keep asking which model to use. Task completion alone does not show how human the agent feels.",
+    "cues": {
+     "teams building voice agents": 0,
+     "which model to use": 2.289
+    }
+   },
+   {
+    "start": 9.603,
+    "end": 18.008,
+    "text": "Cekura adds an emotional intelligence benchmark for voice A I, named C K E Q, next to its task benchmark."
+   },
+   {
+    "start": 18.308,
+    "end": 29.337,
+    "text": "Real callers put leading voice models under stressful scenarios, with no simulations. Human annotators then judge each conversation against a rubric.",
+    "cues": {
+     "real callers": 0,
+     "stressful scenarios": 2.683,
+     "human annotators": 5.866
+    }
+   },
+   {
+    "start": 29.637,
+    "end": 37.04,
+    "text": "Every agent starts from a standard prompt and tools, one setup per industry, so the model is what differs."
+   }
+  ]
+ }
+}

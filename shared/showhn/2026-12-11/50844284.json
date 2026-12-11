@@ -1,0 +1,224 @@
+{
+ "v": 3,
+ "id": "50844284",
+ "kicker": "Show HN · Jibhop",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cruise prices swing by season, and finding the cheap month means checking date after date.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "cruise prices",
+     "sym": "money",
+     "on": "Cruise prices",
+     "hot": true,
+     "about": "They differ by departure date.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "date after date",
+     "sym": "calendar",
+     "on": "date after date",
+     "about": "Checked one by one.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Looking for the cheapest.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    }
+   ],
+   "sources": [
+    "https://jibhop.com/cruise-price-calendar",
+    "https://news.ycombinator.com/item?id=50844284"
+   ],
+   "about": "I built a Google Flights-style price calendar for cruises"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "For a destination, trip length and cabin type, Jibhop shows cruise fares by departure month, so the cheapest one stands out.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "pick",
+     "sym": "checklist",
+     "on": "a destination, trip length and cabin type",
+     "about": "Destination, nights and cabin type.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "fares by month",
+     "sym": "chart",
+     "on": "cruise fares by departure month",
+     "about": "Typical and lowest fares.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "cheapest month",
+     "sym": "check",
+     "on": "cheapest one",
+     "hot": true,
+     "about": "Marked in green.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    }
+   ],
+   "sources": [
+    "https://jibhop.com/cruise-price-calendar",
+    "https://news.ycombinator.com/item?id=50844284"
+   ],
+   "about": "I built a Google Flights-style price calendar for cruises"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In its example, six to eight nights in the Caribbean, the lowest inside cabin is six seventy nine dollars and a balcony ten ninety two.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Inside cabin",
+     "about": "Lowest fare found, per person.",
+     "value": 679,
+     "show": "$679",
+     "on": "six seventy nine dollars",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "Balcony cabin",
+     "about": "Lowest fare found, per person.",
+     "value": 1092,
+     "show": "$1,092",
+     "on": "ten ninety two",
+     "hot": true,
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    }
+   ],
+   "label": "Dollars per person",
+   "sources": [
+    "https://jibhop.com/cruise-price-calendar",
+    "https://news.ycombinator.com/item?id=50844284"
+   ],
+   "about": "I built a Google Flights-style price calendar for cruises"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Fares are per person, double occupancy, with taxes and fees included, and the page says they are updated daily.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "per person",
+     "on": "per person",
+     "about": "Not per cabin.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "double occupancy",
+     "on": "double occupancy",
+     "hot": true,
+     "about": "Two people to a cabin.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    },
+    {
+     "label": "taxes and fees",
+     "on": "taxes and fees included",
+     "about": "Already included.",
+     "sources": [
+      "https://jibhop.com/cruise-price-calendar",
+      "https://news.ycombinator.com/item?id=50844284"
+     ]
+    }
+   ],
+   "sources": [
+    "https://jibhop.com/cruise-price-calendar",
+    "https://news.ycombinator.com/item?id=50844284"
+   ],
+   "about": "I built a Google Flights-style price calendar for cruises"
+  }
+ ],
+ "title": "I built a Google Flights-style price calendar for cruises",
+ "land": false,
+ "audio": "50844284.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.081,
+    "text": "Cruise prices swing by season, and finding the cheap month means checking date after date.",
+    "cues": {
+     "cruise prices": 0,
+     "date after date": 4.521
+    }
+   },
+   {
+    "start": 6.381,
+    "end": 14.915,
+    "text": "For a destination, trip length and cabin type, Jibhop shows cruise fares by departure month, so the cheapest one stands out.",
+    "cues": {
+     "a destination, trip length and cabin type": 0.57,
+     "cruise fares by departure month": 4.01,
+     "cheapest one": 6.762
+    }
+   },
+   {
+    "start": 15.215,
+    "end": 24.9,
+    "text": "In its example, six to eight nights in the Caribbean, the lowest inside cabin is six seventy nine dollars and a balcony ten ninety two.",
+    "cues": {
+     "six seventy nine dollars": 5.493,
+     "ten ninety two": 8.167
+    }
+   },
+   {
+    "start": 25.2,
+    "end": 33.627,
+    "text": "Fares are per person, double occupancy, with taxes and fees included, and the page says they are updated daily.",
+    "cues": {
+     "per person": 0.799,
+     "double occupancy": 1.369,
+     "taxes and fees included": 2.728
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "v": 3,
+ "id": "50840818",
+ "kicker": "Show HN · Limbowatch",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A security fix is published, but your scanner stays quiet, because GitHub has not reviewed the advisory yet.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "advisory",
+     "sym": "badge",
+     "on": "security fix",
+     "about": "Published by the maintainers.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "not reviewed",
+     "sym": "clock",
+     "on": "not reviewed",
+     "about": "Waiting for GitHub.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "scanner quiet",
+     "sym": "shield",
+     "hot": true,
+     "about": "Nothing alerts you.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    }
+   ],
+   "sources": [
+    "https://limbo.watch/",
+    "https://news.ycombinator.com/item?id=50840818"
+   ],
+   "about": "Limbowatch – security advisories your scanner can't see yet"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Limbowatch finds advisories in your dependencies that Dependabot, npm audit and OSV-Scanner cannot see yet.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your code",
+     "sym": "repo",
+     "on": "your dependencies",
+     "about": "Its dependency files.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "Limbowatch",
+     "sym": "search",
+     "on": "Limbowatch",
+     "about": "Checks them against the feed.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "fixed version",
+     "sym": "patch",
+     "hot": true,
+     "about": "Usually already named.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    }
+   ],
+   "sources": [
+    "https://limbo.watch/",
+    "https://news.ycombinator.com/item?id=50840818"
+   ],
+   "about": "Limbowatch – security advisories your scanner can't see yet"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It checks dependency files against a daily feed of advisories still in limbo, and can run as a check in C I.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "C I check",
+     "sym": "gate",
+     "about": "Fails the build.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "dependency files",
+     "sym": "file",
+     "about": "Your pinned versions.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "limbo feed",
+     "sym": "db",
+     "hot": true,
+     "about": "Rechecked daily.",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    }
+   ],
+   "sources": [
+    "https://limbo.watch/",
+    "https://news.ycombinator.com/item?id=50840818"
+   ],
+   "about": "Limbowatch – security advisories your scanner can't see yet"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker checked fifty five popular projects, and fifty four of them pin a version with an advisory in limbo.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "checked",
+     "about": "Popular open source projects.",
+     "value": 55,
+     "show": "55",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    },
+    {
+     "label": "affected",
+     "hot": true,
+     "about": "Pin a version in limbo.",
+     "value": 54,
+     "show": "54",
+     "sources": [
+      "https://limbo.watch/",
+      "https://news.ycombinator.com/item?id=50840818"
+     ]
+    }
+   ],
+   "label": "projects",
+   "sources": [
+    "https://limbo.watch/",
+    "https://news.ycombinator.com/item?id=50840818"
+   ],
+   "about": "Limbowatch – security advisories your scanner can't see yet"
+  }
+ ],
+ "title": "Limbowatch – security advisories your scanner can't see yet",
+ "land": false,
+ "audio": "50840818.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.937,
+    "text": "A security fix is published, but your scanner stays quiet, because GitHub has not reviewed the advisory yet.",
+    "cues": {
+     "security fix": 0.478,
+     "not reviewed": 5.367
+    }
+   },
+   {
+    "start": 8.237,
+    "end": 16.877,
+    "text": "Limbowatch finds advisories in your dependencies that Dependabot, npm audit and OSV-Scanner cannot see yet.",
+    "cues": {
+     "your dependencies": 2.172,
+     "limbowatch": 0
+    }
+   },
+   {
+    "start": 17.177,
+    "end": 25.199,
+    "text": "It checks dependency files against a daily feed of advisories still in limbo, and can run as a check in C I."
+   },
+   {
+    "start": 25.499,
+    "end": 32.859,
+    "text": "Its maker checked fifty five popular projects, and fifty four of them pin a version with an advisory in limbo."
+   }
+  ]
+ }
+}

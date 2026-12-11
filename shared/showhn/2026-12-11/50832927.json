@@ -1,0 +1,247 @@
+{
+ "v": 3,
+ "id": "50832927",
+ "kicker": "Show HN · Java agent benchmark",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Six Java libraries claim to run AI agents. Which one wastes the least machine time, apart from the model itself?",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "Java team",
+     "sym": "person",
+     "about": "Someone choosing an agent library.",
+     "on": "Six Java libraries",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "six libraries",
+     "sym": "package",
+     "about": "Helios, LangChain4j, Google ADK, Spring AI, LangGraph4j and Embabel.",
+     "on": "AI agents",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "which is leaner",
+     "sym": "meter",
+     "about": "The cost of the framework, not of the model.",
+     "on": "least machine time",
+     "hot": true,
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/standardapplied/helios-benchmark",
+    "https://news.ycombinator.com/item?id=50832927"
+   ],
+   "about": "Benchmarking six Java AI agent libs on scripted local server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The same agent is written once per library, then run against a fake local server that replays scripted model replies.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "same agent",
+     "sym": "agent",
+     "about": "One agent, written once for each framework.",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "fake server",
+     "sym": "server",
+     "about": "A scripted stand in for the Anthropic API on localhost.",
+     "on": "fake local server",
+     "hot": true,
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "replies",
+     "sym": "packet",
+     "about": "Fixed answers, so model speed never enters the numbers.",
+     "on": "scripted model replies",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/standardapplied/helios-benchmark",
+    "https://news.ycombinator.com/item?id=50832927"
+   ],
+   "about": "Benchmarking six Java AI agent libs on scripted local server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each library handled fifty sessions at once for ten minutes, three times. Its maker measured sessions per minute.",
+   "form": "quantity",
+   "board": true,
+   "label": "sessions a minute",
+   "items": [
+    {
+     "label": "Helios",
+     "about": "The top result in its maker's run.",
+     "value": 107434,
+     "show": "107,434",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "LangChain4j",
+     "about": "Close behind the top one.",
+     "value": 103924,
+     "show": "103,924",
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    },
+    {
+     "label": "Google ADK",
+     "about": "Roughly half the speed of the top.",
+     "value": 61921,
+     "show": "61,921",
+     "hot": true,
+     "sources": [
+      "https://github.com/standardapplied/helios-benchmark",
+      "https://news.ycombinator.com/item?id=50832927"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/standardapplied/helios-benchmark",
+    "https://news.ycombinator.com/item?id=50832927"
+   ],
+   "about": "Benchmarking six Java AI agent libs on scripted local server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Helios is the maker's own pick, and it passed all four fault tests. The runner up passed one of four.",
+   "form": "compare",
+   "left": {
+    "label": "Helios",
+    "about": "Passed all four fault tests in its maker's run.",
+    "steps": [
+     {
+      "label": "faults",
+      "about": "Four fault scenarios.",
+      "sources": [
+       "https://github.com/standardapplied/helios-benchmark",
+       "https://news.ycombinator.com/item?id=50832927"
+      ]
+     },
+     {
+      "label": "passed four",
+      "about": "Four of four.",
+      "hot": true,
+      "sources": [
+       "https://github.com/standardapplied/helios-benchmark",
+       "https://news.ycombinator.com/item?id=50832927"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/standardapplied/helios-benchmark",
+     "https://news.ycombinator.com/item?id=50832927"
+    ]
+   },
+   "right": {
+    "label": "LangChain4j",
+    "about": "Passed one of the four.",
+    "steps": [
+     {
+      "label": "faults",
+      "about": "The same four scenarios.",
+      "sources": [
+       "https://github.com/standardapplied/helios-benchmark",
+       "https://news.ycombinator.com/item?id=50832927"
+      ]
+     },
+     {
+      "label": "passed one",
+      "about": "One of four.",
+      "hot": true,
+      "sources": [
+       "https://github.com/standardapplied/helios-benchmark",
+       "https://news.ycombinator.com/item?id=50832927"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/standardapplied/helios-benchmark",
+     "https://news.ycombinator.com/item?id=50832927"
+    ]
+   },
+   "sources": [
+    "https://github.com/standardapplied/helios-benchmark",
+    "https://news.ycombinator.com/item?id=50832927"
+   ],
+   "about": "Benchmarking six Java AI agent libs on scripted local server"
+  }
+ ],
+ "title": "Benchmarking six Java AI agent libs on scripted local server",
+ "land": false,
+ "audio": "50832927.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.961,
+    "text": "Six Java libraries claim to run AI agents. Which one wastes the least machine time, apart from the model itself?",
+    "cues": {
+     "six java libraries": 0,
+     "ai agents": 2.102,
+     "least machine time": 4.741
+    }
+   },
+   {
+    "start": 9.261,
+    "end": 17.667,
+    "text": "The same agent is written once per library, then run against a fake local server that replays scripted model replies.",
+    "cues": {
+     "fake local server": 3.909,
+     "scripted model replies": 6.336
+    }
+   },
+   {
+    "start": 17.967,
+    "end": 25.796,
+    "text": "Each library handled fifty sessions at once for ten minutes, three times. Its maker measured sessions per minute."
+   },
+   {
+    "start": 26.096,
+    "end": 33.2,
+    "text": "Helios is the maker's own pick, and it passed all four fault tests. The runner up passed one of four."
+   }
+  ]
+ }
+}

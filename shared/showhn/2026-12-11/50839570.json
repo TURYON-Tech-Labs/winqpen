@@ -1,0 +1,138 @@
+{
+ "v": 3,
+ "id": "50839570",
+ "kicker": "Show HN · AI Perks Map",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this is a map of A I perks, and it first asks you to pick where you are based.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone looking for A I deals.",
+     "sym": "person",
+     "sources": [
+      "https://aiperksmap.vercel.app",
+      "https://news.ycombinator.com/item?id=50839570"
+     ]
+    },
+    {
+     "label": "your place",
+     "about": "The page asks where you are based.",
+     "sym": "map",
+     "on": "pick where you are based",
+     "sources": [
+      "https://aiperksmap.vercel.app",
+      "https://news.ycombinator.com/item?id=50839570"
+     ]
+    },
+    {
+     "label": "A I perks",
+     "about": "Offers shown for that place.",
+     "sym": "coin",
+     "on": "A I perks",
+     "hot": true,
+     "sources": [
+      "https://aiperksmap.vercel.app",
+      "https://news.ycombinator.com/item?id=50839570"
+     ]
+    }
+   ],
+   "sources": [
+    "https://aiperksmap.vercel.app",
+    "https://news.ycombinator.com/item?id=50839570"
+   ],
+   "about": "AI Perks Map"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page has almost no text, but offers a map, a list and a saved view, marked as checked on nine December.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "you",
+     "label": "You choose",
+     "about": "A place, or global only.",
+     "items": [
+      {
+       "label": "your place",
+       "about": "Where you are based.",
+       "sym": "map",
+       "sources": [
+        "https://aiperksmap.vercel.app",
+        "https://news.ycombinator.com/item?id=50839570"
+       ]
+      }
+     ],
+     "sources": [
+      "https://aiperksmap.vercel.app",
+      "https://news.ycombinator.com/item?id=50839570"
+     ]
+    },
+    {
+     "id": "page",
+     "label": "Page shows",
+     "about": "Marked as checked nine December twenty twenty six.",
+     "items": [
+      {
+       "label": "map and list",
+       "about": "Two ways to look.",
+       "sym": "table",
+       "sources": [
+        "https://aiperksmap.vercel.app",
+        "https://news.ycombinator.com/item?id=50839570"
+       ]
+      },
+      {
+       "label": "saved",
+       "about": "Perks you keep.",
+       "sym": "star",
+       "hot": true,
+       "sources": [
+        "https://aiperksmap.vercel.app",
+        "https://news.ycombinator.com/item?id=50839570"
+       ]
+      }
+     ],
+     "sources": [
+      "https://aiperksmap.vercel.app",
+      "https://news.ycombinator.com/item?id=50839570"
+     ]
+    }
+   ],
+   "sources": [
+    "https://aiperksmap.vercel.app",
+    "https://news.ycombinator.com/item?id=50839570"
+   ],
+   "about": "AI Perks Map"
+  }
+ ],
+ "audio": "50839570.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.337,
+    "text": "By its title, this is a map of A I perks, and it first asks you to pick where you are based.",
+    "cues": {
+     "pick where you are based": 4.11,
+     "a i perks": 1.744
+    }
+   },
+   {
+    "start": 6.637,
+    "end": 14.125,
+    "text": "The page has almost no text, but offers a map, a list and a saved view, marked as checked on nine December."
+   }
+  ]
+ },
+ "title": "AI Perks Map",
+ "land": false
+}

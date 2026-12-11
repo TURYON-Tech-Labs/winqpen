@@ -1,0 +1,248 @@
+{
+ "v": 3,
+ "id": "50843043",
+ "kicker": "Show HN · pqcard",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "SSH private keys on a laptop can be reached by local software and agents, and few hardware keys sign with post quantum algorithms.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop key",
+     "sym": "key",
+     "on": "SSH private keys on a laptop",
+     "about": "A private key on the machine.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "local software",
+     "sym": "agent",
+     "on": "local software and agents",
+     "hot": true,
+     "about": "Including autonomous agents.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "hardware key",
+     "sym": "chip",
+     "on": "few hardware keys",
+     "about": "Few support post quantum signatures.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/gjolly/pqcard",
+    "https://news.ycombinator.com/item?id=50843043"
+   ],
+   "about": "Pqcard: post-quantum SSH keys on a USB smart card"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pqcard turns an inexpensive microcontroller board into a USB smart card that stores post quantum SSH keys and signs on the card.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "board",
+     "sym": "chip",
+     "on": "inexpensive microcontroller board",
+     "about": "A cheap ESP32-S2.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "USB smart card",
+     "sym": "key",
+     "on": "USB smart card",
+     "hot": true,
+     "about": "Holds the keys off the laptop.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "signs on card",
+     "sym": "check",
+     "on": "signs on the card",
+     "about": "Private key stays inside.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/gjolly/pqcard",
+    "https://news.ycombinator.com/item?id=50843043"
+   ],
+   "about": "Pqcard: post-quantum SSH keys on a USB smart card"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A small agent connects the card to stock OpenSSH, so normal tools work and the private key never leaves the card.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "OpenSSH",
+     "on": "stock OpenSSH",
+     "about": "Stock ssh and ssh-keygen, no custom client.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "small agent",
+     "on": "small agent",
+     "about": "Speaks the SSH agent protocol.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    },
+    {
+     "label": "USB card",
+     "on": "private key never leaves the card",
+     "hot": true,
+     "about": "Signs, and keeps the key.",
+     "sources": [
+      "https://github.com/gjolly/pqcard",
+      "https://news.ycombinator.com/item?id=50843043"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/gjolly/pqcard",
+    "https://news.ycombinator.com/item?id=50843043"
+   ],
+   "about": "Pqcard: post-quantum SSH keys on a USB smart card"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The odd part: with one board only, an agent emulated it in QEMU, rebuilding a working ROM from an incomplete binary.",
+   "form": "compare",
+   "left": {
+    "label": "Real board",
+    "about": "Only one owned.",
+    "steps": [
+     {
+      "label": "one board",
+      "about": "Not enough to test freely.",
+      "sources": [
+       "https://github.com/gjolly/pqcard",
+       "https://news.ycombinator.com/item?id=50843043"
+      ]
+     },
+     {
+      "label": "no emulator",
+      "about": "None existed for it.",
+      "sources": [
+       "https://github.com/gjolly/pqcard",
+       "https://news.ycombinator.com/item?id=50843043"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/gjolly/pqcard",
+     "https://news.ycombinator.com/item?id=50843043"
+    ]
+   },
+   "right": {
+    "label": "In QEMU",
+    "about": "Built by an agent.",
+    "steps": [
+     {
+      "label": "emulated chip",
+      "about": "Added to QEMU.",
+      "sources": [
+       "https://github.com/gjolly/pqcard",
+       "https://news.ycombinator.com/item?id=50843043"
+      ]
+     },
+     {
+      "label": "rebuilt ROM",
+      "about": "From a partial ELF binary.",
+      "sources": [
+       "https://github.com/gjolly/pqcard",
+       "https://news.ycombinator.com/item?id=50843043"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/gjolly/pqcard",
+     "https://news.ycombinator.com/item?id=50843043"
+    ]
+   },
+   "sources": [
+    "https://github.com/gjolly/pqcard",
+    "https://news.ycombinator.com/item?id=50843043"
+   ],
+   "about": "Pqcard: post-quantum SSH keys on a USB smart card"
+  }
+ ],
+ "title": "Pqcard: post-quantum SSH keys on a USB smart card",
+ "land": false,
+ "audio": "50843043.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.985,
+    "text": "SSH private keys on a laptop can be reached by local software and agents, and few hardware keys sign with post quantum algorithms.",
+    "cues": {
+     "ssh private keys on a laptop": 0,
+     "local software and agents": 3.3,
+     "few hardware keys": 5.869
+    }
+   },
+   {
+    "start": 10.285,
+    "end": 20.803,
+    "text": "Pqcard turns an inexpensive microcontroller board into a USB smart card that stores post quantum SSH keys and signs on the card.",
+    "cues": {
+     "inexpensive microcontroller board": 1.451,
+     "usb smart card": 4.259,
+     "signs on the card": 9.098
+    }
+   },
+   {
+    "start": 21.103,
+    "end": 29.657,
+    "text": "A small agent connects the card to stock OpenSSH, so normal tools work and the private key never leaves the card.",
+    "cues": {
+     "stock openssh": 2.093,
+     "small agent": 0.478,
+     "private key never leaves the card": 5.869
+    }
+   },
+   {
+    "start": 29.957,
+    "end": 39.387,
+    "text": "The odd part: with one board only, an agent emulated it in QEMU, rebuilding a working ROM from an incomplete binary."
+   }
+  ]
+ }
+}

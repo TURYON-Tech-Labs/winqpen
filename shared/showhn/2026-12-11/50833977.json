@@ -1,0 +1,259 @@
+{
+ "v": 3,
+ "id": "50833977",
+ "kicker": "Show HN · Embarko",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You build a handy app with an A I, but it lives in one chat on one laptop.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "Someone who made a report or tracker.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    },
+    {
+     "label": "A I app",
+     "sym": "agent",
+     "on": "A I",
+     "about": "Built in Claude, ChatGPT or Cursor.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    },
+    {
+     "label": "one laptop",
+     "sym": "laptop",
+     "on": "one laptop",
+     "hot": true,
+     "about": "Nobody else can open it.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    }
+   ],
+   "sources": [
+    "https://embarko.ai",
+    "https://news.ycombinator.com/item?id=50833977"
+   ],
+   "about": "Embarko – The shared home for work created with AI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Embarko puts what your A I built online, so your team can open it with a link.",
+   "form": "compare",
+   "left": {
+    "label": "Today",
+    "about": "Stuck where it was made.",
+    "steps": [
+     {
+      "label": "one chat",
+      "about": "Which version is this?",
+      "sources": [
+       "https://embarko.ai",
+       "https://news.ycombinator.com/item?id=50833977"
+      ]
+     },
+     {
+      "label": "one laptop",
+      "about": "Who can change it when she is away?",
+      "sources": [
+       "https://embarko.ai",
+       "https://news.ycombinator.com/item?id=50833977"
+      ]
+     }
+    ],
+    "sources": [
+     "https://embarko.ai",
+     "https://news.ycombinator.com/item?id=50833977"
+    ]
+   },
+   "right": {
+    "label": "With Embarko",
+    "about": "A shared home.",
+    "steps": [
+     {
+      "label": "a link",
+      "about": "Open like any website.",
+      "sources": [
+       "https://embarko.ai",
+       "https://news.ycombinator.com/item?id=50833977"
+      ]
+     },
+     {
+      "label": "team list",
+      "about": "Kept beside everything else.",
+      "sources": [
+       "https://embarko.ai",
+       "https://news.ycombinator.com/item?id=50833977"
+      ]
+     }
+    ],
+    "sources": [
+     "https://embarko.ai",
+     "https://news.ycombinator.com/item?id=50833977"
+    ]
+   },
+   "sources": [
+    "https://embarko.ai",
+    "https://news.ycombinator.com/item?id=50833977"
+   ],
+   "about": "Embarko – The shared home for work created with AI"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You paste a prompt into the A I that made it, and it comes back with a link.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "prompt",
+     "sym": "chat",
+     "on": "prompt",
+     "about": "A line copied from Embarko.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    },
+    {
+     "label": "your A I",
+     "sym": "agent",
+     "on": "A I",
+     "about": "It deploys the app.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    },
+    {
+     "label": "link",
+     "sym": "link",
+     "on": "link",
+     "hot": true,
+     "about": "If it fails, Embarko says why.",
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    }
+   ],
+   "via": [
+    "paste",
+    "returns"
+   ],
+   "sources": [
+    "https://embarko.ai",
+    "https://news.ycombinator.com/item?id=50833977"
+   ],
+   "about": "Embarko – The shared home for work created with AI"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A new app is open to anyone with its link. Switch it private, and only your workspace can open it.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "open",
+     "label": "Open",
+     "about": "The default for a new app.",
+     "items": [
+      {
+       "label": "link",
+       "sym": "link",
+       "about": "Anyone holding it can open the app.",
+       "sources": [
+        "https://embarko.ai",
+        "https://news.ycombinator.com/item?id=50833977"
+       ]
+      }
+     ],
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    },
+    {
+     "id": "private",
+     "label": "Private",
+     "about": "Only people you invite.",
+     "items": [
+      {
+       "label": "workspace",
+       "sym": "lock",
+       "about": "Invited by e-mail.",
+       "sources": [
+        "https://embarko.ai",
+        "https://news.ycombinator.com/item?id=50833977"
+       ]
+      }
+     ],
+     "sources": [
+      "https://embarko.ai",
+      "https://news.ycombinator.com/item?id=50833977"
+     ]
+    }
+   ],
+   "sources": [
+    "https://embarko.ai",
+    "https://news.ycombinator.com/item?id=50833977"
+   ],
+   "about": "Embarko – The shared home for work created with AI"
+  }
+ ],
+ "title": "Embarko – The shared home for work created with AI",
+ "land": false,
+ "audio": "50833977.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.484,
+    "text": "You build a handy app with an A I, but it lives in one chat on one laptop.",
+    "cues": {
+     "you": 0,
+     "a i": 1.572,
+     "one laptop": 3.81
+    }
+   },
+   {
+    "start": 5.784,
+    "end": 11.117,
+    "text": "Embarko puts what your A I built online, so your team can open it with a link."
+   },
+   {
+    "start": 11.417,
+    "end": 16.132,
+    "text": "You paste a prompt into the A I that made it, and it comes back with a link.",
+    "cues": {
+     "prompt": 0.953,
+     "a i": 1.537,
+     "link": 4.062
+    }
+   },
+   {
+    "start": 16.432,
+    "end": 23.365,
+    "text": "A new app is open to anyone with its link. Switch it private, and only your workspace can open it."
+   }
+  ]
+ }
+}

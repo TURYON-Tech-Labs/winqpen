@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50844030",
+ "kicker": "Show HN · Wolvix Player",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your IPTV channels live in a playlist or an account, and you want one good player on your desktop.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "playlist",
+     "sym": "file",
+     "on": "playlist",
+     "about": "A list of channels.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    },
+    {
+     "label": "account",
+     "sym": "key",
+     "about": "Or a service login.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    },
+    {
+     "label": "desktop",
+     "sym": "laptop",
+     "on": "desktop",
+     "hot": true,
+     "about": "Where you watch.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    }
+   ],
+   "sources": [
+    "https://wolvix.tv/",
+    "https://news.ycombinator.com/item?id=50844030"
+   ],
+   "about": "I built an IPTV player for Linux, Mac and windows"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Wolvix Player is a desktop player for IPTV playlists and Xtream accounts on Windows, macOS and Linux.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "playlist",
+     "sym": "file",
+     "on": "playlists",
+     "about": "M three U or Xtream.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    },
+    {
+     "label": "Wolvix",
+     "sym": "tv",
+     "on": "Wolvix Player",
+     "about": "Qt, Python and libmpv.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    },
+    {
+     "label": "your screen",
+     "sym": "laptop",
+     "hot": true,
+     "about": "Windows, macOS, Linux.",
+     "sources": [
+      "https://wolvix.tv/",
+      "https://news.ycombinator.com/item?id=50844030"
+     ]
+    }
+   ],
+   "sources": [
+    "https://wolvix.tv/",
+    "https://news.ycombinator.com/item?id=50844030"
+   ],
+   "about": "I built an IPTV player for Linux, Mac and windows"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Multi-view shows up to twelve live channels at once, in nine layouts, with audio following the one you pick.",
+   "form": "zoom",
+   "whole": {
+    "label": "Wolvix",
+    "about": "The player.",
+    "parts": [
+     {
+      "label": "live TV",
+      "about": "Guide, search, recording.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     },
+     {
+      "label": "multi-view",
+      "about": "Many channels at once.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wolvix.tv/",
+     "https://news.ycombinator.com/item?id=50844030"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Multi-view",
+    "about": "Up to twelve channels.",
+    "items": [
+     {
+      "label": "nine layouts",
+      "hot": true,
+      "about": "From two cells to twelve.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wolvix.tv/",
+     "https://news.ycombinator.com/item?id=50844030"
+    ]
+   },
+   "sources": [
+    "https://wolvix.tv/",
+    "https://news.ycombinator.com/item?id=50844030"
+   ],
+   "about": "I built an IPTV player for Linux, Mac and windows"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every download includes a fifteen day trial with everything unlocked, and Pro is one payment of nineteen euros.",
+   "form": "compare",
+   "left": {
+    "label": "Trial",
+    "about": "No card, no account.",
+    "steps": [
+     {
+      "label": "fifteen days",
+      "about": "Pro features on.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     },
+     {
+      "label": "then free",
+      "about": "Free to use.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wolvix.tv/",
+     "https://news.ycombinator.com/item?id=50844030"
+    ]
+   },
+   "right": {
+    "label": "Pro",
+    "about": "Paid once.",
+    "steps": [
+     {
+      "label": "19 euros",
+      "about": "One payment.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     },
+     {
+      "label": "forever",
+      "about": "No subscription.",
+      "sources": [
+       "https://wolvix.tv/",
+       "https://news.ycombinator.com/item?id=50844030"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wolvix.tv/",
+     "https://news.ycombinator.com/item?id=50844030"
+    ]
+   },
+   "sources": [
+    "https://wolvix.tv/",
+    "https://news.ycombinator.com/item?id=50844030"
+   ],
+   "about": "I built an IPTV player for Linux, Mac and windows"
+  }
+ ],
+ "title": "I built an IPTV player for Linux, Mac and windows",
+ "land": false,
+ "audio": "50844030.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.148,
+    "text": "Your IPTV channels live in a playlist or an account, and you want one good player on your desktop.",
+    "cues": {
+     "playlist": 2.211,
+     "desktop": 5.993
+    }
+   },
+   {
+    "start": 7.448,
+    "end": 15.725,
+    "text": "Wolvix Player is a desktop player for IPTV playlists and Xtream accounts on Windows, macOS and Linux.",
+    "cues": {
+     "playlists": 3.21,
+     "wolvix player": 0
+    }
+   },
+   {
+    "start": 16.025,
+    "end": 23.705,
+    "text": "Multi-view shows up to twelve live channels at once, in nine layouts, with audio following the one you pick."
+   },
+   {
+    "start": 24.005,
+    "end": 31.856,
+    "text": "Every download includes a fifteen day trial with everything unlocked, and Pro is one payment of nineteen euros."
+   }
+  ]
+ }
+}

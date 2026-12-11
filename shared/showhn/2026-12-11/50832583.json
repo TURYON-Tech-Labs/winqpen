@@ -1,0 +1,219 @@
+{
+ "v": 3,
+ "id": "50832583",
+ "kicker": "Show HN · Rarest",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Name a country in Africa and almost any correct answer counts, so the obvious answer is the easy one.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone playing a daily quiz.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "easy answer",
+     "sym": "chat",
+     "on": "obvious answer",
+     "about": "The obvious one everybody gives.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "same score",
+     "sym": "scales",
+     "hot": true,
+     "about": "If every answer scored alike, nothing would set players apart.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    }
+   ],
+   "sources": [
+    "https://rarestdaily.com/",
+    "https://news.ycombinator.com/item?id=50832583"
+   ],
+   "about": "A daily trivia game where rarer right answers score higher"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Rarest is a daily game where the rarer your correct answer is, the more points it earns.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your answer",
+     "sym": "chat",
+     "about": "You name something in twenty five seconds.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "rarity",
+     "sym": "meter",
+     "on": "rarer",
+     "about": "How uncommon that answer is.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "points",
+     "sym": "star",
+     "hot": true,
+     "about": "Rarer answers lift a hot air balloon higher.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    }
+   ],
+   "via": [
+    "checked",
+    "scored"
+   ],
+   "sources": [
+    "https://rarestdaily.com/",
+    "https://news.ycombinator.com/item?id=50832583"
+   ],
+   "about": "A daily trivia game where rarer right answers score higher"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Rarity comes from the game's own list: the fewer Wikipedia language editions cover an answer, the more it scores.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "points",
+     "sym": "chart",
+     "about": "Six tiers from five up to one hundred.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "rarity tier",
+     "about": "Inferno at the top, Flicker at the bottom.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "wiki coverage",
+     "hot": true,
+     "about": "How many language editions mention the answer.",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    }
+   ],
+   "sources": [
+    "https://rarestdaily.com/",
+    "https://news.ycombinator.com/item?id=50832583"
+   ],
+   "about": "A daily trivia game where rarer right answers score higher"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Seven prompts a day, same for everyone; a top tier answer scores one hundred and a common one scores five.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Inferno",
+     "hot": true,
+     "about": "The rarest tier.",
+     "value": 100,
+     "show": "100",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "Glow",
+     "about": "A middle tier.",
+     "value": 10,
+     "show": "10",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    },
+    {
+     "label": "Flicker",
+     "about": "The most common tier.",
+     "value": 5,
+     "show": "5",
+     "sources": [
+      "https://rarestdaily.com/",
+      "https://news.ycombinator.com/item?id=50832583"
+     ]
+    }
+   ],
+   "label": "points each",
+   "sources": [
+    "https://rarestdaily.com/",
+    "https://news.ycombinator.com/item?id=50832583"
+   ],
+   "about": "A daily trivia game where rarer right answers score higher"
+  }
+ ],
+ "title": "A daily trivia game where rarer right answers score higher",
+ "land": false,
+ "audio": "50832583.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.575,
+    "text": "Name a country in Africa and almost any correct answer counts, so the obvious answer is the easy one.",
+    "cues": {
+     "obvious answer": 4.758
+    }
+   },
+   {
+    "start": 7.875,
+    "end": 13.528,
+    "text": "Rarest is a daily game where the rarer your correct answer is, the more points it earns.",
+    "cues": {
+     "rarer": 1.952
+    }
+   },
+   {
+    "start": 13.828,
+    "end": 21.529,
+    "text": "Rarity comes from the game's own list: the fewer Wikipedia language editions cover an answer, the more it scores."
+   },
+   {
+    "start": 21.829,
+    "end": 29.147,
+    "text": "Seven prompts a day, same for everyone; a top tier answer scores one hundred and a common one scores five."
+   }
+  ]
+ }
+}

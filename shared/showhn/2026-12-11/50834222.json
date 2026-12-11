@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "id": "50834222",
+ "kicker": "Show HN · Engram",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An AI agent that keeps notes can quietly go stale, or be poisoned by one bad input that nobody checks.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "An assistant that writes its own memory notes.",
+     "on": "AI agent",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "notes",
+     "sym": "file",
+     "about": "Markdown pages it keeps over time.",
+     "on": "keeps notes",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "bad input",
+     "sym": "bug",
+     "about": "A planted or out of date claim that slips in.",
+     "on": "one bad input",
+     "hot": true,
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/kasimlohar/engram",
+    "https://news.ycombinator.com/item?id=50834222"
+   ],
+   "about": "Engram – Agent-maintained Markdown knowledge graph in Git"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Engram keeps those notes as plain Markdown in Git, and checks every input and every write with ordinary code.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Git notes",
+     "sym": "repo",
+     "about": "Markdown in Git is always the source of truth.",
+     "on": "plain Markdown in Git",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "code gates",
+     "sym": "gate",
+     "about": "Deterministic checks, no model involved.",
+     "on": "ordinary code",
+     "hot": true,
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "The agent only works through those gates.",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/kasimlohar/engram",
+    "https://news.ycombinator.com/item?id=50834222"
+   ],
+   "about": "Engram – Agent-maintained Markdown knowledge graph in Git"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Raw evidence is saved untouched and fingerprinted. A write must pass five checks, or it lands in quarantine.",
+   "form": "flow",
+   "board": true,
+   "via": [
+    "hash",
+    "check"
+   ],
+   "steps": [
+    {
+     "label": "raw evidence",
+     "sym": "file",
+     "about": "Saved immutably with a SHA two fifty six hash.",
+     "on": "Raw evidence",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "write gate",
+     "sym": "gate",
+     "about": "Five stages, including a review that fails closed.",
+     "on": "five checks",
+     "hot": true,
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "label": "quarantine",
+     "sym": "warning",
+     "about": "Rejected writes are kept here for review.",
+     "on": "quarantine",
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/kasimlohar/engram",
+    "https://news.ycombinator.com/item?id=50834222"
+   ],
+   "about": "Engram – Agent-maintained Markdown knowledge graph in Git"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Search indexes and graph databases are disposable copies. Delete them and the Git notes still hold everything.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Canonical",
+     "about": "What is trusted.",
+     "items": [
+      {
+       "label": "Git notes",
+       "sym": "repo",
+       "about": "The only authority.",
+       "sources": [
+        "https://github.com/kasimlohar/engram",
+        "https://news.ycombinator.com/item?id=50834222"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Disposable",
+     "about": "Rebuilt from the notes any time.",
+     "items": [
+      {
+       "label": "search index",
+       "sym": "search",
+       "about": "A hybrid search cache.",
+       "sources": [
+        "https://github.com/kasimlohar/engram",
+        "https://news.ycombinator.com/item?id=50834222"
+       ]
+      },
+      {
+       "label": "graph copy",
+       "sym": "network",
+       "about": "A Neo4j projection.",
+       "sources": [
+        "https://github.com/kasimlohar/engram",
+        "https://news.ycombinator.com/item?id=50834222"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/kasimlohar/engram",
+      "https://news.ycombinator.com/item?id=50834222"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/kasimlohar/engram",
+    "https://news.ycombinator.com/item?id=50834222"
+   ],
+   "about": "Engram – Agent-maintained Markdown knowledge graph in Git"
+  }
+ ],
+ "title": "Engram – Agent-maintained Markdown knowledge graph in Git",
+ "land": false,
+ "audio": "50834222.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.172,
+    "text": "An AI agent that keeps notes can quietly go stale, or be poisoned by one bad input that nobody checks.",
+    "cues": {
+     "ai agent": 0.412,
+     "keeps notes": 1.431,
+     "one bad input": 5.146
+    }
+   },
+   {
+    "start": 8.472,
+    "end": 16.067,
+    "text": "Engram keeps those notes as plain Markdown in Git, and checks every input and every write with ordinary code.",
+    "cues": {
+     "plain markdown in git": 1.861,
+     "ordinary code": 5.931
+    }
+   },
+   {
+    "start": 16.367,
+    "end": 24.132,
+    "text": "Raw evidence is saved untouched and fingerprinted. A write must pass five checks, or it lands in quarantine.",
+    "cues": {
+     "raw evidence": 0,
+     "five checks": 4.511,
+     "quarantine": 6.774
+    }
+   },
+   {
+    "start": 24.432,
+    "end": 32.453,
+    "text": "Search indexes and graph databases are disposable copies. Delete them and the Git notes still hold everything."
+   }
+  ]
+ }
+}

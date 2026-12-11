@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50838194",
+ "kicker": "Show HN · A7s",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Visitors to a site now include people and A I crawlers such as GPTBot and ClaudeBot.",
+   "form": "compare",
+   "left": {
+    "label": "People",
+    "about": "Human visitors.",
+    "steps": [
+     {
+      "label": "browser visit",
+      "about": "A person reading.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     },
+     {
+      "label": "buys",
+      "about": "Can bring revenue.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     }
+    ],
+    "sources": [
+     "https://a7s.ai/",
+     "https://news.ycombinator.com/item?id=50838194"
+    ]
+   },
+   "right": {
+    "label": "A I visitors",
+    "about": "Crawlers and agents.",
+    "steps": [
+     {
+      "label": "GPTBot",
+      "about": "A crawler.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     },
+     {
+      "label": "ClaudeBot",
+      "about": "Another crawler.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     }
+    ],
+    "sources": [
+     "https://a7s.ai/",
+     "https://news.ycombinator.com/item?id=50838194"
+    ]
+   },
+   "sources": [
+    "https://a7s.ai/",
+    "https://news.ycombinator.com/item?id=50838194"
+   ],
+   "about": "A7s – An alternative to Plausible, built for the AI agent era"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A seven S is lightweight web analytics that counts humans and A I separately and links revenue to each source.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "visit",
+     "sym": "globe",
+     "on": "humans and A I",
+     "about": "Human or A I.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    },
+    {
+     "label": "A7s",
+     "sym": "chart",
+     "on": "A seven S",
+     "about": "Counts them apart.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    },
+    {
+     "label": "revenue",
+     "sym": "money",
+     "hot": true,
+     "about": "Linked to each source.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    }
+   ],
+   "sources": [
+    "https://a7s.ai/",
+    "https://news.ycombinator.com/item?id=50838194"
+   ],
+   "about": "A7s – An alternative to Plausible, built for the AI agent era"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One small script tag collects the data, and coding agents can query it over M C P.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "agents",
+     "sym": "agent",
+     "about": "Claude or Cursor, over M C P.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    },
+    {
+     "label": "dashboard",
+     "sym": "chart",
+     "about": "One clean page of results.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    },
+    {
+     "label": "script tag",
+     "sym": "code",
+     "hot": true,
+     "about": "Under two kilobytes.",
+     "sources": [
+      "https://a7s.ai/",
+      "https://news.ycombinator.com/item?id=50838194"
+     ]
+    }
+   ],
+   "sources": [
+    "https://a7s.ai/",
+    "https://news.ycombinator.com/item?id=50838194"
+   ],
+   "about": "A7s – An alternative to Plausible, built for the AI agent era"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its free plan covers five sites and a hundred thousand monthly pageviews; the Indie plan costs nine dollars a month.",
+   "form": "compare",
+   "left": {
+    "label": "Free",
+    "about": "No card required.",
+    "steps": [
+     {
+      "label": "five sites",
+      "about": "The site limit.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     },
+     {
+      "label": "100K views",
+      "about": "Monthly pageviews.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     }
+    ],
+    "sources": [
+     "https://a7s.ai/",
+     "https://news.ycombinator.com/item?id=50838194"
+    ]
+   },
+   "right": {
+    "label": "Indie",
+    "about": "The paid plan.",
+    "steps": [
+     {
+      "label": "nine dollars",
+      "about": "Per month.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     },
+     {
+      "label": "more room",
+      "about": "Beyond the free limits.",
+      "sources": [
+       "https://a7s.ai/",
+       "https://news.ycombinator.com/item?id=50838194"
+      ]
+     }
+    ],
+    "sources": [
+     "https://a7s.ai/",
+     "https://news.ycombinator.com/item?id=50838194"
+    ]
+   },
+   "sources": [
+    "https://a7s.ai/",
+    "https://news.ycombinator.com/item?id=50838194"
+   ],
+   "about": "A7s – An alternative to Plausible, built for the AI agent era"
+  }
+ ],
+ "title": "A7s – An alternative to Plausible, built for the AI agent era",
+ "land": false,
+ "audio": "50838194.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.063,
+    "text": "Visitors to a site now include people and A I crawlers such as GPTBot and ClaudeBot."
+   },
+   {
+    "start": 7.363,
+    "end": 15.021,
+    "text": "A seven S is lightweight web analytics that counts humans and A I separately and links revenue to each source.",
+    "cues": {
+     "humans and a i": 3.214,
+     "a seven s": 0
+    }
+   },
+   {
+    "start": 15.321,
+    "end": 21.551,
+    "text": "One small script tag collects the data, and coding agents can query it over M C P."
+   },
+   {
+    "start": 21.851,
+    "end": 30.085,
+    "text": "Its free plan covers five sites and a hundred thousand monthly pageviews; the Indie plan costs nine dollars a month."
+   }
+  ]
+ }
+}

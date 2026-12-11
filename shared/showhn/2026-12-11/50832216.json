@@ -1,0 +1,232 @@
+{
+ "v": 3,
+ "id": "50832216",
+ "kicker": "Show HN · Batchplan",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A factory cell can hold many robot arms, and every one needs a safe path. Planning them one by one is slow.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "many arms",
+     "about": "Each robot sits in its own scene.",
+     "sym": "robot",
+     "on": "many robot arms",
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "label": "one by one",
+     "about": "Planning each in turn is slow.",
+     "sym": "clock",
+     "on": "one by one",
+     "hot": true,
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/natsuku-lab/batchplan",
+    "https://news.ycombinator.com/item?id=50832216"
+   ],
+   "about": "Batchplan – plan many robot arms at once, on GPUs without CUDA"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Batchplan is a Rust library that plans many scenes in one call: inverse kinematics, collision-free paths and timed trajectories.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "many scenes",
+     "about": "All handed over together.",
+     "sym": "robot",
+     "on": "many scenes",
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "label": "Batchplan",
+     "about": "A Rust library for batched planning.",
+     "sym": "code",
+     "on": "Batchplan",
+     "hot": true,
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "label": "trajectories",
+     "about": "Timed within speed and jerk limits.",
+     "sym": "chart",
+     "on": "timed trajectories",
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    }
+   ],
+   "via": [
+    "one call",
+    "plans"
+   ],
+   "sources": [
+    "https://github.com/natsuku-lab/batchplan",
+    "https://news.ycombinator.com/item?id=50832216"
+   ],
+   "about": "Batchplan – plan many robot arms at once, on GPUs without CUDA"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The heavy steps run on any graphics card that wgpu supports, whether Vulkan, Metal or DirectX, with no CUDA. The processor gives the same results.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "Batchplan",
+     "about": "Inverse kinematics, trajectory optimization and distance grids.",
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "label": "wgpu",
+     "about": "One layer over many graphics systems.",
+     "hot": true,
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "label": "any GPU",
+     "about": "Vulkan, Metal or DirectX 12.",
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/natsuku-lab/batchplan",
+    "https://news.ycombinator.com/item?id=50832216"
+   ],
+   "about": "Batchplan – plan many robot arms at once, on GPUs without CUDA"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It reads robots from URDF, MJCF or OpenUSD files, and needs no CUDA, no ROCm and no ROS.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Reads",
+     "about": "Robot description files.",
+     "items": [
+      {
+       "label": "URDF",
+       "about": "A common robot file format.",
+       "sym": "file",
+       "sources": [
+        "https://github.com/natsuku-lab/batchplan",
+        "https://news.ycombinator.com/item?id=50832216"
+       ]
+      },
+      {
+       "label": "OpenUSD",
+       "about": "A scene file format.",
+       "sym": "file",
+       "sources": [
+        "https://github.com/natsuku-lab/batchplan",
+        "https://news.ycombinator.com/item?id=50832216"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not needed",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "CUDA",
+       "about": "Also no ROCm or ROS.",
+       "sym": "chip",
+       "sources": [
+        "https://github.com/natsuku-lab/batchplan",
+        "https://news.ycombinator.com/item?id=50832216"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/natsuku-lab/batchplan",
+      "https://news.ycombinator.com/item?id=50832216"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/natsuku-lab/batchplan",
+    "https://news.ycombinator.com/item?id=50832216"
+   ],
+   "about": "Batchplan – plan many robot arms at once, on GPUs without CUDA"
+  }
+ ],
+ "title": "Batchplan – plan many robot arms at once, on GPUs without CUDA",
+ "land": false,
+ "audio": "50832216.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.065,
+    "text": "A factory cell can hold many robot arms, and every one needs a safe path. Planning them one by one is slow.",
+    "cues": {
+     "many robot arms": 1.568,
+     "one by one": 6.038
+    }
+   },
+   {
+    "start": 8.365,
+    "end": 17.859,
+    "text": "Batchplan is a Rust library that plans many scenes in one call: inverse kinematics, collision-free paths and timed trajectories.",
+    "cues": {
+     "many scenes": 2.441,
+     "batchplan": 0,
+     "timed trajectories": 7.576
+    }
+   },
+   {
+    "start": 18.159,
+    "end": 29.935,
+    "text": "The heavy steps run on any graphics card that wgpu supports, whether Vulkan, Metal or DirectX, with no CUDA. The processor gives the same results."
+   },
+   {
+    "start": 30.235,
+    "end": 39.557,
+    "text": "It reads robots from URDF, MJCF or OpenUSD files, and needs no CUDA, no ROCm and no ROS."
+   }
+  ]
+ }
+}

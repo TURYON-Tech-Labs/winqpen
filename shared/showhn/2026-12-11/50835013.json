@@ -1,0 +1,210 @@
+{
+ "v": 3,
+ "id": "50835013",
+ "kicker": "Show HN · Andro.io MCP",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Google Play holds a huge crowd of Android apps, and you want your A I assistant to find the right one.",
+   "form": "multiples",
+   "n": 10,
+   "odd": [
+    3
+   ],
+   "oddLabel": "the app you need",
+   "shape": "phone",
+   "sources": [
+    "https://mcp.andro.io/",
+    "https://news.ycombinator.com/item?id=50835013"
+   ],
+   "about": "Free MCP server for getting Google Play appdata"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Andro dot io offers its Android app catalog as a public M C P server that agents like Claude or Cursor can connect to.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your agent",
+     "about": "Claude, ChatGPT, Cursor or any client that supports M C P.",
+     "sym": "agent",
+     "on": "agent",
+     "sources": [
+      "https://mcp.andro.io/",
+      "https://news.ycombinator.com/item?id=50835013"
+     ]
+    },
+    {
+     "label": "MCP server",
+     "about": "A public address, read only, no account needed.",
+     "sym": "api",
+     "on": "M C P server",
+     "hot": true,
+     "sources": [
+      "https://mcp.andro.io/",
+      "https://news.ycombinator.com/item?id=50835013"
+     ]
+    },
+    {
+     "label": "app catalog",
+     "about": "Andro dot io data about Google Play apps.",
+     "sym": "db",
+     "on": "app catalog",
+     "sources": [
+      "https://mcp.andro.io/",
+      "https://news.ycombinator.com/item?id=50835013"
+     ]
+    }
+   ],
+   "via": [
+    "asks",
+    "reads"
+   ],
+   "sources": [
+    "https://mcp.andro.io/",
+    "https://news.ycombinator.com/item?id=50835013"
+   ],
+   "about": "Free MCP server for getting Google Play appdata"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It offers six read only tools: search apps, read one app, list categories, see top charts, and look up developers.",
+   "form": "zoom",
+   "whole": {
+    "label": "six tools",
+    "about": "Every tool is read only and returns the same data as its REST A P I.",
+    "parts": [
+     {
+      "label": "app tools",
+      "about": "Search apps and read one app in detail.",
+      "sources": [
+       "https://mcp.andro.io/",
+       "https://news.ycombinator.com/item?id=50835013"
+      ]
+     },
+     {
+      "label": "chart tools",
+      "about": "Categories, top charts and developer rankings.",
+      "sources": [
+       "https://mcp.andro.io/",
+       "https://news.ycombinator.com/item?id=50835013"
+      ]
+     }
+    ],
+    "sources": [
+     "https://mcp.andro.io/",
+     "https://news.ycombinator.com/item?id=50835013"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "app tools",
+    "about": "What an agent can do with a single app.",
+    "items": [
+     {
+      "label": "search_apps",
+      "about": "Find apps by name, developer or purpose.",
+      "sources": [
+       "https://mcp.andro.io/",
+       "https://news.ycombinator.com/item?id=50835013"
+      ]
+     },
+     {
+      "label": "get_app",
+      "about": "Description, rating, price and Google Play link.",
+      "sources": [
+       "https://mcp.andro.io/",
+       "https://news.ycombinator.com/item?id=50835013"
+      ]
+     }
+    ],
+    "sources": [
+     "https://mcp.andro.io/",
+     "https://news.ycombinator.com/item?id=50835013"
+    ]
+   },
+   "sources": [
+    "https://mcp.andro.io/",
+    "https://news.ycombinator.com/item?id=50835013"
+   ],
+   "about": "Free MCP server for getting Google Play appdata"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Without a key it allows sixty requests a minute per address, and six hundred with a key sent as a header.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "no key",
+     "about": "Per I P address, no account.",
+     "value": 60,
+     "show": "60 a minute",
+     "sources": [
+      "https://mcp.andro.io/",
+      "https://news.ycombinator.com/item?id=50835013"
+     ]
+    },
+    {
+     "label": "with a key",
+     "about": "Some clients can send an X API Key header.",
+     "hot": true,
+     "value": 600,
+     "show": "600 a minute",
+     "sources": [
+      "https://mcp.andro.io/",
+      "https://news.ycombinator.com/item?id=50835013"
+     ]
+    }
+   ],
+   "label": "Requests per minute",
+   "sources": [
+    "https://mcp.andro.io/",
+    "https://news.ycombinator.com/item?id=50835013"
+   ],
+   "about": "Free MCP server for getting Google Play appdata"
+  }
+ ],
+ "title": "Free MCP server for getting Google Play appdata",
+ "land": false,
+ "audio": "50835013.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.02,
+    "text": "Google Play holds a huge crowd of Android apps, and you want your A I assistant to find the right one."
+   },
+   {
+    "start": 7.32,
+    "end": 17.027,
+    "text": "Andro dot io offers its Android app catalog as a public M C P server that agents like Claude or Cursor can connect to.",
+    "cues": {
+     "agent": 6.027,
+     "m c p server": 4.103,
+     "app catalog": 2.44
+    }
+   },
+   {
+    "start": 17.327,
+    "end": 25.625,
+    "text": "It offers six read only tools: search apps, read one app, list categories, see top charts, and look up developers."
+   },
+   {
+    "start": 25.925,
+    "end": 32.645,
+    "text": "Without a key it allows sixty requests a minute per address, and six hundred with a key sent as a header."
+   }
+  ]
+ }
+}

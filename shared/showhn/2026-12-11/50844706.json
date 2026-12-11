@@ -1,0 +1,203 @@
+{
+ "v": 3,
+ "id": "50844706",
+ "kicker": "Show HN · Bulx Sims",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Before you launch, trade or speak, you cannot know how a crowd of people will react.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "About to act.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "idea",
+     "sym": "chat",
+     "on": "launch, trade or speak",
+     "about": "A launch, trade or message.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "crowd",
+     "sym": "people",
+     "on": "crowd of people",
+     "hot": true,
+     "about": "Reaction unknown.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    }
+   ],
+   "sources": [
+    "https://bulx.ai",
+    "https://news.ycombinator.com/item?id=50844706"
+   ],
+   "about": "Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Bulx runs your question through a crowd of A I agents, from tens to thousands, each with its own personality.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "question",
+     "sym": "chat",
+     "on": "your question",
+     "about": "Plus its context.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "agents",
+     "sym": "people",
+     "on": "A I agents",
+     "hot": true,
+     "about": "Tens to thousands.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "outcome",
+     "sym": "chart",
+     "on": "personality",
+     "about": "The likely future.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    }
+   ],
+   "sources": [
+    "https://bulx.ai",
+    "https://news.ycombinator.com/item?id=50844706"
+   ],
+   "about": "Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each agent reasons from its own personality, bias and incentives, until the crowd settles on the most probable future.",
+   "form": "multiples",
+   "n": 12,
+   "odd": [
+    5
+   ],
+   "oddLabel": "one agent's view",
+   "shape": "person",
+   "sources": [
+    "https://bulx.ai",
+    "https://news.ycombinator.com/item?id=50844706"
+   ],
+   "about": "Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page says market prediction blends one thousand twenty four agents into a thirty day price target with confidence bands.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Price target",
+     "sym": "chart",
+     "on": "thirty day price target",
+     "hot": true,
+     "about": "Thirty days out.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "Confidence bands",
+     "sym": "meter",
+     "on": "confidence bands",
+     "about": "Around the number.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    },
+    {
+     "label": "Agents",
+     "sym": "people",
+     "on": "one thousand twenty four agents",
+     "about": "One thousand twenty four.",
+     "sources": [
+      "https://bulx.ai",
+      "https://news.ycombinator.com/item?id=50844706"
+     ]
+    }
+   ],
+   "sources": [
+    "https://bulx.ai",
+    "https://news.ycombinator.com/item?id=50844706"
+   ],
+   "about": "Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser"
+  }
+ ],
+ "title": "Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser",
+ "land": false,
+ "audio": "50844706.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.783,
+    "text": "Before you launch, trade or speak, you cannot know how a crowd of people will react.",
+    "cues": {
+     "launch, trade or speak": 0.819,
+     "crowd of people": 3.415
+    }
+   },
+   {
+    "start": 6.083,
+    "end": 13.613,
+    "text": "Bulx runs your question through a crowd of A I agents, from tens to thousands, each with its own personality.",
+    "cues": {
+     "your question": 0.992,
+     "a i agents": 2.32,
+     "personality": 6.3
+    }
+   },
+   {
+    "start": 13.913,
+    "end": 22.447,
+    "text": "Each agent reasons from its own personality, bias and incentives, until the crowd settles on the most probable future."
+   },
+   {
+    "start": 22.747,
+    "end": 31.493,
+    "text": "Its page says market prediction blends one thousand twenty four agents into a thirty day price target with confidence bands.",
+    "cues": {
+     "thirty day price target": 4.99,
+     "confidence bands": 7.293,
+     "one thousand twenty four agents": 2.42
+    }
+   }
+  ]
+ }
+}

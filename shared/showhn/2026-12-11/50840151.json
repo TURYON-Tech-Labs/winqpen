@@ -1,0 +1,116 @@
+{
+ "v": 3,
+ "id": "50840151",
+ "kicker": "Show HN · mxNiceEditor",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, mxNiceEditor is a Markdown editor for Windows, macOS and Linux with live formatting.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Writing notes.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    },
+    {
+     "label": "Markdown",
+     "sym": "file",
+     "on": "Markdown editor",
+     "about": "Plain text with marks.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    },
+    {
+     "label": "live format",
+     "sym": "editor",
+     "on": "live formatting",
+     "hot": true,
+     "about": "Shown formatted as you type.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    }
+   ],
+   "sources": [
+    "https://gitlab.com/maxnd/mxniceeditor",
+    "https://news.ycombinator.com/item?id=50840151"
+   ],
+   "about": "MxNiceEditor- An open source desktop C++/Qt6 Markdown Editor"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is written in C and C plus plus on Qt, and released under the G N U general public licence.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "mxNiceEditor",
+     "sym": "editor",
+     "about": "The editor.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    },
+    {
+     "label": "Qt",
+     "sym": "window",
+     "about": "The interface toolkit.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    },
+    {
+     "label": "C and C plus plus",
+     "sym": "code",
+     "hot": true,
+     "about": "The language.",
+     "sources": [
+      "https://gitlab.com/maxnd/mxniceeditor",
+      "https://news.ycombinator.com/item?id=50840151"
+     ]
+    }
+   ],
+   "sources": [
+    "https://gitlab.com/maxnd/mxniceeditor",
+    "https://news.ycombinator.com/item?id=50840151"
+   ],
+   "about": "MxNiceEditor- An open source desktop C++/Qt6 Markdown Editor"
+  }
+ ],
+ "title": "MxNiceEditor- An open source desktop C++/Qt6 Markdown Editor",
+ "land": false,
+ "audio": "50840151.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.343,
+    "text": "By its page, mxNiceEditor is a Markdown editor for Windows, macOS and Linux with live formatting.",
+    "cues": {
+     "markdown editor": 2.441,
+     "live formatting": 6.635
+    }
+   },
+   {
+    "start": 8.643,
+    "end": 16.067,
+    "text": "It is written in C and C plus plus on Qt, and released under the G N U general public licence."
+   }
+  ]
+ }
+}

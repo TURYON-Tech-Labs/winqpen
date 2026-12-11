@@ -1,0 +1,236 @@
+{
+ "v": 3,
+ "id": "50836543",
+ "kicker": "Show HN · Rollpass",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "One hand is holding a phone or a coffee, and the other has to type a password to unlock the computer.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Busy hands.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "one hand",
+     "sym": "tool",
+     "on": "One hand",
+     "about": "The other is holding something.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "password",
+     "sym": "lock",
+     "hot": true,
+     "about": "Long to type that way.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    }
+   ],
+   "sources": [
+    "https://rollpass.paulmassendari.me/",
+    "https://news.ycombinator.com/item?id=50836543"
+   ],
+   "about": "Rollpass – a password generator made for speed and one-handed typing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Rollpass generates passwords that are quick to type, even with one hand, and runs locally in the browser.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Rollpass",
+     "sym": "key",
+     "on": "Rollpass",
+     "about": "The generator.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "fast password",
+     "sym": "lock",
+     "about": "Easy on the fingers.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "your browser",
+     "sym": "browser",
+     "on": "browser",
+     "hot": true,
+     "about": "Runs there, nothing sent.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    }
+   ],
+   "sources": [
+    "https://rollpass.paulmassendari.me/",
+    "https://news.ycombinator.com/item?id=50836543"
+   ],
+   "about": "Rollpass – a password generator made for speed and one-handed typing"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It alternates fingers and avoids repeated keys, and it adapts to AZERTY, QWERTY, QWERTZ and Dvorak keyboards.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "password",
+     "sym": "lock",
+     "about": "What comes out.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "finger rules",
+     "hot": true,
+     "about": "Alternate fingers, unique keys.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    },
+    {
+     "label": "keyboard layout",
+     "sym": "table",
+     "about": "Four layouts supported.",
+     "sources": [
+      "https://rollpass.paulmassendari.me/",
+      "https://news.ycombinator.com/item?id=50836543"
+     ]
+    }
+   ],
+   "sources": [
+    "https://rollpass.paulmassendari.me/",
+    "https://news.ycombinator.com/item?id=50836543"
+   ],
+   "about": "Rollpass – a password generator made for speed and one-handed typing"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The trade-off is that typing rules shrink the number of possible passwords, so its maker says not to use it for anything sensitive.",
+   "form": "compare",
+   "left": {
+    "label": "Free choice",
+    "about": "Any key can follow any key.",
+    "steps": [
+     {
+      "label": "many options",
+      "about": "The largest space.",
+      "sources": [
+       "https://rollpass.paulmassendari.me/",
+       "https://news.ycombinator.com/item?id=50836543"
+      ]
+     },
+     {
+      "label": "hard to type",
+      "about": "Awkward for one hand.",
+      "sources": [
+       "https://rollpass.paulmassendari.me/",
+       "https://news.ycombinator.com/item?id=50836543"
+      ]
+     }
+    ],
+    "sources": [
+     "https://rollpass.paulmassendari.me/",
+     "https://news.ycombinator.com/item?id=50836543"
+    ]
+   },
+   "right": {
+    "label": "Typing rules",
+    "about": "What Rollpass applies.",
+    "steps": [
+     {
+      "label": "fewer options",
+      "about": "Less entropy, shown as an estimate.",
+      "sources": [
+       "https://rollpass.paulmassendari.me/",
+       "https://news.ycombinator.com/item?id=50836543"
+      ]
+     },
+     {
+      "label": "easy to type",
+      "about": "Fast and one-handed.",
+      "sources": [
+       "https://rollpass.paulmassendari.me/",
+       "https://news.ycombinator.com/item?id=50836543"
+      ]
+     }
+    ],
+    "sources": [
+     "https://rollpass.paulmassendari.me/",
+     "https://news.ycombinator.com/item?id=50836543"
+    ]
+   },
+   "sources": [
+    "https://rollpass.paulmassendari.me/",
+    "https://news.ycombinator.com/item?id=50836543"
+   ],
+   "about": "Rollpass – a password generator made for speed and one-handed typing"
+  }
+ ],
+ "title": "Rollpass – a password generator made for speed and one-handed typing",
+ "land": false,
+ "audio": "50836543.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.105,
+    "text": "One hand is holding a phone or a coffee, and the other has to type a password to unlock the computer.",
+    "cues": {
+     "one hand": 0
+    }
+   },
+   {
+    "start": 7.405,
+    "end": 14.616,
+    "text": "Rollpass generates passwords that are quick to type, even with one hand, and runs locally in the browser.",
+    "cues": {
+     "rollpass": 0,
+     "browser": 6.529
+    }
+   },
+   {
+    "start": 14.916,
+    "end": 23.492,
+    "text": "It alternates fingers and avoids repeated keys, and it adapts to AZERTY, QWERTY, QWERTZ and Dvorak keyboards."
+   },
+   {
+    "start": 23.792,
+    "end": 32.56,
+    "text": "The trade-off is that typing rules shrink the number of possible passwords, so its maker says not to use it for anything sensitive."
+   }
+  ]
+ }
+}

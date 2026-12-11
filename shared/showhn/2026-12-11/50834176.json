@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50834176",
+ "kicker": "Show HN · DuoShots",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A folding phone's store listing needs screenshots where the open screen runs across two images, in exact sizes.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "folding phone",
+     "sym": "phone",
+     "on": "folding phone",
+     "about": "The iPhone Duo opens into two screens.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    },
+    {
+     "label": "open screen",
+     "sym": "image",
+     "on": "open screen",
+     "about": "One wide picture of the app.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    },
+    {
+     "label": "two images",
+     "sym": "page",
+     "on": "two images",
+     "hot": true,
+     "about": "Apple's listing wants separate screenshots.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://www.teekamsuthar.com/duoshots",
+    "https://news.ycombinator.com/item?id=50834176"
+   ],
+   "about": "DuoShots – App Store screenshots for iPhone Duo, in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "DuoShots makes the open phone span two screenshots, so it looks like one big screen.",
+   "form": "compare",
+   "left": {
+    "label": "One image",
+    "about": "A single flat screenshot.",
+    "steps": [
+     {
+      "label": "Phone",
+      "about": "The phone shown whole.",
+      "sources": [
+       "https://www.teekamsuthar.com/duoshots",
+       "https://news.ycombinator.com/item?id=50834176"
+      ]
+     },
+     {
+      "label": "Cut off",
+      "about": "Cannot show the open fold.",
+      "sources": [
+       "https://www.teekamsuthar.com/duoshots",
+       "https://news.ycombinator.com/item?id=50834176"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.teekamsuthar.com/duoshots",
+     "https://news.ycombinator.com/item?id=50834176"
+    ]
+   },
+   "right": {
+    "label": "Two images",
+    "about": "The open phone spans both screenshots.",
+    "steps": [
+     {
+      "label": "Left half",
+      "about": "First screenshot of the pair.",
+      "sources": [
+       "https://www.teekamsuthar.com/duoshots",
+       "https://news.ycombinator.com/item?id=50834176"
+      ]
+     },
+     {
+      "label": "Right half",
+      "about": "Second screenshot of the pair.",
+      "sources": [
+       "https://www.teekamsuthar.com/duoshots",
+       "https://news.ycombinator.com/item?id=50834176"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.teekamsuthar.com/duoshots",
+     "https://news.ycombinator.com/item?id=50834176"
+    ]
+   },
+   "sources": [
+    "https://www.teekamsuthar.com/duoshots",
+    "https://news.ycombinator.com/item?id=50834176"
+   ],
+   "about": "DuoShots – App Store screenshots for iPhone Duo, in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You pick a template, drop in cover screen and unfolded screenshots, drag things into place, then download one zip.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "template",
+     "sym": "editor",
+     "on": "pick a template",
+     "about": "Eight finished sets to start from.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    },
+    {
+     "label": "your shots",
+     "sym": "image",
+     "on": "drop in cover screen and unfolded screenshots",
+     "about": "Cover shots for the closed phone, one unfolded.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    },
+    {
+     "label": "zip",
+     "sym": "package",
+     "on": "download one zip",
+     "hot": true,
+     "about": "Both of Apple's sizes in one file.",
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://www.teekamsuthar.com/duoshots",
+    "https://news.ycombinator.com/item?id=50834176"
+   ],
+   "about": "DuoShots – App Store screenshots for iPhone Duo, in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It all runs in your browser, so your screenshots never leave your device, and no account is needed.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Stays in",
+     "about": "Kept in your browser.",
+     "items": [
+      {
+       "label": "screenshots",
+       "sym": "image",
+       "about": "Never uploaded.",
+       "sources": [
+        "https://www.teekamsuthar.com/duoshots",
+        "https://news.ycombinator.com/item?id=50834176"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Stays out",
+     "about": "Not needed to use it.",
+     "items": [
+      {
+       "label": "account",
+       "sym": "badge",
+       "about": "No sign up.",
+       "sources": [
+        "https://www.teekamsuthar.com/duoshots",
+        "https://news.ycombinator.com/item?id=50834176"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.teekamsuthar.com/duoshots",
+      "https://news.ycombinator.com/item?id=50834176"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.teekamsuthar.com/duoshots",
+    "https://news.ycombinator.com/item?id=50834176"
+   ],
+   "about": "DuoShots – App Store screenshots for iPhone Duo, in the browser"
+  }
+ ],
+ "title": "DuoShots – App Store screenshots for iPhone Duo, in the browser",
+ "land": false,
+ "audio": "50834176.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.279,
+    "text": "A folding phone's store listing needs screenshots where the open screen runs across two images, in exact sizes.",
+    "cues": {
+     "folding phone": 0.478,
+     "open screen": 3.555,
+     "two images": 5.422
+    }
+   },
+   {
+    "start": 8.579,
+    "end": 14.509,
+    "text": "DuoShots makes the open phone span two screenshots, so it looks like one big screen."
+   },
+   {
+    "start": 14.809,
+    "end": 23.108,
+    "text": "You pick a template, drop in cover screen and unfolded screenshots, drag things into place, then download one zip.",
+    "cues": {
+     "pick a template": 0.5,
+     "drop in cover screen and unfolded screenshots": 1.163,
+     "download one zip": 6.499
+    }
+   },
+   {
+    "start": 23.408,
+    "end": 30.021,
+    "text": "It all runs in your browser, so your screenshots never leave your device, and no account is needed."
+   }
+  ]
+ }
+}

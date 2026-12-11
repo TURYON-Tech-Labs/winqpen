@@ -1,0 +1,140 @@
+{
+ "v": 3,
+ "id": "50834768",
+ "kicker": "Show HN · Doppel AI",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Building a personal brand across many social sites takes endless posting, and most people never get around to it.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone who resolved to build a brand.",
+     "sources": [
+      "https://www.doppelai.co",
+      "https://news.ycombinator.com/item?id=50834768"
+     ]
+    },
+    {
+     "label": "many sites",
+     "sym": "globe",
+     "about": "Instagram, YouTube and more.",
+     "on": "many social sites",
+     "sources": [
+      "https://www.doppelai.co",
+      "https://news.ycombinator.com/item?id=50834768"
+     ]
+    },
+    {
+     "label": "never starts",
+     "sym": "clock",
+     "about": "Posting by hand is slow.",
+     "on": "never get around to it",
+     "hot": true,
+     "sources": [
+      "https://www.doppelai.co",
+      "https://news.ycombinator.com/item?id=50834768"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.doppelai.co",
+    "https://news.ycombinator.com/item?id=50834768"
+   ],
+   "about": "Doppel AI – Personal Branding as a Software"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Doppel AI is an agent that plans and posts content for you. For now it covers Instagram and YouTube only.",
+   "form": "compare",
+   "left": {
+    "label": "By hand",
+    "about": "Posting yourself.",
+    "steps": [
+     {
+      "label": "plan posts",
+      "about": "You decide what to say.",
+      "sources": [
+       "https://www.doppelai.co",
+       "https://news.ycombinator.com/item?id=50834768"
+      ]
+     },
+     {
+      "label": "post daily",
+      "about": "Slow, and easy to drop.",
+      "hot": true,
+      "sources": [
+       "https://www.doppelai.co",
+       "https://news.ycombinator.com/item?id=50834768"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.doppelai.co",
+     "https://news.ycombinator.com/item?id=50834768"
+    ]
+   },
+   "right": {
+    "label": "Doppel AI",
+    "about": "An agent does it.",
+    "steps": [
+     {
+      "label": "agent plans",
+      "about": "It makes the content.",
+      "hot": true,
+      "sources": [
+       "https://www.doppelai.co",
+       "https://news.ycombinator.com/item?id=50834768"
+      ]
+     },
+     {
+      "label": "agent posts",
+      "about": "Instagram and YouTube first.",
+      "sources": [
+       "https://www.doppelai.co",
+       "https://news.ycombinator.com/item?id=50834768"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.doppelai.co",
+     "https://news.ycombinator.com/item?id=50834768"
+    ]
+   },
+   "sources": [
+    "https://www.doppelai.co",
+    "https://news.ycombinator.com/item?id=50834768"
+   ],
+   "about": "Doppel AI – Personal Branding as a Software"
+  }
+ ],
+ "title": "Doppel AI – Personal Branding as a Software",
+ "land": false,
+ "audio": "50834768.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.873,
+    "text": "Building a personal brand across many social sites takes endless posting, and most people never get around to it.",
+    "cues": {
+     "many social sites": 1.962,
+     "never get around to it": 5.886
+    }
+   },
+   {
+    "start": 8.173,
+    "end": 16.301,
+    "text": "Doppel AI is an agent that plans and posts content for you. For now it covers Instagram and YouTube only."
+   }
+  ]
+ }
+}

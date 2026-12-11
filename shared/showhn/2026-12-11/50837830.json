@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50837830",
+ "kicker": "Show HN · DoseStack",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, DoseStack is a supplement and medication tracker for iPhone that has no server.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "tracker",
+     "sym": "checklist",
+     "on": "supplement and medication tracker",
+     "about": "Tracks supplements and meds.",
+     "sources": [
+      "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+      "https://news.ycombinator.com/item?id=50837830"
+     ]
+    },
+    {
+     "label": "iPhone",
+     "sym": "phone",
+     "on": "iPhone",
+     "about": "The app runs here.",
+     "sources": [
+      "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+      "https://news.ycombinator.com/item?id=50837830"
+     ]
+    },
+    {
+     "label": "no server",
+     "sym": "server",
+     "on": "no server",
+     "hot": true,
+     "about": "Nothing to host.",
+     "sources": [
+      "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+      "https://news.ycombinator.com/item?id=50837830"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+    "https://news.ycombinator.com/item?id=50837830"
+   ],
+   "about": "DoseStack – A supplement and med tracker for iPhone with no server"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, with no server there is nothing for your entries to be sent to.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "On the phone",
+     "about": "By its title, the app lives here.",
+     "items": [
+      {
+       "label": "entries",
+       "sym": "calendar",
+       "about": "Doses you log.",
+       "sources": [
+        "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+        "https://news.ycombinator.com/item?id=50837830"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+      "https://news.ycombinator.com/item?id=50837830"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "No server",
+     "about": "The title says there is none.",
+     "items": [
+      {
+       "label": "server",
+       "sym": "server",
+       "about": "Nothing to send to.",
+       "sources": [
+        "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+        "https://news.ycombinator.com/item?id=50837830"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+      "https://news.ycombinator.com/item?id=50837830"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/dosestack-supplement-tracker/id6841623281",
+    "https://news.ycombinator.com/item?id=50837830"
+   ],
+   "about": "DoseStack – A supplement and med tracker for iPhone with no server"
+  }
+ ],
+ "title": "DoseStack – A supplement and med tracker for iPhone with no server",
+ "land": false,
+ "audio": "50837830.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.679,
+    "text": "By its title, DoseStack is a supplement and medication tracker for iPhone that has no server.",
+    "cues": {
+     "supplement and medication tracker": 1.919,
+     "iphone": 4.361,
+     "no server": 5.612
+    }
+   },
+   {
+    "start": 6.979,
+    "end": 11.779,
+    "text": "By its title, with no server there is nothing for your entries to be sent to."
+   }
+  ]
+ }
+}

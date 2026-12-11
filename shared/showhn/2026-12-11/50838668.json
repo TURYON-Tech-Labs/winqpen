@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50838668",
+ "kicker": "Show HN · Magic Mixtures",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this is a relaxing game that mixes piano music with a little magic.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "A player looking to unwind.",
+     "sym": "person",
+     "on": "relaxing game",
+     "sources": [
+      "https://www.magicmixtures.com/",
+      "https://news.ycombinator.com/item?id=50838668"
+     ]
+    },
+    {
+     "label": "piano",
+     "about": "Its credits name a grand piano sample set.",
+     "sym": "sound",
+     "on": "piano",
+     "sources": [
+      "https://www.magicmixtures.com/",
+      "https://news.ycombinator.com/item?id=50838668"
+     ]
+    },
+    {
+     "label": "magic",
+     "about": "Mixing potions is a guess from the name.",
+     "sym": "flask",
+     "on": "magic",
+     "hot": true,
+     "sources": [
+      "https://www.magicmixtures.com/",
+      "https://news.ycombinator.com/item?id=50838668"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.magicmixtures.com/",
+    "https://news.ycombinator.com/item?id=50838668"
+   ],
+   "about": "I created a relaxing game with piano and magic"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page has almost no text, only credits naming a Salamander grand piano and ElevenLabs music.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "piano",
+     "label": "Piano",
+     "about": "Salamander Grand Piano, version three.",
+     "items": [
+      {
+       "label": "piano samples",
+       "about": "Credited to Alexander Holm.",
+       "sym": "sound",
+       "sources": [
+        "https://www.magicmixtures.com/",
+        "https://news.ycombinator.com/item?id=50838668"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.magicmixtures.com/",
+      "https://news.ycombinator.com/item?id=50838668"
+     ]
+    },
+    {
+     "id": "music",
+     "label": "Music",
+     "about": "Credited as ElevenLabs Music.",
+     "items": [
+      {
+       "label": "music tracks",
+       "about": "Named in the credits.",
+       "sym": "mic",
+       "sources": [
+        "https://www.magicmixtures.com/",
+        "https://news.ycombinator.com/item?id=50838668"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.magicmixtures.com/",
+      "https://news.ycombinator.com/item?id=50838668"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.magicmixtures.com/",
+    "https://news.ycombinator.com/item?id=50838668"
+   ],
+   "about": "I created a relaxing game with piano and magic"
+  }
+ ],
+ "title": "I created a relaxing game with piano and magic",
+ "land": false,
+ "audio": "50838668.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.804,
+    "text": "By its title, this is a relaxing game that mixes piano music with a little magic.",
+    "cues": {
+     "relaxing game": 1.544,
+     "piano": 3.315,
+     "magic": 4.794
+    }
+   },
+   {
+    "start": 6.104,
+    "end": 13.4,
+    "text": "The page has almost no text, only credits naming a Salamander grand piano and ElevenLabs music."
+   }
+  ]
+ }
+}

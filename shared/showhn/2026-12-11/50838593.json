@@ -1,0 +1,214 @@
+{
+ "v": 3,
+ "id": "50838593",
+ "kicker": "Show HN · FairPR",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Maintainers are drowning in polished pull requests written by AI that do not work. Auto-closing them also drives away real newcomers.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "AI pull requests",
+     "about": "Polished, but broken.",
+     "sym": "diff",
+     "on": "pull requests",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "auto-close",
+     "about": "Also hits newcomers.",
+     "sym": "gate",
+     "on": "Auto-closing",
+     "hot": true,
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "newcomers",
+     "about": "Real people leave.",
+     "sym": "people",
+     "on": "real newcomers",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/fairpr/fairpr",
+    "https://news.ycombinator.com/item?id=50838593"
+   ],
+   "about": "FairPR – Stop AI-slop PRs without auto-closing real newcomers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "FairPR is a GitHub Action that checks each pull request against your policy and explains what to fix. Contributors can run the same check first.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "pull request",
+     "about": "Opened on GitHub.",
+     "sym": "diff",
+     "on": "pull request",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "FairPR",
+     "about": "Checks your policy.",
+     "sym": "check",
+     "on": "FairPR",
+     "hot": true,
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "one comment",
+     "about": "Says what to fix.",
+     "sym": "chat",
+     "on": "explains what to fix",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/fairpr/fairpr",
+    "https://news.ycombinator.com/item?id=50838593"
+   ],
+   "about": "FairPR – Stop AI-slop PRs without auto-closing real newcomers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It looks for strong slop signals: imports of packages your project lacks, placeholder code, agent summary files and text pasted from a chatbot.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "missing imports",
+     "about": "Packages you do not have.",
+     "sym": "package",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "placeholders",
+     "about": "Code left as a stub.",
+     "sym": "code",
+     "hot": true,
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "pasted text",
+     "about": "From a chatbot.",
+     "sym": "chat",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/fairpr/fairpr",
+    "https://news.ycombinator.com/item?id=50838593"
+   ],
+   "about": "FairPR – Stop AI-slop PRs without auto-closing real newcomers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It never closes anything. Suspicious pull requests go on hold with a label, and its maker tested it on nine hundred seventy two real ones.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "tested",
+     "about": "Real pull requests.",
+     "value": 972,
+     "show": "972",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    },
+    {
+     "label": "merged",
+     "about": "Of those, merged ones.",
+     "value": 316,
+     "show": "316",
+     "sources": [
+      "https://github.com/fairpr/fairpr",
+      "https://news.ycombinator.com/item?id=50838593"
+     ]
+    }
+   ],
+   "label": "Pull requests",
+   "sources": [
+    "https://github.com/fairpr/fairpr",
+    "https://news.ycombinator.com/item?id=50838593"
+   ],
+   "about": "FairPR – Stop AI-slop PRs without auto-closing real newcomers"
+  }
+ ],
+ "title": "FairPR – Stop AI-slop PRs without auto-closing real newcomers",
+ "land": false,
+ "audio": "50838593.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 10.796,
+    "text": "Maintainers are drowning in polished pull requests written by AI that do not work. Auto-closing them also drives away real newcomers.",
+    "cues": {
+     "pull requests": 2.093,
+     "auto-closing": 5.684,
+     "real newcomers": 8.613
+    }
+   },
+   {
+    "start": 11.096,
+    "end": 21.955,
+    "text": "FairPR is a GitHub Action that checks each pull request against your policy and explains what to fix. Contributors can run the same check first.",
+    "cues": {
+     "pull request": 2.816,
+     "fairpr": 0,
+     "explains what to fix": 5.32
+    }
+   },
+   {
+    "start": 22.255,
+    "end": 32.687,
+    "text": "It looks for strong slop signals: imports of packages your project lacks, placeholder code, agent summary files and text pasted from a chatbot."
+   },
+   {
+    "start": 32.987,
+    "end": 42.715,
+    "text": "It never closes anything. Suspicious pull requests go on hold with a label, and its maker tested it on nine hundred seventy two real ones."
+   }
+  ]
+ }
+}

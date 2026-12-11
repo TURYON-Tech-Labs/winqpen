@@ -1,0 +1,259 @@
+{
+ "v": 3,
+ "id": "50836557",
+ "kicker": "Show HN · Podyard",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An A I agent needs a safe place to run code, and waiting for that place to boot makes the agent slow.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "A I agent",
+     "about": "Software that runs commands.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "sandbox",
+     "sym": "sandbox",
+     "on": "safe place",
+     "about": "A sealed place to run code.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "boot wait",
+     "sym": "clock",
+     "on": "boot",
+     "hot": true,
+     "about": "Time lost before work starts.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    }
+   ],
+   "sources": [
+    "https://podyard.dev",
+    "https://news.ycombinator.com/item?id=50836557"
+   ],
+   "about": "Millisecond sandboxes for AI agents (V8 isolates → microVMs)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Podyard is a hosted sandbox platform for agents, where you can snapshot, fork and replay any session.",
+   "form": "compare",
+   "left": {
+    "label": "Plain sandbox",
+    "about": "Start it, run in it.",
+    "steps": [
+     {
+      "label": "start",
+      "about": "Boot a fresh one.",
+      "sources": [
+       "https://podyard.dev",
+       "https://news.ycombinator.com/item?id=50836557"
+      ]
+     },
+     {
+      "label": "run",
+      "about": "Do the work.",
+      "sources": [
+       "https://podyard.dev",
+       "https://news.ycombinator.com/item?id=50836557"
+      ]
+     }
+    ],
+    "sources": [
+     "https://podyard.dev",
+     "https://news.ycombinator.com/item?id=50836557"
+    ]
+   },
+   "right": {
+    "label": "Podyard pod",
+    "about": "Sessions can be kept.",
+    "steps": [
+     {
+      "label": "snapshot",
+      "about": "Save the state.",
+      "sources": [
+       "https://podyard.dev",
+       "https://news.ycombinator.com/item?id=50836557"
+      ]
+     },
+     {
+      "label": "fork or replay",
+      "about": "Branch or rerun it.",
+      "sources": [
+       "https://podyard.dev",
+       "https://news.ycombinator.com/item?id=50836557"
+      ]
+     }
+    ],
+    "sources": [
+     "https://podyard.dev",
+     "https://news.ycombinator.com/item?id=50836557"
+    ]
+   },
+   "sources": [
+    "https://podyard.dev",
+    "https://news.ycombinator.com/item?id=50836557"
+   ],
+   "about": "Millisecond sandboxes for AI agents (V8 isolates → microVMs)"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pods run on V eight isolates rather than whole machines, so a fork of a running pod takes about three milliseconds.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "running pod",
+     "sym": "sandbox",
+     "on": "Pods",
+     "about": "A live session.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "fork",
+     "sym": "thread",
+     "on": "fork",
+     "hot": true,
+     "about": "A copy of the running state.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "new pod",
+     "sym": "clock",
+     "on": "three milliseconds",
+     "about": "About three milliseconds.",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    }
+   ],
+   "via": [
+    "copy",
+    "starts"
+   ],
+   "sources": [
+    "https://podyard.dev",
+    "https://news.ycombinator.com/item?id=50836557"
+   ],
+   "about": "Millisecond sandboxes for AI agents (V8 isolates → microVMs)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured twelve milliseconds to start. Rivals are estimates, such as forty five for gVisor and one hundred twenty five for Firecracker.",
+   "form": "quantity",
+   "label": "milliseconds to start",
+   "items": [
+    {
+     "label": "Podyard",
+     "on": "twelve milliseconds",
+     "hot": true,
+     "about": "Its maker's measurement.",
+     "value": 12,
+     "show": "12",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "gVisor",
+     "on": "forty five",
+     "about": "An estimate.",
+     "value": 45,
+     "show": "45",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    },
+    {
+     "label": "Firecracker",
+     "on": "one hundred twenty five",
+     "about": "An estimate.",
+     "value": 125,
+     "show": "125",
+     "sources": [
+      "https://podyard.dev",
+      "https://news.ycombinator.com/item?id=50836557"
+     ]
+    }
+   ],
+   "sources": [
+    "https://podyard.dev",
+    "https://news.ycombinator.com/item?id=50836557"
+   ],
+   "about": "Millisecond sandboxes for AI agents (V8 isolates → microVMs)"
+  }
+ ],
+ "title": "Millisecond sandboxes for AI agents (V8 isolates → microVMs)",
+ "land": false,
+ "audio": "50836557.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.34,
+    "text": "An A I agent needs a safe place to run code, and waiting for that place to boot makes the agent slow.",
+    "cues": {
+     "a i agent": 0.412,
+     "safe place": 1.537,
+     "boot": 4.873
+    }
+   },
+   {
+    "start": 7.64,
+    "end": 14.979,
+    "text": "Podyard is a hosted sandbox platform for agents, where you can snapshot, fork and replay any session."
+   },
+   {
+    "start": 15.279,
+    "end": 23.748,
+    "text": "Pods run on V eight isolates rather than whole machines, so a fork of a running pod takes about three milliseconds.",
+    "cues": {
+     "pods": 0,
+     "fork": 4.388,
+     "three milliseconds": 6.894
+    }
+   },
+   {
+    "start": 24.048,
+    "end": 34.48,
+    "text": "Its maker measured twelve milliseconds to start. Rivals are estimates, such as forty five for gVisor and one hundred twenty five for Firecracker.",
+    "cues": {
+     "twelve milliseconds": 1.218,
+     "forty five": 5.234,
+     "one hundred twenty five": 7.472
+    }
+   }
+  ]
+ }
+}

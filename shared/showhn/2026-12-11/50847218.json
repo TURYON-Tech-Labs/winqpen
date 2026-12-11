@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "id": "50847218",
+ "kicker": "Show HN · Dittoly",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A real process crosses many apps, and no one person has access to all of them, so automating it stalls.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "one process",
+     "about": "Spans many apps.",
+     "sym": "gear",
+     "on": "process",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "many apps",
+     "about": "Each with its own access.",
+     "sym": "window",
+     "on": "many apps",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "stall",
+     "about": "No one has every key.",
+     "sym": "lock",
+     "on": "no one person",
+     "hot": true,
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/SudoDevStudio/dittoly",
+    "https://news.ycombinator.com/item?id=50847218"
+   ],
+   "about": "Dittoly – Orchestrate anything, Approved by people"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Dittoly is self-hosted orchestration. You describe a process in plain language, the A I drafts a Flow, a person approves it, and the engine runs that exact version.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "describe",
+     "about": "In plain language.",
+     "sym": "chat",
+     "on": "plain language",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "A I drafts",
+     "about": "A Flow.",
+     "sym": "agent",
+     "on": "drafts a Flow",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "person approves",
+     "about": "Then it runs.",
+     "sym": "check",
+     "on": "a person approves",
+     "hot": true,
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/SudoDevStudio/dittoly",
+    "https://news.ycombinator.com/item?id=50847218"
+   ],
+   "about": "Dittoly – Orchestrate anything, Approved by people"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every member keeps their own credentials. When you lack access, a teammate runs that one step with theirs.",
+   "form": "territory",
+   "board": true,
+   "regions": [
+    {
+     "id": "in",
+     "label": "Stays with you",
+     "about": "Never pooled.",
+     "items": [
+      {
+       "label": "your login",
+       "about": "Your own credentials.",
+       "sym": "key",
+       "sources": [
+        "https://github.com/SudoDevStudio/dittoly",
+        "https://news.ycombinator.com/item?id=50847218"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Handed over",
+     "about": "Only one step.",
+     "items": [
+      {
+       "label": "a teammate",
+       "about": "Runs that step with theirs.",
+       "sym": "person",
+       "sources": [
+        "https://github.com/SudoDevStudio/dittoly",
+        "https://news.ycombinator.com/item?id=50847218"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/SudoDevStudio/dittoly",
+    "https://news.ycombinator.com/item?id=50847218"
+   ],
+   "about": "Dittoly – Orchestrate anything, Approved by people"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It needs Node and Docker. The install starts PostgreSQL and RabbitMQ in Docker, and running it again is safe.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Dittoly",
+     "about": "The web app and engine.",
+     "sym": "api",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "RabbitMQ",
+     "about": "Message queue in Docker.",
+     "sym": "queue",
+     "hot": true,
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    },
+    {
+     "label": "PostgreSQL",
+     "about": "Database in Docker.",
+     "sym": "db",
+     "sources": [
+      "https://github.com/SudoDevStudio/dittoly",
+      "https://news.ycombinator.com/item?id=50847218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/SudoDevStudio/dittoly",
+    "https://news.ycombinator.com/item?id=50847218"
+   ],
+   "about": "Dittoly – Orchestrate anything, Approved by people"
+  }
+ ],
+ "title": "Dittoly – Orchestrate anything, Approved by people",
+ "land": false,
+ "audio": "50847218.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.916,
+    "text": "A real process crosses many apps, and no one person has access to all of them, so automating it stalls.",
+    "cues": {
+     "process": 0.781,
+     "many apps": 1.682,
+     "no one person": 2.622
+    }
+   },
+   {
+    "start": 8.216,
+    "end": 20.675,
+    "text": "Dittoly is self-hosted orchestration. You describe a process in plain language, the A I drafts a Flow, a person approves it, and the engine runs that exact version.",
+    "cues": {
+     "plain language": 4.489,
+     "drafts a flow": 6.172,
+     "a person approves": 7.495
+    }
+   },
+   {
+    "start": 20.975,
+    "end": 28.079,
+    "text": "Every member keeps their own credentials. When you lack access, a teammate runs that one step with theirs."
+   },
+   {
+    "start": 28.379,
+    "end": 36.933,
+    "text": "It needs Node and Docker. The install starts PostgreSQL and RabbitMQ in Docker, and running it again is safe."
+   }
+  ]
+ }
+}

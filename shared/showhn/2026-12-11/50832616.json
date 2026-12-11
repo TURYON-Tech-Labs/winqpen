@@ -1,0 +1,247 @@
+{
+ "v": 3,
+ "id": "50832616",
+ "kicker": "Show HN · Callable lipsync",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A talking avatar needs lips that match its voice, and the maker found no small open model that did.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "avatar",
+     "sym": "person",
+     "on": "avatar",
+     "about": "A character on screen that has to speak.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    },
+    {
+     "label": "voice",
+     "sym": "sound",
+     "on": "voice",
+     "about": "Speech from a microphone or a file.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    },
+    {
+     "label": "small model",
+     "sym": "model",
+     "on": "small open model",
+     "hot": true,
+     "about": "A model small enough to run in a browser.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    }
+   ],
+   "sources": [
+    "https://research.callable.com.ai/lipsync/",
+    "https://news.ycombinator.com/item?id=50832616"
+   ],
+   "about": "A 2.4M lipsync model that runs in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Speech goes in, and face rig settings come out, so any renderer can draw the moving lips.",
+   "form": "compare",
+   "left": {
+    "label": "Speech alone",
+    "about": "What you start with.",
+    "steps": [
+     {
+      "label": "voice",
+      "about": "Audio with no face attached.",
+      "sources": [
+       "https://research.callable.com.ai/lipsync/",
+       "https://news.ycombinator.com/item?id=50832616"
+      ]
+     },
+     {
+      "label": "still face",
+      "about": "A mesh that does not move.",
+      "sources": [
+       "https://research.callable.com.ai/lipsync/",
+       "https://news.ycombinator.com/item?id=50832616"
+      ]
+     }
+    ],
+    "sources": [
+     "https://research.callable.com.ai/lipsync/",
+     "https://news.ycombinator.com/item?id=50832616"
+    ]
+   },
+   "right": {
+    "label": "With the model",
+    "about": "What you get.",
+    "steps": [
+     {
+      "label": "face settings",
+      "about": "Numbers for a face rig, frame by frame.",
+      "sources": [
+       "https://research.callable.com.ai/lipsync/",
+       "https://news.ycombinator.com/item?id=50832616"
+      ]
+     },
+     {
+      "label": "moving lips",
+      "about": "Drawn by any renderer you like.",
+      "sources": [
+       "https://research.callable.com.ai/lipsync/",
+       "https://news.ycombinator.com/item?id=50832616"
+      ]
+     }
+    ],
+    "sources": [
+     "https://research.callable.com.ai/lipsync/",
+     "https://news.ycombinator.com/item?id=50832616"
+    ]
+   },
+   "sources": [
+    "https://research.callable.com.ai/lipsync/",
+    "https://news.ycombinator.com/item?id=50832616"
+   ],
+   "about": "A 2.4M lipsync model that runs in the browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The model reads speech and outputs parameters for a face rig called FLAME. It can then work out matching ARKit values.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "speech",
+     "sym": "sound",
+     "on": "speech",
+     "about": "Audio fed in at the pace it plays.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    },
+    {
+     "label": "FLAME rig",
+     "sym": "people",
+     "on": "FLAME",
+     "about": "A three D face model whose parameters are predicted.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    },
+    {
+     "label": "ARKit values",
+     "sym": "table",
+     "on": "ARKit values",
+     "hot": true,
+     "about": "Optional blendshape weights for other renderers.",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    }
+   ],
+   "via": [
+    "predicts",
+    "converts"
+   ],
+   "sources": [
+    "https://research.callable.com.ai/lipsync/",
+    "https://news.ycombinator.com/item?id=50832616"
+   ],
+   "about": "A 2.4M lipsync model that runs in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "There are two models, small at two point four million parameters and larger at seventeen point one million, which adds head and chest movement.",
+   "form": "quantity",
+   "label": "parameters",
+   "items": [
+    {
+     "label": "nano",
+     "on": "two point four million",
+     "about": "The small one, 2.5 megabytes.",
+     "value": 2.4,
+     "show": "2.4M",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    },
+    {
+     "label": "tiny",
+     "on": "seventeen point one million",
+     "hot": true,
+     "about": "Better head rotation and chest sway.",
+     "value": 17.1,
+     "show": "17.1M",
+     "sources": [
+      "https://research.callable.com.ai/lipsync/",
+      "https://news.ycombinator.com/item?id=50832616"
+     ]
+    }
+   ],
+   "sources": [
+    "https://research.callable.com.ai/lipsync/",
+    "https://news.ycombinator.com/item?id=50832616"
+   ],
+   "about": "A 2.4M lipsync model that runs in the browser"
+  }
+ ],
+ "title": "A 2.4M lipsync model that runs in the browser",
+ "land": false,
+ "audio": "50832616.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.34,
+    "text": "A talking avatar needs lips that match its voice, and the maker found no small open model that did.",
+    "cues": {
+     "avatar": 0.828,
+     "voice": 2.76,
+     "small open model": 4.745
+    }
+   },
+   {
+    "start": 7.64,
+    "end": 13.763,
+    "text": "Speech goes in, and face rig settings come out, so any renderer can draw the moving lips."
+   },
+   {
+    "start": 14.063,
+    "end": 22.959,
+    "text": "The model reads speech and outputs parameters for a face rig called FLAME. It can then work out matching ARKit values.",
+    "cues": {
+     "speech": 1.152,
+     "flame": 4.188,
+     "arkit values": 6.858
+    }
+   },
+   {
+    "start": 23.259,
+    "end": 33.179,
+    "text": "There are two models, small at two point four million parameters and larger at seventeen point one million, which adds head and chest movement.",
+    "cues": {
+     "two point four million": 1.579,
+     "seventeen point one million": 4.909
+    }
+   }
+  ]
+ }
+}

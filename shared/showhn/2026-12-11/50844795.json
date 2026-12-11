@@ -1,0 +1,207 @@
+{
+ "v": 3,
+ "id": "50844795",
+ "kicker": "Show HN · Jev Christmas cards",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want a Christmas card with the right feel, but designing one from scratch takes more time than you have.",
+   "form": "compare",
+   "left": {
+    "label": "By hand",
+    "about": "Finding art and laying it out.",
+    "steps": [
+     {
+      "label": "hunt for art",
+      "about": "Pictures, quotes, fonts.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50844795"
+      ]
+     },
+     {
+      "label": "lay it out",
+      "about": "Place everything yourself.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50844795"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50844795"
+    ]
+   },
+   "right": {
+    "label": "By quiz",
+    "about": "Answer a few questions.",
+    "steps": [
+     {
+      "label": "pick a vibe",
+      "about": "Cocoa at home or a wild party.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50844795"
+      ]
+     },
+     {
+      "label": "get a card",
+      "about": "Baked for you.",
+      "sources": [
+       "https://news.ycombinator.com/item?id=50844795"
+      ]
+     }
+    ],
+    "sources": [
+     "https://news.ycombinator.com/item?id=50844795"
+    ]
+   },
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844795"
+   ],
+   "about": "Using Jev to make Christmas cards"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A short quiz finds your Christmas vibe, then Jev picks pictures, a quote and a greeting, and the app lays them out.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "quiz",
+     "about": "Asks about your vibe.",
+     "sym": "checklist",
+     "on": "short quiz",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    },
+    {
+     "label": "Jev",
+     "about": "A TypeSafe decision model.",
+     "sym": "model",
+     "on": "Jev",
+     "hot": true,
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    },
+    {
+     "label": "card",
+     "about": "Pictures, quote and greeting laid out.",
+     "sym": "mail",
+     "on": "lays them out",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844795"
+   ],
+   "about": "Using Jev to make Christmas cards"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Quiz answers set hard rules for which pictures and quotes are eligible, then Jev scores what is left for how well it fits.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "hard rules",
+     "about": "Orientation and era limit what is eligible.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    },
+    {
+     "label": "Jev scores",
+     "about": "Fit of each picture, quote and greeting.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    },
+    {
+     "label": "layout",
+     "about": "The app places the winners.",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    }
+   ],
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844795"
+   ],
+   "about": "Using Jev to make Christmas cards"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Guiding filters keep it tasteful, such as one Nativity per card and at most one near duplicate from each series.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Nativity",
+     "about": "Per card.",
+     "hot": true,
+     "value": 1,
+     "show": "1 per card",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    },
+    {
+     "label": "near duplicate",
+     "about": "From each series, at most.",
+     "value": 1,
+     "show": "1 per series",
+     "sources": [
+      "https://news.ycombinator.com/item?id=50844795"
+     ]
+    }
+   ],
+   "label": "Pictures allowed",
+   "sources": [
+    "https://news.ycombinator.com/item?id=50844795"
+   ],
+   "about": "Using Jev to make Christmas cards"
+  }
+ ],
+ "audio": "50844795.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.828,
+    "text": "You want a Christmas card with the right feel, but designing one from scratch takes more time than you have."
+   },
+   {
+    "start": 7.128,
+    "end": 14.979,
+    "text": "A short quiz finds your Christmas vibe, then Jev picks pictures, a quote and a greeting, and the app lays them out.",
+    "cues": {
+     "short quiz": 0.478,
+     "jev": 2.708,
+     "lays them out": 6.589
+    }
+   },
+   {
+    "start": 15.279,
+    "end": 23.385,
+    "text": "Quiz answers set hard rules for which pictures and quotes are eligible, then Jev scores what is left for how well it fits."
+   },
+   {
+    "start": 23.685,
+    "end": 31.643,
+    "text": "Guiding filters keep it tasteful, such as one Nativity per card and at most one near duplicate from each series."
+   }
+  ]
+ },
+ "title": "Using Jev to make Christmas cards",
+ "land": false
+}

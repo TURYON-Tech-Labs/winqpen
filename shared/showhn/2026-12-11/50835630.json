@@ -1,0 +1,257 @@
+{
+ "v": 3,
+ "id": "50835630",
+ "kicker": "Show HN · SpotMyRep",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to check your lifting form from a video, without that video ever leaving your own device.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone training.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "training video",
+     "sym": "video",
+     "on": "video",
+     "about": "A clip of a lift.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "your device",
+     "sym": "laptop",
+     "on": "your own device",
+     "hot": true,
+     "about": "Where it stays.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/panyanyany/SpotMyRep",
+    "https://news.ycombinator.com/item?id=50835630"
+   ],
+   "about": "Local gym form analyzer in the browser (MediaPipe, zero uploads)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "SpotMyRep tracks thirty three body points in the browser and turns a clip into bar speed, power and lumbar arch.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "clip",
+     "sym": "video",
+     "on": "clip",
+     "about": "A side or front view.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "body points",
+     "sym": "person",
+     "on": "body points",
+     "about": "Pose tracking.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "numbers",
+     "sym": "meter",
+     "on": "bar speed",
+     "hot": true,
+     "about": "Speed, power, arch.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/panyanyany/SpotMyRep",
+    "https://news.ycombinator.com/item?id=50835630"
+   ],
+   "about": "Local gym form analyzer in the browser (MediaPipe, zero uploads)"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "MediaPipe runs in the page, and your height, weight and load turn pixels into real centimetres and watts.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Real units",
+     "sym": "meter",
+     "on": "real centimetres",
+     "hot": true,
+     "about": "Centimetres, metres per second, watts.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "Your numbers",
+     "sym": "person",
+     "on": "height, weight and load",
+     "about": "Height, weight and load.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "label": "MediaPipe",
+     "sym": "model",
+     "on": "MediaPipe",
+     "about": "Pose tracking in the browser.",
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/panyanyany/SpotMyRep",
+    "https://news.ycombinator.com/item?id=50835630"
+   ],
+   "about": "Local gym form analyzer in the browser (MediaPipe, zero uploads)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The maker lists zero Python, zero database and zero video upload; everything stays on your own computer.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Stays here",
+     "about": "Handled in the browser.",
+     "items": [
+      {
+       "label": "your clip",
+       "sym": "video",
+       "about": "Never uploaded.",
+       "sources": [
+        "https://github.com/panyanyany/SpotMyRep",
+        "https://news.ycombinator.com/item?id=50835630"
+       ]
+      },
+      {
+       "label": "pose data",
+       "sym": "person",
+       "about": "Computed locally.",
+       "sources": [
+        "https://github.com/panyanyany/SpotMyRep",
+        "https://news.ycombinator.com/item?id=50835630"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not needed",
+     "about": "Things it avoids.",
+     "items": [
+      {
+       "label": "Python",
+       "sym": "code",
+       "about": "Not used.",
+       "sources": [
+        "https://github.com/panyanyany/SpotMyRep",
+        "https://news.ycombinator.com/item?id=50835630"
+       ]
+      },
+      {
+       "label": "database",
+       "sym": "db",
+       "about": "None.",
+       "sources": [
+        "https://github.com/panyanyany/SpotMyRep",
+        "https://news.ycombinator.com/item?id=50835630"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/panyanyany/SpotMyRep",
+      "https://news.ycombinator.com/item?id=50835630"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/panyanyany/SpotMyRep",
+    "https://news.ycombinator.com/item?id=50835630"
+   ],
+   "about": "Local gym form analyzer in the browser (MediaPipe, zero uploads)"
+  }
+ ],
+ "title": "Local gym form analyzer in the browser (MediaPipe, zero uploads)",
+ "land": false,
+ "audio": "50835630.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.359,
+    "text": "You want to check your lifting form from a video, without that video ever leaving your own device.",
+    "cues": {
+     "video": 2.241,
+     "your own device": 4.627
+    }
+   },
+   {
+    "start": 6.659,
+    "end": 14.637,
+    "text": "SpotMyRep tracks thirty three body points in the browser and turns a clip into bar speed, power and lumbar arch.",
+    "cues": {
+     "clip": 4.172,
+     "body points": 1.876,
+     "bar speed": 5.086
+    }
+   },
+   {
+    "start": 14.937,
+    "end": 22.447,
+    "text": "MediaPipe runs in the page, and your height, weight and load turn pixels into real centimetres and watts.",
+    "cues": {
+     "real centimetres": 5.19,
+     "height, weight and load": 2.385,
+     "mediapipe": 0
+    }
+   },
+   {
+    "start": 22.747,
+    "end": 30.747,
+    "text": "The maker lists zero Python, zero database and zero video upload; everything stays on your own computer."
+   }
+  ]
+ }
+}

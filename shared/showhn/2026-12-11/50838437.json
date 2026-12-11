@@ -1,0 +1,219 @@
+{
+ "v": 3,
+ "id": "50838437",
+ "kicker": "Show HN · einheit f",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A firewall rule says who may talk to whom. Reacting to bad behavior needs a second tool reading a log.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "firewall rule",
+     "sym": "firewall",
+     "on": "firewall rule",
+     "about": "Allow or drop by address and port.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    },
+    {
+     "label": "log reader",
+     "sym": "file",
+     "on": "second tool reading a log",
+     "hot": true,
+     "about": "A second tool that decides from a log.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    },
+    {
+     "label": "ban list",
+     "sym": "table",
+     "about": "It rewrites a list of addresses.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    }
+   ],
+   "sources": [
+    "https://einheit.dev/blog/introducing-f/",
+    "https://news.ycombinator.com/item?id=50838437"
+   ],
+   "about": "Einheit f, a programmable eBPF Firewall"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Einheit f is a firewall you program: the policy is one short program, run on a Linux server or as a Kubernetes network.",
+   "form": "compare",
+   "left": {
+    "label": "Usual way",
+    "about": "Two tools.",
+    "steps": [
+     {
+      "label": "rules",
+      "about": "Who may talk.",
+      "sources": [
+       "https://einheit.dev/blog/introducing-f/",
+       "https://news.ycombinator.com/item?id=50838437"
+      ]
+     },
+     {
+      "label": "second tool",
+      "about": "Watches logs.",
+      "sources": [
+       "https://einheit.dev/blog/introducing-f/",
+       "https://news.ycombinator.com/item?id=50838437"
+      ]
+     }
+    ],
+    "sources": [
+     "https://einheit.dev/blog/introducing-f/",
+     "https://news.ycombinator.com/item?id=50838437"
+    ]
+   },
+   "right": {
+    "label": "In f",
+    "about": "One program.",
+    "steps": [
+     {
+      "label": "one policy",
+      "about": "Written in a small language.",
+      "sources": [
+       "https://einheit.dev/blog/introducing-f/",
+       "https://news.ycombinator.com/item?id=50838437"
+      ]
+     },
+     {
+      "label": "kernel does it",
+      "about": "Counting and dropping.",
+      "sources": [
+       "https://einheit.dev/blog/introducing-f/",
+       "https://news.ycombinator.com/item?id=50838437"
+      ]
+     }
+    ],
+    "sources": [
+     "https://einheit.dev/blog/introducing-f/",
+     "https://news.ycombinator.com/item?id=50838437"
+    ]
+   },
+   "sources": [
+    "https://einheit.dev/blog/introducing-f/",
+    "https://news.ycombinator.com/item?id=50838437"
+   ],
+   "about": "Einheit f, a programmable eBPF Firewall"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The example policy remembers any source opening over one hundred connections a second, then drops it for an hour, all in the kernel.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "packet",
+     "sym": "packet",
+     "about": "Arrives at the network card.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    },
+    {
+     "label": "count rate",
+     "sym": "meter",
+     "on": "one hundred connections a second",
+     "about": "Per source, in the kernel.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    },
+    {
+     "label": "banned table",
+     "sym": "table",
+     "on": "drops it for an hour",
+     "hot": true,
+     "about": "Entries expire after their time to live.",
+     "sources": [
+      "https://einheit.dev/blog/introducing-f/",
+      "https://news.ycombinator.com/item?id=50838437"
+     ]
+    }
+   ],
+   "via": [
+    "counts",
+    "remembers"
+   ],
+   "sources": [
+    "https://einheit.dev/blog/introducing-f/",
+    "https://news.ycombinator.com/item?id=50838437"
+   ],
+   "about": "Einheit f, a programmable eBPF Firewall"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The home page plays this policy and four others, packet by packet.",
+   "form": "multiples",
+   "n": 5,
+   "odd": [
+    0
+   ],
+   "oddLabel": "rate ban",
+   "shape": "packet",
+   "sources": [
+    "https://einheit.dev/blog/introducing-f/",
+    "https://news.ycombinator.com/item?id=50838437"
+   ],
+   "about": "Einheit f, a programmable eBPF Firewall"
+  }
+ ],
+ "title": "Einheit f, a programmable eBPF Firewall",
+ "land": false,
+ "audio": "50838437.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.767,
+    "text": "A firewall rule says who may talk to whom. Reacting to bad behavior needs a second tool reading a log.",
+    "cues": {
+     "firewall rule": 0.478,
+     "second tool reading a log": 5.128
+    }
+   },
+   {
+    "start": 8.067,
+    "end": 17.688,
+    "text": "Einheit f is a firewall you program: the policy is one short program, run on a Linux server or as a Kubernetes network."
+   },
+   {
+    "start": 17.988,
+    "end": 26.841,
+    "text": "The example policy remembers any source opening over one hundred connections a second, then drops it for an hour, all in the kernel.",
+    "cues": {
+     "one hundred connections a second": 3.487,
+     "drops it for an hour": 6.194
+    }
+   },
+   {
+    "start": 27.141,
+    "end": 31.643,
+    "text": "The home page plays this policy and four others, packet by packet."
+   }
+  ]
+ }
+}

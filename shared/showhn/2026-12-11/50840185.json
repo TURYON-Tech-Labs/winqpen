@@ -1,0 +1,140 @@
+{
+ "v": 3,
+ "id": "50840185",
+ "kicker": "Show HN · Mines of Madness",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A minecart rolls down a shaft built from sentences, and you pick the missing word before the cart reaches the gap.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "sentence",
+     "sym": "book",
+     "on": "sentences",
+     "about": "One word is missing.",
+     "sources": [
+      "https://mines.specr.net/",
+      "https://news.ycombinator.com/item?id=50840185"
+     ]
+    },
+    {
+     "label": "pick a word",
+     "sym": "checklist",
+     "on": "missing word",
+     "hot": true,
+     "about": "Before the cart arrives.",
+     "sources": [
+      "https://mines.specr.net/",
+      "https://news.ycombinator.com/item?id=50840185"
+     ]
+    },
+    {
+     "label": "minecart",
+     "sym": "truck",
+     "on": "minecart",
+     "about": "Rolls on down.",
+     "sources": [
+      "https://mines.specr.net/",
+      "https://news.ycombinator.com/item?id=50840185"
+     ]
+    }
+   ],
+   "sources": [
+    "https://mines.specr.net/",
+    "https://news.ycombinator.com/item?id=50840185"
+   ],
+   "about": "Linguistical Mines of Madness"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A right word raises the bridge. It is played in Spanish, French, German, Russian and English.",
+   "form": "compare",
+   "left": {
+    "label": "Wrong word",
+    "about": "The gap stays.",
+    "steps": [
+     {
+      "label": "gap",
+      "about": "The cart reaches it.",
+      "sources": [
+       "https://mines.specr.net/",
+       "https://news.ycombinator.com/item?id=50840185"
+      ]
+     },
+     {
+      "label": "cart falls",
+      "about": "By the page's idea.",
+      "sources": [
+       "https://mines.specr.net/",
+       "https://news.ycombinator.com/item?id=50840185"
+      ]
+     }
+    ],
+    "sources": [
+     "https://mines.specr.net/",
+     "https://news.ycombinator.com/item?id=50840185"
+    ]
+   },
+   "right": {
+    "label": "Right word",
+    "about": "The bridge rises.",
+    "steps": [
+     {
+      "label": "bridge up",
+      "about": "Raised in time.",
+      "sources": [
+       "https://mines.specr.net/",
+       "https://news.ycombinator.com/item?id=50840185"
+      ]
+     },
+     {
+      "label": "cart rolls on",
+      "about": "Deeper down.",
+      "sources": [
+       "https://mines.specr.net/",
+       "https://news.ycombinator.com/item?id=50840185"
+      ]
+     }
+    ],
+    "sources": [
+     "https://mines.specr.net/",
+     "https://news.ycombinator.com/item?id=50840185"
+    ]
+   },
+   "sources": [
+    "https://mines.specr.net/",
+    "https://news.ycombinator.com/item?id=50840185"
+   ],
+   "about": "Linguistical Mines of Madness"
+  }
+ ],
+ "title": "Linguistical Mines of Madness",
+ "land": false,
+ "audio": "50840185.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.745,
+    "text": "A minecart rolls down a shaft built from sentences, and you pick the missing word before the cart reaches the gap.",
+    "cues": {
+     "sentences": 2.478,
+     "missing word": 4.364,
+     "minecart": 0.478
+    }
+   },
+   {
+    "start": 8.045,
+    "end": 14.232,
+    "text": "A right word raises the bridge. It is played in Spanish, French, German, Russian and English."
+   }
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "v": 3,
+ "id": "50834753",
+ "kicker": "Show HN · Goldfish Pad",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A one-time code or a draft you do not want to keep tends to sit in a text box.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "one-time code",
+     "sym": "key",
+     "on": "one-time code",
+     "about": "A code you need for a moment.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "draft",
+     "sym": "file",
+     "on": "draft",
+     "about": "Text you do not want to keep.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "text box",
+     "sym": "window",
+     "on": "text box",
+     "hot": true,
+     "about": "Where it lingers.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://dongss.github.io/goldfish-memory/",
+    "https://news.ycombinator.com/item?id=50834753"
+   ],
+   "about": "Goldfish Pad, a scratchpad that forgets after 7 seconds"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Goldfish Pad clears your text after a countdown, seven seconds, thirty seconds or two minutes, once you stop typing.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "short",
+     "on": "seven seconds",
+     "about": "The default countdown.",
+     "value": 7,
+     "show": "7 s",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "medium",
+     "on": "thirty seconds",
+     "about": "The second choice.",
+     "value": 30,
+     "show": "30 s",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "long",
+     "on": "two minutes",
+     "about": "The longest choice.",
+     "value": 120,
+     "show": "2 min",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    }
+   ],
+   "label": "countdown",
+   "sources": [
+    "https://dongss.github.io/goldfish-memory/",
+    "https://news.ycombinator.com/item?id=50834753"
+   ],
+   "about": "Goldfish Pad, a scratchpad that forgets after 7 seconds"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When it runs out, a goldfish swims to the end of the text and eats it one character at a time.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "countdown ends",
+     "sym": "clock",
+     "on": "runs out",
+     "about": "It starts when typing stops.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "goldfish",
+     "sym": "cat",
+     "on": "goldfish",
+     "hot": true,
+     "about": "Swims to the end of the text.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "label": "text gone",
+     "sym": "file",
+     "on": "eats it",
+     "about": "Eaten one character at a time.",
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://dongss.github.io/goldfish-memory/",
+    "https://news.ycombinator.com/item?id=50834753"
+   ],
+   "about": "Goldfish Pad, a scratchpad that forgets after 7 seconds"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page cannot send your text anywhere and saves nothing. The box is replaced, so undo brings nothing back.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "On the page",
+     "about": "The text exists only here.",
+     "items": [
+      {
+       "label": "text",
+       "sym": "file",
+       "about": "Typed and then cleared.",
+       "sources": [
+        "https://dongss.github.io/goldfish-memory/",
+        "https://news.ycombinator.com/item?id=50834753"
+       ]
+      }
+     ],
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Never kept",
+     "about": "Nothing leaves or stays.",
+     "items": [
+      {
+       "label": "saved copy",
+       "sym": "disk",
+       "about": "No storage, no undo.",
+       "sources": [
+        "https://dongss.github.io/goldfish-memory/",
+        "https://news.ycombinator.com/item?id=50834753"
+       ]
+      }
+     ],
+     "sources": [
+      "https://dongss.github.io/goldfish-memory/",
+      "https://news.ycombinator.com/item?id=50834753"
+     ]
+    }
+   ],
+   "sources": [
+    "https://dongss.github.io/goldfish-memory/",
+    "https://news.ycombinator.com/item?id=50834753"
+   ],
+   "about": "Goldfish Pad, a scratchpad that forgets after 7 seconds"
+  }
+ ],
+ "title": "Goldfish Pad, a scratchpad that forgets after 7 seconds",
+ "land": false,
+ "audio": "50834753.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.804,
+    "text": "A one-time code or a draft you do not want to keep tends to sit in a text box.",
+    "cues": {
+     "one-time code": 0.478,
+     "draft": 1.611,
+     "text box": 4.437
+    }
+   },
+   {
+    "start": 6.104,
+    "end": 14.445,
+    "text": "Goldfish Pad clears your text after a countdown, seven seconds, thirty seconds or two minutes, once you stop typing.",
+    "cues": {
+     "seven seconds": 2.877,
+     "thirty seconds": 4.236,
+     "two minutes": 5.64
+    }
+   },
+   {
+    "start": 14.745,
+    "end": 20.889,
+    "text": "When it runs out, a goldfish swims to the end of the text and eats it one character at a time.",
+    "cues": {
+     "runs out": 0.681,
+     "goldfish": 1.289,
+     "eats it": 3.796
+    }
+   },
+   {
+    "start": 21.189,
+    "end": 28.635,
+    "text": "The page cannot send your text anywhere and saves nothing. The box is replaced, so undo brings nothing back."
+   }
+  ]
+ }
+}

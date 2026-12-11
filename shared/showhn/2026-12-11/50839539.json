@@ -1,0 +1,240 @@
+{
+ "v": 3,
+ "id": "50839539",
+ "kicker": "Show HN · DiffCI",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An agent changes a few lines, and its mistake only shows when the full test suite fails at the CI gate afterwards.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "agent",
+     "about": "Changes some code.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    },
+    {
+     "label": "change",
+     "sym": "diff",
+     "on": "changes a few lines",
+     "about": "A few lines.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    },
+    {
+     "label": "CI gate",
+     "sym": "gate",
+     "on": "CI gate",
+     "hot": true,
+     "about": "The full suite fails late.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/DiffCI/core",
+    "https://news.ycombinator.com/item?id=50839539"
+   ],
+   "about": "DiffCI – tells your coding agent which tests a change affects (MIT)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "DiffCI tells Claude Code, Codex or Cursor which tests a change affects, and runs them before the push.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "change",
+     "sym": "diff",
+     "on": "a change",
+     "about": "What was edited.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    },
+    {
+     "label": "DiffCI",
+     "sym": "search",
+     "on": "DiffCI",
+     "hot": true,
+     "about": "Works out the impact.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    },
+    {
+     "label": "affected tests",
+     "sym": "checklist",
+     "on": "which tests",
+     "about": "Run before the push.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/DiffCI/core",
+    "https://news.ycombinator.com/item?id=50839539"
+   ],
+   "about": "DiffCI – tells your coding agent which tests a change affects (MIT)"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When the evidence is clear it runs only the affected tests, and when the evidence is incomplete it falls back to the full suite.",
+   "form": "compare",
+   "left": {
+    "label": "Clear evidence",
+    "about": "The usual case.",
+    "steps": [
+     {
+      "label": "Affected tests",
+      "about": "Only these run.",
+      "sources": [
+       "https://github.com/DiffCI/core",
+       "https://news.ycombinator.com/item?id=50839539"
+      ]
+     },
+     {
+      "label": "Receipt",
+      "about": "Lists what was skipped.",
+      "sources": [
+       "https://github.com/DiffCI/core",
+       "https://news.ycombinator.com/item?id=50839539"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/DiffCI/core",
+     "https://news.ycombinator.com/item?id=50839539"
+    ]
+   },
+   "right": {
+    "label": "Incomplete",
+    "about": "The safe fallback.",
+    "steps": [
+     {
+      "label": "Full suite",
+      "about": "Everything runs.",
+      "sources": [
+       "https://github.com/DiffCI/core",
+       "https://news.ycombinator.com/item?id=50839539"
+      ]
+     },
+     {
+      "label": "Receipt",
+      "about": "Says why.",
+      "sources": [
+       "https://github.com/DiffCI/core",
+       "https://news.ycombinator.com/item?id=50839539"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/DiffCI/core",
+     "https://news.ycombinator.com/item?id=50839539"
+    ]
+   },
+   "sources": [
+    "https://github.com/DiffCI/core",
+    "https://news.ycombinator.com/item?id=50839539"
+   ],
+   "about": "DiffCI – tells your coding agent which tests a change affects (MIT)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its own repository runs only the selected tests on each change, with the full suite every night as the safety net.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Selected tests",
+     "sym": "checklist",
+     "on": "selected tests",
+     "hot": true,
+     "about": "On each push.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    },
+    {
+     "label": "Full suite",
+     "sym": "clock",
+     "on": "full suite",
+     "about": "Every night, as the safety net.",
+     "sources": [
+      "https://github.com/DiffCI/core",
+      "https://news.ycombinator.com/item?id=50839539"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/DiffCI/core",
+    "https://news.ycombinator.com/item?id=50839539"
+   ],
+   "about": "DiffCI – tells your coding agent which tests a change affects (MIT)"
+  }
+ ],
+ "title": "DiffCI – tells your coding agent which tests a change affects (MIT)",
+ "land": false,
+ "audio": "50839539.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.428,
+    "text": "An agent changes a few lines, and its mistake only shows when the full test suite fails at the CI gate afterwards.",
+    "cues": {
+     "agent": 0.412,
+     "changes a few lines": 0.895,
+     "ci gate": 6.294
+    }
+   },
+   {
+    "start": 8.728,
+    "end": 16.237,
+    "text": "DiffCI tells Claude Code, Codex or Cursor which tests a change affects, and runs them before the push.",
+    "cues": {
+     "a change": 3.996,
+     "diffci": 0,
+     "which tests": 3.162
+    }
+   },
+   {
+    "start": 16.537,
+    "end": 25.156,
+    "text": "When the evidence is clear it runs only the affected tests, and when the evidence is incomplete it falls back to the full suite."
+   },
+   {
+    "start": 25.456,
+    "end": 33.648,
+    "text": "Its own repository runs only the selected tests on each change, with the full suite every night as the safety net.",
+    "cues": {
+     "selected tests": 2.488,
+     "full suite": 4.919
+    }
+   }
+  ]
+ }
+}

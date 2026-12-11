@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50839317",
+ "kicker": "Show HN · HimitsuShell",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A shell script is plain text, so anyone who gets the file can read it, log it or copy it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "shell script",
+     "sym": "file",
+     "on": "shell script",
+     "about": "Plain text commands.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    },
+    {
+     "label": "anyone",
+     "sym": "person",
+     "on": "anyone",
+     "about": "Who gets the file.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    },
+    {
+     "label": "reads it",
+     "sym": "eye",
+     "on": "read it",
+     "hot": true,
+     "about": "Nothing is hidden.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuShell",
+    "https://news.ycombinator.com/item?id=50839317"
+   ],
+   "about": "HimitsuShell – Embedded Shell Interpreter for Script Protection"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "HimitsuShell turns a shell script into one static binary that carries its own embedded interpreter.",
+   "form": "compare",
+   "left": {
+    "label": "Script",
+    "about": "As you wrote it.",
+    "steps": [
+     {
+      "label": "launcher.sh",
+      "about": "Readable text.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuShell",
+       "https://news.ycombinator.com/item?id=50839317"
+      ]
+     },
+     {
+      "label": "system shell",
+      "about": "Runs it, like bash.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuShell",
+       "https://news.ycombinator.com/item?id=50839317"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuShell",
+     "https://news.ycombinator.com/item?id=50839317"
+    ]
+   },
+   "right": {
+    "label": "Binary",
+    "about": "One static file.",
+    "steps": [
+     {
+      "label": "embedded shell",
+      "about": "Its own interpreter.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuShell",
+       "https://news.ycombinator.com/item?id=50839317"
+      ]
+     },
+     {
+      "label": "script inside",
+      "about": "Strings encrypted.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuShell",
+       "https://news.ycombinator.com/item?id=50839317"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuShell",
+     "https://news.ycombinator.com/item?id=50839317"
+    ]
+   },
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuShell",
+    "https://news.ycombinator.com/item?id=50839317"
+   ],
+   "about": "HimitsuShell – Embedded Shell Interpreter for Script Protection"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Because it uses its own interpreter, the script never reaches the system shell, so OS logging and hooking tools do not see it.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "OS logging",
+     "sym": "eye",
+     "on": "OS logging",
+     "about": "auditd and bpftrace.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    },
+    {
+     "label": "system shell",
+     "sym": "terminal",
+     "on": "system shell",
+     "about": "Never given the script.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    },
+    {
+     "label": "embedded shell",
+     "sym": "lock",
+     "on": "its own interpreter",
+     "hot": true,
+     "about": "Runs the script itself.",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuShell",
+    "https://news.ycombinator.com/item?id=50839317"
+   ],
+   "about": "HimitsuShell – Embedded Shell Interpreter for Script Protection"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It also encrypts strings, scrambles control flow, detects debuggers, and can block running after an expiry date.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Against analysis",
+     "about": "Static and dynamic.",
+     "items": [
+      {
+       "label": "encryption",
+       "sym": "lock",
+       "about": "Strings and constants.",
+       "sources": [
+        "https://github.com/HimitsuShell/HimitsuShell",
+        "https://news.ycombinator.com/item?id=50839317"
+       ]
+      },
+      {
+       "label": "debugger check",
+       "sym": "bug",
+       "about": "Watches while running.",
+       "sources": [
+        "https://github.com/HimitsuShell/HimitsuShell",
+        "https://news.ycombinator.com/item?id=50839317"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Against reuse",
+     "about": "Time limit.",
+     "items": [
+      {
+       "label": "expiry date",
+       "sym": "calendar",
+       "about": "Blocks runs after it.",
+       "sources": [
+        "https://github.com/HimitsuShell/HimitsuShell",
+        "https://news.ycombinator.com/item?id=50839317"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuShell",
+      "https://news.ycombinator.com/item?id=50839317"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuShell",
+    "https://news.ycombinator.com/item?id=50839317"
+   ],
+   "about": "HimitsuShell – Embedded Shell Interpreter for Script Protection"
+  }
+ ],
+ "title": "HimitsuShell – Embedded Shell Interpreter for Script Protection",
+ "land": false,
+ "audio": "50839317.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.551,
+    "text": "A shell script is plain text, so anyone who gets the file can read it, log it or copy it.",
+    "cues": {
+     "shell script": 0.478,
+     "anyone": 2.186,
+     "read it": 4.127
+    }
+   },
+   {
+    "start": 6.851,
+    "end": 14.019,
+    "text": "HimitsuShell turns a shell script into one static binary that carries its own embedded interpreter."
+   },
+   {
+    "start": 14.319,
+    "end": 22.916,
+    "text": "Because it uses its own interpreter, the script never reaches the system shell, so OS logging and hooking tools do not see it.",
+    "cues": {
+     "os logging": 5.108,
+     "system shell": 4.056,
+     "its own interpreter": 1.115
+    }
+   },
+   {
+    "start": 23.216,
+    "end": 31.323,
+    "text": "It also encrypts strings, scrambles control flow, detects debuggers, and can block running after an expiry date."
+   }
+  ]
+ }
+}

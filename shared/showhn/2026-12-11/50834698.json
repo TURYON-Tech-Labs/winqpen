@@ -1,0 +1,213 @@
+{
+ "v": 3,
+ "id": "50834698",
+ "kicker": "Show HN · Nova browser engine",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Building a browser engine is a huge job, so its maker gave the whole thing to an A I agent with one prompt.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "one prompt",
+     "sym": "chat",
+     "about": "The only instruction given.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    },
+    {
+     "label": "A I agent",
+     "sym": "agent",
+     "on": "A I agent",
+     "hot": true,
+     "about": "Made every decision itself, including the language.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    },
+    {
+     "label": "engine",
+     "sym": "window",
+     "about": "A browser engine written in Rust.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pahal-desai/BrowserEngineExperiment",
+    "https://news.ycombinator.com/item?id=50834698"
+   ],
+   "about": "Experimenting with agentic AI to create a new browser engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Nova is built from scratch in Rust, and does not fork, embed or wrap Chromium, Gecko or WebKit.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Written here",
+     "about": "Every component is Nova's own.",
+     "items": [
+      {
+       "label": "HTML parser",
+       "sym": "code",
+       "about": "Tokenizer and tree builder.",
+       "sources": [
+        "https://github.com/pahal-desai/BrowserEngineExperiment",
+        "https://news.ycombinator.com/item?id=50834698"
+       ]
+      },
+      {
+       "label": "layout",
+       "sym": "layers",
+       "about": "Box generation.",
+       "sources": [
+        "https://github.com/pahal-desai/BrowserEngineExperiment",
+        "https://news.ycombinator.com/item?id=50834698"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not used",
+     "about": "No existing engine inside.",
+     "items": [
+      {
+       "label": "Chromium",
+       "sym": "browser",
+       "about": "Not forked or wrapped.",
+       "sources": [
+        "https://github.com/pahal-desai/BrowserEngineExperiment",
+        "https://news.ycombinator.com/item?id=50834698"
+       ]
+      },
+      {
+       "label": "WebKit",
+       "sym": "browser",
+       "about": "Not forked or wrapped.",
+       "sources": [
+        "https://github.com/pahal-desai/BrowserEngineExperiment",
+        "https://news.ycombinator.com/item?id=50834698"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pahal-desai/BrowserEngineExperiment",
+    "https://news.ycombinator.com/item?id=50834698"
+   ],
+   "about": "Experimenting with agentic AI to create a new browser engine"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A page is parsed, styled, laid out into boxes, then painted by the render crate.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "render",
+     "sym": "image",
+     "about": "Display list, painting, rasterization.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    },
+    {
+     "label": "layout",
+     "about": "Block and inline layout.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    },
+    {
+     "label": "parse and style",
+     "hot": true,
+     "about": "HTML, CSS, cascade, computed values.",
+     "sources": [
+      "https://github.com/pahal-desai/BrowserEngineExperiment",
+      "https://news.ycombinator.com/item?id=50834698"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pahal-desai/BrowserEngineExperiment",
+    "https://news.ycombinator.com/item?id=50834698"
+   ],
+   "about": "Experimenting with agentic AI to create a new browser engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is early development, aiming first for a minimal rendering engine, with JavaScript marked as future.",
+   "form": "multiples",
+   "n": 10,
+   "odd": [
+    8
+   ],
+   "oddLabel": "JavaScript, later",
+   "shape": "code",
+   "sources": [
+    "https://github.com/pahal-desai/BrowserEngineExperiment",
+    "https://news.ycombinator.com/item?id=50834698"
+   ],
+   "about": "Experimenting with agentic AI to create a new browser engine"
+  }
+ ],
+ "title": "Experimenting with agentic AI to create a new browser engine",
+ "land": false,
+ "audio": "50834698.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.044,
+    "text": "Building a browser engine is a huge job, so its maker gave the whole thing to an A I agent with one prompt.",
+    "cues": {
+     "a i agent": 5.311
+    }
+   },
+   {
+    "start": 8.344,
+    "end": 15.427,
+    "text": "Nova is built from scratch in Rust, and does not fork, embed or wrap Chromium, Gecko or WebKit."
+   },
+   {
+    "start": 15.727,
+    "end": 21.849,
+    "text": "A page is parsed, styled, laid out into boxes, then painted by the render crate."
+   },
+   {
+    "start": 22.149,
+    "end": 29.317,
+    "text": "It is early development, aiming first for a minimal rendering engine, with JavaScript marked as future."
+   }
+  ]
+ }
+}

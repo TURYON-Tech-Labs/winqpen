@@ -1,0 +1,291 @@
+{
+ "v": 3,
+ "id": "50832172",
+ "kicker": "Show HN · Universal Plug In",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Making a plug in for Logic or Ableton means writing, compiling, loading and listening, over and over.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "write",
+     "about": "Edit the code.",
+     "sym": "code",
+     "on": "writing",
+     "sources": [
+      "https://github.com/inkandswitch/universal-plugin",
+      "https://news.ycombinator.com/item?id=50832172"
+     ]
+    },
+    {
+     "label": "compile",
+     "about": "Build it.",
+     "sym": "gear",
+     "on": "compiling",
+     "hot": true,
+     "sources": [
+      "https://github.com/inkandswitch/universal-plugin",
+      "https://news.ycombinator.com/item?id=50832172"
+     ]
+    },
+    {
+     "label": "listen",
+     "about": "Load it and hear the result.",
+     "sym": "sound",
+     "on": "listening",
+     "sources": [
+      "https://github.com/inkandswitch/universal-plugin",
+      "https://news.ycombinator.com/item?id=50832172"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/inkandswitch/universal-plugin",
+    "https://news.ycombinator.com/item?id=50832172"
+   ],
+   "about": "Live-program synths and effects in JavaScript inside Logic and Ableton"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This plug in has a code editor for a window. Type JavaScript, press save, and the sound changes while it plays.",
+   "form": "compare",
+   "left": {
+    "label": "Usual way",
+    "about": "Leave the music tool to build.",
+    "steps": [
+     {
+      "label": "build",
+      "about": "Compile outside the host.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     },
+     {
+      "label": "reload",
+      "about": "Load it again.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/inkandswitch/universal-plugin",
+     "https://news.ycombinator.com/item?id=50832172"
+    ]
+   },
+   "right": {
+    "label": "Inside editor",
+    "about": "The loop is type, save, hear.",
+    "steps": [
+     {
+      "label": "type",
+      "about": "Write JavaScript.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     },
+     {
+      "label": "hear",
+      "about": "The next note sounds new.",
+      "hot": true,
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/inkandswitch/universal-plugin",
+     "https://news.ycombinator.com/item?id=50832172"
+    ]
+   },
+   "sources": [
+    "https://github.com/inkandswitch/universal-plugin",
+    "https://news.ycombinator.com/item?id=50832172"
+   ],
+   "about": "Live-program synths and effects in JavaScript inside Logic and Ableton"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs one JavaScript context that stays alive across saves. A bad save leaves the old version playing, and a watchdog stops infinite loops.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "Plug in",
+    "about": "Runs inside Logic or Ableton.",
+    "parts": [
+     {
+      "label": "editor",
+      "about": "Where you type.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     },
+     {
+      "label": "context",
+      "about": "Where the code lives.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/inkandswitch/universal-plugin",
+     "https://news.ycombinator.com/item?id=50832172"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "JS context",
+    "about": "Kept alive between saves.",
+    "items": [
+     {
+      "label": "old version",
+      "about": "Keeps playing if a save fails.",
+      "hot": true,
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     },
+     {
+      "label": "watchdog",
+      "about": "Catches an infinite loop.",
+      "sources": [
+       "https://github.com/inkandswitch/universal-plugin",
+       "https://news.ycombinator.com/item?id=50832172"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/inkandswitch/universal-plugin",
+     "https://news.ycombinator.com/item?id=50832172"
+    ]
+   },
+   "sources": [
+    "https://github.com/inkandswitch/universal-plugin",
+    "https://news.ycombinator.com/item?id=50832172"
+   ],
+   "about": "Live-program synths and effects in JavaScript inside Logic and Ableton"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is a Mac only Audio Unit, and the Claude helper needs your own Anthropic key.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Needed",
+     "about": "What it asks for.",
+     "items": [
+      {
+       "label": "macOS",
+       "about": "Version twelve or later.",
+       "sym": "laptop",
+       "sources": [
+        "https://github.com/inkandswitch/universal-plugin",
+        "https://news.ycombinator.com/item?id=50832172"
+       ]
+      },
+      {
+       "label": "API key",
+       "about": "Your own, for Claude.",
+       "sym": "key",
+       "hot": true,
+       "sources": [
+        "https://github.com/inkandswitch/universal-plugin",
+        "https://news.ycombinator.com/item?id=50832172"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/inkandswitch/universal-plugin",
+      "https://news.ycombinator.com/item?id=50832172"
+     ]
+    },
+    {
+     "id": "hosts",
+     "label": "Works in",
+     "about": "Hosts that load it.",
+     "items": [
+      {
+       "label": "Logic Pro",
+       "about": "An Audio Unit host.",
+       "sym": "editor",
+       "sources": [
+        "https://github.com/inkandswitch/universal-plugin",
+        "https://news.ycombinator.com/item?id=50832172"
+       ]
+      },
+      {
+       "label": "Ableton Live",
+       "about": "Another host.",
+       "sym": "sound",
+       "sources": [
+        "https://github.com/inkandswitch/universal-plugin",
+        "https://news.ycombinator.com/item?id=50832172"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/inkandswitch/universal-plugin",
+      "https://news.ycombinator.com/item?id=50832172"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/inkandswitch/universal-plugin",
+    "https://news.ycombinator.com/item?id=50832172"
+   ],
+   "about": "Live-program synths and effects in JavaScript inside Logic and Ableton"
+  }
+ ],
+ "title": "Live-program synths and effects in JavaScript inside Logic and Ableton",
+ "audio": "50832172.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.425,
+    "text": "Making a plug in for Logic or Ableton means writing, compiling, loading and listening, over and over.",
+    "cues": {
+     "writing": 2.869,
+     "compiling": 3.387,
+     "listening": 4.936
+    }
+   },
+   {
+    "start": 7.725,
+    "end": 15.789,
+    "text": "This plug in has a code editor for a window. Type JavaScript, press save, and the sound changes while it plays."
+   },
+   {
+    "start": 16.089,
+    "end": 26.927,
+    "text": "It runs one JavaScript context that stays alive across saves. A bad save leaves the old version playing, and a watchdog stops infinite loops."
+   },
+   {
+    "start": 27.227,
+    "end": 32.88,
+    "text": "It is a Mac only Audio Unit, and the Claude helper needs your own Anthropic key."
+   }
+  ]
+ },
+ "land": false
+}

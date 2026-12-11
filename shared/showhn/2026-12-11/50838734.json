@@ -1,0 +1,241 @@
+{
+ "v": 3,
+ "id": "50838734",
+ "kicker": "Show HN · Skillc",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An agent often repeats the same chain of tool calls: create an issue, insert a row, post a message.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "create issue",
+     "sym": "bug",
+     "on": "create an issue",
+     "about": "First tool call.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    },
+    {
+     "label": "insert row",
+     "sym": "db",
+     "on": "insert a row",
+     "about": "Second tool call.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    },
+    {
+     "label": "post message",
+     "sym": "chat",
+     "on": "post a message",
+     "about": "Third tool call.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/bleedZzzz/skillc",
+    "https://news.ycombinator.com/item?id=50838734"
+   ],
+   "about": "Skillc – Pure-Rust trace-JIT compiler for MCP tool chains to WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Skillc sits between the agent and its tool servers. Runs one and two are recorded; on the third match it promotes the chain.",
+   "form": "compare",
+   "left": {
+    "label": "Runs one, two",
+    "about": "Only recorded.",
+    "steps": [
+     {
+      "label": "Run one",
+      "about": "Trace recorded.",
+      "sources": [
+       "https://github.com/bleedZzzz/skillc",
+       "https://news.ycombinator.com/item?id=50838734"
+      ]
+     },
+     {
+      "label": "Run two",
+      "about": "No promotion yet.",
+      "sources": [
+       "https://github.com/bleedZzzz/skillc",
+       "https://news.ycombinator.com/item?id=50838734"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/bleedZzzz/skillc",
+     "https://news.ycombinator.com/item?id=50838734"
+    ]
+   },
+   "right": {
+    "label": "Third match",
+    "about": "The chain is promoted.",
+    "steps": [
+     {
+      "label": "Compile",
+      "about": "Built into WebAssembly.",
+      "sources": [
+       "https://github.com/bleedZzzz/skillc",
+       "https://news.ycombinator.com/item?id=50838734"
+      ]
+     },
+     {
+      "label": "Fast path",
+      "about": "Offered as one tool.",
+      "sources": [
+       "https://github.com/bleedZzzz/skillc",
+       "https://news.ycombinator.com/item?id=50838734"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/bleedZzzz/skillc",
+     "https://news.ycombinator.com/item?id=50838734"
+    ]
+   },
+   "sources": [
+    "https://github.com/bleedZzzz/skillc",
+    "https://news.ycombinator.com/item?id=50838734"
+   ],
+   "about": "Skillc – Pure-Rust trace-JIT compiler for MCP tool chains to WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It lifts the values into a data flow, builds the module in memory, checks by replay that it matches, and seals it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "data flow",
+     "sym": "loop",
+     "on": "lifts the values",
+     "about": "Literals become symbols.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    },
+    {
+     "label": "module",
+     "sym": "binary",
+     "on": "builds the module",
+     "about": "Built in memory.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    },
+    {
+     "label": "replay check",
+     "sym": "check",
+     "on": "checks by replay",
+     "hot": true,
+     "about": "Exact match required.",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/bleedZzzz/skillc",
+    "https://news.ycombinator.com/item?id=50838734"
+   ],
+   "about": "Skillc – Pure-Rust trace-JIT compiler for MCP tool chains to WASM"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In its demo the warm run took under half a millisecond against thirty eight for the cold one, and a schema change backed it out.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "cold run",
+     "on": "thirty eight",
+     "about": "Engine start and compile.",
+     "value": 38.5,
+     "show": "38.5 ms",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    },
+    {
+     "label": "warm run",
+     "on": "half a millisecond",
+     "about": "Cached, execute only.",
+     "value": 0.423,
+     "show": "0.42 ms",
+     "sources": [
+      "https://github.com/bleedZzzz/skillc",
+      "https://news.ycombinator.com/item?id=50838734"
+     ]
+    }
+   ],
+   "label": "run time",
+   "sources": [
+    "https://github.com/bleedZzzz/skillc",
+    "https://news.ycombinator.com/item?id=50838734"
+   ],
+   "about": "Skillc – Pure-Rust trace-JIT compiler for MCP tool chains to WASM"
+  }
+ ],
+ "title": "Skillc – Pure-Rust trace-JIT compiler for MCP tool chains to WASM",
+ "land": false,
+ "audio": "50838734.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.703,
+    "text": "An agent often repeats the same chain of tool calls: create an issue, insert a row, post a message.",
+    "cues": {
+     "create an issue": 3.536,
+     "insert a row": 4.727,
+     "post a message": 6.087
+    }
+   },
+   {
+    "start": 8.003,
+    "end": 16.429,
+    "text": "Skillc sits between the agent and its tool servers. Runs one and two are recorded; on the third match it promotes the chain."
+   },
+   {
+    "start": 16.729,
+    "end": 24.473,
+    "text": "It lifts the values into a data flow, builds the module in memory, checks by replay that it matches, and seals it.",
+    "cues": {
+     "lifts the values": 0.327,
+     "builds the module": 2.331,
+     "checks by replay": 4.43
+    }
+   },
+   {
+    "start": 24.773,
+    "end": 32.816,
+    "text": "In its demo the warm run took under half a millisecond against thirty eight for the cold one, and a schema change backed it out.",
+    "cues": {
+     "thirty eight": 3.85,
+     "half a millisecond": 2.228
+    }
+   }
+  ]
+ }
+}

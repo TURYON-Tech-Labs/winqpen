@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50841715",
+ "kicker": "Show HN · Tellable",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A textbook PDF or a scanned handout is hard to study on a bus. Your eyes lose the place, and your mind drifts.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "PDF or scan",
+     "about": "Textbook, handout.",
+     "sym": "page",
+     "on": "textbook PDF",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "on the move",
+     "about": "Bus or a walk.",
+     "sym": "car",
+     "on": "bus",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "lost place",
+     "about": "Eyes drift off.",
+     "sym": "eye",
+     "on": "lose the place",
+     "hot": true,
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.getmakingthings.com/tellable/",
+    "https://news.ycombinator.com/item?id=50841715"
+   ],
+   "about": "Tellable – Offline read-aloud for PDFs and scans on iPhone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Tellable reads documents aloud on iPhone and iPad, lighting each word as it is spoken, then makes summaries, questions and flashcards.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "document",
+     "about": "PDFs, scans, articles.",
+     "sym": "file",
+     "on": "documents",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "Tellable",
+     "about": "Reads aloud, word lit.",
+     "sym": "sound",
+     "on": "Tellable",
+     "hot": true,
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "flashcards",
+     "about": "Questions and summaries.",
+     "sym": "checklist",
+     "on": "flashcards",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.getmakingthings.com/tellable/",
+    "https://news.ycombinator.com/item?id=50841715"
+   ],
+   "about": "Tellable – Offline read-aloud for PDFs and scans on iPhone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It all runs on your device. Reading aloud works offline, and the study help comes from Apple Intelligence, also on the device.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "reader",
+     "about": "Natural voice, words highlighted.",
+     "sym": "sound",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "Apple Intelligence",
+     "about": "Summaries, questions, flashcards.",
+     "sym": "model",
+     "hot": true,
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "label": "your device",
+     "about": "Offline and private.",
+     "sym": "phone",
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.getmakingthings.com/tellable/",
+    "https://news.ycombinator.com/item?id=50841715"
+   ],
+   "about": "Tellable – Offline read-aloud for PDFs and scans on iPhone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The catch is the requirements. Five documents are free, and summaries and flashcards need Apple Intelligence on iOS twenty six.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Everywhere",
+     "about": "Reading aloud.",
+     "items": [
+      {
+       "label": "read aloud",
+       "about": "Works offline.",
+       "sym": "sound",
+       "sources": [
+        "https://www.getmakingthings.com/tellable/",
+        "https://news.ycombinator.com/item?id=50841715"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Newer phones only",
+     "about": "Study help.",
+     "items": [
+      {
+       "label": "summaries",
+       "about": "Needs Apple Intelligence.",
+       "sym": "model",
+       "sources": [
+        "https://www.getmakingthings.com/tellable/",
+        "https://news.ycombinator.com/item?id=50841715"
+       ]
+      },
+      {
+       "label": "flashcards",
+       "about": "On iOS twenty six.",
+       "sym": "checklist",
+       "sources": [
+        "https://www.getmakingthings.com/tellable/",
+        "https://news.ycombinator.com/item?id=50841715"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.getmakingthings.com/tellable/",
+      "https://news.ycombinator.com/item?id=50841715"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.getmakingthings.com/tellable/",
+    "https://news.ycombinator.com/item?id=50841715"
+   ],
+   "about": "Tellable – Offline read-aloud for PDFs and scans on iPhone"
+  }
+ ],
+ "title": "Tellable – Offline read-aloud for PDFs and scans on iPhone",
+ "land": false,
+ "audio": "50841715.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.62,
+    "text": "A textbook PDF or a scanned handout is hard to study on a bus. Your eyes lose the place, and your mind drifts.",
+    "cues": {
+     "textbook pdf": 0.478,
+     "bus": 4.112,
+     "lose the place": 5.402
+    }
+   },
+   {
+    "start": 8.92,
+    "end": 18.947,
+    "text": "Tellable reads documents aloud on iPhone and iPad, lighting each word as it is spoken, then makes summaries, questions and flashcards.",
+    "cues": {
+     "documents": 1.01,
+     "tellable": 0,
+     "flashcards": 8.975
+    }
+   },
+   {
+    "start": 19.247,
+    "end": 28.377,
+    "text": "It all runs on your device. Reading aloud works offline, and the study help comes from Apple Intelligence, also on the device."
+   },
+   {
+    "start": 28.677,
+    "end": 38.107,
+    "text": "The catch is the requirements. Five documents are free, and summaries and flashcards need Apple Intelligence on iOS twenty six."
+   }
+  ]
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "v": 3,
+ "id": "50849359",
+ "kicker": "Show HN · Mirabase",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Many agents working together each hold part of the picture, and none has the right context for the task.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "many agents",
+     "sym": "agent",
+     "about": "Several agents share one job.",
+     "on": "Many agents",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "scattered context",
+     "sym": "file",
+     "about": "Files, chats and memories everywhere.",
+     "on": "part of the picture",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "wrong context",
+     "sym": "warning",
+     "about": "Too much or too little.",
+     "on": "right context",
+     "hot": true,
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mirabase/mirabase",
+    "https://news.ycombinator.com/item?id=50849359"
+   ],
+   "about": "Mirabase – Dropbox for Agents is now open source"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Mirabase is an open source store that gives agents versioned files, a knowledge base and long term memory with one key.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "files",
+     "sym": "file",
+     "about": "Every change is a version.",
+     "on": "versioned files",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "knowledge",
+     "sym": "book",
+     "about": "Parsed and searchable by meaning.",
+     "on": "knowledge base",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "memory",
+     "sym": "memory",
+     "about": "Each cites its source.",
+     "on": "long term memory",
+     "hot": true,
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mirabase/mirabase",
+    "https://news.ycombinator.com/item?id=50849359"
+   ],
+   "about": "Mirabase – Dropbox for Agents is now open source"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A context compiler returns the passages and memories a task needs, with sources, inside a token budget.",
+   "form": "flow",
+   "board": true,
+   "via": [
+    "pick",
+    "send"
+   ],
+   "steps": [
+    {
+     "label": "a task",
+     "sym": "checklist",
+     "about": "What the agent must do.",
+     "on": "a task",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "compiler",
+     "sym": "filter",
+     "about": "Picks what fits the budget.",
+     "on": "context compiler",
+     "hot": true,
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    },
+    {
+     "label": "context",
+     "sym": "page",
+     "about": "Passages and memories, with sources.",
+     "on": "with sources",
+     "sources": [
+      "https://github.com/mirabase/mirabase",
+      "https://news.ycombinator.com/item?id=50849359"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/mirabase/mirabase",
+    "https://news.ycombinator.com/item?id=50849359"
+   ],
+   "about": "Mirabase – Dropbox for Agents is now open source"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On one benchmark its maker measured eighty two percent fewer input tokens than the whole conversation, at ninety six percent of its accuracy.",
+   "form": "compare",
+   "left": {
+    "label": "Whole chat",
+    "about": "Everything sent.",
+    "steps": [
+     {
+      "label": "all tokens",
+      "about": "The full conversation.",
+      "sources": [
+       "https://github.com/mirabase/mirabase",
+       "https://news.ycombinator.com/item?id=50849359"
+      ]
+     },
+     {
+      "label": "full accuracy",
+      "about": "The baseline.",
+      "sources": [
+       "https://github.com/mirabase/mirabase",
+       "https://news.ycombinator.com/item?id=50849359"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/mirabase/mirabase",
+     "https://news.ycombinator.com/item?id=50849359"
+    ]
+   },
+   "right": {
+    "label": "Compiled",
+    "about": "What Mirabase sends.",
+    "steps": [
+     {
+      "label": "82% fewer",
+      "about": "Input tokens saved.",
+      "hot": true,
+      "sources": [
+       "https://github.com/mirabase/mirabase",
+       "https://news.ycombinator.com/item?id=50849359"
+      ]
+     },
+     {
+      "label": "96% accuracy",
+      "about": "Of the baseline.",
+      "sources": [
+       "https://github.com/mirabase/mirabase",
+       "https://news.ycombinator.com/item?id=50849359"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/mirabase/mirabase",
+     "https://news.ycombinator.com/item?id=50849359"
+    ]
+   },
+   "sources": [
+    "https://github.com/mirabase/mirabase",
+    "https://news.ycombinator.com/item?id=50849359"
+   ],
+   "about": "Mirabase – Dropbox for Agents is now open source"
+  }
+ ],
+ "title": "Mirabase – Dropbox for Agents is now open source",
+ "land": false,
+ "audio": "50849359.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.148,
+    "text": "Many agents working together each hold part of the picture, and none has the right context for the task.",
+    "cues": {
+     "many agents": 0,
+     "part of the picture": 2.425,
+     "right context": 4.259
+    }
+   },
+   {
+    "start": 7.448,
+    "end": 16.131,
+    "text": "Mirabase is an open source store that gives agents versioned files, a knowledge base and long term memory with one key.",
+    "cues": {
+     "versioned files": 3.237,
+     "knowledge base": 4.719,
+     "long term memory": 6.019
+    }
+   },
+   {
+    "start": 16.431,
+    "end": 24.452,
+    "text": "A context compiler returns the passages and memories a task needs, with sources, inside a token budget.",
+    "cues": {
+     "a task": 3.797,
+     "context compiler": 0.478,
+     "with sources": 5.012
+    }
+   },
+   {
+    "start": 24.752,
+    "end": 34.267,
+    "text": "On one benchmark its maker measured eighty two percent fewer input tokens than the whole conversation, at ninety six percent of its accuracy."
+   }
+  ]
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "v": 3,
+ "id": "50839450",
+ "kicker": "Show HN · SaintStack",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Coding agents forget. Each new session they re read your rules and rediscover how the code connects.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "Coding agents",
+     "about": "A coding agent starting a session.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "your rules",
+     "sym": "book",
+     "on": "your rules",
+     "about": "Conventions and style, read again.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "forgets",
+     "sym": "loop",
+     "on": "forget",
+     "hot": true,
+     "about": "Last session's progress is gone.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/The-Saintdev/Saintstack",
+    "https://news.ycombinator.com/item?id=50839450"
+   ],
+   "about": "SaintStack, shared memory for coding agents over MCP"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Claude Code, Codex and Antigravity all share one memory server, SaintStack, reached over M C P.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agents",
+     "sym": "agent",
+     "on": "Claude Code, Codex and Antigravity",
+     "about": "Claude Code, Codex and Antigravity.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "SaintStack",
+     "sym": "server",
+     "on": "SaintStack",
+     "hot": true,
+     "about": "The shared memory server.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "Postgres",
+     "sym": "db",
+     "about": "Neon holds the records.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/The-Saintdev/Saintstack",
+    "https://news.ycombinator.com/item?id=50839450"
+   ],
+   "about": "SaintStack, shared memory for coding agents over MCP"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It keeps small records of decisions, conventions, code maps and session handovers, found with Postgres full text search.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "full text search",
+     "on": "Postgres full text search",
+     "hot": true,
+     "about": "Postgres search, no embeddings.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "small records",
+     "on": "small records of decisions",
+     "about": "About one or two kilobytes each.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "label": "Neon Postgres",
+     "about": "The database underneath.",
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/The-Saintdev/Saintstack",
+    "https://news.ycombinator.com/item?id=50839450"
+   ],
+   "about": "SaintStack, shared memory for coding agents over MCP"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says it fits free tiers: Neon's one gigabyte of storage and Cloudflare Workers' one hundred thousand requests a day.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "neon",
+     "label": "Neon free tier",
+     "about": "The database side.",
+     "items": [
+      {
+       "label": "1 GB",
+       "sym": "disk",
+       "on": "one gigabyte of storage",
+       "about": "Free Postgres storage.",
+       "sources": [
+        "https://github.com/The-Saintdev/Saintstack",
+        "https://news.ycombinator.com/item?id=50839450"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    },
+    {
+     "id": "cf",
+     "label": "Workers free tier",
+     "about": "The gateway side.",
+     "items": [
+      {
+       "label": "100,000 a day",
+       "sym": "api",
+       "on": "one hundred thousand requests a day",
+       "hot": true,
+       "about": "Requests allowed.",
+       "sources": [
+        "https://github.com/The-Saintdev/Saintstack",
+        "https://news.ycombinator.com/item?id=50839450"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/The-Saintdev/Saintstack",
+      "https://news.ycombinator.com/item?id=50839450"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/The-Saintdev/Saintstack",
+    "https://news.ycombinator.com/item?id=50839450"
+   ],
+   "about": "SaintStack, shared memory for coding agents over MCP"
+  }
+ ],
+ "title": "SaintStack, shared memory for coding agents over MCP",
+ "land": false,
+ "audio": "50839450.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.7,
+    "text": "Coding agents forget. Each new session they re read your rules and rediscover how the code connects.",
+    "cues": {
+     "coding agents": 0,
+     "your rules": 3.38,
+     "forget": 1.019
+    }
+   },
+   {
+    "start": 7,
+    "end": 14.424,
+    "text": "Claude Code, Codex and Antigravity all share one memory server, SaintStack, reached over M C P.",
+    "cues": {
+     "claude code, codex and antigravity": 0,
+     "saintstack": 4.503
+    }
+   },
+   {
+    "start": 14.724,
+    "end": 23.193,
+    "text": "It keeps small records of decisions, conventions, code maps and session handovers, found with Postgres full text search.",
+    "cues": {
+     "postgres full text search": 6.472,
+     "small records of decisions": 0.81
+    }
+   },
+   {
+    "start": 23.493,
+    "end": 32.645,
+    "text": "Its maker says it fits free tiers: Neon's one gigabyte of storage and Cloudflare Workers' one hundred thousand requests a day.",
+    "cues": {
+     "one gigabyte of storage": 3.134,
+     "one hundred thousand requests a day": 6.321
+    }
+   }
+  ]
+ }
+}

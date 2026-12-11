@@ -1,0 +1,251 @@
+{
+ "v": 3,
+ "id": "50838663",
+ "kicker": "Show HN · SecMOMO",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Several AI agents run on one computer, each with its own model and tools, and it is hard to see what they did.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agents",
+     "sym": "agent",
+     "on": "AI agents",
+     "about": "Several at once.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "tools",
+     "sym": "tool",
+     "on": "tools",
+     "about": "Skills and MCP.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "hard to see",
+     "hot": true,
+     "about": "Wanting a record.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    }
+   ],
+   "sources": [
+    "https://secmomo.fangcunleap.com/",
+    "https://news.ycombinator.com/item?id=50838663"
+   ],
+   "about": "We ended the chaos of running multiple local AI agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "SecMOMO is a desktop app that lists your agents, records their tasks, and lets each one use a different model.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Agents",
+     "sym": "agent",
+     "on": "agents",
+     "about": "Skills and MCP too.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "SecMOMO",
+     "sym": "shield",
+     "on": "SecMOMO",
+     "hot": true,
+     "about": "Records and manages.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "Models",
+     "sym": "model",
+     "on": "different model",
+     "about": "One per agent tool.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    }
+   ],
+   "sources": [
+    "https://secmomo.fangcunleap.com/",
+    "https://news.ycombinator.com/item?id=50838663"
+   ],
+   "about": "We ended the chaos of running multiple local AI agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Before a request goes to the model, SecMOMO checks it, and a request containing an API key is blocked.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "request",
+     "sym": "packet",
+     "on": "request",
+     "about": "Prompt to the model.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "check",
+     "sym": "filter",
+     "on": "checks it",
+     "about": "Key rules.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    },
+    {
+     "label": "blocked",
+     "sym": "lock",
+     "on": "API key is blocked",
+     "hot": true,
+     "about": "Holds an API key.",
+     "sources": [
+      "https://secmomo.fangcunleap.com/",
+      "https://news.ycombinator.com/item?id=50838663"
+     ]
+    }
+   ],
+   "sources": [
+    "https://secmomo.fangcunleap.com/",
+    "https://news.ycombinator.com/item?id=50838663"
+   ],
+   "about": "We ended the chaos of running multiple local AI agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It also shows usage in a dock on the screen edge or a draggable floating ball, with a small octopus pet.",
+   "form": "compare",
+   "left": {
+    "label": "Island",
+    "about": "Docks top or side.",
+    "steps": [
+     {
+      "label": "Docked",
+      "about": "Screen edge.",
+      "sources": [
+       "https://secmomo.fangcunleap.com/",
+       "https://news.ycombinator.com/item?id=50838663"
+      ]
+     },
+     {
+      "label": "Sessions",
+      "about": "Shown inside.",
+      "sources": [
+       "https://secmomo.fangcunleap.com/",
+       "https://news.ycombinator.com/item?id=50838663"
+      ]
+     }
+    ],
+    "sources": [
+     "https://secmomo.fangcunleap.com/",
+     "https://news.ycombinator.com/item?id=50838663"
+    ]
+   },
+   "right": {
+    "label": "Floating ball",
+    "about": "Draggable.",
+    "steps": [
+     {
+      "label": "Moves",
+      "about": "To the other side.",
+      "sources": [
+       "https://secmomo.fangcunleap.com/",
+       "https://news.ycombinator.com/item?id=50838663"
+      ]
+     },
+     {
+      "label": "Usage",
+      "about": "Token use at a glance.",
+      "sources": [
+       "https://secmomo.fangcunleap.com/",
+       "https://news.ycombinator.com/item?id=50838663"
+      ]
+     }
+    ],
+    "sources": [
+     "https://secmomo.fangcunleap.com/",
+     "https://news.ycombinator.com/item?id=50838663"
+    ]
+   },
+   "sources": [
+    "https://secmomo.fangcunleap.com/",
+    "https://news.ycombinator.com/item?id=50838663"
+   ],
+   "about": "We ended the chaos of running multiple local AI agents"
+  }
+ ],
+ "title": "We ended the chaos of running multiple local AI agents",
+ "land": false,
+ "audio": "50838663.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.215,
+    "text": "Several AI agents run on one computer, each with its own model and tools, and it is hard to see what they did.",
+    "cues": {
+     "ai agents": 0.652,
+     "tools": 4.71,
+     "hard to see": 6.347
+    }
+   },
+   {
+    "start": 8.515,
+    "end": 16.131,
+    "text": "SecMOMO is a desktop app that lists your agents, records their tasks, and lets each one use a different model.",
+    "cues": {
+     "agents": 2.625,
+     "secmomo": 0,
+     "different model": 6.523
+    }
+   },
+   {
+    "start": 16.431,
+    "end": 23.94,
+    "text": "Before a request goes to the model, SecMOMO checks it, and a request containing an API key is blocked.",
+    "cues": {
+     "request": 0.878,
+     "checks it": 2.969,
+     "api key is blocked": 5.454
+    }
+   },
+   {
+    "start": 24.24,
+    "end": 31.835,
+    "text": "It also shows usage in a dock on the screen edge or a draggable floating ball, with a small octopus pet."
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50835189",
+ "kicker": "Show HN · eBPF tracing",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, a guide to tracing Linux kernel performance with eBPF and XDP packet filtering.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "An engineer tuning a Linux server.",
+     "sources": [
+      "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+      "https://news.ycombinator.com/item?id=50835189"
+     ]
+    },
+    {
+     "label": "eBPF",
+     "sym": "kernel",
+     "on": "eBPF",
+     "about": "Programs that run inside the kernel.",
+     "sources": [
+      "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+      "https://news.ycombinator.com/item?id=50835189"
+     ]
+    },
+    {
+     "label": "tracing",
+     "sym": "eye",
+     "hot": true,
+     "about": "Watching packets, sockets and memory.",
+     "sources": [
+      "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+      "https://news.ycombinator.com/item?id=50835189"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+    "https://news.ycombinator.com/item?id=50835189"
+   ],
+   "about": "Production eBPF and XDP Tracing Toolkit for Linux Kernel Performance"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its first chapter covers the verifier, which symbolically runs every instruction of a program before it is compiled.",
+   "form": "zoom",
+   "whole": {
+    "label": "Loading eBPF",
+    "about": "A program enters the kernel.",
+    "parts": [
+     {
+      "label": "verifier",
+      "about": "Checks the program first.",
+      "sources": [
+       "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+       "https://news.ycombinator.com/item?id=50835189"
+      ]
+     },
+     {
+      "label": "compiler",
+      "about": "JIT compilation comes after.",
+      "sources": [
+       "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+       "https://news.ycombinator.com/item?id=50835189"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+     "https://news.ycombinator.com/item?id=50835189"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Verifier",
+    "about": "A static analysis pass.",
+    "items": [
+     {
+      "label": "symbolic run",
+      "hot": true,
+      "about": "Walks the whole instruction graph.",
+      "sources": [
+       "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+       "https://news.ycombinator.com/item?id=50835189"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+     "https://news.ycombinator.com/item?id=50835189"
+    ]
+   },
+   "sources": [
+    "https://github.com/grfdsasdvef/awesome-ebpf-linux-tracing",
+    "https://news.ycombinator.com/item?id=50835189"
+   ],
+   "about": "Production eBPF and XDP Tracing Toolkit for Linux Kernel Performance"
+  }
+ ],
+ "title": "Production eBPF and XDP Tracing Toolkit for Linux Kernel Performance",
+ "land": false,
+ "audio": "50835189.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.087,
+    "text": "By its title, a guide to tracing Linux kernel performance with eBPF and XDP packet filtering.",
+    "cues": {
+     "ebpf": 4.038
+    }
+   },
+   {
+    "start": 8.387,
+    "end": 16.088,
+    "text": "Its first chapter covers the verifier, which symbolically runs every instruction of a program before it is compiled."
+   }
+  ]
+ }
+}

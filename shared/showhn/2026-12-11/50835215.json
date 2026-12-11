@@ -1,0 +1,255 @@
+{
+ "v": 3,
+ "id": "50835215",
+ "kicker": "Show HN · EtherPK flashcards",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You read a note or a PDF, and soon the facts fade from memory. Spaced repetition is the cure.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "A reader.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "note",
+     "sym": "page",
+     "on": "note",
+     "about": "A note, PDF or book.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "fading fact",
+     "sym": "memory",
+     "on": "fade",
+     "hot": true,
+     "about": "Forgetting sets in soon.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    }
+   ],
+   "sources": [
+    "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+    "https://news.ycombinator.com/item?id=50835215"
+   ],
+   "about": "Spaced Repetition in EtherPK - Learning from Flashcards from Your Notes"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "EtherPK now has flashcards, made right inside your markdown notes or while you read a PDF or book.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "notes",
+     "sym": "editor",
+     "on": "markdown notes",
+     "about": "Markdown notes.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "flashcards",
+     "sym": "checklist",
+     "on": "flashcards",
+     "hot": true,
+     "about": "Made in place.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "PDF or book",
+     "sym": "book",
+     "on": "PDF or book",
+     "about": "Cards while reading.",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    }
+   ],
+   "sources": [
+    "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+    "https://news.ycombinator.com/item?id=50835215"
+   ],
+   "about": "Spaced Repetition in EtherPK - Learning from Flashcards from Your Notes"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Add Flashcard to a block, and it asks you again after longer gaps, for example one day, one week, one month.",
+   "form": "quantity",
+   "label": "days between asks",
+   "items": [
+    {
+     "label": "one day",
+     "on": "one day",
+     "about": "First review.",
+     "value": 1,
+     "show": "1 day",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "one week",
+     "on": "one week",
+     "about": "Second.",
+     "value": 7,
+     "show": "1 week",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    },
+    {
+     "label": "one month",
+     "on": "one month",
+     "hot": true,
+     "about": "Longer still.",
+     "value": 30,
+     "show": "1 month",
+     "sources": [
+      "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+      "https://news.ycombinator.com/item?id=50835215"
+     ]
+    }
+   ],
+   "sources": [
+    "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+    "https://news.ycombinator.com/item?id=50835215"
+   ],
+   "about": "Spaced Repetition in EtherPK - Learning from Flashcards from Your Notes"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The aim is to ask right before you forget, spending more time on hard facts and less on ones you know.",
+   "form": "compare",
+   "left": {
+    "label": "Hard facts",
+    "about": "More of your time.",
+    "steps": [
+     {
+      "label": "asked often",
+      "about": "Reviewed again soon.",
+      "sources": [
+       "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+       "https://news.ycombinator.com/item?id=50835215"
+      ]
+     },
+     {
+      "label": "slow to stick",
+      "about": "Needs effort to recall.",
+      "sources": [
+       "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+       "https://news.ycombinator.com/item?id=50835215"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+     "https://news.ycombinator.com/item?id=50835215"
+    ]
+   },
+   "right": {
+    "label": "Known facts",
+    "about": "Less of your time.",
+    "steps": [
+     {
+      "label": "asked rarely",
+      "about": "Gaps grow longer.",
+      "sources": [
+       "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+       "https://news.ycombinator.com/item?id=50835215"
+      ]
+     },
+     {
+      "label": "already stored",
+      "about": "Long-term memory.",
+      "sources": [
+       "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+       "https://news.ycombinator.com/item?id=50835215"
+      ]
+     }
+    ],
+    "sources": [
+     "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+     "https://news.ycombinator.com/item?id=50835215"
+    ]
+   },
+   "sources": [
+    "https://blog.etherpk.com/spaced-repetition-in-etherpk-learning-from-flashcards-from-your-own-notes",
+    "https://news.ycombinator.com/item?id=50835215"
+   ],
+   "about": "Spaced Repetition in EtherPK - Learning from Flashcards from Your Notes"
+  }
+ ],
+ "title": "Spaced Repetition in EtherPK - Learning from Flashcards from Your Notes",
+ "land": false,
+ "audio": "50835215.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.425,
+    "text": "You read a note or a PDF, and soon the facts fade from memory. Spaced repetition is the cure.",
+    "cues": {
+     "you": 0,
+     "note": 1,
+     "fade": 3.101
+    }
+   },
+   {
+    "start": 7.725,
+    "end": 15.405,
+    "text": "EtherPK now has flashcards, made right inside your markdown notes or while you read a PDF or book.",
+    "cues": {
+     "markdown notes": 3.737,
+     "flashcards": 1.56,
+     "pdf or book": 6.347
+    }
+   },
+   {
+    "start": 15.705,
+    "end": 23.364,
+    "text": "Add Flashcard to a block, and it asks you again after longer gaps, for example one day, one week, one month.",
+    "cues": {
+     "one day": 5.21,
+     "one week": 5.997,
+     "one month": 6.812
+    }
+   },
+   {
+    "start": 23.664,
+    "end": 30.427,
+    "text": "The aim is to ask right before you forget, spending more time on hard facts and less on ones you know."
+   }
+  ]
+ }
+}

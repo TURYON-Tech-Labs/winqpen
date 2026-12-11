@@ -1,0 +1,139 @@
+{
+ "v": 3,
+ "id": "50838828",
+ "kicker": "Show HN · CurarDatos",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, CurarDatos catalogs all your drives and finds duplicate files, all locally on your own machine.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "your drives",
+     "about": "Many disks.",
+     "sym": "disk",
+     "on": "all your drives",
+     "sources": [
+      "https://curardatos.com/en/descargar/",
+      "https://news.ycombinator.com/item?id=50838828"
+     ]
+    },
+    {
+     "label": "CurarDatos",
+     "about": "Catalogs them locally.",
+     "sym": "search",
+     "on": "CurarDatos",
+     "hot": true,
+     "sources": [
+      "https://curardatos.com/en/descargar/",
+      "https://news.ycombinator.com/item?id=50838828"
+     ]
+    },
+    {
+     "label": "duplicates",
+     "about": "Copies of files.",
+     "sym": "file",
+     "on": "duplicate files",
+     "sources": [
+      "https://curardatos.com/en/descargar/",
+      "https://news.ycombinator.com/item?id=50838828"
+     ]
+    }
+   ],
+   "sources": [
+    "https://curardatos.com/en/descargar/",
+    "https://news.ycombinator.com/item?id=50838828"
+   ],
+   "about": "CurarDatos – Catalog all your drives and find duplicate files locally"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page is a download guide for Windows and macOS, and offers a thirty day free trial with no card and no account.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Offered",
+     "about": "On the page.",
+     "items": [
+      {
+       "label": "free trial",
+       "about": "Thirty days.",
+       "sym": "calendar",
+       "sources": [
+        "https://curardatos.com/en/descargar/",
+        "https://news.ycombinator.com/item?id=50838828"
+       ]
+      },
+      {
+       "label": "Windows, macOS",
+       "about": "Two systems.",
+       "sym": "laptop",
+       "sources": [
+        "https://curardatos.com/en/descargar/",
+        "https://news.ycombinator.com/item?id=50838828"
+       ]
+      }
+     ],
+     "sources": [
+      "https://curardatos.com/en/descargar/",
+      "https://news.ycombinator.com/item?id=50838828"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not needed",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "card",
+       "about": "No card or account.",
+       "sym": "coin",
+       "sources": [
+        "https://curardatos.com/en/descargar/",
+        "https://news.ycombinator.com/item?id=50838828"
+       ]
+      }
+     ],
+     "sources": [
+      "https://curardatos.com/en/descargar/",
+      "https://news.ycombinator.com/item?id=50838828"
+     ]
+    }
+   ],
+   "sources": [
+    "https://curardatos.com/en/descargar/",
+    "https://news.ycombinator.com/item?id=50838828"
+   ],
+   "about": "CurarDatos – Catalog all your drives and find duplicate files locally"
+  }
+ ],
+ "title": "CurarDatos – Catalog all your drives and find duplicate files locally",
+ "land": false,
+ "audio": "50838828.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.705,
+    "text": "By its title, CurarDatos catalogs all your drives and finds duplicate files, all locally on your own machine.",
+    "cues": {
+     "all your drives": 2.594,
+     "curardatos": 1.048,
+     "duplicate files": 4.319
+    }
+   },
+   {
+    "start": 9.005,
+    "end": 17.453,
+    "text": "The page is a download guide for Windows and macOS, and offers a thirty day free trial with no card and no account."
+   }
+  ]
+ }
+}

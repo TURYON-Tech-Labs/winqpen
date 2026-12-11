@@ -1,0 +1,270 @@
+{
+ "v": 3,
+ "id": "50836881",
+ "kicker": "Show HN · Sokak Lezzeti",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Ferit lost his office job to a robot, and is left with a hot dog cart in Istanbul.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "office job",
+     "sym": "building",
+     "on": "office job",
+     "about": "What Ferit used to have.",
+     "sources": [
+      "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+      "https://news.ycombinator.com/item?id=50836881"
+     ]
+    },
+    {
+     "label": "robot",
+     "sym": "robot",
+     "on": "a robot",
+     "about": "It took the job.",
+     "sources": [
+      "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+      "https://news.ycombinator.com/item?id=50836881"
+     ]
+    },
+    {
+     "label": "hot dog cart",
+     "sym": "truck",
+     "on": "hot dog cart",
+     "hot": true,
+     "about": "All he has now, with no engine.",
+     "sources": [
+      "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+      "https://news.ycombinator.com/item?id=50836881"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+    "https://news.ycombinator.com/item?id=50836881"
+   ],
+   "about": "Street Vendor of Our Childhood"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Hit the day's target and you move on; miss it and you open the same day again tomorrow.",
+   "form": "compare",
+   "left": {
+    "label": "Hit target",
+    "about": "The day ends well.",
+    "steps": [
+     {
+      "label": "Target met",
+      "about": "Reached in three minutes.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     },
+     {
+      "label": "Next day",
+      "about": "The story moves on.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     }
+    ],
+    "sources": [
+     "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+     "https://news.ycombinator.com/item?id=50836881"
+    ]
+   },
+   "right": {
+    "label": "Miss target",
+    "about": "The day is not done.",
+    "steps": [
+     {
+      "label": "Target missed",
+      "about": "Not reached in time.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     },
+     {
+      "label": "Same day",
+      "about": "You open it again.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     }
+    ],
+    "sources": [
+     "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+     "https://news.ycombinator.com/item?id=50836881"
+    ]
+   },
+   "sources": [
+    "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+    "https://news.ycombinator.com/item?id=50836881"
+   ],
+   "about": "Street Vendor of Our Childhood"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every stand is a different kitchen: flip skewers on the grill, roll dough at the metro, mash potatoes by the sea.",
+   "form": "zoom",
+   "whole": {
+    "label": "Five stands",
+    "about": "Each stand is a part of the city with its own kitchen.",
+    "parts": [
+     {
+      "label": "Pier",
+      "about": "Fish sandwiches by the ferry.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     },
+     {
+      "label": "Metro",
+      "about": "Dough and doner by the exit.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     }
+    ],
+    "sources": [
+     "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+     "https://news.ycombinator.com/item?id=50836881"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Metro stand",
+    "about": "You drag things with your finger.",
+    "items": [
+     {
+      "label": "Roll dough",
+      "about": "Done by dragging.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     },
+     {
+      "label": "Slice doner",
+      "about": "Cut off the spit.",
+      "sources": [
+       "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+       "https://news.ycombinator.com/item?id=50836881"
+      ]
+     }
+    ],
+    "sources": [
+     "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+     "https://news.ycombinator.com/item?id=50836881"
+    ]
+   },
+   "board": true,
+   "sources": [
+    "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+    "https://news.ycombinator.com/item?id=50836881"
+   ],
+   "about": "Street Vendor of Our Childhood"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Leave something on the heat too long and it burns and goes in the bin. It is free on Android.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Available",
+     "about": "Free on Android.",
+     "items": [
+      {
+       "label": "Android",
+       "sym": "phone",
+       "about": "The game is out now.",
+       "sources": [
+        "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+        "https://news.ycombinator.com/item?id=50836881"
+       ]
+      }
+     ],
+     "sources": [
+      "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+      "https://news.ycombinator.com/item?id=50836881"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "On its way",
+     "about": "The page says so.",
+     "items": [
+      {
+       "label": "iPhone",
+       "sym": "phone",
+       "about": "Coming later.",
+       "sources": [
+        "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+        "https://news.ycombinator.com/item?id=50836881"
+       ]
+      }
+     ],
+     "sources": [
+      "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+      "https://news.ycombinator.com/item?id=50836881"
+     ]
+    }
+   ],
+   "sources": [
+    "https://kanunilabs-dev.github.io/sokak-lezzeti/",
+    "https://news.ycombinator.com/item?id=50836881"
+   ],
+   "about": "Street Vendor of Our Childhood"
+  }
+ ],
+ "title": "Street Vendor of Our Childhood",
+ "land": false,
+ "audio": "50836881.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.401,
+    "text": "Ferit lost his office job to a robot, and is left with a hot dog cart in Istanbul.",
+    "cues": {
+     "office job": 1.247,
+     "a robot": 1.829,
+     "hot dog cart": 3.694
+    }
+   },
+   {
+    "start": 6.701,
+    "end": 12.376,
+    "text": "Hit the day's target and you move on; miss it and you open the same day again tomorrow."
+   },
+   {
+    "start": 12.676,
+    "end": 20.719,
+    "text": "Every stand is a different kitchen: flip skewers on the grill, roll dough at the metro, mash potatoes by the sea."
+   },
+   {
+    "start": 21.019,
+    "end": 27.077,
+    "text": "Leave something on the heat too long and it burns and goes in the bin. It is free on Android."
+   }
+  ]
+ }
+}

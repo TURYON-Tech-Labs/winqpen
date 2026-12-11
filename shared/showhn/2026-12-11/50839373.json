@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50839373",
+ "kicker": "Show HN · Palimpsest",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Long text makes a model's memory grow with every token, until the cache outweighs everything else.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "long text",
+     "about": "A stream that can reach a million tokens.",
+     "sym": "page",
+     "sources": [
+      "https://palimpsest.nishantpaudel.me/",
+      "https://news.ycombinator.com/item?id=50839373"
+     ]
+    },
+    {
+     "label": "cache",
+     "about": "The stored keys and values for every earlier token.",
+     "sym": "cache",
+     "on": "cache",
+     "hot": true,
+     "sources": [
+      "https://palimpsest.nishantpaudel.me/",
+      "https://news.ycombinator.com/item?id=50839373"
+     ]
+    },
+    {
+     "label": "gpu memory",
+     "about": "Where that cache has to fit.",
+     "sym": "gpu",
+     "sources": [
+      "https://palimpsest.nishantpaudel.me/",
+      "https://news.ycombinator.com/item?id=50839373"
+     ]
+    }
+   ],
+   "sources": [
+    "https://palimpsest.nishantpaudel.me/",
+    "https://news.ycombinator.com/item?id=50839373"
+   ],
+   "about": "Palimpsest – Position-free fast-weight state, 16,000x less state at 1M"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Palimpsest keeps one fixed state instead, written while it reads, with no retrieval step.",
+   "form": "compare",
+   "left": {
+    "label": "Usual cache",
+    "about": "Grows with the stream.",
+    "steps": [
+     {
+      "label": "more text",
+      "about": "Each token adds to the cache.",
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     },
+     {
+      "label": "bigger cache",
+      "about": "Memory climbs.",
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     }
+    ],
+    "sources": [
+     "https://palimpsest.nishantpaudel.me/",
+     "https://news.ycombinator.com/item?id=50839373"
+    ]
+   },
+   "right": {
+    "label": "Fixed state",
+    "about": "Same size at any length.",
+    "steps": [
+     {
+      "label": "more text",
+      "about": "Each token is written in.",
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     },
+     {
+      "label": "same state",
+      "about": "Memory stays flat.",
+      "hot": true,
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     }
+    ],
+    "sources": [
+     "https://palimpsest.nishantpaudel.me/",
+     "https://news.ycombinator.com/item?id=50839373"
+    ]
+   },
+   "sources": [
+    "https://palimpsest.nishantpaudel.me/",
+    "https://news.ycombinator.com/item?id=50839373"
+   ],
+   "about": "Palimpsest – Position-free fast-weight state, 16,000x less state at 1M"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The state holds about one association per dimension. A delta rule writes each new fact into it as the text streams past.",
+   "form": "zoom",
+   "board": true,
+   "whole": {
+    "label": "State",
+    "about": "A fixed grid of slots.",
+    "parts": [
+     {
+      "label": "slots",
+      "about": "Each dot is one slot.",
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     },
+     {
+      "label": "writer",
+      "about": "A small model that decides what to write.",
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     }
+    ],
+    "sources": [
+     "https://palimpsest.nishantpaudel.me/",
+     "https://news.ycombinator.com/item?id=50839373"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "One slot",
+    "about": "If a slot is disturbed, it writes itself back.",
+    "items": [
+     {
+      "label": "association",
+      "about": "One fact held in place.",
+      "hot": true,
+      "sources": [
+       "https://palimpsest.nishantpaudel.me/",
+       "https://news.ycombinator.com/item?id=50839373"
+      ]
+     }
+    ],
+    "sources": [
+     "https://palimpsest.nishantpaudel.me/",
+     "https://news.ycombinator.com/item?id=50839373"
+    ]
+   },
+   "sources": [
+    "https://palimpsest.nishantpaudel.me/",
+    "https://news.ycombinator.com/item?id=50839373"
+   ],
+   "about": "Palimpsest – Position-free fast-weight state, 16,000x less state at 1M"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured a four hundred forty eight kilobyte state at a million tokens, against six gigabytes of cache. It loses without a document.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Palimpsest",
+     "about": "State at a million tokens.",
+     "hot": true,
+     "value": 448,
+     "show": "448 KB",
+     "sources": [
+      "https://palimpsest.nishantpaudel.me/",
+      "https://news.ycombinator.com/item?id=50839373"
+     ]
+    },
+    {
+     "label": "fp16 cache",
+     "about": "The usual cache, without grouped queries.",
+     "value": 6291456,
+     "show": "6 GB",
+     "sources": [
+      "https://palimpsest.nishantpaudel.me/",
+      "https://news.ycombinator.com/item?id=50839373"
+     ]
+    }
+   ],
+   "label": "memory used",
+   "sources": [
+    "https://palimpsest.nishantpaudel.me/",
+    "https://news.ycombinator.com/item?id=50839373"
+   ],
+   "about": "Palimpsest – Position-free fast-weight state, 16,000x less state at 1M"
+  }
+ ],
+ "title": "Palimpsest – Position-free fast-weight state, 16,000x less state at 1M",
+ "audio": "50839373.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.807,
+    "text": "Long text makes a model's memory grow with every token, until the cache outweighs everything else.",
+    "cues": {
+     "cache": 4.279
+    }
+   },
+   {
+    "start": 7.107,
+    "end": 13.144,
+    "text": "Palimpsest keeps one fixed state instead, written while it reads, with no retrieval step."
+   },
+   {
+    "start": 13.444,
+    "end": 21.999,
+    "text": "The state holds about one association per dimension. A delta rule writes each new fact into it as the text streams past."
+   },
+   {
+    "start": 22.299,
+    "end": 32.411,
+    "text": "Its maker measured a four hundred forty eight kilobyte state at a million tokens, against six gigabytes of cache. It loses without a document."
+   }
+  ]
+ },
+ "land": false
+}

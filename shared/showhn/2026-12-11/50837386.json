@@ -1,0 +1,261 @@
+{
+ "v": 3,
+ "id": "50837386",
+ "kicker": "Show HN · ScrollPods",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Holding a baby for an hour leaves no hand free to scroll the document you are reading.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "Holding a baby",
+     "about": "The maker's own situation.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    },
+    {
+     "label": "no free hand",
+     "sym": "lock",
+     "on": "no hand free",
+     "hot": true,
+     "about": "Hard to scroll.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    },
+    {
+     "label": "document",
+     "sym": "file",
+     "on": "the document",
+     "about": "A PDF or an ePub.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+    "https://news.ycombinator.com/item?id=50837386"
+   ],
+   "about": "Hands-free PDF and ePub reader with AirPods on iOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ScrollPods reads the motion of your AirPods, so a head movement scrolls a PDF or ePub page.",
+   "form": "compare",
+   "left": {
+    "label": "Hands",
+    "about": "The usual way.",
+    "steps": [
+     {
+      "label": "Touch",
+      "about": "Needs a free hand.",
+      "sources": [
+       "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+       "https://news.ycombinator.com/item?id=50837386"
+      ]
+     },
+     {
+      "label": "Scroll",
+      "about": "Moves the page.",
+      "sources": [
+       "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+       "https://news.ycombinator.com/item?id=50837386"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+     "https://news.ycombinator.com/item?id=50837386"
+    ]
+   },
+   "right": {
+    "label": "Head",
+    "about": "The ScrollPods way.",
+    "steps": [
+     {
+      "label": "Head moves",
+      "about": "Read by the AirPods.",
+      "sources": [
+       "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+       "https://news.ycombinator.com/item?id=50837386"
+      ]
+     },
+     {
+      "label": "Scroll",
+      "about": "Moves the page.",
+      "sources": [
+       "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+       "https://news.ycombinator.com/item?id=50837386"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+     "https://news.ycombinator.com/item?id=50837386"
+    ]
+   },
+   "sources": [
+    "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+    "https://news.ycombinator.com/item?id=50837386"
+   ],
+   "about": "Hands-free PDF and ePub reader with AirPods on iOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Look right to go forward a page and left to go back. The motion comes from the AirPods, not a camera.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Used",
+     "about": "Motion data from the AirPods.",
+     "items": [
+      {
+       "label": "AirPods",
+       "sym": "sound",
+       "about": "Precise motion data.",
+       "sources": [
+        "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+        "https://news.ycombinator.com/item?id=50837386"
+       ]
+      },
+      {
+       "label": "head turn",
+       "sym": "person",
+       "about": "Right is forward.",
+       "sources": [
+        "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+        "https://news.ycombinator.com/item?id=50837386"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Not used",
+     "about": "No image processing.",
+     "items": [
+      {
+       "label": "camera",
+       "sym": "camera",
+       "about": "Light and angle do not matter.",
+       "sources": [
+        "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+        "https://news.ycombinator.com/item?id=50837386"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+    "https://news.ycombinator.com/item?id=50837386"
+   ],
+   "about": "Hands-free PDF and ePub reader with AirPods on iOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It needs AirPods third generation or newer on iOS eighteen or later. The app is free and needs no account.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "AirPods",
+     "sym": "sound",
+     "on": "AirPods third generation",
+     "about": "Third generation, Pro or Max.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    },
+    {
+     "label": "iOS 18",
+     "sym": "phone",
+     "on": "iOS eighteen",
+     "about": "Needs iOS eighteen or later.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    },
+    {
+     "label": "PDF and ePub",
+     "sym": "book",
+     "about": "What it scrolls.",
+     "sources": [
+      "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+      "https://news.ycombinator.com/item?id=50837386"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/scrollpods-read-with-airpods/id6833418212",
+    "https://news.ycombinator.com/item?id=50837386"
+   ],
+   "about": "Hands-free PDF and ePub reader with AirPods on iOS"
+  }
+ ],
+ "title": "Hands-free PDF and ePub reader with AirPods on iOS",
+ "land": false,
+ "audio": "50837386.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.039,
+    "text": "Holding a baby for an hour leaves no hand free to scroll the document you are reading.",
+    "cues": {
+     "holding a baby": 0,
+     "no hand free": 2.013,
+     "the document": 3.603
+    }
+   },
+   {
+    "start": 6.339,
+    "end": 13.677,
+    "text": "ScrollPods reads the motion of your AirPods, so a head movement scrolls a PDF or ePub page."
+   },
+   {
+    "start": 13.977,
+    "end": 20.633,
+    "text": "Look right to go forward a page and left to go back. The motion comes from the AirPods, not a camera."
+   },
+   {
+    "start": 20.933,
+    "end": 29.595,
+    "text": "It needs AirPods third generation or newer on iOS eighteen or later. The app is free and needs no account.",
+    "cues": {
+     "airpods third generation": 0.856,
+     "ios eighteen": 3.07
+    }
+   }
+  ]
+ }
+}

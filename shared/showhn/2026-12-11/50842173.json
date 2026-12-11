@@ -1,0 +1,247 @@
+{
+ "v": 3,
+ "id": "50842173",
+ "kicker": "Show HN · Lect",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "When you ask an A I to write for you, it sounds like nobody, not like how you text your boss or your dad.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "With your own voice.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "label": "A I draft",
+     "sym": "chat",
+     "on": "ask an A I to write for you",
+     "hot": true,
+     "about": "Generic wording.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "label": "your readers",
+     "sym": "people",
+     "on": "your boss or your dad",
+     "about": "Boss and dad hear different you.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://unbubble.my/AI",
+    "https://news.ycombinator.com/item?id=50842173"
+   ],
+   "about": "Lect –Learn your writing style from iPhone texts without exporting them"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Lect learns how you write from messages you sent and builds a writing style prompt that works with any A I.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your messages",
+     "sym": "chat",
+     "on": "messages you sent",
+     "about": "Only the ones you sent.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "label": "Lect",
+     "sym": "model",
+     "on": "Lect learns",
+     "hot": true,
+     "about": "Learns vocabulary, grammar, humor and rhythm.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "label": "style prompt",
+     "sym": "file",
+     "on": "writing style prompt",
+     "about": "One prompt for any A I.",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://unbubble.my/AI",
+    "https://news.ycombinator.com/item?id=50842173"
+   ],
+   "about": "Lect –Learn your writing style from iPhone texts without exporting them"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pick a thread and you get that register. A Shortcut you approve reads it, and only your side is kept, with codes and card numbers stripped.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "kept",
+     "label": "Kept",
+     "about": "What Lect holds on.",
+     "items": [
+      {
+       "label": "your side",
+       "sym": "chat",
+       "on": "only your side is kept",
+       "hot": true,
+       "about": "Messages you sent.",
+       "sources": [
+        "https://unbubble.my/AI",
+        "https://news.ycombinator.com/item?id=50842173"
+       ]
+      }
+     ],
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Left out",
+     "about": "Never part of your voice.",
+     "items": [
+      {
+       "label": "their messages",
+       "sym": "person",
+       "about": "Context only.",
+       "sources": [
+        "https://unbubble.my/AI",
+        "https://news.ycombinator.com/item?id=50842173"
+       ]
+      },
+      {
+       "label": "codes and cards",
+       "sym": "lock",
+       "on": "codes and card numbers stripped",
+       "about": "Stripped first.",
+       "sources": [
+        "https://unbubble.my/AI",
+        "https://news.ycombinator.com/item?id=50842173"
+       ]
+      }
+     ],
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    }
+   ],
+   "sources": [
+    "https://unbubble.my/AI",
+    "https://news.ycombinator.com/item?id=50842173"
+   ],
+   "about": "Lect –Learn your writing style from iPhone texts without exporting them"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The web app is free. In the iPhone app your first register is free, then a new register or style prompt costs ninety nine cents.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "First register",
+     "about": "Free on iPhone.",
+     "value": 0,
+     "show": "$0",
+     "on": "first register is free",
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    },
+    {
+     "label": "Next register",
+     "about": "Or a new style prompt.",
+     "value": 0.99,
+     "show": "$0.99",
+     "on": "ninety nine cents",
+     "hot": true,
+     "sources": [
+      "https://unbubble.my/AI",
+      "https://news.ycombinator.com/item?id=50842173"
+     ]
+    }
+   ],
+   "label": "Dollars",
+   "sources": [
+    "https://unbubble.my/AI",
+    "https://news.ycombinator.com/item?id=50842173"
+   ],
+   "about": "Lect –Learn your writing style from iPhone texts without exporting them"
+  }
+ ],
+ "title": "Lect –Learn your writing style from iPhone texts without exporting them",
+ "land": false,
+ "audio": "50842173.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.425,
+    "text": "When you ask an A I to write for you, it sounds like nobody, not like how you text your boss or your dad.",
+    "cues": {
+     "ask an a i to write for you": 0.755,
+     "your boss or your dad": 5.371
+    }
+   },
+   {
+    "start": 7.725,
+    "end": 14.595,
+    "text": "Lect learns how you write from messages you sent and builds a writing style prompt that works with any A I.",
+    "cues": {
+     "messages you sent": 1.651,
+     "lect learns": 0,
+     "writing style prompt": 3.548
+    }
+   },
+   {
+    "start": 14.895,
+    "end": 24.025,
+    "text": "Pick a thread and you get that register. A Shortcut you approve reads it, and only your side is kept, with codes and card numbers stripped.",
+    "cues": {
+     "only your side is kept": 4.652,
+     "codes and card numbers stripped": 6.67
+    }
+   },
+   {
+    "start": 24.325,
+    "end": 33.499,
+    "text": "The web app is free. In the iPhone app your first register is free, then a new register or style prompt costs ninety nine cents.",
+    "cues": {
+     "first register is free": 2.908,
+     "ninety nine cents": 7.843
+    }
+   }
+  ]
+ }
+}

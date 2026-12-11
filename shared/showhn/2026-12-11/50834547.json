@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50834547",
+ "kicker": "Show HN · ncursys",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to know which folder ate your disk, but most viewers show one level at a time and hide the rest.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone with a full disk.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    },
+    {
+     "label": "full disk",
+     "sym": "disk",
+     "on": "ate your disk",
+     "about": "Space is gone.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    },
+    {
+     "label": "one level",
+     "sym": "folder",
+     "on": "one level",
+     "hot": true,
+     "about": "Other branches go out of sight.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/JimiGR1/ncursys",
+    "https://news.ycombinator.com/item?id=50834547"
+   ],
+   "about": "Ncursys - An interactive terminal disk usage viewer"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ncursys scans a directory and draws it as a tree you can open and close in place, in the terminal.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "directory",
+     "sym": "folder",
+     "on": "directory",
+     "about": "Any folder you point at.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    },
+    {
+     "label": "scan",
+     "sym": "gear",
+     "on": "scans",
+     "about": "Several worker threads.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    },
+    {
+     "label": "tree",
+     "sym": "layers",
+     "on": "tree",
+     "hot": true,
+     "about": "Expands and collapses.",
+     "sources": [
+      "https://github.com/JimiGR1/ncursys",
+      "https://news.ycombinator.com/item?id=50834547"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/JimiGR1/ncursys",
+    "https://news.ycombinator.com/item?id=50834547"
+   ],
+   "about": "Ncursys - An interactive terminal disk usage viewer"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Worker threads scan in parallel, sizes count allocated blocks like du, and a hard link is counted only once.",
+   "form": "zoom",
+   "whole": {
+    "label": "The scan",
+    "about": "Written in C with ncurses.",
+    "parts": [
+     {
+      "label": "Worker threads",
+      "about": "Scan at the same time.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     },
+     {
+      "label": "Size counting",
+      "about": "How bytes are added up.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/JimiGR1/ncursys",
+     "https://news.ycombinator.com/item?id=50834547"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Size counting",
+    "about": "Matches du.",
+    "items": [
+     {
+      "label": "Allocated blocks",
+      "about": "Directories included.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     },
+     {
+      "label": "Hard links once",
+      "about": "No double counting.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/JimiGR1/ncursys",
+     "https://news.ycombinator.com/item?id=50834547"
+    ]
+   },
+   "sources": [
+    "https://github.com/JimiGR1/ncursys",
+    "https://news.ycombinator.com/item?id=50834547"
+   ],
+   "about": "Ncursys - An interactive terminal disk usage viewer"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every entry gets a bar and a percent of its parent, and the tree stays open, unlike a one level view.",
+   "form": "compare",
+   "left": {
+    "label": "ncdu or gdu",
+    "about": "As the maker compares.",
+    "steps": [
+     {
+      "label": "One level",
+      "about": "Shown at a time.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     },
+     {
+      "label": "Percent",
+      "about": "Of its parent.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/JimiGR1/ncursys",
+     "https://news.ycombinator.com/item?id=50834547"
+    ]
+   },
+   "right": {
+    "label": "ncursys",
+    "about": "Tree in place.",
+    "steps": [
+     {
+      "label": "Many branches",
+      "about": "Open together.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     },
+     {
+      "label": "Counts",
+      "about": "Items, files, folders.",
+      "sources": [
+       "https://github.com/JimiGR1/ncursys",
+       "https://news.ycombinator.com/item?id=50834547"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/JimiGR1/ncursys",
+     "https://news.ycombinator.com/item?id=50834547"
+    ]
+   },
+   "sources": [
+    "https://github.com/JimiGR1/ncursys",
+    "https://news.ycombinator.com/item?id=50834547"
+   ],
+   "about": "Ncursys - An interactive terminal disk usage viewer"
+  }
+ ],
+ "title": "Ncursys - An interactive terminal disk usage viewer",
+ "land": false,
+ "audio": "50834547.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.127,
+    "text": "You want to know which folder ate your disk, but most viewers show one level at a time and hide the rest.",
+    "cues": {
+     "ate your disk": 1.522,
+     "one level": 3.84
+    }
+   },
+   {
+    "start": 7.427,
+    "end": 14.424,
+    "text": "ncursys scans a directory and draws it as a tree you can open and close in place, in the terminal.",
+    "cues": {
+     "directory": 1.462,
+     "scans": 0.93,
+     "tree": 3.137
+    }
+   },
+   {
+    "start": 14.724,
+    "end": 22.873,
+    "text": "Worker threads scan in parallel, sizes count allocated blocks like du, and a hard link is counted only once."
+   },
+   {
+    "start": 23.173,
+    "end": 30.192,
+    "text": "Every entry gets a bar and a percent of its parent, and the tree stays open, unlike a one level view."
+   }
+  ]
+ }
+}

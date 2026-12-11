@@ -1,0 +1,256 @@
+{
+ "v": 3,
+ "id": "50837255",
+ "kicker": "Show HN · AI payment guards",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An A I agent that can move money can be tricked by a clever message into paying a scammer.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "scammer",
+     "sym": "attacker",
+     "about": "Sends a tricky message.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    },
+    {
+     "label": "A I agent",
+     "sym": "agent",
+     "on": "A I agent",
+     "about": "Controls funds.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    },
+    {
+     "label": "payment",
+     "sym": "money",
+     "hot": true,
+     "about": "Money leaves.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+    "https://news.ycombinator.com/item?id=50837255"
+   ],
+   "about": "Benchmarking LLM monitors that guard an AI agent's payments"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In this setup the agent can only request payments, and a council of monitor models decides whether they go through.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "agent",
+     "about": "Can only ask.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    },
+    {
+     "label": "council",
+     "sym": "people",
+     "on": "council of monitor models",
+     "about": "Several monitors vote.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    },
+    {
+     "label": "payment",
+     "sym": "money",
+     "about": "Approved or blocked.",
+     "sources": [
+      "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+      "https://news.ycombinator.com/item?id=50837255"
+     ]
+    }
+   ],
+   "via": [
+    "requests",
+    "decides"
+   ],
+   "sources": [
+    "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+    "https://news.ycombinator.com/item?id=50837255"
+   ],
+   "about": "Benchmarking LLM monitors that guard an AI agent's payments"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Instead of one big guard, several cheap models review each request together, and their combined verdict decides.",
+   "form": "zoom",
+   "whole": {
+    "label": "Payment path",
+    "about": "Request, then review.",
+    "parts": [
+     {
+      "label": "request",
+      "about": "From the agent.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     },
+     {
+      "label": "council",
+      "about": "Reviews it.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+     "https://news.ycombinator.com/item?id=50837255"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Council",
+    "about": "Cheap models together.",
+    "items": [
+     {
+      "label": "cheap models",
+      "hot": true,
+      "about": "Each gives its own view.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+     "https://news.ycombinator.com/item?id=50837255"
+    ]
+   },
+   "sources": [
+    "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+    "https://news.ycombinator.com/item?id=50837255"
+   ],
+   "about": "Benchmarking LLM monitors that guard an AI agent's payments"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured that frontier models nearly saturate the test, while a council of cheap models caught ninety five percent at about an eighth of the cost.",
+   "form": "compare",
+   "left": {
+    "label": "Frontier model",
+    "about": "A single big guard.",
+    "steps": [
+     {
+      "label": "nearly saturate",
+      "about": "Close to a full score.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     },
+     {
+      "label": "full cost",
+      "about": "The baseline price.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+     "https://news.ycombinator.com/item?id=50837255"
+    ]
+   },
+   "right": {
+    "label": "Cheap council",
+    "about": "Several small models.",
+    "steps": [
+     {
+      "label": "95 percent",
+      "about": "Caught by the council.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     },
+     {
+      "label": "one eighth cost",
+      "about": "About an eighth of the price.",
+      "sources": [
+       "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+       "https://news.ycombinator.com/item?id=50837255"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+     "https://news.ycombinator.com/item?id=50837255"
+    ]
+   },
+   "sources": [
+    "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+    "https://news.ycombinator.com/item?id=50837255"
+   ],
+   "about": "Benchmarking LLM monitors that guard an AI agent's payments"
+  }
+ ],
+ "title": "Benchmarking LLM monitors that guard an AI agent's payments",
+ "land": false,
+ "audio": "50837255.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.06,
+    "text": "An A I agent that can move money can be tricked by a clever message into paying a scammer.",
+    "cues": {
+     "a i agent": 0.412
+    }
+   },
+   {
+    "start": 6.36,
+    "end": 13.912,
+    "text": "In this setup the agent can only request payments, and a council of monitor models decides whether they go through.",
+    "cues": {
+     "agent": 1.222,
+     "council of monitor models": 3.607
+    }
+   },
+   {
+    "start": 14.212,
+    "end": 21.764,
+    "text": "Instead of one big guard, several cheap models review each request together, and their combined verdict decides."
+   },
+   {
+    "start": 22.064,
+    "end": 32.112,
+    "text": "Its maker measured that frontier models nearly saturate the test, while a council of cheap models caught ninety five percent at about an eighth of the cost."
+   }
+  ]
+ }
+}

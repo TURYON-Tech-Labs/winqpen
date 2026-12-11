@@ -1,0 +1,231 @@
+{
+ "v": 3,
+ "id": "50840579",
+ "kicker": "Show HN · Needle Live Monitors",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to follow a topic on the web, and hear about each new page soon after it is published.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "topic",
+     "sym": "search",
+     "about": "Something you describe in words.",
+     "on": "a topic",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "the web",
+     "sym": "globe",
+     "about": "New pages appear all day.",
+     "on": "new page",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "alert",
+     "sym": "mail",
+     "about": "Pushed to you quickly.",
+     "on": "hear",
+     "hot": true,
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/keenableai/needle-live-monitors",
+    "https://news.ycombinator.com/item?id=50840579"
+   ],
+   "about": "Needle Live Monitors, a benchmark for real-time tracking of web topics"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Needle Live Monitors is an open benchmark that compares Keenable with Perplexity, Parallel and Exa on tracking topics.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "304 topics",
+     "sym": "checklist",
+     "about": "Watched for twenty four hours.",
+     "on": "benchmark",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "four services",
+     "sym": "scales",
+     "about": "Keenable, Perplexity, Parallel, Exa.",
+     "on": "Perplexity, Parallel and Exa",
+     "hot": true,
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "LLM judge",
+     "sym": "model",
+     "about": "Rates each page found.",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/keenableai/needle-live-monitors",
+    "https://news.ycombinator.com/item?id=50840579"
+   ],
+   "about": "Needle Live Monitors, a benchmark for real-time tracking of web topics"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured relevant news delivered within an hour of publication, and Keenable, the maker's own product, found far more.",
+   "form": "quantity",
+   "board": true,
+   "label": "updates in an hour",
+   "items": [
+    {
+     "label": "Keenable",
+     "about": "The maker's own service.",
+     "value": 19078,
+     "show": "19,078",
+     "hot": true,
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "Perplexity",
+     "about": "The next highest.",
+     "value": 1808,
+     "show": "1,808",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "Parallel",
+     "about": "Third.",
+     "value": 438,
+     "show": "438",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/keenableai/needle-live-monitors",
+    "https://news.ycombinator.com/item?id=50840579"
+   ],
+   "about": "Needle Live Monitors, a benchmark for real-time tracking of web topics"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It also scores freshness, precision and recall. Precision counts the share of judged pages that are relevant.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "freshness",
+     "sym": "clock",
+     "about": "Time from publication to delivery.",
+     "on": "freshness",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "precision",
+     "sym": "check",
+     "about": "Share of judged pages that are relevant.",
+     "on": "precision",
+     "hot": true,
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    },
+    {
+     "label": "recall",
+     "sym": "search",
+     "about": "Share of all relevant updates found.",
+     "on": "recall",
+     "sources": [
+      "https://github.com/keenableai/needle-live-monitors",
+      "https://news.ycombinator.com/item?id=50840579"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/keenableai/needle-live-monitors",
+    "https://news.ycombinator.com/item?id=50840579"
+   ],
+   "about": "Needle Live Monitors, a benchmark for real-time tracking of web topics"
+  }
+ ],
+ "title": "Needle Live Monitors, a benchmark for real-time tracking of web topics",
+ "land": false,
+ "audio": "50840579.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.444,
+    "text": "You want to follow a topic on the web, and hear about each new page soon after it is published.",
+    "cues": {
+     "a topic": 1.118,
+     "new page": 3.514,
+     "hear": 2.661
+    }
+   },
+   {
+    "start": 6.744,
+    "end": 15.213,
+    "text": "Needle Live Monitors is an open benchmark that compares Keenable with Perplexity, Parallel and Exa on tracking topics.",
+    "cues": {
+     "benchmark": 1.951,
+     "perplexity, parallel and exa": 4.626
+    }
+   },
+   {
+    "start": 15.513,
+    "end": 24.303,
+    "text": "Its maker measured relevant news delivered within an hour of publication, and Keenable, the maker's own product, found far more."
+   },
+   {
+    "start": 24.603,
+    "end": 32.112,
+    "text": "It also scores freshness, precision and recall. Precision counts the share of judged pages that are relevant.",
+    "cues": {
+     "freshness": 1.268,
+     "precision": 1.647,
+     "recall": 2.58
+    }
+   }
+  ]
+ }
+}

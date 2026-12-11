@@ -1,0 +1,254 @@
+{
+ "v": 3,
+ "id": "50848847",
+ "kicker": "Show HN · Denarika",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cash in one currency, a card in another, savings in a third: totals only make sense once everything is converted.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "cash",
+     "sym": "coin",
+     "on": "Cash in one currency",
+     "about": "One currency.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    },
+    {
+     "label": "card",
+     "sym": "bank",
+     "on": "a card in another",
+     "about": "Another.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    },
+    {
+     "label": "savings",
+     "sym": "money",
+     "on": "savings in a third",
+     "hot": true,
+     "about": "A third.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    }
+   ],
+   "sources": [
+    "https://denarika.app",
+    "https://news.ycombinator.com/item?id=50848847"
+   ],
+   "about": "Denarika – a shared family budget you keep by hand, in any currency"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Denarika is a shared family budget app for iPhone and Android, with accounts in any currency and monthly limits per category.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "family",
+     "sym": "people",
+     "about": "Everyone joins free.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    },
+    {
+     "label": "Denarika",
+     "sym": "phone",
+     "on": "Denarika",
+     "about": "Daily exchange rates.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    },
+    {
+     "label": "limits",
+     "sym": "meter",
+     "hot": true,
+     "about": "Monthly, by category.",
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    }
+   ],
+   "sources": [
+    "https://denarika.app",
+    "https://news.ycombinator.com/item?id=50848847"
+   ],
+   "about": "Denarika – a shared family budget you keep by hand, in any currency"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every category is a tile with a monthly limit ring, and it warns you as you get close.",
+   "form": "zoom",
+   "whole": {
+    "label": "Main screen",
+    "about": "A tile per category.",
+    "parts": [
+     {
+      "label": "tiles",
+      "about": "One for each category.",
+      "sources": [
+       "https://denarika.app",
+       "https://news.ycombinator.com/item?id=50848847"
+      ]
+     },
+     {
+      "label": "accounts",
+      "about": "In any currency.",
+      "sources": [
+       "https://denarika.app",
+       "https://news.ycombinator.com/item?id=50848847"
+      ]
+     }
+    ],
+    "sources": [
+     "https://denarika.app",
+     "https://news.ycombinator.com/item?id=50848847"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "A tile",
+    "about": "Tap to add an amount.",
+    "items": [
+     {
+      "label": "limit ring",
+      "hot": true,
+      "about": "Shows the monthly limit.",
+      "sources": [
+       "https://denarika.app",
+       "https://news.ycombinator.com/item?id=50848847"
+      ]
+     }
+    ],
+    "sources": [
+     "https://denarika.app",
+     "https://news.ycombinator.com/item?id=50848847"
+    ]
+   },
+   "sources": [
+    "https://denarika.app",
+    "https://news.ycombinator.com/item?id=50848847"
+   ],
+   "about": "Denarika – a shared family budget you keep by hand, in any currency"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You enter things by hand: there are no bank logins and no ads, and the free plan is for one person.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "By hand",
+     "about": "You type each entry.",
+     "items": [
+      {
+       "label": "quick add",
+       "sym": "checklist",
+       "about": "Tap a tile, type the amount.",
+       "sources": [
+        "https://denarika.app",
+        "https://news.ycombinator.com/item?id=50848847"
+       ]
+      }
+     ],
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Left out",
+     "about": "Not in the app.",
+     "items": [
+      {
+       "label": "bank logins",
+       "sym": "key",
+       "about": "None.",
+       "sources": [
+        "https://denarika.app",
+        "https://news.ycombinator.com/item?id=50848847"
+       ]
+      },
+      {
+       "label": "ads",
+       "sym": "flag",
+       "about": "None.",
+       "sources": [
+        "https://denarika.app",
+        "https://news.ycombinator.com/item?id=50848847"
+       ]
+      }
+     ],
+     "sources": [
+      "https://denarika.app",
+      "https://news.ycombinator.com/item?id=50848847"
+     ]
+    }
+   ],
+   "sources": [
+    "https://denarika.app",
+    "https://news.ycombinator.com/item?id=50848847"
+   ],
+   "about": "Denarika – a shared family budget you keep by hand, in any currency"
+  }
+ ],
+ "title": "Denarika – a shared family budget you keep by hand, in any currency",
+ "land": false,
+ "audio": "50848847.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.556,
+    "text": "Cash in one currency, a card in another, savings in a third: totals only make sense once everything is converted.",
+    "cues": {
+     "cash in one currency": 0,
+     "a card in another": 1.449,
+     "savings in a third": 2.676
+    }
+   },
+   {
+    "start": 8.856,
+    "end": 18.008,
+    "text": "Denarika is a shared family budget app for iPhone and Android, with accounts in any currency and monthly limits per category.",
+    "cues": {
+     "denarika": 0
+    }
+   },
+   {
+    "start": 18.308,
+    "end": 24.132,
+    "text": "Every category is a tile with a monthly limit ring, and it warns you as you get close."
+   },
+   {
+    "start": 24.432,
+    "end": 31.109,
+    "text": "You enter things by hand: there are no bank logins and no ads, and the free plan is for one person."
+   }
+  ]
+ }
+}

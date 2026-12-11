@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50845611",
+ "kicker": "Show HN · TableClip",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You find a table on a web page and need it in Notion or a spreadsheet, and copy and paste breaks it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "web table",
+     "sym": "table",
+     "on": "table",
+     "about": "Prices or datasets.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    },
+    {
+     "label": "copy paste",
+     "sym": "chat",
+     "on": "copy and paste",
+     "hot": true,
+     "about": "Messy results.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    },
+    {
+     "label": "Notion or sheet",
+     "sym": "page",
+     "on": "Notion",
+     "about": "Where it should go.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    }
+   ],
+   "sources": [
+    "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+    "https://news.ycombinator.com/item?id=50845611"
+   ],
+   "about": "Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "TableClip is a Chrome extension that exports tables as Notion Markdown, tab separated text or CSV, all inside your browser.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "HTML table",
+     "sym": "table",
+     "on": "tables",
+     "about": "Found on the page.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    },
+    {
+     "label": "extension",
+     "sym": "browser",
+     "on": "Chrome extension",
+     "hot": true,
+     "about": "Runs locally.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    },
+    {
+     "label": "export",
+     "sym": "file",
+     "on": "CSV",
+     "about": "Markdown, TSV or CSV.",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    }
+   ],
+   "sources": [
+    "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+    "https://news.ycombinator.com/item?id=50845611"
+   ],
+   "about": "Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page claims it asks only for activeTab permission and runs entirely locally, against broad all sites access.",
+   "form": "compare",
+   "left": {
+    "label": "Typical extension",
+    "about": "Per its page.",
+    "steps": [
+     {
+      "label": "all sites",
+      "about": "Broad background access.",
+      "sources": [
+       "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+       "https://news.ycombinator.com/item?id=50845611"
+      ]
+     },
+     {
+      "label": "subscription",
+      "about": "Monthly fee.",
+      "sources": [
+       "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+       "https://news.ycombinator.com/item?id=50845611"
+      ]
+     }
+    ],
+    "sources": [
+     "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+     "https://news.ycombinator.com/item?id=50845611"
+    ]
+   },
+   "right": {
+    "label": "TableClip",
+    "about": "Per its page.",
+    "steps": [
+     {
+      "label": "one tab",
+      "about": "Only the active one.",
+      "sources": [
+       "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+       "https://news.ycombinator.com/item?id=50845611"
+      ]
+     },
+     {
+      "label": "local only",
+      "about": "Nothing sent.",
+      "sources": [
+       "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+       "https://news.ycombinator.com/item?id=50845611"
+      ]
+     }
+    ],
+    "sources": [
+     "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+     "https://news.ycombinator.com/item?id=50845611"
+    ]
+   },
+   "sources": [
+    "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+    "https://news.ycombinator.com/item?id=50845611"
+   ],
+   "about": "Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page contrasts a monthly fee with a one time license, priced at twenty nine dollars, or nine in early bird.",
+   "form": "quantity",
+   "label": "dollars once",
+   "items": [
+    {
+     "label": "early bird",
+     "on": "nine",
+     "hot": true,
+     "about": "One time.",
+     "value": 9,
+     "show": "$9",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    },
+    {
+     "label": "regular",
+     "on": "twenty nine dollars",
+     "about": "One time.",
+     "value": 29,
+     "show": "$29",
+     "sources": [
+      "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "https://news.ycombinator.com/item?id=50845611"
+     ]
+    }
+   ],
+   "sources": [
+    "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+    "https://news.ycombinator.com/item?id=50845611"
+   ],
+   "about": "Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)"
+  }
+ ],
+ "title": "Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)",
+ "land": false,
+ "audio": "50845611.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.828,
+    "text": "You find a table on a web page and need it in Notion or a spreadsheet, and copy and paste breaks it.",
+    "cues": {
+     "table": 0.967,
+     "copy and paste": 4.924,
+     "notion": 2.987
+    }
+   },
+   {
+    "start": 7.128,
+    "end": 17.112,
+    "text": "TableClip is a Chrome extension that exports tables as Notion Markdown, tab separated text or CSV, all inside your browser.",
+    "cues": {
+     "tables": 2.867,
+     "chrome extension": 1.272,
+     "csv": 7.017
+    }
+   },
+   {
+    "start": 17.412,
+    "end": 25.839,
+    "text": "The page claims it asks only for activeTab permission and runs entirely locally, against broad all sites access."
+   },
+   {
+    "start": 26.139,
+    "end": 34.437,
+    "text": "Its page contrasts a monthly fee with a one time license, priced at twenty nine dollars, or nine in early bird.",
+    "cues": {
+     "nine": 5.156,
+     "twenty nine dollars": 4.65
+    }
+   }
+  ]
+ }
+}

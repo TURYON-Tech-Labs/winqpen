@@ -1,0 +1,277 @@
+{
+ "v": 3,
+ "id": "50838745",
+ "kicker": "Show HN · webrail",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An A I agent that browses a site opens a browser, closes cookie banners and burns thousands of tokens reading the page.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "An A I agent",
+     "about": "Your A I agent.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    },
+    {
+     "label": "browser",
+     "sym": "browser",
+     "on": "opens a browser",
+     "about": "Opens it and closes the cookie banner.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    },
+    {
+     "label": "tokens",
+     "sym": "token",
+     "on": "thousands of tokens",
+     "hot": true,
+     "about": "Thousands spent reading the page.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    }
+   ],
+   "sources": [
+    "https://webrail.dev/",
+    "https://news.ycombinator.com/item?id=50838745"
+   ],
+   "about": "Webrail - Compile websites into 0.2s HTTP calls for AI agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Webrail turns a website action into a plain HTTP call, so supported sites answer in about two tenths of a second.",
+   "form": "compare",
+   "left": {
+    "label": "Browser agent",
+    "about": "Click and read.",
+    "steps": [
+     {
+      "label": "opens browser",
+      "about": "Slow, about fifteen seconds.",
+      "sources": [
+       "https://webrail.dev/",
+       "https://news.ycombinator.com/item?id=50838745"
+      ]
+     },
+     {
+      "label": "reads page",
+      "about": "Costs tokens.",
+      "sources": [
+       "https://webrail.dev/",
+       "https://news.ycombinator.com/item?id=50838745"
+      ]
+     }
+    ],
+    "sources": [
+     "https://webrail.dev/",
+     "https://news.ycombinator.com/item?id=50838745"
+    ]
+   },
+   "right": {
+    "label": "webrail",
+    "about": "Compiled call.",
+    "steps": [
+     {
+      "label": "direct call",
+      "about": "Plain HTTP.",
+      "sources": [
+       "https://webrail.dev/",
+       "https://news.ycombinator.com/item?id=50838745"
+      ]
+     },
+     {
+      "label": "two tenths second",
+      "about": "Zero page tokens.",
+      "sources": [
+       "https://webrail.dev/",
+       "https://news.ycombinator.com/item?id=50838745"
+      ]
+     }
+    ],
+    "sources": [
+     "https://webrail.dev/",
+     "https://news.ycombinator.com/item?id=50838745"
+    ]
+   },
+   "sources": [
+    "https://webrail.dev/",
+    "https://news.ycombinator.com/item?id=50838745"
+   ],
+   "about": "Webrail - Compile websites into 0.2s HTTP calls for AI agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "First it tries public data over plain HTTP, else drives local Chrome, then compiles what it learned into a direct call.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "public data",
+     "sym": "search",
+     "on": "public data over plain HTTP",
+     "about": "JSON, Shopify, RSS and the like.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    },
+    {
+     "label": "local Chrome",
+     "sym": "browser",
+     "on": "local Chrome",
+     "about": "For sites needing JavaScript or a login.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    },
+    {
+     "label": "direct call",
+     "sym": "api",
+     "on": "direct call",
+     "hot": true,
+     "about": "Saved as a call, fast from the second time.",
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    }
+   ],
+   "via": [
+    "else",
+    "compiles"
+   ],
+   "sources": [
+    "https://webrail.dev/",
+    "https://news.ycombinator.com/item?id=50838745"
+   ],
+   "about": "Webrail - Compile websites into 0.2s HTTP calls for AI agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker says it serves one thousand seventy sites and three thousand three hundred sixty three actions directly, and falls back to your browser otherwise.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "direct",
+     "label": "Direct HTTP",
+     "about": "Compiled and fast.",
+     "items": [
+      {
+       "label": "1,070 sites",
+       "sym": "globe",
+       "on": "one thousand seventy sites",
+       "hot": true,
+       "about": "Its maker's count.",
+       "sources": [
+        "https://webrail.dev/",
+        "https://news.ycombinator.com/item?id=50838745"
+       ]
+      },
+      {
+       "label": "3,363 actions",
+       "sym": "api",
+       "on": "three thousand three hundred sixty three actions",
+       "about": "Its maker's count.",
+       "sources": [
+        "https://webrail.dev/",
+        "https://news.ycombinator.com/item?id=50838745"
+       ]
+      }
+     ],
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    },
+    {
+     "id": "fb",
+     "label": "Browser fallback",
+     "about": "When a site needs it.",
+     "items": [
+      {
+       "label": "your browser",
+       "sym": "browser",
+       "on": "your browser",
+       "about": "Playwright or Chrome.",
+       "sources": [
+        "https://webrail.dev/",
+        "https://news.ycombinator.com/item?id=50838745"
+       ]
+      }
+     ],
+     "sources": [
+      "https://webrail.dev/",
+      "https://news.ycombinator.com/item?id=50838745"
+     ]
+    }
+   ],
+   "sources": [
+    "https://webrail.dev/",
+    "https://news.ycombinator.com/item?id=50838745"
+   ],
+   "about": "Webrail - Compile websites into 0.2s HTTP calls for AI agents"
+  }
+ ],
+ "title": "Webrail - Compile websites into 0.2s HTTP calls for AI agents",
+ "land": false,
+ "audio": "50838745.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.833,
+    "text": "An A I agent that browses a site opens a browser, closes cookie banners and burns thousands of tokens reading the page.",
+    "cues": {
+     "an a i agent": 0,
+     "opens a browser": 1.909,
+     "thousands of tokens": 5.889
+    }
+   },
+   {
+    "start": 9.133,
+    "end": 17.944,
+    "text": "Webrail turns a website action into a plain HTTP call, so supported sites answer in about two tenths of a second."
+   },
+   {
+    "start": 18.244,
+    "end": 27.567,
+    "text": "First it tries public data over plain HTTP, else drives local Chrome, then compiles what it learned into a direct call.",
+    "cues": {
+     "public data over plain http": 1.041,
+     "local chrome": 4.588,
+     "direct call": 8.348
+    }
+   },
+   {
+    "start": 27.867,
+    "end": 37.659,
+    "text": "Its maker says it serves one thousand seventy sites and three thousand three hundred sixty three actions directly, and falls back to your browser otherwise.",
+    "cues": {
+     "one thousand seventy sites": 1.609,
+     "three thousand three hundred sixty three actions": 3.437,
+     "your browser": 8.315
+    }
+   }
+  ]
+ }
+}

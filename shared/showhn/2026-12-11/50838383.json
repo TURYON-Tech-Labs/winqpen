@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50838383",
+ "kicker": "Show HN · ServerSnag",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The Hetzner server you want is sold out, so you keep refreshing the page to see if it returned.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "Waiting for a server.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    },
+    {
+     "label": "sold out",
+     "sym": "server",
+     "on": "sold out",
+     "hot": true,
+     "about": "The type is unavailable.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    },
+    {
+     "label": "refresh",
+     "sym": "loop",
+     "on": "refreshing",
+     "about": "Again and again.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    }
+   ],
+   "sources": [
+    "https://serversnag.com",
+    "https://news.ycombinator.com/item?id=50838383"
+   ],
+   "about": "ServerSnag get notified on sold-out servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ServerSnag checks every server type in every location every few seconds, so you do not have to.",
+   "form": "compare",
+   "left": {
+    "label": "By hand",
+    "about": "Your time.",
+    "steps": [
+     {
+      "label": "open page",
+      "about": "Look yourself.",
+      "sources": [
+       "https://serversnag.com",
+       "https://news.ycombinator.com/item?id=50838383"
+      ]
+     },
+     {
+      "label": "still sold out",
+      "about": "Try later.",
+      "sources": [
+       "https://serversnag.com",
+       "https://news.ycombinator.com/item?id=50838383"
+      ]
+     }
+    ],
+    "sources": [
+     "https://serversnag.com",
+     "https://news.ycombinator.com/item?id=50838383"
+    ]
+   },
+   "right": {
+    "label": "ServerSnag",
+    "about": "Live board.",
+    "steps": [
+     {
+      "label": "checks often",
+      "about": "Every few seconds.",
+      "sources": [
+       "https://serversnag.com",
+       "https://news.ycombinator.com/item?id=50838383"
+      ]
+     },
+     {
+      "label": "sends alert",
+      "about": "Within seconds.",
+      "sources": [
+       "https://serversnag.com",
+       "https://news.ycombinator.com/item?id=50838383"
+      ]
+     }
+    ],
+    "sources": [
+     "https://serversnag.com",
+     "https://news.ycombinator.com/item?id=50838383"
+    ]
+   },
+   "sources": [
+    "https://serversnag.com",
+    "https://news.ycombinator.com/item?id=50838383"
+   ],
+   "about": "ServerSnag get notified on sold-out servers"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pick a server type and a location, turn on alerts, and you get a message when it is orderable again.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "pick",
+     "sym": "checklist",
+     "on": "Pick",
+     "about": "Type and location.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    },
+    {
+     "label": "watch",
+     "sym": "eye",
+     "on": "alerts",
+     "about": "It keeps checking.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    },
+    {
+     "label": "alert",
+     "sym": "mail",
+     "on": "message",
+     "hot": true,
+     "about": "When it is orderable.",
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    }
+   ],
+   "sources": [
+    "https://serversnag.com",
+    "https://news.ycombinator.com/item?id=50838383"
+   ],
+   "about": "ServerSnag get notified on sold-out servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It covers Hetzner Cloud and OVHcloud by its tabs, is free, and asks for no account.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "c",
+     "label": "Covered",
+     "about": "Tabs on the site.",
+     "items": [
+      {
+       "label": "Hetzner Cloud",
+       "sym": "server",
+       "about": "Live board.",
+       "sources": [
+        "https://serversnag.com",
+        "https://news.ycombinator.com/item?id=50838383"
+       ]
+      },
+      {
+       "label": "OVHcloud",
+       "sym": "cloud",
+       "about": "A second tab.",
+       "sources": [
+        "https://serversnag.com",
+        "https://news.ycombinator.com/item?id=50838383"
+       ]
+      }
+     ],
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    },
+    {
+     "id": "n",
+     "label": "Not asked",
+     "about": "By its page.",
+     "items": [
+      {
+       "label": "no account",
+       "sym": "lock",
+       "about": "Free to use.",
+       "sources": [
+        "https://serversnag.com",
+        "https://news.ycombinator.com/item?id=50838383"
+       ]
+      }
+     ],
+     "sources": [
+      "https://serversnag.com",
+      "https://news.ycombinator.com/item?id=50838383"
+     ]
+    }
+   ],
+   "sources": [
+    "https://serversnag.com",
+    "https://news.ycombinator.com/item?id=50838383"
+   ],
+   "about": "ServerSnag get notified on sold-out servers"
+  }
+ ],
+ "title": "ServerSnag get notified on sold-out servers",
+ "land": false,
+ "audio": "50838383.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.209,
+    "text": "The Hetzner server you want is sold out, so you keep refreshing the page to see if it returned.",
+    "cues": {
+     "you": 1.179,
+     "sold out": 1.771,
+     "refreshing": 2.985
+    }
+   },
+   {
+    "start": 6.509,
+    "end": 13.208,
+    "text": "ServerSnag checks every server type in every location every few seconds, so you do not have to."
+   },
+   {
+    "start": 13.508,
+    "end": 20.143,
+    "text": "Pick a server type and a location, turn on alerts, and you get a message when it is orderable again.",
+    "cues": {
+     "pick": 0,
+     "alerts": 2.608,
+     "message": 3.972
+    }
+   },
+   {
+    "start": 20.443,
+    "end": 27.269,
+    "text": "It covers Hetzner Cloud and OVHcloud by its tabs, is free, and asks for no account."
+   }
+  ]
+ }
+}

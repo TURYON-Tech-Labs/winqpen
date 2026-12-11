@@ -1,0 +1,124 @@
+{
+ "v": 3,
+ "id": "50839453",
+ "kicker": "Show HN · GuavaPixels",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every time Google ships a new image model, it is hard to know where to go and actually use it.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "new model",
+     "sym": "model",
+     "about": "Google releases a model.",
+     "on": "new image model",
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    },
+    {
+     "label": "where to use",
+     "sym": "search",
+     "about": "No obvious place to try it.",
+     "on": "where to go",
+     "hot": true,
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    },
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Wants to make an image.",
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    }
+   ],
+   "sources": [
+    "https://guavapixels.com",
+    "https://news.ycombinator.com/item?id=50839453"
+   ],
+   "about": "Made a front end for Nano Banana 3 – BYOK"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "GuavaPixels is a free app on top of Nano Banana three with photo editing. You bring your own Gemini key.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your key",
+     "sym": "key",
+     "about": "A Gemini API key you supply.",
+     "on": "your own Gemini key",
+     "hot": true,
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    },
+    {
+     "label": "GuavaPixels",
+     "sym": "image",
+     "about": "Edits and creates images, no sign up.",
+     "on": "GuavaPixels",
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    },
+    {
+     "label": "Nano Banana",
+     "sym": "model",
+     "about": "The Google image model underneath.",
+     "on": "Nano Banana three",
+     "sources": [
+      "https://guavapixels.com",
+      "https://news.ycombinator.com/item?id=50839453"
+     ]
+    }
+   ],
+   "sources": [
+    "https://guavapixels.com",
+    "https://news.ycombinator.com/item?id=50839453"
+   ],
+   "about": "Made a front end for Nano Banana 3 – BYOK"
+  }
+ ],
+ "title": "Made a front end for Nano Banana 3 – BYOK",
+ "land": false,
+ "audio": "50839453.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.551,
+    "text": "Every time Google ships a new image model, it is hard to know where to go and actually use it.",
+    "cues": {
+     "new image model": 1.763,
+     "where to go": 4.021
+    }
+   },
+   {
+    "start": 6.851,
+    "end": 14.851,
+    "text": "GuavaPixels is a free app on top of Nano Banana three with photo editing. You bring your own Gemini key.",
+    "cues": {
+     "your own gemini key": 5.86,
+     "guavapixels": 0,
+     "nano banana three": 2.605
+    }
+   }
+  ]
+ }
+}

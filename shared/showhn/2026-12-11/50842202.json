@@ -1,0 +1,229 @@
+{
+ "v": 3,
+ "id": "50842202",
+ "kicker": "Show HN · FundedThisWeek",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A startup raises money, and the news reaches you from a press release days later. By then others have called.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "startup raises",
+     "about": "Money comes in.",
+     "sym": "coin",
+     "on": "raises money",
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    },
+    {
+     "label": "press release",
+     "about": "Arrives much later.",
+     "sym": "mail",
+     "on": "press release",
+     "hot": true,
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    }
+   ],
+   "sources": [
+    "https://fundedthisweek.com/",
+    "https://news.ycombinator.com/item?id=50842202"
+   ],
+   "about": "FundedThisWeek – Daily SEC Form D startup raises, fund noise stripped"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "FundedThisWeek reads daily SEC Form D filings and lists the startups that just raised, free, updated every morning.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Form D",
+     "about": "Filed with the SEC.",
+     "sym": "file",
+     "on": "SEC Form D filings",
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    },
+    {
+     "label": "tracker",
+     "about": "Daily list.",
+     "sym": "table",
+     "on": "FundedThisWeek",
+     "hot": true,
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    },
+    {
+     "label": "startups",
+     "about": "Who just raised.",
+     "sym": "building",
+     "on": "startups that just raised",
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    }
+   ],
+   "via": [
+    "read",
+    "lists"
+   ],
+   "sources": [
+    "https://fundedthisweek.com/",
+    "https://news.ycombinator.com/item?id=50842202"
+   ],
+   "about": "FundedThisWeek – Daily SEC Form D startup raises, fund noise stripped"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most filings are funds, not companies. Of two hundred sixty filings in the latest window, thirty one were verified operating startups.",
+   "form": "quantity",
+   "board": true,
+   "items": [
+    {
+     "label": "filings",
+     "about": "All in the window.",
+     "value": 260,
+     "show": "260",
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    },
+    {
+     "label": "verified",
+     "about": "Operating startups.",
+     "value": 31,
+     "show": "31",
+     "sources": [
+      "https://fundedthisweek.com/",
+      "https://news.ycombinator.com/item?id=50842202"
+     ]
+    }
+   ],
+   "label": "Filings",
+   "sources": [
+    "https://fundedthisweek.com/",
+    "https://news.ycombinator.com/item?id=50842202"
+   ],
+   "about": "FundedThisWeek – Daily SEC Form D startup raises, fund noise stripped"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The feed is free. A morning email alert is the paid part, and rows carry a link to each filing's details.",
+   "form": "compare",
+   "left": {
+    "label": "Free",
+    "about": "The daily feed.",
+    "steps": [
+     {
+      "label": "live feed",
+      "about": "Every day.",
+      "sources": [
+       "https://fundedthisweek.com/",
+       "https://news.ycombinator.com/item?id=50842202"
+      ]
+     },
+     {
+      "label": "CSV",
+      "about": "For Clay.",
+      "sources": [
+       "https://fundedthisweek.com/",
+       "https://news.ycombinator.com/item?id=50842202"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fundedthisweek.com/",
+     "https://news.ycombinator.com/item?id=50842202"
+    ]
+   },
+   "right": {
+    "label": "Alerts",
+    "about": "Paid.",
+    "steps": [
+     {
+      "label": "email",
+      "about": "At six thirty.",
+      "sources": [
+       "https://fundedthisweek.com/",
+       "https://news.ycombinator.com/item?id=50842202"
+      ]
+     },
+     {
+      "label": "forty nine",
+      "about": "Dollars a month.",
+      "sources": [
+       "https://fundedthisweek.com/",
+       "https://news.ycombinator.com/item?id=50842202"
+      ]
+     }
+    ],
+    "sources": [
+     "https://fundedthisweek.com/",
+     "https://news.ycombinator.com/item?id=50842202"
+    ]
+   },
+   "sources": [
+    "https://fundedthisweek.com/",
+    "https://news.ycombinator.com/item?id=50842202"
+   ],
+   "about": "FundedThisWeek – Daily SEC Form D startup raises, fund noise stripped"
+  }
+ ],
+ "title": "FundedThisWeek – Daily SEC Form D startup raises, fund noise stripped",
+ "land": false,
+ "audio": "50842202.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.425,
+    "text": "A startup raises money, and the news reaches you from a press release days later. By then others have called.",
+    "cues": {
+     "raises money": 0.917,
+     "press release": 3.584
+    }
+   },
+   {
+    "start": 7.725,
+    "end": 16.792,
+    "text": "FundedThisWeek reads daily SEC Form D filings and lists the startups that just raised, free, updated every morning.",
+    "cues": {
+     "sec form d filings": 1.792,
+     "fundedthisweek": 0,
+     "startups that just raised": 4.302
+    }
+   },
+   {
+    "start": 17.092,
+    "end": 27.097,
+    "text": "Most filings are funds, not companies. Of two hundred sixty filings in the latest window, thirty one were verified operating startups."
+   },
+   {
+    "start": 27.397,
+    "end": 35.099,
+    "text": "The feed is free. A morning email alert is the paid part, and rows carry a link to each filing's details."
+   }
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "v": 3,
+ "id": "50839585",
+ "kicker": "Show HN · Matinee",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Six famous films, and one question for each: what year did it come out?",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "film",
+     "sym": "video",
+     "on": "famous films",
+     "about": "Shown for twenty seconds.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "guess",
+     "sym": "chat",
+     "about": "You type a year.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "score",
+     "sym": "star",
+     "hot": true,
+     "about": "Out of ten.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    }
+   ],
+   "sources": [
+    "https://matineegame.com/?from=hn",
+    "https://news.ycombinator.com/item?id=50839585"
+   ],
+   "about": "Daily Movie Game"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Matinee is a daily movie game: type the year, and the closer you are, the higher your score.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "year guess",
+     "sym": "calendar",
+     "on": "type the year",
+     "about": "Typed on a keypad.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "distance",
+     "sym": "meter",
+     "on": "closer",
+     "about": "How many years off.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "score",
+     "sym": "star",
+     "hot": true,
+     "about": "Higher when closer.",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    }
+   ],
+   "sources": [
+    "https://matineegame.com/?from=hn",
+    "https://news.ycombinator.com/item?id=50839585"
+   ],
+   "about": "Daily Movie Game"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Exact scores ten, one year off scores eight and a half, and three years off scores six and a half.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "exact",
+     "hot": true,
+     "about": "Right year.",
+     "value": 10,
+     "show": "10",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "one off",
+     "about": "One year away.",
+     "value": 8.5,
+     "show": "8.5",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    },
+    {
+     "label": "three off",
+     "about": "Three years away.",
+     "value": 6.5,
+     "show": "6.5",
+     "sources": [
+      "https://matineegame.com/?from=hn",
+      "https://news.ycombinator.com/item?id=50839585"
+     ]
+    }
+   ],
+   "label": "score",
+   "sources": [
+    "https://matineegame.com/?from=hn",
+    "https://news.ycombinator.com/item?id=50839585"
+   ],
+   "about": "Daily Movie Game"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each day brings six films, twenty seconds each, and the same six for everyone.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    0
+   ],
+   "oddLabel": "film one",
+   "shape": "video",
+   "sources": [
+    "https://matineegame.com/?from=hn",
+    "https://news.ycombinator.com/item?id=50839585"
+   ],
+   "about": "Daily Movie Game"
+  }
+ ],
+ "title": "Daily Movie Game",
+ "land": false,
+ "audio": "50839585.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.887,
+    "text": "Six famous films, and one question for each: what year did it come out?",
+    "cues": {
+     "famous films": 0.539
+    }
+   },
+   {
+    "start": 5.187,
+    "end": 11.075,
+    "text": "Matinee is a daily movie game: type the year, and the closer you are, the higher your score.",
+    "cues": {
+     "type the year": 1.983,
+     "closer": 3.32
+    }
+   },
+   {
+    "start": 11.375,
+    "end": 17.924,
+    "text": "Exact scores ten, one year off scores eight and a half, and three years off scores six and a half."
+   },
+   {
+    "start": 18.224,
+    "end": 23.856,
+    "text": "Each day brings six films, twenty seconds each, and the same six for everyone."
+   }
+  ]
+ }
+}

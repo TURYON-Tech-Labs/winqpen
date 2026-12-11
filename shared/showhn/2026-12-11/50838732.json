@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50838732",
+ "kicker": "Show HN · TryHousePaint",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Before you paint a house, it is hard to know how a colour will look on your own walls.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "Choosing a colour.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    },
+    {
+     "label": "paint colour",
+     "sym": "image",
+     "on": "colour",
+     "about": "From a small chip.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    },
+    {
+     "label": "your house",
+     "sym": "house",
+     "on": "your own walls",
+     "hot": true,
+     "about": "Hard to imagine.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tryhousepaint.com/",
+    "https://news.ycombinator.com/item?id=50838732"
+   ],
+   "about": "TryHousePaint – try real paint colors on a photo of your house"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "TryHousePaint puts real paint colours on a photo of your house in about twenty seconds, with roof and trees left alone.",
+   "form": "compare",
+   "left": {
+    "label": "Original photo",
+    "about": "Your house.",
+    "steps": [
+     {
+      "label": "old colour",
+      "about": "As it stands.",
+      "sources": [
+       "https://tryhousepaint.com/",
+       "https://news.ycombinator.com/item?id=50838732"
+      ]
+     },
+     {
+      "label": "roof and trees",
+      "about": "Stay locked.",
+      "sources": [
+       "https://tryhousepaint.com/",
+       "https://news.ycombinator.com/item?id=50838732"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tryhousepaint.com/",
+     "https://news.ycombinator.com/item?id=50838732"
+    ]
+   },
+   "right": {
+    "label": "With paint",
+    "about": "Real brand shades.",
+    "steps": [
+     {
+      "label": "new colour",
+      "about": "Sherwin-Williams, Benjamin Moore, Behr.",
+      "sources": [
+       "https://tryhousepaint.com/",
+       "https://news.ycombinator.com/item?id=50838732"
+      ]
+     },
+     {
+      "label": "same roof",
+      "about": "Untouched.",
+      "sources": [
+       "https://tryhousepaint.com/",
+       "https://news.ycombinator.com/item?id=50838732"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tryhousepaint.com/",
+     "https://news.ycombinator.com/item?id=50838732"
+    ]
+   },
+   "sources": [
+    "https://tryhousepaint.com/",
+    "https://news.ycombinator.com/item?id=50838732"
+   ],
+   "about": "TryHousePaint – try real paint colors on a photo of your house"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You upload a photo, pin up to thirteen surfaces like siding and doors, and pick a brand colour for each.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "photo",
+     "sym": "image",
+     "on": "photo",
+     "about": "JPG, PNG, WebP or HEIC.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    },
+    {
+     "label": "zones",
+     "sym": "layers",
+     "on": "thirteen surfaces",
+     "hot": true,
+     "about": "Up to thirteen surfaces.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    },
+    {
+     "label": "colour",
+     "sym": "table",
+     "on": "brand colour",
+     "about": "One brand shade each.",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tryhousepaint.com/",
+    "https://news.ycombinator.com/item?id=50838732"
+   ],
+   "about": "TryHousePaint – try real paint colors on a photo of your house"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It checks light reflectance, where Hale Navy scores six point nine and Evergreen Fog thirty point four, to flag heat risks on vinyl siding.",
+   "form": "quantity",
+   "label": "light reflectance",
+   "items": [
+    {
+     "label": "Hale Navy",
+     "on": "six point nine",
+     "hot": true,
+     "about": "Dark.",
+     "value": 6.9,
+     "show": "6.9",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    },
+    {
+     "label": "Evergreen Fog",
+     "on": "thirty point four",
+     "about": "Lighter.",
+     "value": 30.4,
+     "show": "30.4",
+     "sources": [
+      "https://tryhousepaint.com/",
+      "https://news.ycombinator.com/item?id=50838732"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tryhousepaint.com/",
+    "https://news.ycombinator.com/item?id=50838732"
+   ],
+   "about": "TryHousePaint – try real paint colors on a photo of your house"
+  }
+ ],
+ "title": "TryHousePaint – try real paint colors on a photo of your house",
+ "land": false,
+ "audio": "50838732.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.356,
+    "text": "Before you paint a house, it is hard to know how a colour will look on your own walls.",
+    "cues": {
+     "you": 0.696,
+     "colour": 2.922,
+     "your own walls": 3.992
+    }
+   },
+   {
+    "start": 5.656,
+    "end": 13.699,
+    "text": "TryHousePaint puts real paint colours on a photo of your house in about twenty seconds, with roof and trees left alone."
+   },
+   {
+    "start": 13.999,
+    "end": 21.209,
+    "text": "You upload a photo, pin up to thirteen surfaces like siding and doors, and pick a brand colour for each.",
+    "cues": {
+     "photo": 1.031,
+     "thirteen surfaces": 1.846,
+     "brand colour": 5.599
+    }
+   },
+   {
+    "start": 21.509,
+    "end": 31.515,
+    "text": "It checks light reflectance, where Hale Navy scores six point nine and Evergreen Fog thirty point four, to flag heat risks on vinyl siding.",
+    "cues": {
+     "six point nine": 3.221,
+     "thirty point four": 5.364
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "v": 3,
+ "id": "50834552",
+ "kicker": "Show HN · Monochord",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You have a musical idea, maybe some samples, and would rather describe it in words than click through a studio.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone with a tune in mind.",
+     "sym": "person",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "your samples",
+     "about": "MIDI, audio or samples placed in a project folder.",
+     "sym": "sound",
+     "on": "samples",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "plain words",
+     "about": "Describing the music wanted, not drawing it on a timeline.",
+     "sym": "chat",
+     "on": "describe it in words",
+     "hot": true,
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/partially-human/monochord-daw",
+    "https://news.ycombinator.com/item?id=50834552"
+   ],
+   "about": "Monochord – Agent-driven Linux DAW and composition"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Monochord is an agent driven Linux music studio where an A I agent writes a Python script for your song.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your words",
+     "about": "The description of the music you want.",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "song script",
+     "about": "A Python file the agent writes and edits.",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "rendered audio",
+     "about": "A WAV file plus a stem per thread.",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/partially-human/monochord-daw",
+    "https://news.ycombinator.com/item?id=50834552"
+   ],
+   "about": "Monochord – Agent-driven Linux DAW and composition"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The agent renders audio and a report, reads the report, and edits the script again until it fits.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "song.py",
+     "about": "The script is the source of truth.",
+     "sym": "code",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "render",
+     "about": "A WAV, stems and a JSON report.",
+     "sym": "sound",
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "label": "report",
+     "about": "The agent reads it and iterates.",
+     "sym": "file",
+     "on": "report",
+     "hot": true,
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    }
+   ],
+   "via": [
+    "renders",
+    "reads"
+   ],
+   "sources": [
+    "https://github.com/partially-human/monochord-daw",
+    "https://news.ycombinator.com/item?id=50834552"
+   ],
+   "about": "Monochord – Agent-driven Linux DAW and composition"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It uses no generative audio model, just a synthesiser and a sampler, and the same script gives identical audio every time.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "used",
+     "label": "What makes sound",
+     "about": "Plain code and open samples.",
+     "items": [
+      {
+       "label": "NumPy synth",
+       "about": "A synthesiser written in code.",
+       "sym": "chip",
+       "sources": [
+        "https://github.com/partially-human/monochord-daw",
+        "https://news.ycombinator.com/item?id=50834552"
+       ]
+      },
+      {
+       "label": "sampler",
+       "about": "Plays openly licensed samples.",
+       "sym": "sound",
+       "sources": [
+        "https://github.com/partially-human/monochord-daw",
+        "https://news.ycombinator.com/item?id=50834552"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    },
+    {
+     "id": "not",
+     "label": "Not used",
+     "about": "Seeded randomness and a virtual clock keep each render byte identical.",
+     "items": [
+      {
+       "label": "audio models",
+       "about": "No generative audio models are involved.",
+       "sym": "model",
+       "hot": true,
+       "sources": [
+        "https://github.com/partially-human/monochord-daw",
+        "https://news.ycombinator.com/item?id=50834552"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/partially-human/monochord-daw",
+      "https://news.ycombinator.com/item?id=50834552"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/partially-human/monochord-daw",
+    "https://news.ycombinator.com/item?id=50834552"
+   ],
+   "about": "Monochord – Agent-driven Linux DAW and composition"
+  }
+ ],
+ "title": "Monochord – Agent-driven Linux DAW and composition",
+ "land": false,
+ "audio": "50834552.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.681,
+    "text": "You have a musical idea, maybe some samples, and would rather describe it in words than click through a studio.",
+    "cues": {
+     "samples": 2.315,
+     "describe it in words": 3.099
+    }
+   },
+   {
+    "start": 7.981,
+    "end": 15.491,
+    "text": "Monochord is an agent driven Linux music studio where an A I agent writes a Python script for your song."
+   },
+   {
+    "start": 15.791,
+    "end": 22.703,
+    "text": "The agent renders audio and a report, reads the report, and edits the script again until it fits.",
+    "cues": {
+     "report": 1.894
+    }
+   },
+   {
+    "start": 23.003,
+    "end": 32.133,
+    "text": "It uses no generative audio model, just a synthesiser and a sampler, and the same script gives identical audio every time."
+   }
+  ]
+ }
+}

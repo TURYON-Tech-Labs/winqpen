@@ -1,0 +1,131 @@
+{
+ "v": 3,
+ "id": "50837590",
+ "kicker": "Show HN · Dayo Cam",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, Dayo Cam is a camera and editor for iPhone that gives photos and video an analog film look.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "iPhone",
+     "sym": "phone",
+     "on": "iPhone",
+     "about": "The device it runs on.",
+     "sources": [
+      "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+      "https://news.ycombinator.com/item?id=50837590"
+     ]
+    },
+    {
+     "label": "camera",
+     "sym": "camera",
+     "on": "camera",
+     "about": "Takes the picture.",
+     "sources": [
+      "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+      "https://news.ycombinator.com/item?id=50837590"
+     ]
+    },
+    {
+     "label": "film look",
+     "sym": "image",
+     "on": "analog film look",
+     "hot": true,
+     "about": "As its title says.",
+     "sources": [
+      "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+      "https://news.ycombinator.com/item?id=50837590"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+    "https://news.ycombinator.com/item?id=50837590"
+   ],
+   "about": "Dayo Cam – Analog film camera and editor for iPhone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The store page could not be read, so how it makes the film look is not known here.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "k",
+     "label": "Known",
+     "about": "From the title alone.",
+     "items": [
+      {
+       "label": "iPhone app",
+       "sym": "phone",
+       "about": "A camera and editor.",
+       "sources": [
+        "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+        "https://news.ycombinator.com/item?id=50837590"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+      "https://news.ycombinator.com/item?id=50837590"
+     ]
+    },
+    {
+     "id": "u",
+     "label": "Not known",
+     "about": "The page returned an error.",
+     "items": [
+      {
+       "label": "how it works",
+       "sym": "warning",
+       "hot": true,
+       "about": "Nothing is stated.",
+       "sources": [
+        "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+        "https://news.ycombinator.com/item?id=50837590"
+       ]
+      }
+     ],
+     "sources": [
+      "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+      "https://news.ycombinator.com/item?id=50837590"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/dayo-cam-photo-video-editor/id6839638665",
+    "https://news.ycombinator.com/item?id=50837590"
+   ],
+   "about": "Dayo Cam – Analog film camera and editor for iPhone"
+  }
+ ],
+ "title": "Dayo Cam – Analog film camera and editor for iPhone",
+ "land": false,
+ "audio": "50837590.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.321,
+    "text": "By its title, Dayo Cam is a camera and editor for iPhone that gives photos and video an analog film look.",
+    "cues": {
+     "iphone": 3.214,
+     "camera": 1.765,
+     "analog film look": 6.108
+    }
+   },
+   {
+    "start": 8.621,
+    "end": 13.677,
+    "text": "The store page could not be read, so how it makes the film look is not known here."
+   }
+  ]
+ }
+}

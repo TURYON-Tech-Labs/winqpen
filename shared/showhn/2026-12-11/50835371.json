@@ -1,0 +1,228 @@
+{
+ "v": 3,
+ "id": "50835371",
+ "kicker": "Show HN · Quantum Lab",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A quantum computer is hard to picture, and a textbook only gives you the perfect version.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone curious about quantum.",
+     "sources": [
+      "https://syntax.energy/quantum",
+      "https://news.ycombinator.com/item?id=50835371"
+     ]
+    },
+    {
+     "label": "perfect theory",
+     "sym": "book",
+     "on": "perfect version",
+     "about": "The ideal, noise free version.",
+     "sources": [
+      "https://syntax.energy/quantum",
+      "https://news.ycombinator.com/item?id=50835371"
+     ]
+    },
+    {
+     "label": "real chip",
+     "sym": "chip",
+     "hot": true,
+     "about": "Errors and all.",
+     "sources": [
+      "https://syntax.energy/quantum",
+      "https://news.ycombinator.com/item?id=50835371"
+     ]
+    }
+   ],
+   "sources": [
+    "https://syntax.energy/quantum",
+    "https://news.ycombinator.com/item?id=50835371"
+   ],
+   "about": "I ran experiments on real IBM quantum chips and put the results online"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each experiment gives you a perfect version in the browser, then shows what the real chip did, errors and all.",
+   "form": "compare",
+   "left": {
+    "label": "In your browser",
+    "about": "A perfect simulation to play with.",
+    "steps": [
+     {
+      "label": "perfect version",
+      "about": "No noise.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     },
+     {
+      "label": "you steer it",
+      "about": "Turn the dials.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://syntax.energy/quantum",
+     "https://news.ycombinator.com/item?id=50835371"
+    ]
+   },
+   "right": {
+    "label": "On I B M",
+    "about": "A real chip, cooled almost to absolute zero.",
+    "steps": [
+     {
+      "label": "real run",
+      "about": "Results put online.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     },
+     {
+      "label": "errors shown",
+      "about": "The gap is the interesting part.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://syntax.energy/quantum",
+     "https://news.ycombinator.com/item?id=50835371"
+    ]
+   },
+   "sources": [
+    "https://syntax.energy/quantum",
+    "https://news.ycombinator.com/item?id=50835371"
+   ],
+   "about": "I ran experiments on real IBM quantum chips and put the results online"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Six experiments sit on the page, from negative energy to teleportation. One finds a bomb without touching it.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    1
+   ],
+   "oddLabel": "bomb tester",
+   "shape": "flask",
+   "sources": [
+    "https://syntax.energy/quantum",
+    "https://news.ycombinator.com/item?id=50835371"
+   ],
+   "about": "I ran experiments on real IBM quantum chips and put the results online"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On the bomb test, a real chip found it eighty two percent of the time, short of the perfect run.",
+   "form": "zoom",
+   "whole": {
+    "label": "Bomb tester",
+    "about": "Find a bomb without touching it.",
+    "parts": [
+     {
+      "label": "Perfect version",
+      "about": "Played in your browser.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     },
+     {
+      "label": "Real chip",
+      "hot": true,
+      "about": "Run on I B M hardware.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://syntax.energy/quantum",
+     "https://news.ycombinator.com/item?id=50835371"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Real chip",
+    "about": "What the hardware did.",
+    "items": [
+     {
+      "label": "Found it",
+      "on": "eighty two percent",
+      "hot": true,
+      "about": "Eighty two percent of the time.",
+      "sources": [
+       "https://syntax.energy/quantum",
+       "https://news.ycombinator.com/item?id=50835371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://syntax.energy/quantum",
+     "https://news.ycombinator.com/item?id=50835371"
+    ]
+   },
+   "sources": [
+    "https://syntax.energy/quantum",
+    "https://news.ycombinator.com/item?id=50835371"
+   ],
+   "about": "I ran experiments on real IBM quantum chips and put the results online"
+  }
+ ],
+ "title": "I ran experiments on real IBM quantum chips and put the results online",
+ "land": false,
+ "audio": "50835371.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.145,
+    "text": "A quantum computer is hard to picture, and a textbook only gives you the perfect version.",
+    "cues": {
+     "perfect version": 4.669
+    }
+   },
+   {
+    "start": 6.445,
+    "end": 13.869,
+    "text": "Each experiment gives you a perfect version in the browser, then shows what the real chip did, errors and all."
+   },
+   {
+    "start": 14.169,
+    "end": 22.084,
+    "text": "Six experiments sit on the page, from negative energy to teleportation. One finds a bomb without touching it."
+   },
+   {
+    "start": 22.384,
+    "end": 28.656,
+    "text": "On the bomb test, a real chip found it eighty two percent of the time, short of the perfect run.",
+    "cues": {
+     "eighty two percent": 2.422
+    }
+   }
+  ]
+ }
+}

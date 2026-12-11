@@ -1,0 +1,215 @@
+{
+ "v": 3,
+ "id": "50834218",
+ "kicker": "Show HN · Heavy",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your tests wait on a busy laptop while other machines you own sit idle.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop",
+     "sym": "laptop",
+     "on": "busy laptop",
+     "hot": true,
+     "about": "Your tests run here and it is busy.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "idle machine",
+     "sym": "server",
+     "on": "other machines you own",
+     "about": "A mini or a spare box that you own.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pnkfluffy/heavy",
+    "https://news.ycombinator.com/item?id=50834218"
+   ],
+   "about": "Heavy – Local-first CI/CD router and merge manager for your homelab"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Heavy runs your tests, builds and agent jobs on the least busy machine you own, with no cloud.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your job",
+     "sym": "terminal",
+     "on": "tests, builds and agent jobs",
+     "about": "A test run, a build or an agent job.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "Heavy",
+     "sym": "gear",
+     "on": "Heavy",
+     "hot": true,
+     "about": "Picks where the job runs.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "least busy",
+     "sym": "server",
+     "on": "least busy machine",
+     "about": "Your own machine with the most room.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pnkfluffy/heavy",
+    "https://news.ycombinator.com/item?id=50834218"
+   ],
+   "about": "Heavy – Local-first CI/CD router and merge manager for your homelab"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In its own example the laptop is seventy one percent busy and the mini twelve, so the mini gets the job.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Laptop",
+     "about": "Busy share, the largest of CPU, memory and load.",
+     "value": 71,
+     "show": "71%",
+     "on": "laptop",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "Mini",
+     "about": "Picked, because it is the least busy.",
+     "value": 12,
+     "show": "12%",
+     "on": "mini",
+     "hot": true,
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    }
+   ],
+   "label": "Busy percent",
+   "sources": [
+    "https://github.com/pnkfluffy/heavy",
+    "https://news.ycombinator.com/item?id=50834218"
+   ],
+   "about": "Heavy – Local-first CI/CD router and merge manager for your homelab"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker calls it version zero with no support promise. It sits on Python's standard library and a POSIX shell, nothing to compile.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Your commands",
+     "on": "version zero",
+     "about": "Whatever you would type yourself.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "Python stdlib",
+     "on": "Python's standard library",
+     "hot": true,
+     "about": "Heavy itself, nothing to compile.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    },
+    {
+     "label": "POSIX shell",
+     "on": "POSIX shell",
+     "about": "The only other need.",
+     "sources": [
+      "https://github.com/pnkfluffy/heavy",
+      "https://news.ycombinator.com/item?id=50834218"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/pnkfluffy/heavy",
+    "https://news.ycombinator.com/item?id=50834218"
+   ],
+   "about": "Heavy – Local-first CI/CD router and merge manager for your homelab"
+  }
+ ],
+ "title": "Heavy – Local-first CI/CD router and merge manager for your homelab",
+ "land": false,
+ "audio": "50834218.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.079,
+    "text": "Your tests wait on a busy laptop while other machines you own sit idle.",
+    "cues": {
+     "busy laptop": 1.368,
+     "other machines you own": 2.364
+    }
+   },
+   {
+    "start": 5.379,
+    "end": 12.355,
+    "text": "Heavy runs your tests, builds and agent jobs on the least busy machine you own, with no cloud.",
+    "cues": {
+     "tests, builds and agent jobs": 1.083,
+     "heavy": 0,
+     "least busy machine": 3.555
+    }
+   },
+   {
+    "start": 12.655,
+    "end": 20.207,
+    "text": "In its own example the laptop is seventy one percent busy and the mini twelve, so the mini gets the job.",
+    "cues": {
+     "laptop": 1.494,
+     "mini": 4.226
+    }
+   },
+   {
+    "start": 20.507,
+    "end": 29.872,
+    "text": "Its maker calls it version zero with no support promise. It sits on Python's standard library and a POSIX shell, nothing to compile.",
+    "cues": {
+     "version zero": 1.235,
+     "python's standard library": 4.812,
+     "posix shell": 7.04
+    }
+   }
+  ]
+ }
+}

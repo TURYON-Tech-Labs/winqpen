@@ -1,0 +1,115 @@
+{
+ "v": 3,
+ "id": "50845799",
+ "kicker": "Show HN · Nexis-4",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A K-pop group usually means people who sing, dance and tour.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "group",
+     "sym": "people",
+     "about": "Performers on a stage.",
+     "on": "K-pop group",
+     "sources": [
+      "https://nexis4.rmaa.pk",
+      "https://news.ycombinator.com/item?id=50845799"
+     ]
+    },
+    {
+     "label": "people",
+     "sym": "person",
+     "about": "Singers and dancers.",
+     "on": "sing, dance and tour",
+     "hot": true,
+     "sources": [
+      "https://nexis4.rmaa.pk",
+      "https://news.ycombinator.com/item?id=50845799"
+     ]
+    }
+   ],
+   "sources": [
+    "https://nexis4.rmaa.pk",
+    "https://news.ycombinator.com/item?id=50845799"
+   ],
+   "about": "Nexis-4 – A 100% AI K-pop group built on custom audio/vector engines"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, Nexis four is a K-pop group made wholly by AI, with no human performers, built on its own audio and vector tools.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "AI group",
+     "sym": "robot",
+     "about": "A hundred percent AI generated.",
+     "on": "made wholly by AI",
+     "hot": true,
+     "sources": [
+      "https://nexis4.rmaa.pk",
+      "https://news.ycombinator.com/item?id=50845799"
+     ]
+    },
+    {
+     "label": "no performers",
+     "sym": "person",
+     "about": "No humans on stage.",
+     "on": "no human performers",
+     "sources": [
+      "https://nexis4.rmaa.pk",
+      "https://news.ycombinator.com/item?id=50845799"
+     ]
+    },
+    {
+     "label": "own tools",
+     "sym": "sound",
+     "about": "Custom audio and vector engines.",
+     "on": "audio and vector tools",
+     "sources": [
+      "https://nexis4.rmaa.pk",
+      "https://news.ycombinator.com/item?id=50845799"
+     ]
+    }
+   ],
+   "sources": [
+    "https://nexis4.rmaa.pk",
+    "https://news.ycombinator.com/item?id=50845799"
+   ],
+   "about": "Nexis-4 – A 100% AI K-pop group built on custom audio/vector engines"
+  }
+ ],
+ "title": "Nexis-4 – A 100% AI K-pop group built on custom audio/vector engines",
+ "land": false,
+ "audio": "50845799.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.567,
+    "text": "A K-pop group usually means people who sing, dance and tour.",
+    "cues": {
+     "k-pop group": 0.478,
+     "sing, dance and tour": 2.597
+    }
+   },
+   {
+    "start": 4.867,
+    "end": 15.299,
+    "text": "By its page, Nexis four is a K-pop group made wholly by AI, with no human performers, built on its own audio and vector tools.",
+    "cues": {
+     "made wholly by ai": 2.816,
+     "no human performers": 5.061,
+     "audio and vector tools": 8.244
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50835683",
+ "kicker": "Show HN · Pipes",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A build fails on the main branch, and nobody notices until someone opens the pipelines page.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "push",
+     "sym": "repo",
+     "about": "Code lands on the default branch.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    },
+    {
+     "label": "build fails",
+     "sym": "bug",
+     "on": "fails",
+     "about": "A pipeline turns red.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    },
+    {
+     "label": "unseen",
+     "sym": "eye",
+     "hot": true,
+     "about": "Nobody has the page open.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/feedmypixel/pipes",
+    "https://news.ycombinator.com/item?id=50835683"
+   ],
+   "about": "Pipes – GitHub Actions and GitLab CI Status in the Browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pipes is a browser extension that watches GitHub Actions and GitLab pipelines, with a badge counting failing ones.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "pipelines",
+     "sym": "repo",
+     "on": "GitHub Actions and GitLab",
+     "about": "GitHub and GitLab, including self-hosted.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    },
+    {
+     "label": "Pipes",
+     "sym": "plug",
+     "on": "Pipes",
+     "about": "A Chrome and Firefox extension.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    },
+    {
+     "label": "badge",
+     "sym": "meter",
+     "hot": true,
+     "about": "Count of failing pipelines.",
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/feedmypixel/pipes",
+    "https://news.ycombinator.com/item?id=50835683"
+   ],
+   "about": "Pipes – GitHub Actions and GitLab CI Status in the Browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It notifies only on changes of state, so a repeated failure stays quiet, but a broken default branch is loud.",
+   "form": "compare",
+   "left": {
+    "label": "Same failure",
+    "about": "Polled again and again.",
+    "steps": [
+     {
+      "label": "still red",
+      "about": "Nothing new happened.",
+      "sources": [
+       "https://github.com/feedmypixel/pipes",
+       "https://news.ycombinator.com/item?id=50835683"
+      ]
+     },
+     {
+      "label": "quiet",
+      "about": "No new notification.",
+      "sources": [
+       "https://github.com/feedmypixel/pipes",
+       "https://news.ycombinator.com/item?id=50835683"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/feedmypixel/pipes",
+     "https://news.ycombinator.com/item?id=50835683"
+    ]
+   },
+   "right": {
+    "label": "Main breaks",
+    "about": "The default branch turns red.",
+    "steps": [
+     {
+      "label": "new failure",
+      "about": "A state change.",
+      "sources": [
+       "https://github.com/feedmypixel/pipes",
+       "https://news.ycombinator.com/item?id=50835683"
+      ]
+     },
+     {
+      "label": "loud alert",
+      "about": "Sticky, high priority.",
+      "sources": [
+       "https://github.com/feedmypixel/pipes",
+       "https://news.ycombinator.com/item?id=50835683"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/feedmypixel/pipes",
+     "https://news.ycombinator.com/item?id=50835683"
+    ]
+   },
+   "sources": [
+    "https://github.com/feedmypixel/pipes",
+    "https://news.ycombinator.com/item?id=50835683"
+   ],
+   "about": "Pipes – GitHub Actions and GitLab CI Status in the Browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Access is read only: tokens stay in the browser's local storage, never synced and never logged.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Stays local",
+     "about": "Kept on this browser.",
+     "items": [
+      {
+       "label": "token",
+       "sym": "key",
+       "about": "A read-only token.",
+       "sources": [
+        "https://github.com/feedmypixel/pipes",
+        "https://news.ycombinator.com/item?id=50835683"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Never leaves",
+     "about": "Not synced or logged.",
+     "items": [
+      {
+       "label": "sync",
+       "sym": "cloud",
+       "about": "Not synced.",
+       "sources": [
+        "https://github.com/feedmypixel/pipes",
+        "https://news.ycombinator.com/item?id=50835683"
+       ]
+      },
+      {
+       "label": "logs",
+       "sym": "file",
+       "about": "Not logged.",
+       "sources": [
+        "https://github.com/feedmypixel/pipes",
+        "https://news.ycombinator.com/item?id=50835683"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/feedmypixel/pipes",
+      "https://news.ycombinator.com/item?id=50835683"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/feedmypixel/pipes",
+    "https://news.ycombinator.com/item?id=50835683"
+   ],
+   "about": "Pipes – GitHub Actions and GitLab CI Status in the Browser"
+  }
+ ],
+ "title": "Pipes – GitHub Actions and GitLab CI Status in the Browser",
+ "land": false,
+ "audio": "50835683.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.084,
+    "text": "A build fails on the main branch, and nobody notices until someone opens the pipelines page.",
+    "cues": {
+     "fails": 0.768
+    }
+   },
+   {
+    "start": 7.384,
+    "end": 15.32,
+    "text": "Pipes is a browser extension that watches GitHub Actions and GitLab pipelines, with a badge counting failing ones.",
+    "cues": {
+     "github actions and gitlab": 2.539,
+     "pipes": 0
+    }
+   },
+   {
+    "start": 15.62,
+    "end": 23.855,
+    "text": "It notifies only on changes of state, so a repeated failure stays quiet, but a broken default branch is loud."
+   },
+   {
+    "start": 24.155,
+    "end": 30.96,
+    "text": "Access is read only: tokens stay in the browser's local storage, never synced and never logged."
+   }
+  ]
+ }
+}

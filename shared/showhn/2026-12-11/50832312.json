@@ -1,0 +1,262 @@
+{
+ "v": 3,
+ "id": "50832312",
+ "kicker": "Show HN · Yeet",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You read something on your phone and want your Mac's coding agent to act on it, without a middle server.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone away from their desk.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    },
+    {
+     "label": "your phone",
+     "sym": "phone",
+     "on": "phone",
+     "about": "An iPhone holding text worth acting on.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    },
+    {
+     "label": "Mac agent",
+     "sym": "laptop",
+     "on": "Mac's coding agent",
+     "hot": true,
+     "about": "The Antigravity coding agent on your computer.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yeet.xheldon.com",
+    "https://news.ycombinator.com/item?id=50832312"
+   ],
+   "about": "Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Yeet adds a remote to the iPhone Share sheet and the Translate menu, so shared text lands in your Mac agent.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Share sheet",
+     "sym": "phone",
+     "on": "Share sheet",
+     "about": "The normal iOS menu.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    },
+    {
+     "label": "Yeet",
+     "sym": "link",
+     "on": "Yeet",
+     "hot": true,
+     "about": "Sends the text on.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    },
+    {
+     "label": "Mac agent",
+     "sym": "agent",
+     "on": "Mac agent",
+     "about": "Receives the task.",
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yeet.xheldon.com",
+    "https://news.ycombinator.com/item?id=50832312"
+   ],
+   "about": "Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A small bridge program runs on your Mac, and the phone finds it over local Wi-Fi, so no vendor server is involved.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "own",
+     "label": "Your hardware",
+     "about": "Everything that handles the task.",
+     "items": [
+      {
+       "label": "bridge",
+       "sym": "server",
+       "about": "Runs locally on port twenty seven one two five.",
+       "sources": [
+        "https://yeet.xheldon.com",
+        "https://news.ycombinator.com/item?id=50832312"
+       ]
+      },
+      {
+       "label": "phone",
+       "sym": "phone",
+       "about": "Finds it over Bonjour.",
+       "sources": [
+        "https://yeet.xheldon.com",
+        "https://news.ycombinator.com/item?id=50832312"
+       ]
+      }
+     ],
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Not involved",
+     "about": "What the maker says stays out.",
+     "items": [
+      {
+       "label": "vendor server",
+       "sym": "cloud",
+       "about": "Yeet never routes requests through one.",
+       "sources": [
+        "https://yeet.xheldon.com",
+        "https://news.ycombinator.com/item?id=50832312"
+       ]
+      }
+     ],
+     "sources": [
+      "https://yeet.xheldon.com",
+      "https://news.ycombinator.com/item?id=50832312"
+     ]
+    }
+   ],
+   "sources": [
+    "https://yeet.xheldon.com",
+    "https://news.ycombinator.com/item?id=50832312"
+   ],
+   "about": "Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Away from home you pick a private path, such as your own free Cloudflare relay or Tailscale, then scan the code again.",
+   "form": "compare",
+   "left": {
+    "label": "At home",
+    "about": "Nothing extra to set up.",
+    "steps": [
+     {
+      "label": "Same Wi-Fi",
+      "about": "Phone and Mac share a network.",
+      "sources": [
+       "https://yeet.xheldon.com",
+       "https://news.ycombinator.com/item?id=50832312"
+      ]
+     },
+     {
+      "label": "Bonjour",
+      "about": "The phone discovers the Mac.",
+      "sources": [
+       "https://yeet.xheldon.com",
+       "https://news.ycombinator.com/item?id=50832312"
+      ]
+     }
+    ],
+    "sources": [
+     "https://yeet.xheldon.com",
+     "https://news.ycombinator.com/item?id=50832312"
+    ]
+   },
+   "right": {
+    "label": "Away",
+    "about": "You choose the route.",
+    "steps": [
+     {
+      "label": "Your relay",
+      "about": "A Cloudflare worker on your account, or Tailscale.",
+      "sources": [
+       "https://yeet.xheldon.com",
+       "https://news.ycombinator.com/item?id=50832312"
+      ]
+     },
+     {
+      "label": "Scan again",
+      "about": "Pair the phone once more.",
+      "sources": [
+       "https://yeet.xheldon.com",
+       "https://news.ycombinator.com/item?id=50832312"
+      ]
+     }
+    ],
+    "sources": [
+     "https://yeet.xheldon.com",
+     "https://news.ycombinator.com/item?id=50832312"
+    ]
+   },
+   "sources": [
+    "https://yeet.xheldon.com",
+    "https://news.ycombinator.com/item?id=50832312"
+   ],
+   "about": "Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate"
+  }
+ ],
+ "title": "Yeet – Trigger Mac Antigravity Agent from iOS Share and Translate",
+ "land": false,
+ "audio": "50832312.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.551,
+    "text": "You read something on your phone and want your Mac's coding agent to act on it, without a middle server.",
+    "cues": {
+     "phone": 1.397,
+     "mac's coding agent": 2.369
+    }
+   },
+   {
+    "start": 6.851,
+    "end": 14.339,
+    "text": "Yeet adds a remote to the iPhone Share sheet and the Translate menu, so shared text lands in your Mac agent.",
+    "cues": {
+     "share sheet": 1.979,
+     "yeet": 0,
+     "mac agent": 6.35
+    }
+   },
+   {
+    "start": 14.639,
+    "end": 22.873,
+    "text": "A small bridge program runs on your Mac, and the phone finds it over local Wi-Fi, so no vendor server is involved."
+   },
+   {
+    "start": 23.173,
+    "end": 31.365,
+    "text": "Away from home you pick a private path, such as your own free Cloudflare relay or Tailscale, then scan the code again."
+   }
+  ]
+ }
+}

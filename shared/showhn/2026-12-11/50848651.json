@@ -1,0 +1,251 @@
+{
+ "v": 3,
+ "id": "50848651",
+ "kicker": "Show HN · Underlay",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Running Linux on a Mac normally asks for an installer image, a partitioner, a bootloader and a config file.",
+   "form": "compare",
+   "left": {
+    "label": "Usual VM",
+    "about": "What it normally asks.",
+    "steps": [
+     {
+      "label": "ISO, partitions",
+      "about": "Plus a bootloader.",
+      "sources": [
+       "https://seg6.space/underlay/",
+       "https://news.ycombinator.com/item?id=50848651"
+      ]
+     },
+     {
+      "label": "config file",
+      "about": "Written by hand.",
+      "sources": [
+       "https://seg6.space/underlay/",
+       "https://news.ycombinator.com/item?id=50848651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seg6.space/underlay/",
+     "https://news.ycombinator.com/item?id=50848651"
+    ]
+   },
+   "right": {
+    "label": "Underlay",
+    "about": "One Mac app.",
+    "steps": [
+     {
+      "label": "drag and open",
+      "about": "Then open it.",
+      "sources": [
+       "https://seg6.space/underlay/",
+       "https://news.ycombinator.com/item?id=50848651"
+      ]
+     },
+     {
+      "label": "it installs Arch",
+      "about": "A few minutes, once.",
+      "sources": [
+       "https://seg6.space/underlay/",
+       "https://news.ycombinator.com/item?id=50848651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seg6.space/underlay/",
+     "https://news.ycombinator.com/item?id=50848651"
+    ]
+   },
+   "sources": [
+    "https://seg6.space/underlay/",
+    "https://news.ycombinator.com/item?id=50848651"
+   ],
+   "about": "Underlay, Arch Linux full screen on a Mac without dual booting"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Linux gets the whole screen, the keyboard and the trackpad, while macOS stays one shortcut away.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "linux",
+     "label": "Linux gets",
+     "about": "Not a window with Linux in it.",
+     "items": [
+      {
+       "label": "whole screen",
+       "about": "Edge to edge.",
+       "sym": "tv",
+       "sources": [
+        "https://seg6.space/underlay/",
+        "https://news.ycombinator.com/item?id=50848651"
+       ]
+      },
+      {
+       "label": "keys and trackpad",
+       "about": "Handled by Linux.",
+       "sym": "gamepad",
+       "sources": [
+        "https://seg6.space/underlay/",
+        "https://news.ycombinator.com/item?id=50848651"
+       ]
+      }
+     ],
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    },
+    {
+     "id": "mac",
+     "label": "macOS keeps",
+     "about": "One shortcut brings it back.",
+     "items": [
+      {
+       "label": "your Mac apps",
+       "about": "Still running.",
+       "sym": "laptop",
+       "hot": true,
+       "sources": [
+        "https://seg6.space/underlay/",
+        "https://news.ycombinator.com/item?id=50848651"
+       ]
+      }
+     ],
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seg6.space/underlay/",
+    "https://news.ycombinator.com/item?id=50848651"
+   ],
+   "about": "Underlay, Arch Linux full screen on a Mac without dual booting"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Most virtual machines draw on their own clock, so frames arrive late; Underlay syncs Linux to the Mac display instead.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Linux frame",
+     "about": "Drawn by the guest.",
+     "sym": "image",
+     "on": "draw",
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    },
+    {
+     "label": "sync",
+     "about": "To the Mac display clock.",
+     "sym": "clock",
+     "on": "syncs Linux",
+     "hot": true,
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    },
+    {
+     "label": "display",
+     "about": "Each frame shown once, on schedule.",
+     "sym": "tv",
+     "on": "display",
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seg6.space/underlay/",
+    "https://news.ycombinator.com/item?id=50848651"
+   ],
+   "about": "Underlay, Arch Linux full screen on a Mac without dual booting"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On a MacBook Pro, its maker measured git status in a shared Mac folder at one millisecond, down from seventy eight.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "before",
+     "about": "Shared folder, earlier.",
+     "value": 78,
+     "show": "78 ms",
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    },
+    {
+     "label": "now",
+     "about": "From Linux, in Underlay.",
+     "hot": true,
+     "value": 1,
+     "show": "1 ms",
+     "sources": [
+      "https://seg6.space/underlay/",
+      "https://news.ycombinator.com/item?id=50848651"
+     ]
+    }
+   ],
+   "label": "git status time",
+   "sources": [
+    "https://seg6.space/underlay/",
+    "https://news.ycombinator.com/item?id=50848651"
+   ],
+   "about": "Underlay, Arch Linux full screen on a Mac without dual booting"
+  }
+ ],
+ "title": "Underlay, Arch Linux full screen on a Mac without dual booting",
+ "land": false,
+ "audio": "50848651.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.852,
+    "text": "Running Linux on a Mac normally asks for an installer image, a partitioner, a bootloader and a config file."
+   },
+   {
+    "start": 8.152,
+    "end": 14.915,
+    "text": "Linux gets the whole screen, the keyboard and the trackpad, while macOS stays one shortcut away."
+   },
+   {
+    "start": 15.215,
+    "end": 23.876,
+    "text": "Most virtual machines draw on their own clock, so frames arrive late; Underlay syncs Linux to the Mac display instead.",
+    "cues": {
+     "draw": 1.445,
+     "syncs linux": 5.281,
+     "display": 6.963
+    }
+   },
+   {
+    "start": 24.176,
+    "end": 32.155,
+    "text": "On a MacBook Pro, its maker measured git status in a shared Mac folder at one millisecond, down from seventy eight."
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "v": 3,
+ "id": "50832841",
+ "kicker": "Show HN · FunSoundboard",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want the right meme sound at the right moment, and hunting for the clip takes too long.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone mid chat who wants a quick sound.",
+     "sources": [
+      "https://www.funsoundboard.com",
+      "https://news.ycombinator.com/item?id=50832841"
+     ]
+    },
+    {
+     "label": "find a clip",
+     "sym": "search",
+     "on": "hunting for the clip",
+     "hot": true,
+     "about": "Browse by category or search.",
+     "sources": [
+      "https://www.funsoundboard.com",
+      "https://news.ycombinator.com/item?id=50832841"
+     ]
+    },
+    {
+     "label": "play it",
+     "sym": "sound",
+     "about": "Press once and it plays.",
+     "sources": [
+      "https://www.funsoundboard.com",
+      "https://news.ycombinator.com/item?id=50832841"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.funsoundboard.com",
+    "https://news.ycombinator.com/item?id=50832841"
+   ],
+   "about": "FunSoundboard – A free online meme soundboard and custom board maker"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, a free soundboard. Its page counts four thousand six hundred eighty eight meme sounds, against four hundred fifty five for games.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "Meme",
+     "about": "Its biggest category.",
+     "value": 4688,
+     "show": "4688",
+     "on": "four thousand six hundred eighty eight meme sounds",
+     "sources": [
+      "https://www.funsoundboard.com",
+      "https://news.ycombinator.com/item?id=50832841"
+     ]
+    },
+    {
+     "label": "Games",
+     "about": "Sounds from games.",
+     "value": 455,
+     "show": "455",
+     "on": "four hundred fifty five for games",
+     "sources": [
+      "https://www.funsoundboard.com",
+      "https://news.ycombinator.com/item?id=50832841"
+     ]
+    }
+   ],
+   "label": "Sounds",
+   "sources": [
+    "https://www.funsoundboard.com",
+    "https://news.ycombinator.com/item?id=50832841"
+   ],
+   "about": "FunSoundboard – A free online meme soundboard and custom board maker"
+  }
+ ],
+ "title": "FunSoundboard – A free online meme soundboard and custom board maker",
+ "land": false,
+ "audio": "50832841.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.633,
+    "text": "You want the right meme sound at the right moment, and hunting for the clip takes too long.",
+    "cues": {
+     "hunting for the clip": 3.186
+    }
+   },
+   {
+    "start": 5.933,
+    "end": 15.789,
+    "text": "By its title, a free soundboard. Its page counts four thousand six hundred eighty eight meme sounds, against four hundred fifty five for games.",
+    "cues": {
+     "four thousand six hundred eighty eight meme sounds": 3.334,
+     "four hundred fifty five for games": 7.123
+    }
+   }
+  ]
+ }
+}

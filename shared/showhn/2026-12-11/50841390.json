@@ -1,0 +1,273 @@
+{
+ "v": 3,
+ "id": "50841390",
+ "kicker": "Show HN · Relay",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You have planned the work and want an agent to do it while you close the laptop.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "plan",
+     "sym": "checklist",
+     "about": "The work is already designed.",
+     "on": "planned the work",
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    },
+    {
+     "label": "laptop closed",
+     "sym": "laptop",
+     "about": "Nothing depends on it staying awake.",
+     "on": "close the laptop",
+     "hot": true,
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    },
+    {
+     "label": "agent",
+     "sym": "agent",
+     "about": "Keeps going in the cloud.",
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seanre.id/relay/",
+    "https://news.ycombinator.com/item?id=50841390"
+   ],
+   "about": "Relay- close your laptop and keep coding"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Relay runs your scoped tasks and Lean proofs without you watching, then opens a pull request.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "handoff",
+     "sym": "file",
+     "about": "A brief, tasks, checks and a budget.",
+     "on": "scoped tasks",
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    },
+    {
+     "label": "Relay",
+     "sym": "robot",
+     "about": "Works the tasks in order.",
+     "on": "Relay",
+     "hot": true,
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    },
+    {
+     "label": "pull request",
+     "sym": "diff",
+     "about": "What you come back to.",
+     "on": "pull request",
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seanre.id/relay/",
+    "https://news.ycombinator.com/item?id=50841390"
+   ],
+   "about": "Relay- close your laptop and keep coding"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each task runs in a container that can reach only the model, under a budget, and separate checks decide if it is done.",
+   "form": "territory",
+   "board": true,
+   "regions": [
+    {
+     "id": "a",
+     "label": "Inside",
+     "about": "What the agent can touch.",
+     "items": [
+      {
+       "label": "container",
+       "sym": "container",
+       "about": "Isolated, on your own AWS account.",
+       "on": "container",
+       "sources": [
+        "https://seanre.id/relay/",
+        "https://news.ycombinator.com/item?id=50841390"
+       ]
+      },
+      {
+       "label": "model",
+       "sym": "model",
+       "about": "The only thing it can reach.",
+       "on": "only the model",
+       "hot": true,
+       "sources": [
+        "https://seanre.id/relay/",
+        "https://news.ycombinator.com/item?id=50841390"
+       ]
+      }
+     ],
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Outside",
+     "about": "Code the agent cannot change.",
+     "items": [
+      {
+       "label": "checks",
+       "sym": "check",
+       "about": "Decide when work counts as done.",
+       "on": "separate checks",
+       "sources": [
+        "https://seanre.id/relay/",
+        "https://news.ycombinator.com/item?id=50841390"
+       ]
+      }
+     ],
+     "sources": [
+      "https://seanre.id/relay/",
+      "https://news.ycombinator.com/item?id=50841390"
+     ]
+    }
+   ],
+   "sources": [
+    "https://seanre.id/relay/",
+    "https://news.ycombinator.com/item?id=50841390"
+   ],
+   "about": "Relay- close your laptop and keep coding"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Relay is for work already designed. Other agents are built around a conversation where you read and ask for changes.",
+   "form": "compare",
+   "left": {
+    "label": "Chat agents",
+    "about": "Built around a conversation.",
+    "steps": [
+     {
+      "label": "read result",
+      "about": "You look at what came back.",
+      "sources": [
+       "https://seanre.id/relay/",
+       "https://news.ycombinator.com/item?id=50841390"
+      ]
+     },
+     {
+      "label": "ask changes",
+      "about": "You steer as you go.",
+      "hot": true,
+      "sources": [
+       "https://seanre.id/relay/",
+       "https://news.ycombinator.com/item?id=50841390"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seanre.id/relay/",
+     "https://news.ycombinator.com/item?id=50841390"
+    ]
+   },
+   "right": {
+    "label": "Relay",
+    "about": "For designed work.",
+    "steps": [
+     {
+      "label": "settle first",
+      "about": "Done, files and cost are fixed.",
+      "sources": [
+       "https://seanre.id/relay/",
+       "https://news.ycombinator.com/item?id=50841390"
+      ]
+     },
+     {
+      "label": "leave",
+      "about": "Come back to a pull request.",
+      "hot": true,
+      "sources": [
+       "https://seanre.id/relay/",
+       "https://news.ycombinator.com/item?id=50841390"
+      ]
+     }
+    ],
+    "sources": [
+     "https://seanre.id/relay/",
+     "https://news.ycombinator.com/item?id=50841390"
+    ]
+   },
+   "sources": [
+    "https://seanre.id/relay/",
+    "https://news.ycombinator.com/item?id=50841390"
+   ],
+   "about": "Relay- close your laptop and keep coding"
+  }
+ ],
+ "title": "Relay- close your laptop and keep coding",
+ "land": false,
+ "audio": "50841390.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.015,
+    "text": "You have planned the work and want an agent to do it while you close the laptop.",
+    "cues": {
+     "planned the work": 0.734,
+     "close the laptop": 3.328
+    }
+   },
+   {
+    "start": 5.315,
+    "end": 11.544,
+    "text": "Relay runs your scoped tasks and Lean proofs without you watching, then opens a pull request.",
+    "cues": {
+     "scoped tasks": 1.102,
+     "relay": 0,
+     "pull request": 4.92
+    }
+   },
+   {
+    "start": 11.844,
+    "end": 19.951,
+    "text": "Each task runs in a container that can reach only the model, under a budget, and separate checks decide if it is done.",
+    "cues": {
+     "container": 1.511,
+     "only the model": 2.611,
+     "separate checks": 5.438
+    }
+   },
+   {
+    "start": 20.251,
+    "end": 28.421,
+    "text": "Relay is for work already designed. Other agents are built around a conversation where you read and ask for changes."
+   }
+  ]
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "v": 3,
+ "id": "50840872",
+ "kicker": "Show HN · Awesome AI Benchmarks",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Models are judged by benchmarks, and so many new ones appear that nobody can keep track of them.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "model",
+     "sym": "model",
+     "on": "Models",
+     "about": "A new A I model.",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    },
+    {
+     "label": "benchmarks",
+     "sym": "checklist",
+     "on": "benchmarks",
+     "about": "Tests of what it can do.",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    },
+    {
+     "label": "too many",
+     "sym": "warning",
+     "on": "so many",
+     "hot": true,
+     "about": "Hard to follow them all.",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+    "https://news.ycombinator.com/item?id=50840872"
+   ],
+   "about": "An open database of 1,300 AI benchmarks for LLMs, agents and robots"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "This is a map of one thousand three hundred nineteen benchmarks for language models, agents and robots, mostly from since twenty twenty five.",
+   "form": "zoom",
+   "whole": {
+    "label": "The map",
+    "about": "One open database.",
+    "parts": [
+     {
+      "label": "frontier ones",
+      "about": "Cited on model cards.",
+      "sources": [
+       "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+       "https://news.ycombinator.com/item?id=50840872"
+      ]
+     },
+     {
+      "label": "domain ones",
+      "about": "Law, finance, medicine, more.",
+      "sources": [
+       "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+       "https://news.ycombinator.com/item?id=50840872"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+     "https://news.ycombinator.com/item?id=50840872"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Domain benchmarks",
+    "about": "By who published them.",
+    "items": [
+     {
+      "label": "law and finance",
+      "about": "Real work.",
+      "sources": [
+       "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+       "https://news.ycombinator.com/item?id=50840872"
+      ]
+     },
+     {
+      "label": "medicine, science",
+      "about": "Real work.",
+      "sources": [
+       "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+       "https://news.ycombinator.com/item?id=50840872"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+     "https://news.ycombinator.com/item?id=50840872"
+    ]
+   },
+   "sources": [
+    "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+    "https://news.ycombinator.com/item?id=50840872"
+   ],
+   "about": "An open database of 1,300 AI benchmarks for LLMs, agents and robots"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each is marked open if anyone can get the tasks, or closed if only the results are published.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "o",
+     "label": "Open",
+     "about": "Anyone can get the tasks.",
+     "items": [
+      {
+       "label": "public tasks",
+       "sym": "folder",
+       "about": "Run it yourself.",
+       "sources": [
+        "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+        "https://news.ycombinator.com/item?id=50840872"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Closed",
+     "about": "Tasks stay private.",
+     "items": [
+      {
+       "label": "results only",
+       "sym": "lock",
+       "about": "You take the score.",
+       "sources": [
+        "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+        "https://news.ycombinator.com/item?id=50840872"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+    "https://news.ycombinator.com/item?id=50840872"
+   ],
+   "about": "An open database of 1,300 AI benchmarks for LLMs, agents and robots"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Nine hundred sixty nine are open, one hundred fifty five partial, and one hundred ninety five closed.",
+   "form": "quantity",
+   "label": "benchmarks",
+   "items": [
+    {
+     "label": "open",
+     "on": "Nine hundred sixty nine",
+     "hot": true,
+     "about": "Tasks available.",
+     "value": 969,
+     "show": "969",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    },
+    {
+     "label": "partial",
+     "on": "one hundred fifty five",
+     "about": "A public sample.",
+     "value": 155,
+     "show": "155",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    },
+    {
+     "label": "closed",
+     "on": "one hundred ninety five",
+     "about": "Tasks private.",
+     "value": 195,
+     "show": "195",
+     "sources": [
+      "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+      "https://news.ycombinator.com/item?id=50840872"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/FrontierMiningLab/awesome-ai-benchmarks",
+    "https://news.ycombinator.com/item?id=50840872"
+   ],
+   "about": "An open database of 1,300 AI benchmarks for LLMs, agents and robots"
+  }
+ ],
+ "title": "An open database of 1,300 AI benchmarks for LLMs, agents and robots",
+ "land": false,
+ "audio": "50840872.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.785,
+    "text": "Models are judged by benchmarks, and so many new ones appear that nobody can keep track of them.",
+    "cues": {
+     "models": 0,
+     "benchmarks": 1.307,
+     "so many": 2.333
+    }
+   },
+   {
+    "start": 7.085,
+    "end": 16.771,
+    "text": "This is a map of one thousand three hundred nineteen benchmarks for language models, agents and robots, mostly from since twenty twenty five."
+   },
+   {
+    "start": 17.071,
+    "end": 23.215,
+    "text": "Each is marked open if anyone can get the tasks, or closed if only the results are published."
+   },
+   {
+    "start": 23.515,
+    "end": 30.491,
+    "text": "Nine hundred sixty nine are open, one hundred fifty five partial, and one hundred ninety five closed.",
+    "cues": {
+     "nine hundred sixty nine": 0,
+     "one hundred fifty five": 2.143,
+     "one hundred ninety five": 4.675
+    }
+   }
+  ]
+ }
+}

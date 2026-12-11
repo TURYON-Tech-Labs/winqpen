@@ -32,6 +32,7 @@ function faults(s, id) {
       if (t.sym && !WINQPen.SYMBOLS.includes(t.sym)) out.push(`${at}no symbol "${t.sym}"`)
     })
     if (['flow', 'graph'].includes(b.form)) (b.steps || b.nodes || []).forEach((t) => { if (t && !t.sym) out.push(`${at}"${t.label}" needs a sym`) })
+    if (b.form === 'multiples' && String(b.oddLabel || '').length > 9 && b.n > 4 && (b.odd[0] < 1 || b.odd[0] > b.n - 2)) out.push(`${at}a long oddLabel runs off the edge: mark one nearer the middle`)
     if (b.via && b.via.length !== (b.steps || []).length - 1) out.push(`${at}via needs one word per arrow`)
   })
   if (new Set(s.beats.map((b) => b.form)).size < Math.min(3, n)) out.push('use at least three different forms')

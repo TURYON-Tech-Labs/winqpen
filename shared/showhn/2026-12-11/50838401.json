@@ -1,0 +1,216 @@
+{
+ "v": 3,
+ "id": "50838401",
+ "kicker": "Show HN · Queens Unlimited",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You finish the daily Queens crown puzzle in minutes and want another board, but there is one a day.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "Done with today's board.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "daily puzzle",
+     "sym": "board",
+     "on": "daily Queens crown puzzle",
+     "about": "One board a day.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "want more",
+     "sym": "star",
+     "on": "another board",
+     "hot": true,
+     "about": "Another board.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://puzzleanswertoday.com/queens-unlimited/",
+    "https://news.ycombinator.com/item?id=50838401"
+   ],
+   "about": "2,550 free LinkedIn-style puzzle boards, each checked by a solver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its page lists seven hundred twenty boards in six sizes, from six by six up to eleven by eleven.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "smallest",
+     "on": "six by six",
+     "about": "Six by six, the Easy size.",
+     "value": 6,
+     "show": "6 by 6",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "largest",
+     "on": "eleven by eleven",
+     "about": "Eleven by eleven, Grandmaster.",
+     "value": 11,
+     "show": "11 by 11",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    }
+   ],
+   "label": "board side",
+   "sources": [
+    "https://puzzleanswertoday.com/queens-unlimited/",
+    "https://news.ycombinator.com/item?id=50838401"
+   ],
+   "about": "2,550 free LinkedIn-style puzzle boards, each checked by a solver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A solver checks that every board has exactly one solution, reachable by reasoning alone, before the board goes in.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "board",
+     "sym": "board",
+     "on": "board",
+     "about": "A candidate puzzle.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "solver",
+     "sym": "chip",
+     "on": "solver",
+     "about": "Checks for one solution.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "no guessing",
+     "sym": "check",
+     "on": "reasoning alone",
+     "hot": true,
+     "about": "Solvable by reasoning.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://puzzleanswertoday.com/queens-unlimited/",
+    "https://news.ycombinator.com/item?id=50838401"
+   ],
+   "about": "2,550 free LinkedIn-style puzzle boards, each checked by a solver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Press Hint once to see which region to look at, and press again for the move and why.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "second press",
+     "sym": "search",
+     "on": "press again",
+     "about": "The move and why.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    },
+    {
+     "label": "first press",
+     "sym": "eye",
+     "on": "once",
+     "about": "Which region to look at.",
+     "sources": [
+      "https://puzzleanswertoday.com/queens-unlimited/",
+      "https://news.ycombinator.com/item?id=50838401"
+     ]
+    }
+   ],
+   "sources": [
+    "https://puzzleanswertoday.com/queens-unlimited/",
+    "https://news.ycombinator.com/item?id=50838401"
+   ],
+   "about": "2,550 free LinkedIn-style puzzle boards, each checked by a solver"
+  }
+ ],
+ "title": "2,550 free LinkedIn-style puzzle boards, each checked by a solver",
+ "land": false,
+ "audio": "50838401.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.252,
+    "text": "You finish the daily Queens crown puzzle in minutes and want another board, but there is one a day.",
+    "cues": {
+     "you": 0,
+     "daily queens crown puzzle": 0.965,
+     "another board": 3.196
+    }
+   },
+   {
+    "start": 6.552,
+    "end": 13.592,
+    "text": "Its page lists seven hundred twenty boards in six sizes, from six by six up to eleven by eleven.",
+    "cues": {
+     "six by six": 4.022,
+     "eleven by eleven": 5.4
+    }
+   },
+   {
+    "start": 13.892,
+    "end": 22.02,
+    "text": "A solver checks that every board has exactly one solution, reachable by reasoning alone, before the board goes in.",
+    "cues": {
+     "board": 1.595,
+     "solver": 0.478,
+     "reasoning alone": 4.596
+    }
+   },
+   {
+    "start": 22.32,
+    "end": 27.547,
+    "text": "Press Hint once to see which region to look at, and press again for the move and why.",
+    "cues": {
+     "press again": 2.966,
+     "once": 0.779
+    }
+   }
+  ]
+ }
+}

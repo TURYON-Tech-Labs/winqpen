@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50847033",
+ "kicker": "Show HN · KrewBot",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A cloud assistant handles your mail and calendar, and everything it learns about you lives in someone else's cloud.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Handing over errands.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    },
+    {
+     "label": "cloud assistant",
+     "sym": "cloud",
+     "on": "cloud assistant",
+     "hot": true,
+     "about": "Runs in the vendor's cloud.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    },
+    {
+     "label": "mail, calendar",
+     "sym": "mail",
+     "on": "mail and calendar",
+     "about": "What it works on.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/krewbot-organization/LocalMuse",
+    "https://news.ycombinator.com/item?id=50847033"
+   ],
+   "about": "Krewbot – Open-source Muse alternative that runs on your Mac"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "KrewBot does the same kind of work from your own Mac, with memory kept as files you can read and edit.",
+   "form": "compare",
+   "left": {
+    "label": "Meta Muse",
+    "about": "Cloud based.",
+    "steps": [
+     {
+      "label": "Meta's cloud",
+      "about": "Where it runs.",
+      "sources": [
+       "https://github.com/krewbot-organization/LocalMuse",
+       "https://news.ycombinator.com/item?id=50847033"
+      ]
+     },
+     {
+      "label": "memory there",
+      "about": "Chats and memory in the cloud.",
+      "sources": [
+       "https://github.com/krewbot-organization/LocalMuse",
+       "https://news.ycombinator.com/item?id=50847033"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/krewbot-organization/LocalMuse",
+     "https://news.ycombinator.com/item?id=50847033"
+    ]
+   },
+   "right": {
+    "label": "KrewBot",
+    "about": "On your Mac.",
+    "steps": [
+     {
+      "label": "your Mac",
+      "about": "Where it runs.",
+      "sources": [
+       "https://github.com/krewbot-organization/LocalMuse",
+       "https://news.ycombinator.com/item?id=50847033"
+      ]
+     },
+     {
+      "label": "memory files",
+      "about": "Readable and editable.",
+      "sources": [
+       "https://github.com/krewbot-organization/LocalMuse",
+       "https://news.ycombinator.com/item?id=50847033"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/krewbot-organization/LocalMuse",
+     "https://news.ycombinator.com/item?id=50847033"
+    ]
+   },
+   "sources": [
+    "https://github.com/krewbot-organization/LocalMuse",
+    "https://news.ycombinator.com/item?id=50847033"
+   ],
+   "about": "Krewbot – Open-source Muse alternative that runs on your Mac"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Pick an open model running on your Mac and chats never leave it, or use your Claude or ChatGPT plan.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "local",
+     "label": "Stays on the Mac",
+     "about": "Fully local.",
+     "items": [
+      {
+       "label": "open model",
+       "sym": "model",
+       "on": "open model running on your Mac",
+       "hot": true,
+       "about": "Runs with llama.cpp.",
+       "sources": [
+        "https://github.com/krewbot-organization/LocalMuse",
+        "https://news.ycombinator.com/item?id=50847033"
+       ]
+      },
+      {
+       "label": "memory",
+       "sym": "file",
+       "about": "Files on your Mac.",
+       "sources": [
+        "https://github.com/krewbot-organization/LocalMuse",
+        "https://news.ycombinator.com/item?id=50847033"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    },
+    {
+     "id": "plan",
+     "label": "Your own plan",
+     "about": "A cloud model you pay for.",
+     "items": [
+      {
+       "label": "Claude or ChatGPT",
+       "sym": "cloud",
+       "on": "Claude or ChatGPT plan",
+       "about": "Or a provider key.",
+       "sources": [
+        "https://github.com/krewbot-organization/LocalMuse",
+        "https://news.ycombinator.com/item?id=50847033"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/krewbot-organization/LocalMuse",
+    "https://news.ycombinator.com/item?id=50847033"
+   ],
+   "about": "Krewbot – Open-source Muse alternative that runs on your Mac"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It reads mail and calendar in the background and flags deadlines, but sending, paying, booking and deleting wait for your O K.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "new mail",
+     "sym": "mail",
+     "on": "reads mail and calendar",
+     "about": "Read in the background.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    },
+    {
+     "label": "flagged deadline",
+     "sym": "flag",
+     "on": "flags deadlines",
+     "about": "Before it slips.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    },
+    {
+     "label": "your O K",
+     "sym": "check",
+     "on": "wait for your O K",
+     "hot": true,
+     "about": "Needed for risky actions.",
+     "sources": [
+      "https://github.com/krewbot-organization/LocalMuse",
+      "https://news.ycombinator.com/item?id=50847033"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/krewbot-organization/LocalMuse",
+    "https://news.ycombinator.com/item?id=50847033"
+   ],
+   "about": "Krewbot – Open-source Muse alternative that runs on your Mac"
+  }
+ ],
+ "title": "Krewbot – Open-source Muse alternative that runs on your Mac",
+ "land": false,
+ "audio": "50847033.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.873,
+    "text": "A cloud assistant handles your mail and calendar, and everything it learns about you lives in someone else's cloud.",
+    "cues": {
+     "cloud assistant": 0.478,
+     "mail and calendar": 1.897
+    }
+   },
+   {
+    "start": 8.173,
+    "end": 14.872,
+    "text": "KrewBot does the same kind of work from your own Mac, with memory kept as files you can read and edit."
+   },
+   {
+    "start": 15.172,
+    "end": 22.468,
+    "text": "Pick an open model running on your Mac and chats never leave it, or use your Claude or ChatGPT plan.",
+    "cues": {
+     "open model running on your mac": 0.707,
+     "claude or chatgpt plan": 4.608
+    }
+   },
+   {
+    "start": 22.768,
+    "end": 31.429,
+    "text": "It reads mail and calendar in the background and flags deadlines, but sending, paying, booking and deleting wait for your O K.",
+    "cues": {
+     "reads mail and calendar": 0.327,
+     "flags deadlines": 2.812,
+     "wait for your o k": 7.133
+    }
+   }
+  ]
+ }
+}

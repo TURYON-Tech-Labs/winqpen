@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "id": "50840476",
+ "kicker": "Show HN · Farseer",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Telescope images are huge, so Farseer lets you zoom into the night sky, from Roman Space Telescope pictures to Hubble and JWST.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "zoom",
+     "about": "Zooming in.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "night sky",
+     "sym": "galaxy",
+     "on": "night sky",
+     "about": "Zoomed in from the whole.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "telescopes",
+     "sym": "eye",
+     "on": "Roman Space Telescope",
+     "hot": true,
+     "about": "Roman, Hubble, JWST.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://farseer.space/s/FhBrE_xDU4QM",
+    "https://news.ycombinator.com/item?id=50840476"
+   ],
+   "about": "Explore Roman Space Telescope images by zooming into the night sky"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Flight mode lets you fly around the universe, using measured data where it exists and generated sky where it does not.",
+   "form": "compare",
+   "left": {
+    "label": "Measured",
+    "about": "Real data.",
+    "steps": [
+     {
+      "label": "Telescope data",
+      "about": "Where we have measured.",
+      "sources": [
+       "https://farseer.space/s/FhBrE_xDU4QM",
+       "https://news.ycombinator.com/item?id=50840476"
+      ]
+     },
+     {
+      "label": "Shown as is",
+      "about": "Real imagery.",
+      "sources": [
+       "https://farseer.space/s/FhBrE_xDU4QM",
+       "https://news.ycombinator.com/item?id=50840476"
+      ]
+     }
+    ],
+    "sources": [
+     "https://farseer.space/s/FhBrE_xDU4QM",
+     "https://news.ycombinator.com/item?id=50840476"
+    ]
+   },
+   "right": {
+    "label": "Generated",
+    "about": "Procedural.",
+    "steps": [
+     {
+      "label": "Not measured",
+      "about": "Where there is no data.",
+      "sources": [
+       "https://farseer.space/s/FhBrE_xDU4QM",
+       "https://news.ycombinator.com/item?id=50840476"
+      ]
+     },
+     {
+      "label": "Filled in",
+      "about": "Scientifically grounded.",
+      "sources": [
+       "https://farseer.space/s/FhBrE_xDU4QM",
+       "https://news.ycombinator.com/item?id=50840476"
+      ]
+     }
+    ],
+    "sources": [
+     "https://farseer.space/s/FhBrE_xDU4QM",
+     "https://news.ycombinator.com/item?id=50840476"
+    ]
+   },
+   "sources": [
+    "https://farseer.space/s/FhBrE_xDU4QM",
+    "https://news.ycombinator.com/item?id=50840476"
+   ],
+   "about": "Explore Roman Space Telescope images by zooming into the night sky"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Flying into the Whirlpool Galaxy shows starfields and dust generated from the characteristics of its imagery.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "imagery",
+     "sym": "image",
+     "on": "imagery",
+     "about": "Of the galaxy.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "characteristics",
+     "sym": "chart",
+     "on": "generated",
+     "about": "What the pictures show.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "starfields, dust",
+     "sym": "galaxy",
+     "on": "starfields and dust",
+     "hot": true,
+     "about": "Procedurally made.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://farseer.space/s/FhBrE_xDU4QM",
+    "https://news.ycombinator.com/item?id=50840476"
+   ],
+   "about": "Explore Roman Space Telescope images by zooming into the night sky"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Besides Roman it includes the Hubble Deep Field, JWST, and over fourteen hundred public sky surveys.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Roman",
+     "sym": "eye",
+     "on": "Roman",
+     "about": "Space telescope images.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "Hubble, JWST",
+     "sym": "galaxy",
+     "on": "Hubble Deep Field",
+     "about": "Classic fields.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    },
+    {
+     "label": "1,400 surveys",
+     "sym": "map",
+     "on": "fourteen hundred",
+     "about": "Public sky surveys.",
+     "sources": [
+      "https://farseer.space/s/FhBrE_xDU4QM",
+      "https://news.ycombinator.com/item?id=50840476"
+     ]
+    }
+   ],
+   "sources": [
+    "https://farseer.space/s/FhBrE_xDU4QM",
+    "https://news.ycombinator.com/item?id=50840476"
+   ],
+   "about": "Explore Roman Space Telescope images by zooming into the night sky"
+  }
+ ],
+ "title": "Explore Roman Space Telescope images by zooming into the night sky",
+ "land": false,
+ "audio": "50840476.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 10.796,
+    "text": "Telescope images are huge, so Farseer lets you zoom into the night sky, from Roman Space Telescope pictures to Hubble and JWST.",
+    "cues": {
+     "zoom": 3.314,
+     "night sky": 4.237,
+     "roman space telescope": 5.434
+    }
+   },
+   {
+    "start": 11.096,
+    "end": 19.053,
+    "text": "Flight mode lets you fly around the universe, using measured data where it exists and generated sky where it does not."
+   },
+   {
+    "start": 19.353,
+    "end": 27.076,
+    "text": "Flying into the Whirlpool Galaxy shows starfields and dust generated from the characteristics of its imagery.",
+    "cues": {
+     "imagery": 6.91,
+     "generated": 3.672,
+     "starfields and dust": 2.416
+    }
+   },
+   {
+    "start": 27.376,
+    "end": 35.76,
+    "text": "Besides Roman it includes the Hubble Deep Field, JWST, and over fourteen hundred public sky surveys.",
+    "cues": {
+     "roman": 0.804,
+     "hubble deep field": 1.915,
+     "fourteen hundred": 5.017
+    }
+   }
+  ]
+ }
+}

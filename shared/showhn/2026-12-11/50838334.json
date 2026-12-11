@@ -1,0 +1,231 @@
+{
+ "v": 3,
+ "id": "50838334",
+ "kicker": "Show HN · Morrow",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An AI agent needs to run a script you did not write. It might call a tool it should never touch.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "agent script",
+     "about": "Code you did not write.",
+     "sym": "code",
+     "on": "script",
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "label": "any tool",
+     "about": "Delete a database?",
+     "sym": "tool",
+     "on": "tool",
+     "hot": true,
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    }
+   ],
+   "sources": [
+    "https://morrow-lang.org",
+    "https://news.ycombinator.com/item?id=50838334"
+   ],
+   "about": "Morrow, a 280 KB sandboxed language with compile-time tool checks"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Morrow is a tiny sandboxed language, embedded in seventeen host languages, whose scripts you check before you run them.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "host app",
+     "about": "Rust, Python, Go and more.",
+     "sym": "laptop",
+     "on": "seventeen host languages",
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "label": "Morrow",
+     "about": "Tiny, typed, sandboxed.",
+     "sym": "code",
+     "on": "Morrow",
+     "hot": true,
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "label": "script",
+     "about": "Checked first.",
+     "sym": "check",
+     "on": "check",
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    }
+   ],
+   "sources": [
+    "https://morrow-lang.org",
+    "https://news.ycombinator.com/item?id=50838334"
+   ],
+   "about": "Morrow, a 280 KB sandboxed language with compile-time tool checks"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every script declares the host tools it may call, and the compiler checks that list as you type. It runs inside an instruction and memory budget.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "declared tools",
+     "about": "The only calls allowed.",
+     "sym": "checklist",
+     "hot": true,
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "label": "compiler check",
+     "about": "Done before running.",
+     "sym": "check",
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "label": "budget",
+     "about": "Instruction and memory limits.",
+     "sym": "meter",
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    }
+   ],
+   "sources": [
+    "https://morrow-lang.org",
+    "https://news.ycombinator.com/item?id=50838334"
+   ],
+   "about": "Morrow, a 280 KB sandboxed language with compile-time tool checks"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Runs replay identically offline, and its maker measured the virtual machine adding only about two hundred eighty kilobytes to your program.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Added",
+     "about": "What you pay.",
+     "items": [
+      {
+       "label": "VM",
+       "about": "About 280 KiB measured.",
+       "sym": "chip",
+       "sources": [
+        "https://morrow-lang.org",
+        "https://news.ycombinator.com/item?id=50838334"
+       ]
+      },
+      {
+       "label": "replay",
+       "about": "Same result offline.",
+       "sym": "loop",
+       "sources": [
+        "https://morrow-lang.org",
+        "https://news.ycombinator.com/item?id=50838334"
+       ]
+      }
+     ],
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not added",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "network",
+       "about": "Replays need none.",
+       "sym": "globe",
+       "sources": [
+        "https://morrow-lang.org",
+        "https://news.ycombinator.com/item?id=50838334"
+       ]
+      }
+     ],
+     "sources": [
+      "https://morrow-lang.org",
+      "https://news.ycombinator.com/item?id=50838334"
+     ]
+    }
+   ],
+   "sources": [
+    "https://morrow-lang.org",
+    "https://news.ycombinator.com/item?id=50838334"
+   ],
+   "about": "Morrow, a 280 KB sandboxed language with compile-time tool checks"
+  }
+ ],
+ "title": "Morrow, a 280 KB sandboxed language with compile-time tool checks",
+ "land": false,
+ "audio": "50838334.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.935,
+    "text": "An AI agent needs to run a script you did not write. It might call a tool it should never touch.",
+    "cues": {
+     "script": 2.083,
+     "tool": 4.569
+    }
+   },
+   {
+    "start": 7.235,
+    "end": 15.555,
+    "text": "Morrow is a tiny sandboxed language, embedded in seventeen host languages, whose scripts you check before you run them.",
+    "cues": {
+     "seventeen host languages": 3.289,
+     "morrow": 0,
+     "check": 6.572
+    }
+   },
+   {
+    "start": 15.855,
+    "end": 25.625,
+    "text": "Every script declares the host tools it may call, and the compiler checks that list as you type. It runs inside an instruction and memory budget."
+   },
+   {
+    "start": 25.925,
+    "end": 35.739,
+    "text": "Runs replay identically offline, and its maker measured the virtual machine adding only about two hundred eighty kilobytes to your program."
+   }
+  ]
+ }
+}

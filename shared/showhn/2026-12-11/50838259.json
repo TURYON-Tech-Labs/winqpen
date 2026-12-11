@@ -1,0 +1,265 @@
+{
+ "v": 3,
+ "id": "50838259",
+ "kicker": "Show HN · Telos HUD",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Recommendation feeds on video and social sites pull you into rabbit holes, yet you still need parts of those sites.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Working, with a site open.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    },
+    {
+     "label": "feeds",
+     "sym": "video",
+     "on": "Recommendation feeds",
+     "about": "Recommendation sections on YouTube, Reddit and X.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    },
+    {
+     "label": "rabbit hole",
+     "sym": "loop",
+     "on": "rabbit holes",
+     "hot": true,
+     "about": "One more video, then another.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    }
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+    "https://news.ycombinator.com/item?id=50838259"
+   ],
+   "about": "Mac menu timer to quiet the web and make your iPhone a dumb phone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Telos HUD is a free Mac menu bar timer. While it runs, it quiets the web and can turn your iPhone into a dumb phone.",
+   "form": "compare",
+   "left": {
+    "label": "No timer",
+    "about": "The web as usual.",
+    "steps": [
+     {
+      "label": "feeds shown",
+      "about": "Recommendations everywhere.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     },
+     {
+      "label": "phone busy",
+      "about": "Every app open.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+     "https://news.ycombinator.com/item?id=50838259"
+    ]
+   },
+   "right": {
+    "label": "Timer running",
+    "about": "From the menu bar.",
+    "steps": [
+     {
+      "label": "web quiet",
+      "about": "Recommendations hidden.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     },
+     {
+      "label": "dumb phone",
+      "about": "Apps locked on the iPhone.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+     "https://news.ycombinator.com/item?id=50838259"
+    ]
+   },
+   "sources": [
+    "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+    "https://news.ycombinator.com/item?id=50838259"
+   ],
+   "about": "Mac menu timer to quiet the web and make your iPhone a dumb phone"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A Safari extension called Blinders hides only the recommendation sections on sites like YouTube, Reddit and X, not the whole site.",
+   "form": "zoom",
+   "whole": {
+    "label": "A video site",
+    "about": "Part of it you need, part you do not.",
+    "parts": [
+     {
+      "label": "what you need",
+      "about": "The video or post you came for.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     },
+     {
+      "label": "recommendations",
+      "hot": true,
+      "about": "The sections that pull you on.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+     "https://news.ycombinator.com/item?id=50838259"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Recommendations",
+    "about": "What Blinders puts blinders on.",
+    "items": [
+     {
+      "label": "hidden",
+      "on": "hides only the recommendation sections",
+      "about": "Covered, not blocked.",
+      "sources": [
+       "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+       "https://news.ycombinator.com/item?id=50838259"
+      ]
+     }
+    ],
+    "sources": [
+     "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+     "https://news.ycombinator.com/item?id=50838259"
+    ]
+   },
+   "sources": [
+    "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+    "https://news.ycombinator.com/item?id=50838259"
+   ],
+   "about": "Mac menu timer to quiet the web and make your iPhone a dumb phone"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A timer on either device can also lock the iPhone's apps, turn on do not disturb and gray the screen.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "timer",
+     "sym": "clock",
+     "on": "A timer on either device",
+     "about": "Started on the Mac or the iPhone.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    },
+    {
+     "label": "iPhone",
+     "sym": "phone",
+     "on": "iPhone's apps",
+     "about": "Reached over your own Wi-Fi and Bluetooth.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    },
+    {
+     "label": "gray screen",
+     "sym": "lock",
+     "on": "gray the screen",
+     "hot": true,
+     "about": "Apps locked, do not disturb on.",
+     "sources": [
+      "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+      "https://news.ycombinator.com/item?id=50838259"
+     ]
+    }
+   ],
+   "via": [
+    "Wi-Fi",
+    "locks"
+   ],
+   "sources": [
+    "https://apps.apple.com/us/app/telos-heads-up-display/id6821814757?mt=12",
+    "https://news.ycombinator.com/item?id=50838259"
+   ],
+   "about": "Mac menu timer to quiet the web and make your iPhone a dumb phone"
+  }
+ ],
+ "title": "Mac menu timer to quiet the web and make your iPhone a dumb phone",
+ "land": false,
+ "audio": "50838259.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.895,
+    "text": "Recommendation feeds on video and social sites pull you into rabbit holes, yet you still need parts of those sites.",
+    "cues": {
+     "recommendation feeds": 0,
+     "rabbit holes": 4.011
+    }
+   },
+   {
+    "start": 8.195,
+    "end": 17.603,
+    "text": "Telos HUD is a free Mac menu bar timer. While it runs, it quiets the web and can turn your iPhone into a dumb phone."
+   },
+   {
+    "start": 17.903,
+    "end": 27.652,
+    "text": "A Safari extension called Blinders hides only the recommendation sections on sites like YouTube, Reddit and X, not the whole site.",
+    "cues": {
+     "hides only the recommendation sections": 2.406
+    }
+   },
+   {
+    "start": 27.952,
+    "end": 35.504,
+    "text": "A timer on either device can also lock the iPhone's apps, turn on do not disturb and gray the screen.",
+    "cues": {
+     "a timer on either device": 0,
+     "iphone's apps": 2.952,
+     "gray the screen": 6.061
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "v": 3,
+ "id": "50834763",
+ "kicker": "Show HN · OpenVBS-HotPatch",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Microsoft is retiring VBScript, yet many Windows programs still run scripts written in it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your scripts",
+     "sym": "file",
+     "on": "scripts written in it",
+     "about": "Old scripts that programs still run.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    },
+    {
+     "label": "VBScript engine",
+     "sym": "chip",
+     "on": "VBScript",
+     "about": "Microsoft's own engine.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    },
+    {
+     "label": "removal",
+     "sym": "warning",
+     "on": "retiring",
+     "hot": true,
+     "about": "A planned removal from Windows Server 2028.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/yrm006/openvbs-hotpatch",
+    "https://news.ycombinator.com/item?id=50834763"
+   ],
+   "about": "OpenVBS-HotPatch – A VBScript-Compatible Active Scripting Engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "OpenVBS-HotPatch is an open source engine that can stand in for it, so scripts need not be rewritten at once.",
+   "form": "compare",
+   "left": {
+    "label": "Microsoft's",
+    "about": "The engine being retired.",
+    "steps": [
+     {
+      "label": "script runs",
+      "about": "Through the built in engine.",
+      "sources": [
+       "https://github.com/yrm006/openvbs-hotpatch",
+       "https://news.ycombinator.com/item?id=50834763"
+      ]
+     },
+     {
+      "label": "goes away",
+      "about": "Planned removal.",
+      "sources": [
+       "https://github.com/yrm006/openvbs-hotpatch",
+       "https://news.ycombinator.com/item?id=50834763"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/yrm006/openvbs-hotpatch",
+     "https://news.ycombinator.com/item?id=50834763"
+    ]
+   },
+   "right": {
+    "label": "OpenVBS",
+    "about": "An independent open source engine.",
+    "steps": [
+     {
+      "label": "same script",
+      "about": "Tried without rewriting it.",
+      "sources": [
+       "https://github.com/yrm006/openvbs-hotpatch",
+       "https://news.ycombinator.com/item?id=50834763"
+      ]
+     },
+     {
+      "label": "other engine",
+      "about": "Selected by you.",
+      "sources": [
+       "https://github.com/yrm006/openvbs-hotpatch",
+       "https://news.ycombinator.com/item?id=50834763"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/yrm006/openvbs-hotpatch",
+     "https://news.ycombinator.com/item?id=50834763"
+    ]
+   },
+   "sources": [
+    "https://github.com/yrm006/openvbs-hotpatch",
+    "https://news.ycombinator.com/item?id=50834763"
+   ],
+   "about": "OpenVBS-HotPatch – A VBScript-Compatible Active Scripting Engine"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Programs that host scripts through Active Scripting can load it as their engine, or you pick it with cscript.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "host program",
+     "sym": "window",
+     "about": "A Windows application running scripts.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    },
+    {
+     "label": "script host",
+     "sym": "api",
+     "on": "Active Scripting",
+     "about": "The standard interface programs use.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    },
+    {
+     "label": "OpenVBS",
+     "sym": "binary",
+     "on": "load it as their engine",
+     "hot": true,
+     "about": "Answers in place of Microsoft's.",
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    }
+   ],
+   "via": [
+    "calls",
+    "loads"
+   ],
+   "sources": [
+    "https://github.com/yrm006/openvbs-hotpatch",
+    "https://news.ycombinator.com/item?id=50834763"
+   ],
+   "about": "OpenVBS-HotPatch – A VBScript-Compatible Active Scripting Engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is an independent implementation, not Microsoft's. Its maker warns it is not a guaranteed drop in, so test first.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "claim",
+     "label": "Shown",
+     "about": "What the repository demonstrates.",
+     "items": [
+      {
+       "label": "sample hosts",
+       "sym": "code",
+       "about": "A C sharp example and a cscript example.",
+       "sources": [
+        "https://github.com/yrm006/openvbs-hotpatch",
+        "https://news.ycombinator.com/item?id=50834763"
+       ]
+      },
+      {
+       "label": "open source",
+       "sym": "repo",
+       "about": "A scripting engine you can evaluate.",
+       "sources": [
+        "https://github.com/yrm006/openvbs-hotpatch",
+        "https://news.ycombinator.com/item?id=50834763"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    },
+    {
+     "id": "not",
+     "label": "Not promised",
+     "about": "What its maker does not claim.",
+     "items": [
+      {
+       "label": "full compatibility",
+       "sym": "warning",
+       "on": "not a guaranteed drop in",
+       "hot": true,
+       "about": "Not for every script or host.",
+       "sources": [
+        "https://github.com/yrm006/openvbs-hotpatch",
+        "https://news.ycombinator.com/item?id=50834763"
+       ]
+      },
+      {
+       "label": "server 2028",
+       "sym": "check",
+       "about": "Not verified there.",
+       "sources": [
+        "https://github.com/yrm006/openvbs-hotpatch",
+        "https://news.ycombinator.com/item?id=50834763"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/yrm006/openvbs-hotpatch",
+      "https://news.ycombinator.com/item?id=50834763"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/yrm006/openvbs-hotpatch",
+    "https://news.ycombinator.com/item?id=50834763"
+   ],
+   "about": "OpenVBS-HotPatch – A VBScript-Compatible Active Scripting Engine"
+  }
+ ],
+ "title": "OpenVBS-HotPatch – A VBScript-Compatible Active Scripting Engine",
+ "land": false,
+ "audio": "50834763.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.02,
+    "text": "Microsoft is retiring VBScript, yet many Windows programs still run scripts written in it.",
+    "cues": {
+     "scripts written in it": 5.077,
+     "vbscript": 1.695,
+     "retiring": 1.205
+    }
+   },
+   {
+    "start": 7.32,
+    "end": 15.469,
+    "text": "OpenVBS-HotPatch is an open source engine that can stand in for it, so scripts need not be rewritten at once."
+   },
+   {
+    "start": 15.769,
+    "end": 22.745,
+    "text": "Programs that host scripts through Active Scripting can load it as their engine, or you pick it with cscript.",
+    "cues": {
+     "active scripting": 1.787,
+     "load it as their engine": 2.974
+    }
+   },
+   {
+    "start": 23.045,
+    "end": 32.304,
+    "text": "It is an independent implementation, not Microsoft's. Its maker warns it is not a guaranteed drop in, so test first.",
+    "cues": {
+     "not a guaranteed drop in": 5.8
+    }
+   }
+  ]
+ }
+}

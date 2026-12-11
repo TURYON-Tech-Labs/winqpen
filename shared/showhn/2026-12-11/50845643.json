@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50845643",
+ "kicker": "Show HN · Backclip",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Something glitches on your screen, and by the time you start recording, it is already gone.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "glitch",
+     "sym": "bug",
+     "on": "glitches",
+     "about": "Happens once.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    },
+    {
+     "label": "start recording",
+     "sym": "video",
+     "on": "start recording",
+     "hot": true,
+     "about": "Too late.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    },
+    {
+     "label": "gone",
+     "sym": "warning",
+     "on": "gone",
+     "about": "Not captured.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://backclip.app/",
+    "https://news.ycombinator.com/item?id=50845643"
+   ],
+   "about": "Backclip – A RAM-only rolling screen buffer for macOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Backclip keeps the last sixty seconds of your Mac screen ready, so afterward you press a shortcut and paste the clip.",
+   "form": "compare",
+   "left": {
+    "label": "Record first",
+    "about": "The usual way.",
+    "steps": [
+     {
+      "label": "Hit record",
+      "about": "Before it happens.",
+      "sources": [
+       "https://backclip.app/",
+       "https://news.ycombinator.com/item?id=50845643"
+      ]
+     },
+     {
+      "label": "Hope",
+      "about": "It happens again.",
+      "sources": [
+       "https://backclip.app/",
+       "https://news.ycombinator.com/item?id=50845643"
+      ]
+     }
+    ],
+    "sources": [
+     "https://backclip.app/",
+     "https://news.ycombinator.com/item?id=50845643"
+    ]
+   },
+   "right": {
+    "label": "Clip after",
+    "about": "The Backclip way.",
+    "steps": [
+     {
+      "label": "Shortcut",
+      "about": "Press after it happens.",
+      "sources": [
+       "https://backclip.app/",
+       "https://news.ycombinator.com/item?id=50845643"
+      ]
+     },
+     {
+      "label": "Paste",
+      "about": "Clip is ready.",
+      "sources": [
+       "https://backclip.app/",
+       "https://news.ycombinator.com/item?id=50845643"
+      ]
+     }
+    ],
+    "sources": [
+     "https://backclip.app/",
+     "https://news.ycombinator.com/item?id=50845643"
+    ]
+   },
+   "sources": [
+    "https://backclip.app/",
+    "https://news.ycombinator.com/item?id=50845643"
+   ],
+   "about": "Backclip – A RAM-only rolling screen buffer for macOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Recent video stays in temporary memory, erases every sixty seconds, and touches neither disk nor cloud until you clip.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "screen",
+     "sym": "laptop",
+     "on": "Recent video",
+     "about": "Your Mac.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    },
+    {
+     "label": "memory",
+     "sym": "memory",
+     "on": "temporary memory",
+     "hot": true,
+     "about": "Erased every minute.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    },
+    {
+     "label": "clip",
+     "sym": "video",
+     "on": "until you clip",
+     "about": "Only then saved.",
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://backclip.app/",
+    "https://news.ycombinator.com/item?id=50845643"
+   ],
+   "about": "Backclip – A RAM-only rolling screen buffer for macOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It records video only, with no mic or call audio, and macOS shows its recording dot while it runs.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Captured",
+     "about": "Screen video.",
+     "items": [
+      {
+       "label": "screen video",
+       "sym": "video",
+       "about": "The last sixty seconds.",
+       "sources": [
+        "https://backclip.app/",
+        "https://news.ycombinator.com/item?id=50845643"
+       ]
+      }
+     ],
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Not captured",
+     "about": "Sound stays out.",
+     "items": [
+      {
+       "label": "mic",
+       "sym": "mic",
+       "about": "No microphone.",
+       "sources": [
+        "https://backclip.app/",
+        "https://news.ycombinator.com/item?id=50845643"
+       ]
+      },
+      {
+       "label": "call audio",
+       "sym": "sound",
+       "about": "No call sound.",
+       "sources": [
+        "https://backclip.app/",
+        "https://news.ycombinator.com/item?id=50845643"
+       ]
+      }
+     ],
+     "sources": [
+      "https://backclip.app/",
+      "https://news.ycombinator.com/item?id=50845643"
+     ]
+    }
+   ],
+   "sources": [
+    "https://backclip.app/",
+    "https://news.ycombinator.com/item?id=50845643"
+   ],
+   "about": "Backclip – A RAM-only rolling screen buffer for macOS"
+  }
+ ],
+ "title": "Backclip – A RAM-only rolling screen buffer for macOS",
+ "land": false,
+ "audio": "50845643.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.996,
+    "text": "Something glitches on your screen, and by the time you start recording, it is already gone.",
+    "cues": {
+     "glitches": 0.725,
+     "start recording": 3.083,
+     "gone": 5.114
+    }
+   },
+   {
+    "start": 6.296,
+    "end": 13.613,
+    "text": "Backclip keeps the last sixty seconds of your Mac screen ready, so afterward you press a shortcut and paste the clip."
+   },
+   {
+    "start": 13.913,
+    "end": 22.937,
+    "text": "Recent video stays in temporary memory, erases every sixty seconds, and touches neither disk nor cloud until you clip.",
+    "cues": {
+     "recent video": 0,
+     "temporary memory": 1.602,
+     "until you clip": 7.614
+    }
+   },
+   {
+    "start": 23.237,
+    "end": 30.96,
+    "text": "It records video only, with no mic or call audio, and macOS shows its recording dot while it runs."
+   }
+  ]
+ }
+}

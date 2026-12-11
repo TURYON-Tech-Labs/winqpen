@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50847711",
+ "kicker": "Show HN · GoshCoder",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Smaller coding models make silly mistakes, and pasting between coding agents by hand gets tiring.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "small model",
+     "sym": "model",
+     "on": "Smaller coding models",
+     "about": "Cheaper to run.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "mistake",
+     "sym": "bug",
+     "on": "silly mistakes",
+     "hot": true,
+     "about": "Silly ones.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "pasting",
+     "sym": "person",
+     "on": "pasting between coding agents by hand",
+     "about": "By hand.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/goshitsarch-eng/GoshCoder",
+    "https://news.ycombinator.com/item?id=50847711"
+   ],
+   "about": "GoshCoder bring your own agent and get it supervised"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "GoshCoder sits on top of the coding agents you already use, with their own sign ins, in one terminal.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "GoshCoder",
+     "sym": "terminal",
+     "on": "GoshCoder",
+     "about": "The terminal app.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "your agents",
+     "sym": "agent",
+     "on": "coding agents you already use",
+     "about": "Ones you pay for.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "your sign ins",
+     "sym": "key",
+     "on": "their own sign ins",
+     "about": "Not handed over.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/goshitsarch-eng/GoshCoder",
+    "https://news.ycombinator.com/item?id=50847711"
+   ],
+   "about": "GoshCoder bring your own agent and get it supervised"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A cheaper model does the work, a second model from any provider advises, and an arbitrator breaks a tie.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "worker",
+     "sym": "model",
+     "on": "cheaper model",
+     "about": "The cheaper model.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "advisor",
+     "sym": "eye",
+     "on": "second model",
+     "about": "Reviews the work.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    },
+    {
+     "label": "arbitrator",
+     "sym": "scales",
+     "on": "arbitrator",
+     "hot": true,
+     "about": "Breaks a deadlock.",
+     "sources": [
+      "https://github.com/goshitsarch-eng/GoshCoder",
+      "https://news.ycombinator.com/item?id=50847711"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/goshitsarch-eng/GoshCoder",
+    "https://news.ycombinator.com/item?id=50847711"
+   ],
+   "about": "GoshCoder bring your own agent and get it supervised"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is one Rust binary for Linux, macOS and Windows, and idle outside agents shut down after ten minutes.",
+   "form": "zoom",
+   "whole": {
+    "label": "GoshCoder",
+    "about": "A terminal agent.",
+    "parts": [
+     {
+      "label": "Binary",
+      "about": "One file, written in Rust.",
+      "sources": [
+       "https://github.com/goshitsarch-eng/GoshCoder",
+       "https://news.ycombinator.com/item?id=50847711"
+      ]
+     },
+     {
+      "label": "Agents",
+      "about": "Outside ones it runs.",
+      "sources": [
+       "https://github.com/goshitsarch-eng/GoshCoder",
+       "https://news.ycombinator.com/item?id=50847711"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/goshitsarch-eng/GoshCoder",
+     "https://news.ycombinator.com/item?id=50847711"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Idle agents",
+    "about": "Shut down on their own.",
+    "items": [
+     {
+      "label": "Ten minutes",
+      "about": "Then they stop.",
+      "sources": [
+       "https://github.com/goshitsarch-eng/GoshCoder",
+       "https://news.ycombinator.com/item?id=50847711"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/goshitsarch-eng/GoshCoder",
+     "https://news.ycombinator.com/item?id=50847711"
+    ]
+   },
+   "sources": [
+    "https://github.com/goshitsarch-eng/GoshCoder",
+    "https://news.ycombinator.com/item?id=50847711"
+   ],
+   "about": "GoshCoder bring your own agent and get it supervised"
+  }
+ ],
+ "title": "GoshCoder bring your own agent and get it supervised",
+ "land": false,
+ "audio": "50847711.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.319,
+    "text": "Smaller coding models make silly mistakes, and pasting between coding agents by hand gets tiring.",
+    "cues": {
+     "smaller coding models": 0,
+     "silly mistakes": 1.526,
+     "pasting between coding agents by hand": 3.013
+    }
+   },
+   {
+    "start": 7.619,
+    "end": 15.043,
+    "text": "GoshCoder sits on top of the coding agents you already use, with their own sign ins, in one terminal.",
+    "cues": {
+     "goshcoder": 0,
+     "coding agents you already use": 1.936,
+     "their own sign ins": 4.447
+    }
+   },
+   {
+    "start": 15.343,
+    "end": 22.895,
+    "text": "A cheaper model does the work, a second model from any provider advises, and an arbitrator breaks a tie.",
+    "cues": {
+     "cheaper model": 0.478,
+     "second model": 2.205,
+     "arbitrator": 5.615
+    }
+   },
+   {
+    "start": 23.195,
+    "end": 31.557,
+    "text": "It is one Rust binary for Linux, macOS and Windows, and idle outside agents shut down after ten minutes."
+   }
+  ]
+ }
+}

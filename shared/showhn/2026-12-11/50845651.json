@@ -1,0 +1,248 @@
+{
+ "v": 3,
+ "id": "50845651",
+ "kicker": "Show HN · Daybook",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A cloud calendar can show sync errors and work badly when you have no internet.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "With a phone and a laptop.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "cloud calendar",
+     "sym": "cloud",
+     "on": "cloud calendar",
+     "about": "Lives on someone's server.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "sync error",
+     "sym": "warning",
+     "on": "sync errors",
+     "hot": true,
+     "about": "Offline use goes badly.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Madhav064/Daybook",
+    "https://news.ycombinator.com/item?id=50845651"
+   ],
+   "about": "Daybook – an offline-first calendar that syncs with one QR scan"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Daybook keeps your whole calendar on your own devices, so it opens instantly offline, and the laptop and phone sync quietly.",
+   "form": "compare",
+   "left": {
+    "label": "Cloud calendar",
+    "about": "Needs the network.",
+    "steps": [
+     {
+      "label": "on a server",
+      "about": "Copy lives elsewhere.",
+      "sources": [
+       "https://github.com/Madhav064/Daybook",
+       "https://news.ycombinator.com/item?id=50845651"
+      ]
+     },
+     {
+      "label": "needs internet",
+      "about": "Slow offline.",
+      "sources": [
+       "https://github.com/Madhav064/Daybook",
+       "https://news.ycombinator.com/item?id=50845651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Madhav064/Daybook",
+     "https://news.ycombinator.com/item?id=50845651"
+    ]
+   },
+   "right": {
+    "label": "Daybook",
+    "about": "Local first.",
+    "steps": [
+     {
+      "label": "on your devices",
+      "about": "Opens instantly.",
+      "sources": [
+       "https://github.com/Madhav064/Daybook",
+       "https://news.ycombinator.com/item?id=50845651"
+      ]
+     },
+     {
+      "label": "quiet sync",
+      "about": "When online.",
+      "sources": [
+       "https://github.com/Madhav064/Daybook",
+       "https://news.ycombinator.com/item?id=50845651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Madhav064/Daybook",
+     "https://news.ycombinator.com/item?id=50845651"
+    ]
+   },
+   "sources": [
+    "https://github.com/Madhav064/Daybook",
+    "https://news.ycombinator.com/item?id=50845651"
+   ],
+   "about": "Daybook – an offline-first calendar that syncs with one QR scan"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "To sync, press Set up sync on the laptop and scan the code with your phone. No account, no password.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "laptop",
+     "sym": "laptop",
+     "on": "Set up sync",
+     "about": "Shows a code.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "scan",
+     "sym": "camera",
+     "on": "scan the code",
+     "about": "Camera reads the code.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "phone",
+     "sym": "phone",
+     "on": "your phone",
+     "hot": true,
+     "about": "Now synced.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    }
+   ],
+   "via": [
+    "code",
+    "scan"
+   ],
+   "sources": [
+    "https://github.com/Madhav064/Daybook",
+    "https://news.ycombinator.com/item?id=50845651"
+   ],
+   "about": "Daybook – an offline-first calendar that syncs with one QR scan"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You can tell Claude to add dentist on Friday at four, and the calendar shows on your desktop wallpaper and phone widget.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "tell Claude",
+     "on": "tell Claude",
+     "about": "Plain words become an event.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "your calendar",
+     "about": "Kept on your devices.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    },
+    {
+     "label": "wallpaper, widget",
+     "on": "desktop wallpaper and phone widget",
+     "hot": true,
+     "about": "Where it shows up.",
+     "sources": [
+      "https://github.com/Madhav064/Daybook",
+      "https://news.ycombinator.com/item?id=50845651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Madhav064/Daybook",
+    "https://news.ycombinator.com/item?id=50845651"
+   ],
+   "about": "Daybook – an offline-first calendar that syncs with one QR scan"
+  }
+ ],
+ "title": "Daybook – an offline-first calendar that syncs with one QR scan",
+ "land": false,
+ "audio": "50845651.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.591,
+    "text": "A cloud calendar can show sync errors and work badly when you have no internet.",
+    "cues": {
+     "cloud calendar": 0.478,
+     "sync errors": 1.708
+    }
+   },
+   {
+    "start": 5.891,
+    "end": 14.893,
+    "text": "Daybook keeps your whole calendar on your own devices, so it opens instantly offline, and the laptop and phone sync quietly."
+   },
+   {
+    "start": 15.193,
+    "end": 21.828,
+    "text": "To sync, press Set up sync on the laptop and scan the code with your phone. No account, no password.",
+    "cues": {
+     "set up sync": 1.022,
+     "scan the code": 2.663,
+     "your phone": 3.559
+    }
+   },
+   {
+    "start": 22.128,
+    "end": 29.979,
+    "text": "You can tell Claude to add dentist on Friday at four, and the calendar shows on your desktop wallpaper and phone widget.",
+    "cues": {
+     "tell claude": 0.748,
+     "desktop wallpaper and phone widget": 5.289
+    }
+   }
+  ]
+ }
+}

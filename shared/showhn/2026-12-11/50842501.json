@@ -1,0 +1,239 @@
+{
+ "v": 3,
+ "id": "50842501",
+ "kicker": "Show HN · cocomem",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An agent's past sessions pile up as raw logs, and recalling something means reading through them all.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "sessions",
+     "sym": "file",
+     "on": "past sessions",
+     "about": "Each one leaves a log.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "raw logs",
+     "sym": "disk",
+     "on": "raw logs",
+     "about": "Growing every day.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "slow recall",
+     "sym": "clock",
+     "hot": true,
+     "about": "The agent reads the files itself.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cocoindex-io/cocomem",
+    "https://news.ycombinator.com/item?id=50842501"
+   ],
+   "about": "Simple materialization over sessions beats complicate memory for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cocomem gives Claude Code, Codex, Gemini CLI and Cursor a way to search their own session history.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "Claude Code, Codex, Gemini CLI and Cursor",
+     "about": "A coding agent.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "cocomem",
+     "sym": "search",
+     "on": "search",
+     "about": "Organizes the sessions.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "history",
+     "sym": "book",
+     "hot": true,
+     "about": "Its own past work.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cocoindex-io/cocomem",
+    "https://news.ycombinator.com/item?id=50842501"
+   ],
+   "about": "Simple materialization over sessions beats complicate memory for agents"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "There is no vector database and no model: sessions are simply materialized so the agent can search them better.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "right answer",
+     "sym": "check",
+     "about": "What the agent returns.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "search",
+     "sym": "search",
+     "hot": true,
+     "about": "Over the materialized sessions.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    },
+    {
+     "label": "raw sessions",
+     "sym": "file",
+     "about": "Left as they are.",
+     "sources": [
+      "https://github.com/cocoindex-io/cocomem",
+      "https://news.ycombinator.com/item?id=50842501"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/cocoindex-io/cocomem",
+    "https://news.ycombinator.com/item?id=50842501"
+   ],
+   "about": "Simple materialization over sessions beats complicate memory for agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured two point four to four point seven times more right answers than Claude Code on its own.",
+   "form": "compare",
+   "left": {
+    "label": "Claude Code alone",
+    "about": "The baseline.",
+    "steps": [
+     {
+      "label": "raw logs",
+      "about": "Reads session files.",
+      "sources": [
+       "https://github.com/cocoindex-io/cocomem",
+       "https://news.ycombinator.com/item?id=50842501"
+      ]
+     },
+     {
+      "label": "fewer right",
+      "about": "The baseline.",
+      "sources": [
+       "https://github.com/cocoindex-io/cocomem",
+       "https://news.ycombinator.com/item?id=50842501"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/cocoindex-io/cocomem",
+     "https://news.ycombinator.com/item?id=50842501"
+    ]
+   },
+   "right": {
+    "label": "With cocomem",
+    "about": "Materialization and a skill.",
+    "steps": [
+     {
+      "label": "searches",
+      "about": "Not reads everything.",
+      "sources": [
+       "https://github.com/cocoindex-io/cocomem",
+       "https://news.ycombinator.com/item?id=50842501"
+      ]
+     },
+     {
+      "label": "2.4 to 4.7x",
+      "about": "More answers right.",
+      "sources": [
+       "https://github.com/cocoindex-io/cocomem",
+       "https://news.ycombinator.com/item?id=50842501"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/cocoindex-io/cocomem",
+     "https://news.ycombinator.com/item?id=50842501"
+    ]
+   },
+   "sources": [
+    "https://github.com/cocoindex-io/cocomem",
+    "https://news.ycombinator.com/item?id=50842501"
+   ],
+   "about": "Simple materialization over sessions beats complicate memory for agents"
+  }
+ ],
+ "title": "Simple materialization over sessions beats complicate memory for agents",
+ "land": false,
+ "audio": "50842501.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.657,
+    "text": "An agent's past sessions pile up as raw logs, and recalling something means reading through them all.",
+    "cues": {
+     "past sessions": 0.922,
+     "raw logs": 2.455
+    }
+   },
+   {
+    "start": 6.957,
+    "end": 14.424,
+    "text": "Cocomem gives Claude Code, Codex, Gemini CLI and Cursor a way to search their own session history.",
+    "cues": {
+     "claude code, codex, gemini cli and cursor": 1.065,
+     "search": 5.268
+    }
+   },
+   {
+    "start": 14.724,
+    "end": 22.383,
+    "text": "There is no vector database and no model: sessions are simply materialized so the agent can search them better."
+   },
+   {
+    "start": 22.683,
+    "end": 29.787,
+    "text": "Its maker measured two point four to four point seven times more right answers than Claude Code on its own."
+   }
+  ]
+ }
+}

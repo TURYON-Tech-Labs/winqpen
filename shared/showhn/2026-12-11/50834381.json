@@ -1,0 +1,246 @@
+{
+ "v": 3,
+ "id": "50834381",
+ "kicker": "Show HN · sshca",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An SSH certificate authority signs access that expires on its own. Its private key usually sits in a file anyone can copy.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "key file",
+     "about": "The CA private key on disk.",
+     "sym": "key",
+     "on": "private key",
+     "hot": true,
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "copied",
+     "about": "Whoever copies it can sign.",
+     "sym": "file",
+     "on": "anyone can copy",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "any access",
+     "about": "Any user, any length of time.",
+     "sym": "calendar",
+     "on": "expires on its own",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/meysam81/sshca",
+    "https://news.ycombinator.com/item?id=50834381"
+   ],
+   "about": "Sshca"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "sshca signs short-lived OpenSSH user certificates from one small command, with no server to run and no CA key on anyone's disk.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Ask for a certificate.",
+     "sym": "person",
+     "on": "one small command",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "sshca",
+     "about": "The small command.",
+     "sym": "terminal",
+     "on": "sshca",
+     "hot": true,
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "certificate",
+     "about": "Valid for hours, like eight.",
+     "sym": "certificate",
+     "on": "short-lived OpenSSH user certificates",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    }
+   ],
+   "via": [
+    "asks",
+    "returns"
+   ],
+   "sources": [
+    "https://github.com/meysam81/sshca",
+    "https://news.ycombinator.com/item?id=50834381"
+   ],
+   "about": "Sshca"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It never holds the key. It asks a provider to sign, today AWS KMS, so the private key never leaves the service.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "sshca",
+     "about": "Sends what to sign.",
+     "sym": "terminal",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "AWS KMS",
+     "about": "Holds the key, does the signing.",
+     "sym": "key",
+     "hot": true,
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "label": "certificate",
+     "about": "Comes back signed.",
+     "sym": "certificate",
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/meysam81/sshca",
+    "https://news.ycombinator.com/item?id=50834381"
+   ],
+   "about": "Sshca"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "With KMS, the key policy says who may sign, and CloudTrail records every call.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Inside KMS",
+     "about": "What stays in.",
+     "items": [
+      {
+       "label": "CA key",
+       "about": "Never leaves the service.",
+       "sym": "key",
+       "sources": [
+        "https://github.com/meysam81/sshca",
+        "https://news.ycombinator.com/item?id=50834381"
+       ]
+      },
+      {
+       "label": "audit log",
+       "about": "CloudTrail records each call.",
+       "sym": "book",
+       "sources": [
+        "https://github.com/meysam81/sshca",
+        "https://news.ycombinator.com/item?id=50834381"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not on disk",
+     "about": "What stays out.",
+     "items": [
+      {
+       "label": "key file",
+       "about": "No CA key on any disk.",
+       "sym": "file",
+       "sources": [
+        "https://github.com/meysam81/sshca",
+        "https://news.ycombinator.com/item?id=50834381"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/meysam81/sshca",
+      "https://news.ycombinator.com/item?id=50834381"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/meysam81/sshca",
+    "https://news.ycombinator.com/item?id=50834381"
+   ],
+   "about": "Sshca"
+  }
+ ],
+ "title": "Sshca",
+ "land": false,
+ "audio": "50834381.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 10.327,
+    "text": "An SSH certificate authority signs access that expires on its own. Its private key usually sits in a file anyone can copy.",
+    "cues": {
+     "private key": 5.751,
+     "anyone can copy": 8.385,
+     "expires on its own": 3.574
+    }
+   },
+   {
+    "start": 10.627,
+    "end": 21.805,
+    "text": "sshca signs short-lived OpenSSH user certificates from one small command, with no server to run and no CA key on anyone's disk.",
+    "cues": {
+     "one small command": 4.735,
+     "sshca": 0,
+     "short-lived openssh user certificates": 1.484
+    }
+   },
+   {
+    "start": 22.105,
+    "end": 30.425,
+    "text": "It never holds the key. It asks a provider to sign, today AWS KMS, so the private key never leaves the service."
+   },
+   {
+    "start": 30.725,
+    "end": 36.699,
+    "text": "With KMS, the key policy says who may sign, and CloudTrail records every call."
+   }
+  ]
+ }
+}

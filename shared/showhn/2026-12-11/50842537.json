@@ -1,0 +1,140 @@
+{
+ "v": 3,
+ "id": "50842537",
+ "kicker": "Show HN · Wrenfield",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, this is a demo furniture shop, built as the reference app for something called the Nucleus Stack.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "shop",
+     "sym": "building",
+     "on": "furniture shop",
+     "about": "Fictional furniture house.",
+     "sources": [
+      "https://wrenfield.excom.dev/",
+      "https://news.ycombinator.com/item?id=50842537"
+     ]
+    },
+    {
+     "label": "reference app",
+     "sym": "window",
+     "on": "reference app",
+     "about": "Shows how it is built.",
+     "sources": [
+      "https://wrenfield.excom.dev/",
+      "https://news.ycombinator.com/item?id=50842537"
+     ]
+    },
+    {
+     "label": "Nucleus Stack",
+     "sym": "code",
+     "on": "Nucleus Stack",
+     "hot": true,
+     "about": "The stack it demonstrates.",
+     "sources": [
+      "https://wrenfield.excom.dev/",
+      "https://news.ycombinator.com/item?id=50842537"
+     ]
+    }
+   ],
+   "sources": [
+    "https://wrenfield.excom.dev/",
+    "https://news.ycombinator.com/item?id=50842537"
+   ],
+   "about": "Wrenfield – an eCommerce PWA with zero app JavaScript"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its title says there is no app JavaScript. The page says nothing is charged or shipped, and any made up details work.",
+   "form": "compare",
+   "left": {
+    "label": "Looks like",
+    "about": "A real shop.",
+    "steps": [
+     {
+      "label": "pieces",
+      "about": "Sofas, lamps, antiques.",
+      "sources": [
+       "https://wrenfield.excom.dev/",
+       "https://news.ycombinator.com/item?id=50842537"
+      ]
+     },
+     {
+      "label": "a bag",
+      "about": "Checkout flow.",
+      "sources": [
+       "https://wrenfield.excom.dev/",
+       "https://news.ycombinator.com/item?id=50842537"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wrenfield.excom.dev/",
+     "https://news.ycombinator.com/item?id=50842537"
+    ]
+   },
+   "right": {
+    "label": "Is",
+    "about": "A demo.",
+    "steps": [
+     {
+      "label": "fictional",
+      "about": "Wrenfield is made up.",
+      "sources": [
+       "https://wrenfield.excom.dev/",
+       "https://news.ycombinator.com/item?id=50842537"
+      ]
+     },
+     {
+      "label": "no charge",
+      "about": "Nothing shipped.",
+      "sources": [
+       "https://wrenfield.excom.dev/",
+       "https://news.ycombinator.com/item?id=50842537"
+      ]
+     }
+    ],
+    "sources": [
+     "https://wrenfield.excom.dev/",
+     "https://news.ycombinator.com/item?id=50842537"
+    ]
+   },
+   "sources": [
+    "https://wrenfield.excom.dev/",
+    "https://news.ycombinator.com/item?id=50842537"
+   ],
+   "about": "Wrenfield – an eCommerce PWA with zero app JavaScript"
+  }
+ ],
+ "title": "Wrenfield – an eCommerce PWA with zero app JavaScript",
+ "land": false,
+ "audio": "50842537.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.532,
+    "text": "By its page, this is a demo furniture shop, built as the reference app for something called the Nucleus Stack.",
+    "cues": {
+     "furniture shop": 1.743,
+     "reference app": 3.725,
+     "nucleus stack": 6.174
+    }
+   },
+   {
+    "start": 7.832,
+    "end": 16.216,
+    "text": "Its title says there is no app JavaScript. The page says nothing is charged or shipped, and any made up details work."
+   }
+  ]
+ }
+}

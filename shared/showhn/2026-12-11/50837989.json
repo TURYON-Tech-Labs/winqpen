@@ -1,0 +1,241 @@
+{
+ "v": 3,
+ "id": "50837989",
+ "kicker": "Show HN · Throng",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A coding agent hands back a change, but you only learn later whether the tests pass.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "Reviewing the result.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    },
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "coding agent",
+     "about": "Edits your code.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    },
+    {
+     "label": "change",
+     "sym": "diff",
+     "on": "change",
+     "hot": true,
+     "about": "It may not pass.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Mattbusel/throng",
+    "https://news.ycombinator.com/item?id=50837989"
+   ],
+   "about": "Throng – coding agents that only hand back changes your tests pass"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Throng is a swarm of coding agents that runs your build and tests, and hands back a change only when they pass.",
+   "form": "compare",
+   "left": {
+    "label": "Usual agent",
+    "about": "Hands back at the end.",
+    "steps": [
+     {
+      "label": "edits code",
+      "about": "Changes files.",
+      "sources": [
+       "https://github.com/Mattbusel/throng",
+       "https://news.ycombinator.com/item?id=50837989"
+      ]
+     },
+     {
+      "label": "hands back",
+      "about": "Whether tests pass is open.",
+      "sources": [
+       "https://github.com/Mattbusel/throng",
+       "https://news.ycombinator.com/item?id=50837989"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Mattbusel/throng",
+     "https://news.ycombinator.com/item?id=50837989"
+    ]
+   },
+   "right": {
+    "label": "Throng",
+    "about": "Checks first.",
+    "steps": [
+     {
+      "label": "runs tests",
+      "about": "Build and tests.",
+      "sources": [
+       "https://github.com/Mattbusel/throng",
+       "https://news.ycombinator.com/item?id=50837989"
+      ]
+     },
+     {
+      "label": "hands back",
+      "about": "Only when they pass.",
+      "sources": [
+       "https://github.com/Mattbusel/throng",
+       "https://news.ycombinator.com/item?id=50837989"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Mattbusel/throng",
+     "https://news.ycombinator.com/item?id=50837989"
+    ]
+   },
+   "sources": [
+    "https://github.com/Mattbusel/throng",
+    "https://news.ycombinator.com/item?id=50837989"
+   ],
+   "about": "Throng – coding agents that only hand back changes your tests pass"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Agents work in parallel but share one engine that runs every build and test.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "parallel agents",
+     "sym": "agent",
+     "on": "parallel",
+     "about": "Several at once.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    },
+    {
+     "label": "shared engine",
+     "sym": "gear",
+     "on": "one engine",
+     "hot": true,
+     "about": "Runs every build and test.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    },
+    {
+     "label": "your repo",
+     "sym": "repo",
+     "about": "The code under test.",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Mattbusel/throng",
+    "https://news.ycombinator.com/item?id=50837989"
+   ],
+   "about": "Throng – coding agents that only hand back changes your tests pass"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker measured five agents finishing in one hundred seventy one seconds, against one thousand thirty seven for five plain worktrees.",
+   "form": "quantity",
+   "label": "seconds",
+   "items": [
+    {
+     "label": "throng",
+     "on": "one hundred seventy one",
+     "hot": true,
+     "about": "Five agents.",
+     "value": 171,
+     "show": "171",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    },
+    {
+     "label": "plain worktrees",
+     "on": "one thousand thirty seven",
+     "about": "Five of them.",
+     "value": 1037,
+     "show": "1037",
+     "sources": [
+      "https://github.com/Mattbusel/throng",
+      "https://news.ycombinator.com/item?id=50837989"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Mattbusel/throng",
+    "https://news.ycombinator.com/item?id=50837989"
+   ],
+   "about": "Throng – coding agents that only hand back changes your tests pass"
+  }
+ ],
+ "title": "Throng – coding agents that only hand back changes your tests pass",
+ "land": false,
+ "audio": "50837989.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.911,
+    "text": "A coding agent hands back a change, but you only learn later whether the tests pass.",
+    "cues": {
+     "you": 2.545,
+     "coding agent": 0.478,
+     "change": 1.878
+    }
+   },
+   {
+    "start": 6.211,
+    "end": 13.869,
+    "text": "Throng is a swarm of coding agents that runs your build and tests, and hands back a change only when they pass."
+   },
+   {
+    "start": 14.169,
+    "end": 19.375,
+    "text": "Agents work in parallel but share one engine that runs every build and test.",
+    "cues": {
+     "parallel": 1.191,
+     "one engine": 2.008
+    }
+   },
+   {
+    "start": 19.675,
+    "end": 28.528,
+    "text": "Its maker measured five agents finishing in one hundred seventy one seconds, against one thousand thirty seven for five plain worktrees.",
+    "cues": {
+     "one hundred seventy one": 2.126,
+     "one thousand thirty seven": 5.259
+    }
+   }
+  ]
+ }
+}

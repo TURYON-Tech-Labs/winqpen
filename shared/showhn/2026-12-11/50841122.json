@@ -1,0 +1,141 @@
+{
+ "v": 3,
+ "id": "50841122",
+ "kicker": "Show HN · CatchTheCreep",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, you drop bank or credit card statement files into it, without linking your bank.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "you",
+     "about": "The person with statements.",
+     "sources": [
+      "https://catchthecreep.com",
+      "https://news.ycombinator.com/item?id=50841122"
+     ]
+    },
+    {
+     "label": "statement files",
+     "sym": "file",
+     "on": "bank or credit card",
+     "about": "Bank or credit card.",
+     "sources": [
+      "https://catchthecreep.com",
+      "https://news.ycombinator.com/item?id=50841122"
+     ]
+    },
+    {
+     "label": "no bank link",
+     "sym": "lock",
+     "on": "without linking your bank",
+     "hot": true,
+     "about": "Nothing is connected.",
+     "sources": [
+      "https://catchthecreep.com",
+      "https://news.ycombinator.com/item?id=50841122"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://catchthecreep.com",
+    "https://news.ycombinator.com/item?id=50841122"
+   ],
+   "about": "CatchTheCreep – 100% local, offline CSV audit for subscription creep"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs locally in your browser, looking for silent price hikes, forgotten subscriptions and duplicate charges.",
+   "form": "zoom",
+   "whole": {
+    "label": "Your statements",
+    "about": "Read in the browser.",
+    "parts": [
+     {
+      "label": "Charges",
+      "about": "Each line.",
+      "sources": [
+       "https://catchthecreep.com",
+       "https://news.ycombinator.com/item?id=50841122"
+      ]
+     },
+     {
+      "label": "Subscriptions",
+      "about": "Repeating ones.",
+      "sources": [
+       "https://catchthecreep.com",
+       "https://news.ycombinator.com/item?id=50841122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://catchthecreep.com",
+     "https://news.ycombinator.com/item?id=50841122"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Finds",
+    "about": "What the page promises.",
+    "items": [
+     {
+      "label": "Price hikes",
+      "about": "Silent increases.",
+      "sources": [
+       "https://catchthecreep.com",
+       "https://news.ycombinator.com/item?id=50841122"
+      ]
+     },
+     {
+      "label": "Duplicates",
+      "about": "Charged twice.",
+      "sources": [
+       "https://catchthecreep.com",
+       "https://news.ycombinator.com/item?id=50841122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://catchthecreep.com",
+     "https://news.ycombinator.com/item?id=50841122"
+    ]
+   },
+   "sources": [
+    "https://catchthecreep.com",
+    "https://news.ycombinator.com/item?id=50841122"
+   ],
+   "about": "CatchTheCreep – 100% local, offline CSV audit for subscription creep"
+  }
+ ],
+ "title": "CatchTheCreep – 100% local, offline CSV audit for subscription creep",
+ "land": false,
+ "audio": "50841122.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.785,
+    "text": "By its page, you drop bank or credit card statement files into it, without linking your bank.",
+    "cues": {
+     "you": 1.025,
+     "bank or credit card": 1.39,
+     "without linking your bank": 4.412
+    }
+   },
+   {
+    "start": 7.085,
+    "end": 14.893,
+    "text": "It runs locally in your browser, looking for silent price hikes, forgotten subscriptions and duplicate charges."
+   }
+  ]
+ }
+}

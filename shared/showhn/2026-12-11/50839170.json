@@ -1,0 +1,243 @@
+{
+ "v": 3,
+ "id": "50839170",
+ "kicker": "Show HN · Documentation Pyramid",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Coding agents kept losing track of decisions, because the project docs had no clear place to live.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "Coding agents",
+     "about": "A coding agent at work.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "lost decisions",
+     "sym": "warning",
+     "on": "losing track of decisions",
+     "hot": true,
+     "about": "Forgotten between sessions.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "docs",
+     "sym": "page",
+     "on": "project docs",
+     "about": "No clear home.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/DanielDornhardt/the-documentation-pyramid",
+    "https://news.ycombinator.com/item?id=50839170"
+   ],
+   "about": "The Documentation Pyramid – docs structure for humans and coding agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The Documentation Pyramid gives technical docs four layers: vision, architecture, and then modules and operations.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "vision",
+     "sym": "eye",
+     "on": "vision",
+     "about": "What the system is for.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "architecture",
+     "sym": "layers",
+     "on": "architecture",
+     "about": "How it fits together.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "modules, ops",
+     "sym": "gear",
+     "on": "modules and operations",
+     "about": "Parts and running them.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/DanielDornhardt/the-documentation-pyramid",
+    "https://news.ycombinator.com/item?id=50839170"
+   ],
+   "about": "The Documentation Pyramid – docs structure for humans and coding agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An index tells the agent what to read for a task, and you install it by pasting one line to your agent.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "task",
+     "sym": "checklist",
+     "on": "task",
+     "about": "What the agent must do.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "index",
+     "sym": "book",
+     "on": "index",
+     "hot": true,
+     "about": "Says what to read.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    },
+    {
+     "label": "one line",
+     "sym": "terminal",
+     "on": "pasting one line",
+     "about": "Pasted to your agent.",
+     "sources": [
+      "https://github.com/DanielDornhardt/the-documentation-pyramid",
+      "https://news.ycombinator.com/item?id=50839170"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://github.com/DanielDornhardt/the-documentation-pyramid",
+    "https://news.ycombinator.com/item?id=50839170"
+   ],
+   "about": "The Documentation Pyramid – docs structure for humans and coding agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It lives in the repo as mostly markdown, built while the maker made an Elixir app with a crew of agents.",
+   "form": "zoom",
+   "whole": {
+    "label": "The repo",
+    "about": "Code and docs together.",
+    "parts": [
+     {
+      "label": "Code",
+      "about": "The app.",
+      "sources": [
+       "https://github.com/DanielDornhardt/the-documentation-pyramid",
+       "https://news.ycombinator.com/item?id=50839170"
+      ]
+     },
+     {
+      "label": "Docs",
+      "about": "In markdown.",
+      "sources": [
+       "https://github.com/DanielDornhardt/the-documentation-pyramid",
+       "https://news.ycombinator.com/item?id=50839170"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/DanielDornhardt/the-documentation-pyramid",
+     "https://news.ycombinator.com/item?id=50839170"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "The pyramid",
+    "about": "Four layers plus an index.",
+    "items": [
+     {
+      "label": "Markdown",
+      "about": "Mostly plain files.",
+      "sources": [
+       "https://github.com/DanielDornhardt/the-documentation-pyramid",
+       "https://news.ycombinator.com/item?id=50839170"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/DanielDornhardt/the-documentation-pyramid",
+     "https://news.ycombinator.com/item?id=50839170"
+    ]
+   },
+   "sources": [
+    "https://github.com/DanielDornhardt/the-documentation-pyramid",
+    "https://news.ycombinator.com/item?id=50839170"
+   ],
+   "about": "The Documentation Pyramid – docs structure for humans and coding agents"
+  }
+ ],
+ "title": "The Documentation Pyramid – docs structure for humans and coding agents",
+ "land": false,
+ "audio": "50839170.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.02,
+    "text": "Coding agents kept losing track of decisions, because the project docs had no clear place to live.",
+    "cues": {
+     "coding agents": 0,
+     "losing track of decisions": 1.341,
+     "project docs": 3.408
+    }
+   },
+   {
+    "start": 7.32,
+    "end": 15.811,
+    "text": "The Documentation Pyramid gives technical docs four layers: vision, architecture, and then modules and operations.",
+    "cues": {
+     "vision": 4.069,
+     "architecture": 4.613,
+     "modules and operations": 6.188
+    }
+   },
+   {
+    "start": 16.111,
+    "end": 23.151,
+    "text": "An index tells the agent what to read for a task, and you install it by pasting one line to your agent.",
+    "cues": {
+     "task": 2.632,
+     "index": 0.412,
+     "pasting one line": 4.78
+    }
+   },
+   {
+    "start": 23.451,
+    "end": 30.469,
+    "text": "It lives in the repo as mostly markdown, built while the maker made an Elixir app with a crew of agents."
+   }
+  ]
+ }
+}

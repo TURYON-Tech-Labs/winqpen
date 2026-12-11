@@ -1,0 +1,256 @@
+{
+ "v": 3,
+ "id": "50833056",
+ "kicker": "Show HN · Programmable Tooltip",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A teammate pastes a ticket number in chat, and you copy it, switch tabs and retype it somewhere else.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "ticket number",
+     "sym": "chat",
+     "on": "ticket number",
+     "about": "A Jira ID in a Slack message.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    },
+    {
+     "label": "switch tabs",
+     "sym": "window",
+     "on": "switch tabs",
+     "hot": true,
+     "about": "Copy, change window, paste.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    },
+    {
+     "label": "retype",
+     "sym": "editor",
+     "on": "retype",
+     "about": "Doing it by hand again.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/tanin47/programmable-tooltip",
+    "https://news.ycombinator.com/item?id=50833056"
+   ],
+   "about": "Programmable Tooltip for Mac – Select text on any app and take action"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Programmable Tooltip lets you select text in any Mac app, tap a shortcut, and choose an action made for that text.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "select text",
+     "sym": "editor",
+     "on": "select text",
+     "about": "Any app on the Mac.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    },
+    {
+     "label": "shortcut",
+     "sym": "key",
+     "on": "shortcut",
+     "about": "A mouse button or three finger tap.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    },
+    {
+     "label": "action",
+     "sym": "tool",
+     "on": "action",
+     "hot": true,
+     "about": "Chosen from a tooltip.",
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/tanin47/programmable-tooltip",
+    "https://news.ycombinator.com/item?id=50833056"
+   ],
+   "about": "Programmable Tooltip for Mac – Select text on any app and take action"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You write the actions as a script in Ruby, Python or any language, and it decides what the tooltip offers for the text.",
+   "form": "zoom",
+   "whole": {
+    "label": "The tooltip",
+    "about": "What appears next to the selection.",
+    "parts": [
+     {
+      "label": "Selected text",
+      "about": "The input.",
+      "sources": [
+       "https://github.com/tanin47/programmable-tooltip",
+       "https://news.ycombinator.com/item?id=50833056"
+      ]
+     },
+     {
+      "label": "Your script",
+      "about": "Chooses the actions.",
+      "sources": [
+       "https://github.com/tanin47/programmable-tooltip",
+       "https://news.ycombinator.com/item?id=50833056"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/tanin47/programmable-tooltip",
+     "https://news.ycombinator.com/item?id=50833056"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Your script",
+    "about": "Any language works.",
+    "items": [
+     {
+      "label": "Reads the text",
+      "about": "Looks at what you selected.",
+      "sources": [
+       "https://github.com/tanin47/programmable-tooltip",
+       "https://news.ycombinator.com/item?id=50833056"
+      ]
+     },
+     {
+      "label": "Lists actions",
+      "about": "Returns the choices.",
+      "sources": [
+       "https://github.com/tanin47/programmable-tooltip",
+       "https://news.ycombinator.com/item?id=50833056"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/tanin47/programmable-tooltip",
+     "https://news.ycombinator.com/item?id=50833056"
+    ]
+   },
+   "sources": [
+    "https://github.com/tanin47/programmable-tooltip",
+    "https://news.ycombinator.com/item?id=50833056"
+   ],
+   "about": "Programmable Tooltip for Mac – Select text on any app and take action"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs in Apple's sandbox and never asks for the Accessibility permission, so it only sees the text you select.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "sees",
+     "label": "Sees",
+     "about": "All it is given.",
+     "items": [
+      {
+       "label": "selected text",
+       "sym": "page",
+       "about": "Only what you highlight.",
+       "sources": [
+        "https://github.com/tanin47/programmable-tooltip",
+        "https://news.ycombinator.com/item?id=50833056"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    },
+    {
+     "id": "never",
+     "label": "Never asked",
+     "about": "A permission it avoids.",
+     "items": [
+      {
+       "label": "Accessibility",
+       "sym": "lock",
+       "about": "The broad screen access permission.",
+       "sources": [
+        "https://github.com/tanin47/programmable-tooltip",
+        "https://news.ycombinator.com/item?id=50833056"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/tanin47/programmable-tooltip",
+      "https://news.ycombinator.com/item?id=50833056"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/tanin47/programmable-tooltip",
+    "https://news.ycombinator.com/item?id=50833056"
+   ],
+   "about": "Programmable Tooltip for Mac – Select text on any app and take action"
+  }
+ ],
+ "title": "Programmable Tooltip for Mac – Select text on any app and take action",
+ "land": false,
+ "audio": "50833056.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.956,
+    "text": "A teammate pastes a ticket number in chat, and you copy it, switch tabs and retype it somewhere else.",
+    "cues": {
+     "ticket number": 1.415,
+     "switch tabs": 3.474,
+     "retype": 4.587
+    }
+   },
+   {
+    "start": 7.256,
+    "end": 14.936,
+    "text": "Programmable Tooltip lets you select text in any Mac app, tap a shortcut, and choose an action made for that text.",
+    "cues": {
+     "select text": 1.753,
+     "shortcut": 4.223,
+     "action": 5.648
+    }
+   },
+   {
+    "start": 15.236,
+    "end": 23.044,
+    "text": "You write the actions as a script in Ruby, Python or any language, and it decides what the tooltip offers for the text."
+   },
+   {
+    "start": 23.344,
+    "end": 30.939,
+    "text": "It runs in Apple's sandbox and never asks for the Accessibility permission, so it only sees the text you select."
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50838050",
+ "kicker": "Show HN · Alesia",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Staff paste data into AI tools and coding agents run shell commands, and the company may not see any of it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Using many AI tools.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    },
+    {
+     "label": "AI tool",
+     "sym": "chat",
+     "on": "AI tools",
+     "about": "Chat, IDE or terminal.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    },
+    {
+     "label": "shell command",
+     "sym": "terminal",
+     "on": "shell commands",
+     "hot": true,
+     "about": "Run by a coding agent.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getalesia.com/en",
+    "https://news.ycombinator.com/item?id=50838050"
+   ],
+   "about": "Alesia – Local Rust AI firewall for coding agents and LLM traffic"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Alesia is an on device firewall: one part protects data in prompts, another keeps coding agents in check.",
+   "form": "zoom",
+   "whole": {
+    "label": "Alesia",
+    "about": "Runs on your device.",
+    "parts": [
+     {
+      "label": "Data protection",
+      "about": "Checks prompts.",
+      "sources": [
+       "https://getalesia.com/en",
+       "https://news.ycombinator.com/item?id=50838050"
+      ]
+     },
+     {
+      "label": "Agent guardrails",
+      "about": "Checks commands.",
+      "sources": [
+       "https://getalesia.com/en",
+       "https://news.ycombinator.com/item?id=50838050"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getalesia.com/en",
+     "https://news.ycombinator.com/item?id=50838050"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Agent guardrails",
+    "about": "Rules you set.",
+    "items": [
+     {
+      "label": "Allows builds",
+      "about": "Tests and builds pass.",
+      "sources": [
+       "https://getalesia.com/en",
+       "https://news.ycombinator.com/item?id=50838050"
+      ]
+     },
+     {
+      "label": "Blocks danger",
+      "about": "Risky commands stop.",
+      "sources": [
+       "https://getalesia.com/en",
+       "https://news.ycombinator.com/item?id=50838050"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getalesia.com/en",
+     "https://news.ycombinator.com/item?id=50838050"
+    ]
+   },
+   "sources": [
+    "https://getalesia.com/en",
+    "https://news.ycombinator.com/item?id=50838050"
+   ],
+   "about": "Alesia – Local Rust AI firewall for coding agents and LLM traffic"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "In a chat it finds an email or card number, swaps it for a placeholder on the device, and the AI replies to placeholders.",
+   "form": "flow",
+   "via": [
+    "swap",
+    "reply"
+   ],
+   "steps": [
+    {
+     "label": "email, card",
+     "sym": "search",
+     "on": "email or card number",
+     "about": "Found on the device.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    },
+    {
+     "label": "placeholder",
+     "sym": "token",
+     "on": "placeholder",
+     "hot": true,
+     "about": "Stands in for the value.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    },
+    {
+     "label": "AI reply",
+     "sym": "chat",
+     "on": "AI replies",
+     "about": "Sees only placeholders.",
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getalesia.com/en",
+    "https://news.ycombinator.com/item?id=50838050"
+   ],
+   "about": "Alesia – Local Rust AI firewall for coding agents and LLM traffic"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Raw prompts never leave the device, and only placeholders reach the AI tool, free for solo users and teams up to ten.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "dev",
+     "label": "On device",
+     "about": "Detection and redaction.",
+     "items": [
+      {
+       "label": "raw prompt",
+       "sym": "lock",
+       "about": "Never leaves.",
+       "sources": [
+        "https://getalesia.com/en",
+        "https://news.ycombinator.com/item?id=50838050"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Reaches AI",
+     "about": "What the tool gets.",
+     "items": [
+      {
+       "label": "placeholders",
+       "sym": "token",
+       "about": "Instead of real values.",
+       "sources": [
+        "https://getalesia.com/en",
+        "https://news.ycombinator.com/item?id=50838050"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getalesia.com/en",
+      "https://news.ycombinator.com/item?id=50838050"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getalesia.com/en",
+    "https://news.ycombinator.com/item?id=50838050"
+   ],
+   "about": "Alesia – Local Rust AI firewall for coding agents and LLM traffic"
+  }
+ ],
+ "title": "Alesia – Local Rust AI firewall for coding agents and LLM traffic",
+ "land": false,
+ "audio": "50838050.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.937,
+    "text": "Staff paste data into AI tools and coding agents run shell commands, and the company may not see any of it.",
+    "cues": {
+     "ai tools": 1.594,
+     "shell commands": 3.634
+    }
+   },
+   {
+    "start": 8.237,
+    "end": 16.195,
+    "text": "Alesia is an on device firewall: one part protects data in prompts, another keeps coding agents in check."
+   },
+   {
+    "start": 16.495,
+    "end": 25.668,
+    "text": "In a chat it finds an email or card number, swaps it for a placeholder on the device, and the AI replies to placeholders.",
+    "cues": {
+     "email or card number": 1.509,
+     "placeholder": 3.89,
+     "ai replies": 6.321
+    }
+   },
+   {
+    "start": 25.968,
+    "end": 34.715,
+    "text": "Raw prompts never leave the device, and only placeholders reach the AI tool, free for solo users and teams up to ten."
+   }
+  ]
+ }
+}

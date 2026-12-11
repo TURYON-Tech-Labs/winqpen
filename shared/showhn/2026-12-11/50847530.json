@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "id": "50847530",
+ "kicker": "Show HN · Airap",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You have lyrics or an idea for a rap, but no beat, no recording and no video to go with it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "lyrics",
+     "sym": "page",
+     "on": "lyrics",
+     "about": "Or just an idea.",
+     "sources": [
+      "https://airap.io",
+      "https://news.ycombinator.com/item?id=50847530"
+     ]
+    },
+    {
+     "label": "beat",
+     "sym": "sound",
+     "on": "no beat",
+     "about": "Not yet made.",
+     "sources": [
+      "https://airap.io",
+      "https://news.ycombinator.com/item?id=50847530"
+     ]
+    },
+    {
+     "label": "video",
+     "sym": "video",
+     "on": "no video",
+     "hot": true,
+     "about": "Not yet made.",
+     "sources": [
+      "https://airap.io",
+      "https://news.ycombinator.com/item?id=50847530"
+     ]
+    }
+   ],
+   "sources": [
+    "https://airap.io",
+    "https://news.ycombinator.com/item?id=50847530"
+   ],
+   "about": "Airap – Turn text into a full rap track"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page offers a free song, while the eight second music video costs sixty paid credits; how it works is not described.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "f",
+     "label": "Free",
+     "about": "As the page says.",
+     "items": [
+      {
+       "label": "rap song",
+       "sym": "sound",
+       "about": "From a prompt.",
+       "sources": [
+        "https://airap.io",
+        "https://news.ycombinator.com/item?id=50847530"
+       ]
+      }
+     ],
+     "sources": [
+      "https://airap.io",
+      "https://news.ycombinator.com/item?id=50847530"
+     ]
+    },
+    {
+     "id": "p",
+     "label": "Paid credits",
+     "about": "Sixty each.",
+     "items": [
+      {
+       "label": "music video",
+       "sym": "video",
+       "about": "Eight seconds, lip synced.",
+       "sources": [
+        "https://airap.io",
+        "https://news.ycombinator.com/item?id=50847530"
+       ]
+      }
+     ],
+     "sources": [
+      "https://airap.io",
+      "https://news.ycombinator.com/item?id=50847530"
+     ]
+    }
+   ],
+   "sources": [
+    "https://airap.io",
+    "https://news.ycombinator.com/item?id=50847530"
+   ],
+   "about": "Airap – Turn text into a full rap track"
+  }
+ ],
+ "title": "Airap – Turn text into a full rap track",
+ "land": false,
+ "audio": "50847530.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.999,
+    "text": "You have lyrics or an idea for a rap, but no beat, no recording and no video to go with it.",
+    "cues": {
+     "lyrics": 0.734,
+     "no beat": 2.5,
+     "no video": 4.567
+    }
+   },
+   {
+    "start": 7.299,
+    "end": 15.811,
+    "text": "The page offers a free song, while the eight second music video costs sixty paid credits; how it works is not described."
+   }
+  ]
+ }
+}

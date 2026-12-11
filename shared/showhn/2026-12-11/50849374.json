@@ -1,0 +1,222 @@
+{
+ "v": 3,
+ "id": "50849374",
+ "kicker": "Show HN · LangCore Live2D Studio",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A character drawn as one flat sheet cannot move. To animate a face it must be split into many layers.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "flat sheet",
+     "about": "One drawing.",
+     "sym": "image",
+     "on": "flat sheet",
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "label": "cannot move",
+     "about": "Needs separate layers.",
+     "sym": "lock",
+     "on": "cannot move",
+     "hot": true,
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Misakago/langcore-live2d-studio",
+    "https://news.ycombinator.com/item?id=50849374"
+   ],
+   "about": "Zero-SDK WebGL2 Live2D Studio – 47-layer rig, ARKit 52, MCP driver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The studio splits one character sheet into forty seven aligned layers and drives them as a Live two D rig in the browser.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "character sheet",
+     "about": "A single picture.",
+     "sym": "image",
+     "on": "one character sheet",
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "label": "47 layers",
+     "about": "Pixel-aligned parts.",
+     "sym": "layers",
+     "on": "forty seven aligned layers",
+     "hot": true,
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "label": "moving rig",
+     "about": "Runs in the browser.",
+     "sym": "gamepad",
+     "on": "rig in the browser",
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Misakago/langcore-live2d-studio",
+    "https://news.ycombinator.com/item?id=50849374"
+   ],
+   "about": "Zero-SDK WebGL2 Live2D Studio – 47-layer rig, ARKit 52, MCP driver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It draws with WebGL two, no SDK. Physics swings hair like pendulums, and your face moves her through local MediaPipe tracking.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "face tracking",
+     "about": "MediaPipe, fully local.",
+     "sym": "camera",
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "label": "physics",
+     "about": "Coupled pendulums.",
+     "sym": "loop",
+     "hot": true,
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "label": "WebGL2",
+     "about": "No SDK needed.",
+     "sym": "browser",
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Misakago/langcore-live2d-studio",
+    "https://news.ycombinator.com/item?id=50849374"
+   ],
+   "about": "Zero-SDK WebGL2 Live2D Studio – 47-layer rig, ARKit 52, MCP driver"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Face tracking is fully local, and an agent can drive the rig through an MCP interface, per the project title.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Local",
+     "about": "Stays on your machine.",
+     "items": [
+      {
+       "label": "face tracking",
+       "about": "Fully local.",
+       "sym": "camera",
+       "sources": [
+        "https://github.com/Misakago/langcore-live2d-studio",
+        "https://news.ycombinator.com/item?id=50849374"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "No SDK",
+     "about": "Not needed.",
+     "items": [
+      {
+       "label": "Live2D SDK",
+       "about": "Zero-SDK design.",
+       "sym": "package",
+       "sources": [
+        "https://github.com/Misakago/langcore-live2d-studio",
+        "https://news.ycombinator.com/item?id=50849374"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/Misakago/langcore-live2d-studio",
+      "https://news.ycombinator.com/item?id=50849374"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Misakago/langcore-live2d-studio",
+    "https://news.ycombinator.com/item?id=50849374"
+   ],
+   "about": "Zero-SDK WebGL2 Live2D Studio – 47-layer rig, ARKit 52, MCP driver"
+  }
+ ],
+ "title": "Zero-SDK WebGL2 Live2D Studio – 47-layer rig, ARKit 52, MCP driver",
+ "land": false,
+ "audio": "50849374.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.596,
+    "text": "A character drawn as one flat sheet cannot move. To animate a face it must be split into many layers.",
+    "cues": {
+     "flat sheet": 1.486,
+     "cannot move": 2.082
+    }
+   },
+   {
+    "start": 7.896,
+    "end": 16.088,
+    "text": "The studio splits one character sheet into forty seven aligned layers and drives them as a Live two D rig in the browser.",
+    "cues": {
+     "one character sheet": 1.213,
+     "forty seven aligned layers": 2.445,
+     "rig in the browser": 6.72
+    }
+   },
+   {
+    "start": 16.388,
+    "end": 26.436,
+    "text": "It draws with WebGL two, no SDK. Physics swings hair like pendulums, and your face moves her through local MediaPipe tracking."
+   },
+   {
+    "start": 26.736,
+    "end": 34.565,
+    "text": "Face tracking is fully local, and an agent can drive the rig through an MCP interface, per the project title."
+   }
+  ]
+ }
+}

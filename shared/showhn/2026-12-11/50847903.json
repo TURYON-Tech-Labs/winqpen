@@ -1,0 +1,173 @@
+{
+ "v": 3,
+ "id": "50847903",
+ "kicker": "Show HN · Modak MMO",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An online game usually needs an install, a sign in and big servers before anyone plays.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "install",
+     "sym": "package",
+     "about": "A download first.",
+     "on": "an install",
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    },
+    {
+     "label": "sign in",
+     "sym": "key",
+     "about": "An account to make.",
+     "on": "a sign in",
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    },
+    {
+     "label": "big servers",
+     "sym": "server",
+     "about": "Costly to run.",
+     "on": "big servers",
+     "hot": true,
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    }
+   ],
+   "sources": [
+    "https://modakmmo.com/",
+    "https://news.ycombinator.com/item?id=50847903"
+   ],
+   "about": "Browser MMORPG on Go and SQLite, 2 vCPU / 2GB RAM (90k player-hours)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Modak is a free browser MMORPG on a single Go program and SQLite, on two small cores and two gigabytes of memory.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "browser game",
+     "sym": "browser",
+     "about": "Phaser client, no install.",
+     "on": "browser",
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    },
+    {
+     "label": "Go binary",
+     "sym": "server",
+     "about": "One program as the server.",
+     "on": "Go",
+     "hot": true,
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    },
+    {
+     "label": "SQLite",
+     "sym": "db",
+     "about": "The only database.",
+     "on": "SQLite",
+     "sources": [
+      "https://modakmmo.com/",
+      "https://news.ycombinator.com/item?id=50847903"
+     ]
+    }
+   ],
+   "sources": [
+    "https://modakmmo.com/",
+    "https://news.ycombinator.com/item?id=50847903"
+   ],
+   "about": "Browser MMORPG on Go and SQLite, 2 vCPU / 2GB RAM (90k player-hours)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The shared world is split into forty eight by forty eight zones, and the server ticks every fifty milliseconds with small binary updates.",
+   "form": "multiples",
+   "board": true,
+   "n": 9,
+   "odd": [
+    4
+   ],
+   "oddLabel": "one zone",
+   "shape": "map",
+   "sources": [
+    "https://modakmmo.com/",
+    "https://news.ycombinator.com/item?id=50847903"
+   ],
+   "about": "Browser MMORPG on Go and SQLite, 2 vCPU / 2GB RAM (90k player-hours)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker reports ninety thousand player hours and a peak of two hundred fifty players at once.",
+   "form": "multiples",
+   "n": 12,
+   "odd": [
+    5
+   ],
+   "oddLabel": "250 at peak",
+   "shape": "person",
+   "sources": [
+    "https://modakmmo.com/",
+    "https://news.ycombinator.com/item?id=50847903"
+   ],
+   "about": "Browser MMORPG on Go and SQLite, 2 vCPU / 2GB RAM (90k player-hours)"
+  }
+ ],
+ "title": "Browser MMORPG on Go and SQLite, 2 vCPU / 2GB RAM (90k player-hours)",
+ "land": false,
+ "audio": "50847903.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.913,
+    "text": "An online game usually needs an install, a sign in and big servers before anyone plays.",
+    "cues": {
+     "an install": 2.115,
+     "a sign in": 2.995,
+     "big servers": 3.872
+    }
+   },
+   {
+    "start": 7.213,
+    "end": 16.493,
+    "text": "Modak is a free browser MMORPG on a single Go program and SQLite, on two small cores and two gigabytes of memory.",
+    "cues": {
+     "browser": 1.187,
+     "go": 3.51,
+     "sqlite": 4.878
+    }
+   },
+   {
+    "start": 16.793,
+    "end": 25.455,
+    "text": "The shared world is split into forty eight by forty eight zones, and the server ticks every fifty milliseconds with small binary updates."
+   },
+   {
+    "start": 25.755,
+    "end": 32.389,
+    "text": "Its maker reports ninety thousand player hours and a peak of two hundred fifty players at once."
+   }
+  ]
+ }
+}

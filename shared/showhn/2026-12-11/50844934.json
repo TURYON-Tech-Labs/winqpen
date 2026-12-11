@@ -1,0 +1,273 @@
+{
+ "v": 3,
+ "id": "50844934",
+ "kicker": "Show HN · mullscale",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Mullvad's kill switch blocks anything not leaving through its tunnel, which also blocks Tailscale, so your tailnet times out.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Mullvad",
+     "sym": "shield",
+     "on": "Mullvad's kill switch",
+     "hot": true,
+     "about": "The VPN app.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    },
+    {
+     "label": "Tailscale",
+     "sym": "network",
+     "on": "blocks Tailscale",
+     "about": "Its traffic is dropped too.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    },
+    {
+     "label": "timeouts",
+     "sym": "warning",
+     "on": "tailnet times out",
+     "about": "Ssh, ping and web pages hang.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/wiztek-llc/mullscale",
+    "https://news.ycombinator.com/item?id=50844934"
+   ],
+   "about": "Run Mullvad VPN and Tailscale Together on macOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Mullscale lets the Mullvad app and Tailscale run together on macOS, so traffic goes through Mullvad and your tailnet still works.",
+   "form": "compare",
+   "left": {
+    "label": "Without it",
+    "about": "Both installed.",
+    "steps": [
+     {
+      "label": "Mullvad on",
+      "about": "Internet protected.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     },
+     {
+      "label": "tailnet blocked",
+      "about": "Hosts time out.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/wiztek-llc/mullscale",
+     "https://news.ycombinator.com/item?id=50844934"
+    ]
+   },
+   "right": {
+    "label": "With mullscale",
+    "about": "Both running.",
+    "steps": [
+     {
+      "label": "Mullvad on",
+      "about": "Internet still protected.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     },
+     {
+      "label": "tailnet works",
+      "about": "Hosts reachable.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/wiztek-llc/mullscale",
+     "https://news.ycombinator.com/item?id=50844934"
+    ]
+   },
+   "sources": [
+    "https://github.com/wiztek-llc/mullscale",
+    "https://news.ycombinator.com/item?id=50844934"
+   ],
+   "about": "Run Mullvad VPN and Tailscale Together on macOS"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A firewall guard loads a rule that lets Tailscale pass first, and a watcher relaunches Tailscale when peers stop answering.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "firewall guard",
+     "sym": "firewall",
+     "on": "firewall guard",
+     "about": "A root daemon loading a rule.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    },
+    {
+     "label": "pass rule",
+     "sym": "gate",
+     "on": "rule that lets Tailscale pass first",
+     "hot": true,
+     "about": "Evaluated before Mullvad's block.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    },
+    {
+     "label": "watcher",
+     "sym": "eye",
+     "on": "watcher relaunches Tailscale",
+     "about": "Pings peers every minute.",
+     "sources": [
+      "https://github.com/wiztek-llc/mullscale",
+      "https://news.ycombinator.com/item?id=50844934"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/wiztek-llc/mullscale",
+    "https://news.ycombinator.com/item?id=50844934"
+   ],
+   "about": "Run Mullvad VPN and Tailscale Together on macOS"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It asks for your password once, then prints a health check ending in live tests, like reaching a tailnet host through Mullvad.",
+   "form": "zoom",
+   "whole": {
+    "label": "Health check",
+    "about": "Printed after install.",
+    "parts": [
+     {
+      "label": "services",
+      "about": "Guard and watcher loaded.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     },
+     {
+      "label": "live tests",
+      "hot": true,
+      "about": "End to end checks.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/wiztek-llc/mullscale",
+     "https://news.ycombinator.com/item?id=50844934"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Live tests",
+    "about": "Real traffic, not just settings.",
+    "items": [
+     {
+      "label": "tailnet host",
+      "on": "reaching a tailnet host",
+      "about": "Reached over Tailscale.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     },
+     {
+      "label": "Mullvad exit",
+      "on": "through Mullvad",
+      "about": "Internet goes through it.",
+      "sources": [
+       "https://github.com/wiztek-llc/mullscale",
+       "https://news.ycombinator.com/item?id=50844934"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/wiztek-llc/mullscale",
+     "https://news.ycombinator.com/item?id=50844934"
+    ]
+   },
+   "sources": [
+    "https://github.com/wiztek-llc/mullscale",
+    "https://news.ycombinator.com/item?id=50844934"
+   ],
+   "about": "Run Mullvad VPN and Tailscale Together on macOS"
+  }
+ ],
+ "title": "Run Mullvad VPN and Tailscale Together on macOS",
+ "land": false,
+ "audio": "50844934.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.577,
+    "text": "Mullvad's kill switch blocks anything not leaving through its tunnel, which also blocks Tailscale, so your tailnet times out.",
+    "cues": {
+     "mullvad's kill switch": 0,
+     "blocks tailscale": 4.848,
+     "tailnet times out": 6.715
+    }
+   },
+   {
+    "start": 8.877,
+    "end": 17.773,
+    "text": "Mullscale lets the Mullvad app and Tailscale run together on macOS, so traffic goes through Mullvad and your tailnet still works."
+   },
+   {
+    "start": 18.073,
+    "end": 26.457,
+    "text": "A firewall guard loads a rule that lets Tailscale pass first, and a watcher relaunches Tailscale when peers stop answering.",
+    "cues": {
+     "firewall guard": 0.478,
+     "rule that lets tailscale pass first": 1.826,
+     "watcher relaunches tailscale": 4.535
+    }
+   },
+   {
+    "start": 26.757,
+    "end": 35.099,
+    "text": "It asks for your password once, then prints a health check ending in live tests, like reaching a tailnet host through Mullvad.",
+    "cues": {
+     "reaching a tailnet host": 5.213,
+     "through mullvad": 7.172
+    }
+   }
+  ]
+ }
+}

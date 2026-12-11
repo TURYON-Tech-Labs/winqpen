@@ -1,0 +1,220 @@
+{
+ "v": 3,
+ "id": "50838791",
+ "kicker": "Show HN · Louez",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A small shop that rents out cameras or tools usually pays a monthly fee for booking software.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "shop",
+     "sym": "building",
+     "about": "Rents equipment to customers.",
+     "on": "rents out cameras or tools",
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    },
+    {
+     "label": "booking software",
+     "sym": "window",
+     "about": "Closed software under subscription.",
+     "on": "booking software",
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    },
+    {
+     "label": "monthly fee",
+     "sym": "coin",
+     "about": "A recurring cost.",
+     "on": "monthly fee",
+     "hot": true,
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Synapsr/Louez",
+    "https://news.ycombinator.com/item?id=50838791"
+   ],
+   "about": "Louez.io"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Louez is open source rental software. A customer picks dates on your storefront and the request lands in your dashboard.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "storefront",
+     "sym": "browser",
+     "about": "Customers browse the catalog.",
+     "on": "storefront",
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    },
+    {
+     "label": "dates",
+     "sym": "calendar",
+     "about": "They pick when they need it.",
+     "on": "picks dates",
+     "hot": true,
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    },
+    {
+     "label": "dashboard",
+     "sym": "board",
+     "about": "Your side sees the request.",
+     "on": "dashboard",
+     "sources": [
+      "https://github.com/Synapsr/Louez",
+      "https://news.ycombinator.com/item?id=50838791"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/Synapsr/Louez",
+    "https://news.ycombinator.com/item?id=50838791"
+   ],
+   "about": "Louez.io"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You can run it yourself in one command with Docker, or use the hosted cloud version.",
+   "form": "compare",
+   "board": true,
+   "left": {
+    "label": "Self host",
+    "about": "Your own server.",
+    "steps": [
+     {
+      "label": "one command",
+      "about": "Docker does the setup.",
+      "hot": true,
+      "sources": [
+       "https://github.com/Synapsr/Louez",
+       "https://news.ycombinator.com/item?id=50838791"
+      ]
+     },
+     {
+      "label": "you own it",
+      "about": "Your data, your software.",
+      "sources": [
+       "https://github.com/Synapsr/Louez",
+       "https://news.ycombinator.com/item?id=50838791"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Synapsr/Louez",
+     "https://news.ycombinator.com/item?id=50838791"
+    ]
+   },
+   "right": {
+    "label": "Cloud",
+    "about": "Hosted for you.",
+    "steps": [
+     {
+      "label": "sign up",
+      "about": "Use louez dot io.",
+      "sources": [
+       "https://github.com/Synapsr/Louez",
+       "https://news.ycombinator.com/item?id=50838791"
+      ]
+     },
+     {
+      "label": "they run it",
+      "about": "Nothing to install.",
+      "sources": [
+       "https://github.com/Synapsr/Louez",
+       "https://news.ycombinator.com/item?id=50838791"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/Synapsr/Louez",
+     "https://news.ycombinator.com/item?id=50838791"
+    ]
+   },
+   "sources": [
+    "https://github.com/Synapsr/Louez",
+    "https://news.ycombinator.com/item?id=50838791"
+   ],
+   "about": "Louez.io"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It has a catalog, a reservation calendar and inventory, and the page is also written in French.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    1
+   ],
+   "oddLabel": "calendar",
+   "shape": "calendar",
+   "sources": [
+    "https://github.com/Synapsr/Louez",
+    "https://news.ycombinator.com/item?id=50838791"
+   ],
+   "about": "Louez.io"
+  }
+ ],
+ "title": "Louez.io",
+ "land": false,
+ "audio": "50838791.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.977,
+    "text": "A small shop that rents out cameras or tools usually pays a monthly fee for booking software.",
+    "cues": {
+     "rents out cameras or tools": 1.203,
+     "booking software": 5.349,
+     "monthly fee": 4.204
+    }
+   },
+   {
+    "start": 7.277,
+    "end": 15.427,
+    "text": "Louez is open source rental software. A customer picks dates on your storefront and the request lands in your dashboard.",
+    "cues": {
+     "storefront": 4.753,
+     "picks dates": 3.569,
+     "dashboard": 7.256
+    }
+   },
+   {
+    "start": 15.727,
+    "end": 21.465,
+    "text": "You can run it yourself in one command with Docker, or use the hosted cloud version."
+   },
+   {
+    "start": 21.765,
+    "end": 28.699,
+    "text": "It has a catalog, a reservation calendar and inventory, and the page is also written in French."
+   }
+  ]
+ }
+}

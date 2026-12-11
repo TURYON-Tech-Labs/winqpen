@@ -1,0 +1,219 @@
+{
+ "v": 3,
+ "id": "50843554",
+ "kicker": "Show HN · Graph Quest",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You run several Claude Code sessions and subagents at once, and lose track of which one is waiting on you.",
+   "form": "multiples",
+   "n": 6,
+   "odd": [
+    2
+   ],
+   "oddLabel": "waiting on you",
+   "shape": "terminal",
+   "sources": [
+    "https://github.com/gustavo-kineviz/graph-quest",
+    "https://news.ycombinator.com/item?id=50843554"
+   ],
+   "about": "Graph Quest"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Graph Quest shows every Claude Code session and subagent on one live map, and lets you steer them from it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Reading and answering sessions.",
+     "sym": "person",
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    },
+    {
+     "label": "live map",
+     "about": "Sessions as nodes in a ring.",
+     "sym": "map",
+     "on": "live map",
+     "hot": true,
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    },
+    {
+     "label": "sessions",
+     "about": "Each with its subagents.",
+     "sym": "agent",
+     "on": "session",
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    }
+   ],
+   "via": [
+    "steer",
+    "run"
+   ],
+   "sources": [
+    "https://github.com/gustavo-kineviz/graph-quest",
+    "https://news.ycombinator.com/item?id=50843554"
+   ],
+   "about": "Graph Quest"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An installed hook records each session, and the map flies a comet for every tool call and an envelope for every prompt.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "hook",
+     "about": "Added to Claude Code settings.",
+     "sym": "hook",
+     "on": "hook",
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    },
+    {
+     "label": "event log",
+     "about": "Each tool call and prompt.",
+     "sym": "file",
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    },
+    {
+     "label": "map",
+     "about": "Comets and envelopes fly.",
+     "sym": "star",
+     "on": "comet",
+     "hot": true,
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/gustavo-kineviz/graph-quest",
+    "https://news.ycombinator.com/item?id=50843554"
+   ],
+   "about": "Graph Quest"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Everything stays on your machine, but replying from the page needs kitty or tmux, and it was tested on Linux.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "any",
+     "label": "Works anywhere",
+     "about": "The live map and reading a chat.",
+     "items": [
+      {
+       "label": "live map",
+       "about": "Activity and stats.",
+       "sym": "map",
+       "sources": [
+        "https://github.com/gustavo-kineviz/graph-quest",
+        "https://news.ycombinator.com/item?id=50843554"
+       ]
+      },
+      {
+       "label": "read chat",
+       "about": "A session's messages.",
+       "sym": "chat",
+       "sources": [
+        "https://github.com/gustavo-kineviz/graph-quest",
+        "https://news.ycombinator.com/item?id=50843554"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    },
+    {
+     "id": "term",
+     "label": "Needs a terminal",
+     "about": "To type into a session.",
+     "items": [
+      {
+       "label": "reply, stop",
+       "about": "Steering from the page.",
+       "sym": "terminal",
+       "hot": true,
+       "sources": [
+        "https://github.com/gustavo-kineviz/graph-quest",
+        "https://news.ycombinator.com/item?id=50843554"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/gustavo-kineviz/graph-quest",
+      "https://news.ycombinator.com/item?id=50843554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/gustavo-kineviz/graph-quest",
+    "https://news.ycombinator.com/item?id=50843554"
+   ],
+   "about": "Graph Quest"
+  }
+ ],
+ "title": "Graph Quest",
+ "land": false,
+ "audio": "50843554.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.084,
+    "text": "You run several Claude Code sessions and subagents at once, and lose track of which one is waiting on you."
+   },
+   {
+    "start": 7.384,
+    "end": 14.403,
+    "text": "Graph Quest shows every Claude Code session and subagent on one live map, and lets you steer them from it.",
+    "cues": {
+     "live map": 4.049,
+     "session": 2.116
+    }
+   },
+   {
+    "start": 14.703,
+    "end": 22.639,
+    "text": "An installed hook records each session, and the map flies a comet for every tool call and an envelope for every prompt.",
+    "cues": {
+     "hook": 0.953,
+     "comet": 3.841
+    }
+   },
+   {
+    "start": 22.939,
+    "end": 30.747,
+    "text": "Everything stays on your machine, but replying from the page needs kitty or tmux, and it was tested on Linux."
+   }
+  ]
+ }
+}

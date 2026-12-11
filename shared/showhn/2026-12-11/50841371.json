@@ -1,0 +1,217 @@
+{
+ "v": 3,
+ "id": "50841371",
+ "kicker": "Show HN · TokenPath",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You can write software but not follow how a language model works, and reading about it does not make it click.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "engineer",
+     "sym": "person",
+     "on": "write software",
+     "about": "Comfortable with code.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    },
+    {
+     "label": "model",
+     "sym": "model",
+     "on": "language model",
+     "about": "A language model, a black box.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    },
+    {
+     "label": "gap",
+     "sym": "book",
+     "on": "reading about it",
+     "hot": true,
+     "about": "Reading alone leaves it unclear.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tokenpath.dev/",
+    "https://news.ycombinator.com/item?id=50841371"
+   ],
+   "about": "TokenPath-LLM Playground for Transitioning Engineers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Tokenpath is an interactive course for engineers moving into A I, driven by real recordings of G P T two finishing a sentence.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "recording",
+     "sym": "model",
+     "on": "real recordings of G P T two",
+     "about": "A real GPT-2 run.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    },
+    {
+     "label": "you steer",
+     "sym": "gamepad",
+     "on": "interactive course",
+     "hot": true,
+     "about": "Pick its next word, undo, retry.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    },
+    {
+     "label": "understanding",
+     "sym": "check",
+     "about": "Step through how it writes one word.",
+     "sources": [
+      "https://tokenpath.dev/",
+      "https://news.ycombinator.com/item?id=50841371"
+     ]
+    }
+   ],
+   "sources": [
+    "https://tokenpath.dev/",
+    "https://news.ycombinator.com/item?id=50841371"
+   ],
+   "about": "TokenPath-LLM Playground for Transitioning Engineers"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It has forty eight stations in seven tracks, from tensors and gradient descent to tokens, vectors and attention.",
+   "form": "multiples",
+   "n": 12,
+   "odd": [
+    9
+   ],
+   "oddLabel": "attention",
+   "shape": "layers",
+   "sources": [
+    "https://tokenpath.dev/",
+    "https://news.ycombinator.com/item?id=50841371"
+   ],
+   "about": "TokenPath-LLM Playground for Transitioning Engineers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The tracks start from what a model is: a formula with knobs, and learning is turning the knobs until mistakes are small.",
+   "form": "compare",
+   "left": {
+    "label": "A model",
+    "about": "A formula with knobs.",
+    "steps": [
+     {
+      "label": "knobs",
+      "about": "Billions of numbers.",
+      "sources": [
+       "https://tokenpath.dev/",
+       "https://news.ycombinator.com/item?id=50841371"
+      ]
+     },
+     {
+      "label": "mistakes",
+      "about": "How far it is off.",
+      "sources": [
+       "https://tokenpath.dev/",
+       "https://news.ycombinator.com/item?id=50841371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tokenpath.dev/",
+     "https://news.ycombinator.com/item?id=50841371"
+    ]
+   },
+   "right": {
+    "label": "Learning",
+    "about": "Turning the knobs.",
+    "steps": [
+     {
+      "label": "adjust",
+      "about": "Step by step.",
+      "sources": [
+       "https://tokenpath.dev/",
+       "https://news.ycombinator.com/item?id=50841371"
+      ]
+     },
+     {
+      "label": "small errors",
+      "about": "Until mistakes shrink.",
+      "sources": [
+       "https://tokenpath.dev/",
+       "https://news.ycombinator.com/item?id=50841371"
+      ]
+     }
+    ],
+    "sources": [
+     "https://tokenpath.dev/",
+     "https://news.ycombinator.com/item?id=50841371"
+    ]
+   },
+   "sources": [
+    "https://tokenpath.dev/",
+    "https://news.ycombinator.com/item?id=50841371"
+   ],
+   "about": "TokenPath-LLM Playground for Transitioning Engineers"
+  }
+ ],
+ "title": "TokenPath-LLM Playground for Transitioning Engineers",
+ "land": false,
+ "audio": "50841371.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.361,
+    "text": "You can write software but not follow how a language model works, and reading about it does not make it click.",
+    "cues": {
+     "write software": 0.748,
+     "language model": 2.573,
+     "reading about it": 4.556
+    }
+   },
+   {
+    "start": 7.661,
+    "end": 17.368,
+    "text": "Tokenpath is an interactive course for engineers moving into A I, driven by real recordings of G P T two finishing a sentence.",
+    "cues": {
+     "real recordings of g p t two": 5.136,
+     "interactive course": 1.22
+    }
+   },
+   {
+    "start": 17.668,
+    "end": 25.583,
+    "text": "It has forty eight stations in seven tracks, from tensors and gradient descent to tokens, vectors and attention."
+   },
+   {
+    "start": 25.883,
+    "end": 33.456,
+    "text": "The tracks start from what a model is: a formula with knobs, and learning is turning the knobs until mistakes are small."
+   }
+  ]
+ }
+}

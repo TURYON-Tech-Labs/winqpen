@@ -1,0 +1,254 @@
+{
+ "v": 3,
+ "id": "50833907",
+ "kicker": "Show HN · awill",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "To know how far apart two things are, you need very fine timing, and ultra-wideband radio is made for it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "tag",
+     "sym": "package",
+     "about": "A small thing you want to locate, like an AirTag.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    },
+    {
+     "label": "radio pulse",
+     "sym": "antenna",
+     "on": "ultra-wideband",
+     "about": "A signal measured in nanoseconds.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    },
+    {
+     "label": "distance",
+     "sym": "meter",
+     "hot": true,
+     "about": "The gap between the two objects.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    }
+   ],
+   "sources": [
+    "https://awill.co/uwb-pt1",
+    "https://news.ycombinator.com/item?id=50833907"
+   ],
+   "about": "Ultra-wideband pt. 1 – how it works"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Ultra-wideband sends radio pulses lasting nanoseconds, and uses them to work out the distance between two objects.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "sender",
+     "sym": "antenna",
+     "about": "One object emits the pulses.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    },
+    {
+     "label": "pulses",
+     "sym": "sound",
+     "on": "radio pulses",
+     "about": "Each lasts only nanoseconds.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    },
+    {
+     "label": "receiver",
+     "sym": "antenna",
+     "about": "The other object catches them.",
+     "sources": [
+      "https://awill.co/uwb-pt1",
+      "https://news.ycombinator.com/item?id=50833907"
+     ]
+    }
+   ],
+   "via": [
+    "pulse",
+    "arrives"
+   ],
+   "sources": [
+    "https://awill.co/uwb-pt1",
+    "https://news.ycombinator.com/item?id=50833907"
+   ],
+   "about": "Ultra-wideband pt. 1 – how it works"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A steady wave has every wiggle the same height, so a receiver cannot mark a moment; a short pulse can be marked.",
+   "form": "compare",
+   "left": {
+    "label": "Steady wave",
+    "about": "An eight gigahertz sine wave.",
+    "steps": [
+     {
+      "label": "same height",
+      "about": "Every wiggle looks alike.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     },
+     {
+      "label": "no landmark",
+      "about": "Nothing says when it arrived.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     }
+    ],
+    "sources": [
+     "https://awill.co/uwb-pt1",
+     "https://news.ycombinator.com/item?id=50833907"
+    ]
+   },
+   "right": {
+    "label": "Short pulse",
+    "about": "What ultra-wideband uses.",
+    "steps": [
+     {
+      "label": "one burst",
+      "about": "A single event in time.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     },
+     {
+      "label": "marked time",
+      "about": "A receiver can pin it down.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     }
+    ],
+    "sources": [
+     "https://awill.co/uwb-pt1",
+     "https://news.ycombinator.com/item?id=50833907"
+    ]
+   },
+   "sources": [
+    "https://awill.co/uwb-pt1",
+    "https://news.ycombinator.com/item?id=50833907"
+   ],
+   "about": "Ultra-wideband pt. 1 – how it works"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "At eight gigahertz, one full cycle of the wave takes just one eighth of a nanosecond.",
+   "form": "zoom",
+   "whole": {
+    "label": "Radio wave",
+    "about": "Goes up and down repeatedly.",
+    "parts": [
+     {
+      "label": "frequency",
+      "about": "How often it repeats.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     },
+     {
+      "label": "cycle",
+      "about": "One up and one down.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     }
+    ],
+    "sources": [
+     "https://awill.co/uwb-pt1",
+     "https://news.ycombinator.com/item?id=50833907"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "One cycle",
+    "about": "At eight gigahertz.",
+    "items": [
+     {
+      "label": "0.125 ns",
+      "hot": true,
+      "about": "An eighth of a nanosecond.",
+      "sources": [
+       "https://awill.co/uwb-pt1",
+       "https://news.ycombinator.com/item?id=50833907"
+      ]
+     }
+    ],
+    "sources": [
+     "https://awill.co/uwb-pt1",
+     "https://news.ycombinator.com/item?id=50833907"
+    ]
+   },
+   "sources": [
+    "https://awill.co/uwb-pt1",
+    "https://news.ycombinator.com/item?id=50833907"
+   ],
+   "about": "Ultra-wideband pt. 1 – how it works"
+  }
+ ],
+ "title": "Ultra-wideband pt. 1 – how it works",
+ "land": false,
+ "audio": "50833907.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.809,
+    "text": "To know how far apart two things are, you need very fine timing, and ultra-wideband radio is made for it.",
+    "cues": {
+     "ultra-wideband": 4.298
+    }
+   },
+   {
+    "start": 8.109,
+    "end": 16.301,
+    "text": "Ultra-wideband sends radio pulses lasting nanoseconds, and uses them to work out the distance between two objects.",
+    "cues": {
+     "radio pulses": 1.431
+    }
+   },
+   {
+    "start": 16.601,
+    "end": 24.388,
+    "text": "A steady wave has every wiggle the same height, so a receiver cannot mark a moment; a short pulse can be marked."
+   },
+   {
+    "start": 24.688,
+    "end": 30.555,
+    "text": "At eight gigahertz, one full cycle of the wave takes just one eighth of a nanosecond."
+   }
+  ]
+ }
+}

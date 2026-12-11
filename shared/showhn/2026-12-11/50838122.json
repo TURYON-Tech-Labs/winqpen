@@ -1,0 +1,258 @@
+{
+ "v": 3,
+ "id": "50838122",
+ "kicker": "Show HN · Quantar",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every major chain signs transactions with elliptic curve cryptography, and a large quantum computer running Shor's algorithm could break that.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "transaction",
+     "about": "A signed payment on a chain.",
+     "sym": "packet",
+     "on": "transactions",
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    },
+    {
+     "label": "elliptic curve",
+     "about": "The classical signature scheme in use today.",
+     "sym": "key",
+     "on": "elliptic curve cryptography",
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    },
+    {
+     "label": "quantum computer",
+     "about": "Could forge such signatures one day.",
+     "sym": "chip",
+     "on": "quantum computer",
+     "hot": true,
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.quantarnetwork.com",
+    "https://news.ycombinator.com/item?id=50838122"
+   ],
+   "about": "Quantar – a post-quantum Layer-1, quantum-safe from block zero"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Quantar says it is built with post quantum signatures from its first block, instead of retrofitting an old chain later.",
+   "form": "compare",
+   "left": {
+    "label": "Retrofit",
+    "about": "Fixing a chain already running.",
+    "steps": [
+     {
+      "label": "hard forks",
+      "about": "A disruptive change for everyone.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     },
+     {
+      "label": "mixed keys",
+      "about": "Old and new credentials coexist.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.quantarnetwork.com",
+     "https://news.ycombinator.com/item?id=50838122"
+    ]
+   },
+   "right": {
+    "label": "From genesis",
+    "about": "What Quantar says it does.",
+    "steps": [
+     {
+      "label": "dual signatures",
+      "about": "Required from block zero.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     },
+     {
+      "label": "no migration",
+      "about": "No old accounts to convert.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.quantarnetwork.com",
+     "https://news.ycombinator.com/item?id=50838122"
+    ]
+   },
+   "sources": [
+    "https://www.quantarnetwork.com",
+    "https://news.ycombinator.com/item?id=50838122"
+   ],
+   "about": "Quantar – a post-quantum Layer-1, quantum-safe from block zero"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every transaction carries two signatures from different families, one lattice based and one hash based, and both must verify.",
+   "form": "zoom",
+   "whole": {
+    "label": "HYDRA X",
+    "about": "Quantar's dual signature protocol.",
+    "parts": [
+     {
+      "label": "ML DSA 87",
+      "about": "A lattice based signature, compact and fast.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     },
+     {
+      "label": "SLH DSA",
+      "about": "A hash based signature with minimal assumptions.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.quantarnetwork.com",
+     "https://news.ycombinator.com/item?id=50838122"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "both must pass",
+    "about": "Breaking one family does not break the other.",
+    "items": [
+     {
+      "label": "AND rule",
+      "about": "Both must verify, no bypass.",
+      "sources": [
+       "https://www.quantarnetwork.com",
+       "https://news.ycombinator.com/item?id=50838122"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.quantarnetwork.com",
+     "https://news.ycombinator.com/item?id=50838122"
+    ]
+   },
+   "sources": [
+    "https://www.quantarnetwork.com",
+    "https://news.ycombinator.com/item?id=50838122"
+   ],
+   "about": "Quantar – a post-quantum Layer-1, quantum-safe from block zero"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is a testnet for now: you claim fifty free test tokens, send a transaction, and its makers invite you to try to break it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "test tokens",
+     "about": "Fifty from the faucet.",
+     "sym": "coin",
+     "on": "fifty free test tokens",
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    },
+    {
+     "label": "send one",
+     "about": "Your first post quantum transaction.",
+     "sym": "packet",
+     "on": "send a transaction",
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    },
+    {
+     "label": "break it",
+     "about": "The makers ask for rough edges.",
+     "sym": "bug",
+     "on": "break it",
+     "hot": true,
+     "sources": [
+      "https://www.quantarnetwork.com",
+      "https://news.ycombinator.com/item?id=50838122"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.quantarnetwork.com",
+    "https://news.ycombinator.com/item?id=50838122"
+   ],
+   "about": "Quantar – a post-quantum Layer-1, quantum-safe from block zero"
+  }
+ ],
+ "title": "Quantar – a post-quantum Layer-1, quantum-safe from block zero",
+ "land": false,
+ "audio": "50838122.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.964,
+    "text": "Every major chain signs transactions with elliptic curve cryptography, and a large quantum computer running Shor's algorithm could break that.",
+    "cues": {
+     "transactions": 1.747,
+     "elliptic curve cryptography": 2.731,
+     "quantum computer": 5.358
+    }
+   },
+   {
+    "start": 10.264,
+    "end": 17.837,
+    "text": "Quantar says it is built with post quantum signatures from its first block, instead of retrofitting an old chain later."
+   },
+   {
+    "start": 18.137,
+    "end": 26.841,
+    "text": "Every transaction carries two signatures from different families, one lattice based and one hash based, and both must verify."
+   },
+   {
+    "start": 27.141,
+    "end": 35.909,
+    "text": "It is a testnet for now: you claim fifty free test tokens, send a transaction, and its makers invite you to try to break it.",
+    "cues": {
+     "fifty free test tokens": 2.432,
+     "send a transaction": 4.052,
+     "break it": 8.166
+    }
+   }
+  ]
+ }
+}

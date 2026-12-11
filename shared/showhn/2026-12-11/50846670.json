@@ -1,0 +1,264 @@
+{
+ "v": 3,
+ "id": "50846670",
+ "kicker": "Show HN · Birdspeech",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You speak or load a recording, and the browser sings it back as a bird.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "on": "You",
+     "about": "Speak or load audio.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    },
+    {
+     "label": "recording",
+     "sym": "mic",
+     "on": "recording",
+     "about": "Voice in.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    },
+    {
+     "label": "bird",
+     "sym": "sound",
+     "on": "a bird",
+     "hot": true,
+     "about": "Birdsong out.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://birdspeech.mitpit.com/",
+    "https://news.ycombinator.com/item?id=50846670"
+   ],
+   "about": "Speech to Bird Song Converter"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The result is a freshly made tone six times higher than the voice, shaped by its tracked pitch and loudness.",
+   "form": "compare",
+   "left": {
+    "label": "Voice",
+    "about": "Harmonics over a pitch.",
+    "steps": [
+     {
+      "label": "Pitch",
+      "about": "The fundamental.",
+      "sources": [
+       "https://birdspeech.mitpit.com/",
+       "https://news.ycombinator.com/item?id=50846670"
+      ]
+     },
+     {
+      "label": "Loudness",
+      "about": "The envelope.",
+      "sources": [
+       "https://birdspeech.mitpit.com/",
+       "https://news.ycombinator.com/item?id=50846670"
+      ]
+     }
+    ],
+    "sources": [
+     "https://birdspeech.mitpit.com/",
+     "https://news.ycombinator.com/item?id=50846670"
+    ]
+   },
+   "right": {
+    "label": "Birdsong",
+    "about": "A new tone.",
+    "steps": [
+     {
+      "label": "Six times higher",
+      "about": "Freshly synthesized.",
+      "sources": [
+       "https://birdspeech.mitpit.com/",
+       "https://news.ycombinator.com/item?id=50846670"
+      ]
+     },
+     {
+      "label": "Same shape",
+      "about": "Follows pitch and loudness.",
+      "sources": [
+       "https://birdspeech.mitpit.com/",
+       "https://news.ycombinator.com/item?id=50846670"
+      ]
+     }
+    ],
+    "sources": [
+     "https://birdspeech.mitpit.com/",
+     "https://news.ycombinator.com/item?id=50846670"
+    ]
+   },
+   "sources": [
+    "https://birdspeech.mitpit.com/",
+    "https://news.ycombinator.com/item?id=50846670"
+   ],
+   "about": "Speech to Bird Song Converter"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It shifts the pitch down near zero, filters it, tracks its frequency, and throws the original harmonics away.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "shift down",
+     "sym": "gear",
+     "on": "shifts the pitch down",
+     "about": "Pitch moved near zero.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    },
+    {
+     "label": "track",
+     "sym": "chart",
+     "on": "tracks its frequency",
+     "about": "Frequency followed.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    },
+    {
+     "label": "discard",
+     "sym": "filter",
+     "on": "throws the original harmonics away",
+     "hot": true,
+     "about": "Harmonics thrown away.",
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    }
+   ],
+   "board": true,
+   "sources": [
+    "https://birdspeech.mitpit.com/",
+    "https://news.ycombinator.com/item?id=50846670"
+   ],
+   "about": "Speech to Bird Song Converter"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "So melody, rhythm and inflection survive, but words do not, because the sounds that make speech parts are lost.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Survives",
+     "about": "Pitch and loudness.",
+     "items": [
+      {
+       "label": "melody",
+       "sym": "sound",
+       "about": "The tune of speech.",
+       "sources": [
+        "https://birdspeech.mitpit.com/",
+        "https://news.ycombinator.com/item?id=50846670"
+       ]
+      },
+      {
+       "label": "rhythm",
+       "sym": "clock",
+       "about": "The beat.",
+       "sources": [
+        "https://birdspeech.mitpit.com/",
+        "https://news.ycombinator.com/item?id=50846670"
+       ]
+      }
+     ],
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Lost",
+     "about": "The formants.",
+     "items": [
+      {
+       "label": "words",
+       "sym": "chat",
+       "about": "Phonemes are gone.",
+       "sources": [
+        "https://birdspeech.mitpit.com/",
+        "https://news.ycombinator.com/item?id=50846670"
+       ]
+      }
+     ],
+     "sources": [
+      "https://birdspeech.mitpit.com/",
+      "https://news.ycombinator.com/item?id=50846670"
+     ]
+    }
+   ],
+   "sources": [
+    "https://birdspeech.mitpit.com/",
+    "https://news.ycombinator.com/item?id=50846670"
+   ],
+   "about": "Speech to Bird Song Converter"
+  }
+ ],
+ "title": "Speech to Bird Song Converter",
+ "land": false,
+ "audio": "50846670.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.993,
+    "text": "You speak or load a recording, and the browser sings it back as a bird.",
+    "cues": {
+     "you": 0,
+     "recording": 1.378,
+     "a bird": 4.055
+    }
+   },
+   {
+    "start": 5.293,
+    "end": 12.355,
+    "text": "The result is a freshly made tone six times higher than the voice, shaped by its tracked pitch and loudness."
+   },
+   {
+    "start": 12.655,
+    "end": 20.399,
+    "text": "It shifts the pitch down near zero, filters it, tracks its frequency, and throws the original harmonics away.",
+    "cues": {
+     "shifts the pitch down": 0.327,
+     "tracks its frequency": 2.958,
+     "throws the original harmonics away": 4.608
+    }
+   },
+   {
+    "start": 20.699,
+    "end": 28.869,
+    "text": "So melody, rhythm and inflection survive, but words do not, because the sounds that make speech parts are lost."
+   }
+  ]
+ }
+}

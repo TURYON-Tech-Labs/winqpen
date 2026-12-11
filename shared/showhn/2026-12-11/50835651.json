@@ -1,0 +1,235 @@
+{
+ "v": 3,
+ "id": "50835651",
+ "kicker": "Show HN · LazygitGo",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Lazygit is fast because you never leave the keyboard, but a history or a conflict is easier to see in a window.",
+   "form": "compare",
+   "left": {
+    "label": "Lazygit",
+    "about": "A keyboard driven Git tool.",
+    "steps": [
+     {
+      "label": "keyboard only",
+      "about": "You never leave it.",
+      "sources": [
+       "https://github.com/FleetingEcho/lazygitGo",
+       "https://news.ycombinator.com/item?id=50835651"
+      ]
+     },
+     {
+      "label": "fast",
+      "about": "Quick to move around.",
+      "sources": [
+       "https://github.com/FleetingEcho/lazygitGo",
+       "https://news.ycombinator.com/item?id=50835651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/FleetingEcho/lazygitGo",
+     "https://news.ycombinator.com/item?id=50835651"
+    ]
+   },
+   "right": {
+    "label": "A window",
+    "about": "A graphical client.",
+    "steps": [
+     {
+      "label": "see history",
+      "about": "The commit graph is drawn.",
+      "sources": [
+       "https://github.com/FleetingEcho/lazygitGo",
+       "https://news.ycombinator.com/item?id=50835651"
+      ]
+     },
+     {
+      "label": "see a diff",
+      "about": "Conflicts sit beside the diff.",
+      "sources": [
+       "https://github.com/FleetingEcho/lazygitGo",
+       "https://news.ycombinator.com/item?id=50835651"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/FleetingEcho/lazygitGo",
+     "https://news.ycombinator.com/item?id=50835651"
+    ]
+   },
+   "sources": [
+    "https://github.com/FleetingEcho/lazygitGo",
+    "https://news.ycombinator.com/item?id=50835651"
+   ],
+   "about": "LazygitGo – A fast native Git desktop app built on Lazygit's engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "LazygitGo wraps Lazygit's Git command layer in a native desktop window with visual tools where they help.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Git commands",
+     "about": "The command layer taken from Lazygit.",
+     "sym": "terminal",
+     "on": "Git command layer",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "native window",
+     "about": "A desktop app with a visual history.",
+     "sym": "window",
+     "on": "native desktop window",
+     "hot": true,
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "visual tools",
+     "about": "Conflict view, graph and an editor.",
+     "sym": "editor",
+     "on": "visual tools",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/FleetingEcho/lazygitGo",
+    "https://news.ycombinator.com/item?id=50835651"
+   ],
+   "about": "LazygitGo – A fast native Git desktop app built on Lazygit's engine"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It runs the git command itself and parses what comes back, so most of the time spent is Git's own.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "desktop window",
+     "about": "Drawing it is not counted in its timings.",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "repo layer",
+     "about": "Parses the output of git into data to show.",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "git command",
+     "about": "Where most of the time goes.",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/FleetingEcho/lazygitGo",
+    "https://news.ycombinator.com/item?id=50835651"
+   ],
+   "about": "LazygitGo – A fast native Git desktop app built on Lazygit's engine"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "On the Linux kernel's one and a half million commits, its maker measured forty six milliseconds to open and seven hundred ten for the graph.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "open repo",
+     "about": "Opening the repository.",
+     "value": 46,
+     "show": "46 ms",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "deep page",
+     "about": "A page at depth five thousand.",
+     "value": 101,
+     "show": "101 ms",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    },
+    {
+     "label": "graph",
+     "about": "Walks the whole history, so it takes as long as Git.",
+     "hot": true,
+     "value": 710,
+     "show": "710 ms",
+     "sources": [
+      "https://github.com/FleetingEcho/lazygitGo",
+      "https://news.ycombinator.com/item?id=50835651"
+     ]
+    }
+   ],
+   "label": "Milliseconds",
+   "sources": [
+    "https://github.com/FleetingEcho/lazygitGo",
+    "https://news.ycombinator.com/item?id=50835651"
+   ],
+   "about": "LazygitGo – A fast native Git desktop app built on Lazygit's engine"
+  }
+ ],
+ "title": "LazygitGo – A fast native Git desktop app built on Lazygit's engine",
+ "land": false,
+ "audio": "50835651.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.831,
+    "text": "Lazygit is fast because you never leave the keyboard, but a history or a conflict is easier to see in a window."
+   },
+   {
+    "start": 8.131,
+    "end": 15.747,
+    "text": "LazygitGo wraps Lazygit's Git command layer in a native desktop window with visual tools where they help.",
+    "cues": {
+     "git command layer": 2.129,
+     "native desktop window": 3.433,
+     "visual tools": 5.536
+    }
+   },
+   {
+    "start": 16.047,
+    "end": 22.767,
+    "text": "It runs the git command itself and parses what comes back, so most of the time spent is Git's own."
+   },
+   {
+    "start": 23.067,
+    "end": 32.112,
+    "text": "On the Linux kernel's one and a half million commits, its maker measured forty six milliseconds to open and seven hundred ten for the graph."
+   }
+  ]
+ }
+}

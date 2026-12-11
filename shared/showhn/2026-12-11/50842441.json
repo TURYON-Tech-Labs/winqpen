@@ -1,0 +1,234 @@
+{
+ "v": 3,
+ "id": "50842441",
+ "kicker": "Show HN · RuleCheck",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You wrote rules for your coding agent. Nobody knows whether it actually follows them.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone who keeps a rules file in their repo.",
+     "sym": "person",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    },
+    {
+     "label": "rules file",
+     "about": "Instructions the agent loads, such as a Claude file.",
+     "sym": "file",
+     "on": "rules",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    },
+    {
+     "label": "coding agent",
+     "about": "It may follow the rules or quietly ignore them.",
+     "sym": "agent",
+     "on": "coding agent",
+     "hot": true,
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/moelsaka01/rulecheck",
+    "https://news.ycombinator.com/item?id=50842441"
+   ],
+   "about": "RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "RuleCheck runs the same task with and without your instruction file, then counts how often the agent complied.",
+   "form": "compare",
+   "left": {
+    "label": "Without file",
+    "about": "The agent gets the task and no instructions.",
+    "steps": [
+     {
+      "label": "task",
+      "about": "The same small probe task each time.",
+      "sources": [
+       "https://github.com/moelsaka01/rulecheck",
+       "https://news.ycombinator.com/item?id=50842441"
+      ]
+     },
+     {
+      "label": "result",
+      "about": "Compliant or violated.",
+      "sources": [
+       "https://github.com/moelsaka01/rulecheck",
+       "https://news.ycombinator.com/item?id=50842441"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/moelsaka01/rulecheck",
+     "https://news.ycombinator.com/item?id=50842441"
+    ]
+   },
+   "right": {
+    "label": "With file",
+    "about": "The agent gets the task plus your rules.",
+    "steps": [
+     {
+      "label": "task",
+      "about": "The same probe task again.",
+      "sources": [
+       "https://github.com/moelsaka01/rulecheck",
+       "https://news.ycombinator.com/item?id=50842441"
+      ]
+     },
+     {
+      "label": "result",
+      "about": "Compare it with the other side.",
+      "hot": true,
+      "sources": [
+       "https://github.com/moelsaka01/rulecheck",
+       "https://news.ycombinator.com/item?id=50842441"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/moelsaka01/rulecheck",
+     "https://news.ycombinator.com/item?id=50842441"
+    ]
+   },
+   "sources": [
+    "https://github.com/moelsaka01/rulecheck",
+    "https://news.ycombinator.com/item?id=50842441"
+   ],
+   "about": "RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A small model turns each rule into a fixed checker. The checker judges each run from the agent's changes and tool calls.",
+   "form": "flow",
+   "board": true,
+   "sources": [
+    "https://github.com/moelsaka01/rulecheck",
+    "https://news.ycombinator.com/item?id=50842441"
+   ],
+   "about": "RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?",
+   "steps": [
+    {
+     "label": "rule",
+     "about": "One sentence from your file.",
+     "sym": "file",
+     "on": "rule",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    },
+    {
+     "label": "checker",
+     "about": "Fixed code, not a model, so it judges the same way twice.",
+     "sym": "gate",
+     "on": "checker",
+     "hot": true,
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    },
+    {
+     "label": "agent run",
+     "about": "The changes and tool calls the agent made.",
+     "sym": "agent",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    }
+   ]
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It tests up to five rules, with three to five runs each, so one label is a hint, not proof.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "rules",
+     "about": "Chosen from those it can check.",
+     "value": 5,
+     "show": "up to 5",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    },
+    {
+     "label": "runs each",
+     "about": "Per condition.",
+     "hot": true,
+     "value": 5,
+     "show": "3 to 5",
+     "sources": [
+      "https://github.com/moelsaka01/rulecheck",
+      "https://news.ycombinator.com/item?id=50842441"
+     ]
+    }
+   ],
+   "label": "most per check",
+   "sources": [
+    "https://github.com/moelsaka01/rulecheck",
+    "https://news.ycombinator.com/item?id=50842441"
+   ],
+   "about": "RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?"
+  }
+ ],
+ "title": "RuleCheck – does Claude Code follow your Claude.md and AGENTS.md?",
+ "audio": "50842441.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.719,
+    "text": "You wrote rules for your coding agent. Nobody knows whether it actually follows them.",
+    "cues": {
+     "rules": 0.727,
+     "coding agent": 1.341
+    }
+   },
+   {
+    "start": 6.019,
+    "end": 13.848,
+    "text": "RuleCheck runs the same task with and without your instruction file, then counts how often the agent complied."
+   },
+   {
+    "start": 14.148,
+    "end": 22.596,
+    "text": "A small model turns each rule into a fixed checker. The checker judges each run from the agent's changes and tool calls.",
+    "cues": {
+     "rule": 1.72,
+     "checker": 2.646
+    }
+   },
+   {
+    "start": 22.896,
+    "end": 29.424,
+    "text": "It tests up to five rules, with three to five runs each, so one label is a hint, not proof."
+   }
+  ]
+ },
+ "land": false
+}

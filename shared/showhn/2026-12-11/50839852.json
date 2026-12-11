@@ -1,0 +1,124 @@
+{
+ "v": 3,
+ "id": "50839852",
+ "kicker": "Show HN · Clipalio",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Editing a video usually means uploading it to someone else's server first.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "your video",
+     "sym": "video",
+     "about": "A file on your computer.",
+     "on": "a video",
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    },
+    {
+     "label": "upload",
+     "sym": "cloud",
+     "about": "Sent to a stranger's server.",
+     "on": "uploading",
+     "hot": true,
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    },
+    {
+     "label": "editor",
+     "sym": "editor",
+     "about": "Work happens over there.",
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    }
+   ],
+   "sources": [
+    "https://clipalio.com/en/editor/",
+    "https://news.ycombinator.com/item?id=50839852"
+   ],
+   "about": "Clipalio – a video editor that runs in the browser, no uploads"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its page, Clipalio is a video editor that runs in your browser, with a timeline, text, music and speed, and nothing is uploaded.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "browser",
+     "sym": "browser",
+     "about": "Needs a recent one with WebCodecs.",
+     "on": "browser",
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    },
+    {
+     "label": "editor",
+     "sym": "editor",
+     "about": "Timeline, text, music, speed, MP4 export.",
+     "on": "timeline",
+     "hot": true,
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    },
+    {
+     "label": "no upload",
+     "sym": "lock",
+     "about": "Your files stay on your device.",
+     "on": "nothing is uploaded",
+     "sources": [
+      "https://clipalio.com/en/editor/",
+      "https://news.ycombinator.com/item?id=50839852"
+     ]
+    }
+   ],
+   "sources": [
+    "https://clipalio.com/en/editor/",
+    "https://news.ycombinator.com/item?id=50839852"
+   ],
+   "about": "Clipalio – a video editor that runs in the browser, no uploads"
+  }
+ ],
+ "title": "Clipalio – a video editor that runs in the browser, no uploads",
+ "land": false,
+ "audio": "50839852.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.313,
+    "text": "Editing a video usually means uploading it to someone else's server first.",
+    "cues": {
+     "a video": 0.718,
+     "uploading": 2.027
+    }
+   },
+   {
+    "start": 5.613,
+    "end": 15.256,
+    "text": "By its page, Clipalio is a video editor that runs in your browser, with a timeline, text, music and speed, and nothing is uploaded.",
+    "cues": {
+     "browser": 3.855,
+     "timeline": 4.713,
+     "nothing is uploaded": 8.052
+    }
+   }
+  ]
+ }
+}

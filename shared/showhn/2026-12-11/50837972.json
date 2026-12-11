@@ -1,0 +1,237 @@
+{
+ "v": 3,
+ "id": "50837972",
+ "kicker": "Show HN · Texthyper",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You save an article to read later, then the original page changes or disappears.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "save",
+     "sym": "link",
+     "about": "You keep a link.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "page changes",
+     "sym": "page",
+     "on": "changes or disappears",
+     "about": "The original is edited.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "gone",
+     "sym": "warning",
+     "hot": true,
+     "about": "Nothing left to read.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/texthyper/texthyper",
+    "https://news.ycombinator.com/item?id=50837972"
+   ],
+   "about": "Texthyper – a beautiful, open-source read-it-later app (MIT)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Texthyper is a read it later app: it strips the clutter and lets you highlight what is worth keeping.",
+   "form": "compare",
+   "left": {
+    "label": "Original page",
+    "about": "As the site serves it.",
+    "steps": [
+     {
+      "label": "clutter",
+      "about": "Surrounding extras.",
+      "sources": [
+       "https://github.com/texthyper/texthyper",
+       "https://news.ycombinator.com/item?id=50837972"
+      ]
+     },
+     {
+      "label": "can vanish",
+      "about": "The site controls it.",
+      "sources": [
+       "https://github.com/texthyper/texthyper",
+       "https://news.ycombinator.com/item?id=50837972"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/texthyper/texthyper",
+     "https://news.ycombinator.com/item?id=50837972"
+    ]
+   },
+   "right": {
+    "label": "Texthyper copy",
+    "about": "Saved for you.",
+    "steps": [
+     {
+      "label": "clean reading",
+      "about": "Without the clutter.",
+      "sources": [
+       "https://github.com/texthyper/texthyper",
+       "https://news.ycombinator.com/item?id=50837972"
+      ]
+     },
+     {
+      "label": "highlights",
+      "about": "Marked passages.",
+      "sources": [
+       "https://github.com/texthyper/texthyper",
+       "https://news.ycombinator.com/item?id=50837972"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/texthyper/texthyper",
+     "https://news.ycombinator.com/item?id=50837972"
+    ]
+   },
+   "sources": [
+    "https://github.com/texthyper/texthyper",
+    "https://news.ycombinator.com/item?id=50837972"
+   ],
+   "about": "Texthyper – a beautiful, open-source read-it-later app (MIT)"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "For every page you save, it stores the original HTML, the extracted text and the images, so the copy does not depend on the site.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "images",
+     "sym": "image",
+     "about": "Kept with the page.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "extracted text",
+     "about": "What you read.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "original HTML",
+     "hot": true,
+     "about": "Stored whole.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/texthyper/texthyper",
+    "https://news.ycombinator.com/item?id=50837972"
+   ],
+   "about": "Texthyper – a beautiful, open-source read-it-later app (MIT)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Everything exports in one zip, and the code is public under an open licence, so your library stays yours.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "library",
+     "sym": "folder",
+     "about": "Articles, highlights, notes.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "one zip",
+     "sym": "package",
+     "on": "one zip",
+     "hot": true,
+     "about": "Pocket, Readwise, Markdown, HTML.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    },
+    {
+     "label": "other apps",
+     "sym": "laptop",
+     "about": "Read those formats.",
+     "sources": [
+      "https://github.com/texthyper/texthyper",
+      "https://news.ycombinator.com/item?id=50837972"
+     ]
+    }
+   ],
+   "via": [
+    "exports",
+    "opens in"
+   ],
+   "sources": [
+    "https://github.com/texthyper/texthyper",
+    "https://news.ycombinator.com/item?id=50837972"
+   ],
+   "about": "Texthyper – a beautiful, open-source read-it-later app (MIT)"
+  }
+ ],
+ "title": "Texthyper – a beautiful, open-source read-it-later app (MIT)",
+ "land": false,
+ "audio": "50837972.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.124,
+    "text": "You save an article to read later, then the original page changes or disappears.",
+    "cues": {
+     "changes or disappears": 3.257
+    }
+   },
+   {
+    "start": 6.424,
+    "end": 12.824,
+    "text": "Texthyper is a read it later app: it strips the clutter and lets you highlight what is worth keeping."
+   },
+   {
+    "start": 13.124,
+    "end": 23.215,
+    "text": "For every page you save, it stores the original HTML, the extracted text and the images, so the copy does not depend on the site."
+   },
+   {
+    "start": 23.515,
+    "end": 31.237,
+    "text": "Everything exports in one zip, and the code is public under an open licence, so your library stays yours.",
+    "cues": {
+     "one zip": 1.44
+    }
+   }
+  ]
+ }
+}

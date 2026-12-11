@@ -1,0 +1,245 @@
+{
+ "v": 3,
+ "id": "50845524",
+ "kicker": "Show HN · GravityBot",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Instead of repeating your rules in one-off chats, you want an assistant that already knows them.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Repeating yourself.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    },
+    {
+     "label": "one-off chats",
+     "sym": "chat",
+     "on": "one-off chats",
+     "about": "Each starts blank.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    },
+    {
+     "label": "same rules",
+     "sym": "loop",
+     "hot": true,
+     "about": "Typed again.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sadlil/gravitybot",
+    "https://news.ycombinator.com/item?id=50845524"
+   ],
+   "about": "GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "GravityBot is a plugin for the Antigravity two point zero app that gives you a roster of persistent A I teammates.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Antigravity",
+     "sym": "window",
+     "on": "Antigravity two point zero app",
+     "about": "The desktop app.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    },
+    {
+     "label": "GravityBot",
+     "sym": "plug",
+     "on": "GravityBot",
+     "about": "A plugin.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    },
+    {
+     "label": "teammates",
+     "sym": "people",
+     "on": "persistent A I teammates",
+     "hot": true,
+     "about": "Organized like contacts.",
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sadlil/gravitybot",
+    "https://news.ycombinator.com/item?id=50845524"
+   ],
+   "about": "GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each teammate remembers your style, runs on schedules, and works safely inside its own Bot Computer.",
+   "form": "zoom",
+   "whole": {
+    "label": "Teammate",
+    "about": "One bot on your roster.",
+    "parts": [
+     {
+      "label": "memory",
+      "about": "Remembers your style.",
+      "sources": [
+       "https://github.com/sadlil/gravitybot",
+       "https://news.ycombinator.com/item?id=50845524"
+      ]
+     },
+     {
+      "label": "schedule",
+      "about": "Runs on its own.",
+      "sources": [
+       "https://github.com/sadlil/gravitybot",
+       "https://news.ycombinator.com/item?id=50845524"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/sadlil/gravitybot",
+     "https://news.ycombinator.com/item?id=50845524"
+    ]
+   },
+   "focus": 0,
+   "inside": {
+    "label": "Bot Computer",
+    "about": "Where it works.",
+    "items": [
+     {
+      "label": "own sandbox",
+      "hot": true,
+      "about": "Safe, separate space.",
+      "sources": [
+       "https://github.com/sadlil/gravitybot",
+       "https://news.ycombinator.com/item?id=50845524"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/sadlil/gravitybot",
+     "https://news.ycombinator.com/item?id=50845524"
+    ]
+   },
+   "sources": [
+    "https://github.com/sadlil/gravitybot",
+    "https://news.ycombinator.com/item?id=50845524"
+   ],
+   "about": "GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It works only as an Antigravity two point zero plugin, not in the Antigravity I D E, and needs Node on your path.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Works in",
+     "about": "The desktop app.",
+     "items": [
+      {
+       "label": "Antigravity 2.0",
+       "sym": "window",
+       "about": "Plugin host.",
+       "sources": [
+        "https://github.com/sadlil/gravitybot",
+        "https://news.ycombinator.com/item?id=50845524"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Not in",
+     "about": "Incompatible.",
+     "items": [
+      {
+       "label": "Antigravity IDE",
+       "sym": "editor",
+       "about": "Not supported.",
+       "sources": [
+        "https://github.com/sadlil/gravitybot",
+        "https://news.ycombinator.com/item?id=50845524"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/sadlil/gravitybot",
+      "https://news.ycombinator.com/item?id=50845524"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/sadlil/gravitybot",
+    "https://news.ycombinator.com/item?id=50845524"
+   ],
+   "about": "GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin"
+  }
+ ],
+ "title": "GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin",
+ "land": false,
+ "audio": "50845524.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.124,
+    "text": "Instead of repeating your rules in one-off chats, you want an assistant that already knows them.",
+    "cues": {
+     "one-off chats": 2.01
+    }
+   },
+   {
+    "start": 6.424,
+    "end": 14.467,
+    "text": "GravityBot is a plugin for the Antigravity two point zero app that gives you a roster of persistent A I teammates.",
+    "cues": {
+     "antigravity two point zero app": 1.943,
+     "gravitybot": 0,
+     "persistent a i teammates": 5.922
+    }
+   },
+   {
+    "start": 14.767,
+    "end": 21.615,
+    "text": "Each teammate remembers your style, runs on schedules, and works safely inside its own Bot Computer."
+   },
+   {
+    "start": 21.915,
+    "end": 30.981,
+    "text": "It works only as an Antigravity two point zero plugin, not in the Antigravity I D E, and needs Node on your path."
+   }
+  ]
+ }
+}

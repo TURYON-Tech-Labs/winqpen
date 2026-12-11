@@ -1,0 +1,242 @@
+{
+ "v": 3,
+ "id": "50846072",
+ "kicker": "Show HN · Cine3",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You hand an A I agent your raw footage and ask for a finished cut. It has no editing room to work in.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "raw footage",
+     "about": "Video and audio.",
+     "sym": "video",
+     "on": "raw footage",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "A I agent",
+     "about": "Asked to cut.",
+     "sym": "agent",
+     "on": "A I agent",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "no studio",
+     "about": "Nowhere to edit.",
+     "sym": "window",
+     "on": "no editing room",
+     "hot": true,
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/usehoplite/cine3",
+    "https://news.ycombinator.com/item?id=50846072"
+   ],
+   "about": "Cinema Production Environment for Agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Cine three gives agents an editable post-production workspace, from raw footage to archive, with the finished render and the editable project kept apart.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "raws",
+     "about": "Your footage goes here.",
+     "sym": "folder",
+     "on": "raw footage",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "Cine3",
+     "about": "Agent workspace.",
+     "sym": "tool",
+     "on": "Cine three",
+     "hot": true,
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "output",
+     "about": "The finished render.",
+     "sym": "video",
+     "on": "finished render",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/usehoplite/cine3",
+    "https://news.ycombinator.com/item?id=50846072"
+   ],
+   "about": "Cinema Production Environment for Agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It wires existing tools together: Wave for cuts and titles, Blender for three D shots, OpenTimelineIO for timelines, and BagIt to check archive copies.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "Wave",
+     "about": "Dialogue cuts, titles.",
+     "sym": "editor",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "Blender",
+     "about": "Shots and grades.",
+     "sym": "image",
+     "hot": true,
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "label": "BagIt",
+     "about": "Archive checks.",
+     "sym": "checklist",
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/usehoplite/cine3",
+    "https://news.ycombinator.com/item?id=50846072"
+   ],
+   "about": "Cinema Production Environment for Agents"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It needs an Apple silicon Mac with Node twenty two. One command installs the tools, and agents can also write their own tools.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Needs",
+     "about": "What it requires.",
+     "items": [
+      {
+       "label": "Apple silicon",
+       "about": "A Mac.",
+       "sym": "laptop",
+       "sources": [
+        "https://github.com/usehoplite/cine3",
+        "https://news.ycombinator.com/item?id=50846072"
+       ]
+      },
+      {
+       "label": "Node",
+       "about": "Version twenty two.",
+       "sym": "code",
+       "sources": [
+        "https://github.com/usehoplite/cine3",
+        "https://news.ycombinator.com/item?id=50846072"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Not covered",
+     "about": "Stays out.",
+     "items": [
+      {
+       "label": "other machines",
+       "about": "Only a Mac is described.",
+       "sym": "window",
+       "sources": [
+        "https://github.com/usehoplite/cine3",
+        "https://news.ycombinator.com/item?id=50846072"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/usehoplite/cine3",
+      "https://news.ycombinator.com/item?id=50846072"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/usehoplite/cine3",
+    "https://news.ycombinator.com/item?id=50846072"
+   ],
+   "about": "Cinema Production Environment for Agents"
+  }
+ ],
+ "title": "Cinema Production Environment for Agents",
+ "land": false,
+ "audio": "50846072.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.468,
+    "text": "You hand an A I agent your raw footage and ask for a finished cut. It has no editing room to work in.",
+    "cues": {
+     "raw footage": 1.626,
+     "a i agent": 0.987,
+     "no editing room": 5.036
+    }
+   },
+   {
+    "start": 7.768,
+    "end": 18.307,
+    "text": "Cine three gives agents an editable post-production workspace, from raw footage to archive, with the finished render and the editable project kept apart.",
+    "cues": {
+     "raw footage": 4.528,
+     "cine three": 0,
+     "finished render": 6.583
+    }
+   },
+   {
+    "start": 18.607,
+    "end": 30.404,
+    "text": "It wires existing tools together: Wave for cuts and titles, Blender for three D shots, OpenTimelineIO for timelines, and BagIt to check archive copies."
+   },
+   {
+    "start": 30.704,
+    "end": 39.877,
+    "text": "It needs an Apple silicon Mac with Node twenty two. One command installs the tools, and agents can also write their own tools."
+   }
+  ]
+ }
+}

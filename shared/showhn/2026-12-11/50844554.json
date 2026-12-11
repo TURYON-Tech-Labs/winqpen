@@ -1,0 +1,222 @@
+{
+ "v": 3,
+ "id": "50844554",
+ "kicker": "Show HN · Drift",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You sit down to write an essay. Three hours later you are reading about ancient Roman concrete.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "write essay",
+     "about": "Where you meant to be.",
+     "sym": "editor",
+     "on": "write an essay",
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "label": "Roman concrete",
+     "about": "Where you ended up.",
+     "sym": "book",
+     "on": "Roman concrete",
+     "hot": true,
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://joindrift.surge.sh/",
+    "https://news.ycombinator.com/item?id=50844554"
+   ],
+   "about": "Drift – a GPS for your attention (Chrome ext and Android, local-first)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Drift is a Chrome extension and Android app that shows how far you drifted from the task you meant to do.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "your mission",
+     "about": "Set before you start.",
+     "sym": "flag",
+     "on": "task you meant to do",
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "label": "Drift",
+     "about": "Extension and app.",
+     "sym": "search",
+     "on": "Drift",
+     "hot": true,
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "label": "distance",
+     "about": "How far you drifted.",
+     "sym": "meter",
+     "on": "how far you drifted",
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://joindrift.surge.sh/",
+    "https://news.ycombinator.com/item?id=50844554"
+   ],
+   "about": "Drift – a GPS for your attention (Chrome ext and Android, local-first)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You set a mission, and it records your activity in order, the topic shifts and the time lost, as a visual trail.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "time lost",
+     "about": "Added up.",
+     "sym": "clock",
+     "hot": true,
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "label": "topic shifts",
+     "about": "Where it turned.",
+     "sym": "switch",
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "label": "activity",
+     "about": "Pages in sequence.",
+     "sym": "window",
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://joindrift.surge.sh/",
+    "https://news.ycombinator.com/item?id=50844554"
+   ],
+   "about": "Drift – a GPS for your attention (Chrome ext and Android, local-first)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Tracking stays local on your device, and no passwords or sensitive content are captured.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Local",
+     "about": "Kept on device.",
+     "items": [
+      {
+       "label": "trail",
+       "about": "Your attention map.",
+       "sym": "map",
+       "sources": [
+        "https://joindrift.surge.sh/",
+        "https://news.ycombinator.com/item?id=50844554"
+       ]
+      }
+     ],
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Never captured",
+     "about": "Left out.",
+     "items": [
+      {
+       "label": "passwords",
+       "about": "Not recorded.",
+       "sym": "lock",
+       "sources": [
+        "https://joindrift.surge.sh/",
+        "https://news.ycombinator.com/item?id=50844554"
+       ]
+      }
+     ],
+     "sources": [
+      "https://joindrift.surge.sh/",
+      "https://news.ycombinator.com/item?id=50844554"
+     ]
+    }
+   ],
+   "sources": [
+    "https://joindrift.surge.sh/",
+    "https://news.ycombinator.com/item?id=50844554"
+   ],
+   "about": "Drift – a GPS for your attention (Chrome ext and Android, local-first)"
+  }
+ ],
+ "title": "Drift – a GPS for your attention (Chrome ext and Android, local-first)",
+ "land": false,
+ "audio": "50844554.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.935,
+    "text": "You sit down to write an essay. Three hours later you are reading about ancient Roman concrete.",
+    "cues": {
+     "write an essay": 1.182,
+     "roman concrete": 4.846
+    }
+   },
+   {
+    "start": 7.235,
+    "end": 14.232,
+    "text": "Drift is a Chrome extension and Android app that shows how far you drifted from the task you meant to do.",
+    "cues": {
+     "task you meant to do": 5.32,
+     "drift": 0,
+     "how far you drifted": 3.247
+    }
+   },
+   {
+    "start": 14.532,
+    "end": 21.956,
+    "text": "You set a mission, and it records your activity in order, the topic shifts and the time lost, as a visual trail."
+   },
+   {
+    "start": 22.256,
+    "end": 28.251,
+    "text": "Tracking stays local on your device, and no passwords or sensitive content are captured."
+   }
+  ]
+ }
+}

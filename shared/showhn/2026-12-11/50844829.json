@@ -1,0 +1,236 @@
+{
+ "v": 3,
+ "id": "50844829",
+ "kicker": "Show HN · ASCII Studio",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A picture is made of pixels, and you want it drawn as letters that move.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "picture",
+     "sym": "image",
+     "on": "picture",
+     "about": "A PNG or JPG.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "letters",
+     "sym": "book",
+     "on": "letters",
+     "about": "Drawn as text characters.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "motion",
+     "sym": "video",
+     "hot": true,
+     "about": "Animated.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ascii.kushagraswami.com/",
+    "https://news.ycombinator.com/item?id=50844829"
+   ],
+   "about": "ASCII Studio, turn any image into animated ASCII art in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "ASCII Studio turns a picture into moving letter art, exported as an image, a GIF or a web section.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "picture",
+     "sym": "image",
+     "about": "Loaded in the browser.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "letter art",
+     "sym": "editor",
+     "on": "moving letter art",
+     "about": "Tuned by you.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "export",
+     "sym": "package",
+     "hot": true,
+     "about": "Image, GIF or web page.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ascii.kushagraswami.com/",
+    "https://news.ycombinator.com/item?id=50844829"
+   ],
+   "about": "ASCII Studio, turn any image into animated ASCII art in the browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Contrast, letter shape and palette settings shape the letters, and an optional depth picture adds a three D map.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "depth map",
+     "sym": "layers",
+     "about": "Optional.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "letter settings",
+     "sym": "gear",
+     "hot": true,
+     "about": "Contrast, shape, palette.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "label": "your picture",
+     "sym": "image",
+     "about": "Long edge scaled to 1440 pixels.",
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ascii.kushagraswami.com/",
+    "https://news.ycombinator.com/item?id=50844829"
+   ],
+   "about": "ASCII Studio, turn any image into animated ASCII art in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It takes only PNG or JPG files, so iPhone H E I C photos need converting to JPG first.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Accepted",
+     "about": "Opens fine.",
+     "items": [
+      {
+       "label": "PNG",
+       "sym": "image",
+       "about": "Accepted.",
+       "sources": [
+        "https://ascii.kushagraswami.com/",
+        "https://news.ycombinator.com/item?id=50844829"
+       ]
+      },
+      {
+       "label": "JPG",
+       "sym": "image",
+       "about": "Accepted.",
+       "sources": [
+        "https://ascii.kushagraswami.com/",
+        "https://news.ycombinator.com/item?id=50844829"
+       ]
+      }
+     ],
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Convert first",
+     "about": "Does not open.",
+     "items": [
+      {
+       "label": "HEIC",
+       "sym": "phone",
+       "about": "iPhone photos.",
+       "sources": [
+        "https://ascii.kushagraswami.com/",
+        "https://news.ycombinator.com/item?id=50844829"
+       ]
+      }
+     ],
+     "sources": [
+      "https://ascii.kushagraswami.com/",
+      "https://news.ycombinator.com/item?id=50844829"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ascii.kushagraswami.com/",
+    "https://news.ycombinator.com/item?id=50844829"
+   ],
+   "about": "ASCII Studio, turn any image into animated ASCII art in the browser"
+  }
+ ],
+ "title": "ASCII Studio, turn any image into animated ASCII art in the browser",
+ "land": false,
+ "audio": "50844829.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 4.993,
+    "text": "A picture is made of pixels, and you want it drawn as letters that move.",
+    "cues": {
+     "picture": 0.478,
+     "letters": 3.504
+    }
+   },
+   {
+    "start": 5.293,
+    "end": 12.973,
+    "text": "ASCII Studio turns a picture into moving letter art, exported as an image, a GIF or a web section.",
+    "cues": {
+     "moving letter art": 2.278
+    }
+   },
+   {
+    "start": 13.273,
+    "end": 20.377,
+    "text": "Contrast, letter shape and palette settings shape the letters, and an optional depth picture adds a three D map."
+   },
+   {
+    "start": 20.677,
+    "end": 29.893,
+    "text": "It takes only PNG or JPG files, so iPhone H E I C photos need converting to JPG first."
+   }
+  ]
+ }
+}

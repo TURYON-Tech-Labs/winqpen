@@ -1,0 +1,251 @@
+{
+ "v": 3,
+ "id": "50839232",
+ "kicker": "Show HN · Monkey AIsland",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Recruiting posts blend together, so the maker asked what a company could build that would catch an engineer's eye.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "job ads",
+     "sym": "page",
+     "on": "Recruiting posts",
+     "about": "They all look alike.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "engineer",
+     "sym": "person",
+     "on": "engineer's eye",
+     "about": "Hard to impress.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "a game",
+     "sym": "gamepad",
+     "on": "build",
+     "hot": true,
+     "about": "The answer they chose.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    }
+   ],
+   "sources": [
+    "https://monkeyaisland.theagilemonkeys.com/",
+    "https://news.ycombinator.com/item?id=50839232"
+   ],
+   "about": "I made a point-and-click adventure to attract engineers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Monkey AIsland is a point and click adventure in the browser where you try to become the greatest engineer of all time.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "browser",
+     "sym": "browser",
+     "on": "browser",
+     "about": "No install or sign up.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "adventure",
+     "sym": "gamepad",
+     "on": "point and click adventure",
+     "hot": true,
+     "about": "In the style of old graphic adventures.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "greatest engineer",
+     "sym": "star",
+     "on": "greatest engineer",
+     "about": "Your goal in the game.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    }
+   ],
+   "sources": [
+    "https://monkeyaisland.theagilemonkeys.com/",
+    "https://news.ycombinator.com/item?id=50839232"
+   ],
+   "about": "I made a point-and-click adventure to attract engineers"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It is all TypeScript in the browser with one runtime dependency, and AI wrote the code while the maker directed the art.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Art direction",
+     "sym": "person",
+     "on": "directed the art",
+     "about": "Visual corrections asked for by the maker.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "AI code",
+     "sym": "code",
+     "on": "AI wrote the code",
+     "hot": true,
+     "about": "Generated rather than hand written.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    },
+    {
+     "label": "TypeScript",
+     "sym": "browser",
+     "on": "TypeScript",
+     "about": "Runs in the browser, one dependency.",
+     "sources": [
+      "https://monkeyaisland.theagilemonkeys.com/",
+      "https://news.ycombinator.com/item?id=50839232"
+     ]
+    }
+   ],
+   "sources": [
+    "https://monkeyaisland.theagilemonkeys.com/",
+    "https://news.ycombinator.com/item?id=50839232"
+   ],
+   "about": "I made a point-and-click adventure to attract engineers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The AI generated the code, but the maker kept the art direction and worked through every dialogue tree.",
+   "form": "compare",
+   "left": {
+    "label": "AI did",
+    "about": "The programming.",
+    "steps": [
+     {
+      "label": "Wrote code",
+      "about": "Generated from requests.",
+      "sources": [
+       "https://monkeyaisland.theagilemonkeys.com/",
+       "https://news.ycombinator.com/item?id=50839232"
+      ]
+     },
+     {
+      "label": "Applied fixes",
+      "about": "Visual corrections.",
+      "sources": [
+       "https://monkeyaisland.theagilemonkeys.com/",
+       "https://news.ycombinator.com/item?id=50839232"
+      ]
+     }
+    ],
+    "sources": [
+     "https://monkeyaisland.theagilemonkeys.com/",
+     "https://news.ycombinator.com/item?id=50839232"
+    ]
+   },
+   "right": {
+    "label": "Maker did",
+    "about": "The creative side.",
+    "steps": [
+     {
+      "label": "Art direction",
+      "about": "Little touches like Teide.",
+      "sources": [
+       "https://monkeyaisland.theagilemonkeys.com/",
+       "https://news.ycombinator.com/item?id=50839232"
+      ]
+     },
+     {
+      "label": "Dialogue trees",
+      "about": "Every one by hand.",
+      "sources": [
+       "https://monkeyaisland.theagilemonkeys.com/",
+       "https://news.ycombinator.com/item?id=50839232"
+      ]
+     }
+    ],
+    "sources": [
+     "https://monkeyaisland.theagilemonkeys.com/",
+     "https://news.ycombinator.com/item?id=50839232"
+    ]
+   },
+   "sources": [
+    "https://monkeyaisland.theagilemonkeys.com/",
+    "https://news.ycombinator.com/item?id=50839232"
+   ],
+   "about": "I made a point-and-click adventure to attract engineers"
+  }
+ ],
+ "title": "I made a point-and-click adventure to attract engineers",
+ "land": false,
+ "audio": "50839232.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.319,
+    "text": "Recruiting posts blend together, so the maker asked what a company could build that would catch an engineer's eye.",
+    "cues": {
+     "recruiting posts": 0,
+     "engineer's eye": 5.723,
+     "build": 4.322
+    }
+   },
+   {
+    "start": 7.619,
+    "end": 15.448,
+    "text": "Monkey AIsland is a point and click adventure in the browser where you try to become the greatest engineer of all time.",
+    "cues": {
+     "browser": 3.338,
+     "point and click adventure": 1.497,
+     "greatest engineer": 5.516
+    }
+   },
+   {
+    "start": 15.748,
+    "end": 24.26,
+    "text": "It is all TypeScript in the browser with one runtime dependency, and AI wrote the code while the maker directed the art.",
+    "cues": {
+     "directed the art": 6.885,
+     "ai wrote the code": 4.54,
+     "typescript": 0.633
+    }
+   },
+   {
+    "start": 24.56,
+    "end": 31.685,
+    "text": "The AI generated the code, but the maker kept the art direction and worked through every dialogue tree."
+   }
+  ]
+ }
+}

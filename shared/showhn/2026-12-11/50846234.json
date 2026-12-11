@@ -1,0 +1,254 @@
+{
+ "v": 3,
+ "id": "50846234",
+ "kicker": "Show HN · Utmost Interest",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Searching for a singer or a show today brings A I summaries and a lot of nonsense, when you only want something good to read.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Wanting good reading.",
+     "sym": "person",
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    },
+    {
+     "label": "search",
+     "about": "Any subject at all.",
+     "sym": "search",
+     "on": "Searching",
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    },
+    {
+     "label": "A I summaries",
+     "about": "And content farms in the way.",
+     "sym": "warning",
+     "on": "A I summaries",
+     "hot": true,
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.utmostinterest.com/",
+    "https://news.ycombinator.com/item?id=50846234"
+   ],
+   "about": "I built a search engine for the best writing on any subject"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Utmost Interest gives, for any person or thing, interviews, profiles, analysis and essays, linked to where they ran.",
+   "form": "compare",
+   "left": {
+    "label": "Usual search",
+    "about": "What you wade through.",
+    "steps": [
+     {
+      "label": "summaries",
+      "about": "Generated for you.",
+      "sources": [
+       "https://www.utmostinterest.com/",
+       "https://news.ycombinator.com/item?id=50846234"
+      ]
+     },
+     {
+      "label": "content farms",
+      "about": "Written for search.",
+      "sources": [
+       "https://www.utmostinterest.com/",
+       "https://news.ycombinator.com/item?id=50846234"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.utmostinterest.com/",
+     "https://news.ycombinator.com/item?id=50846234"
+    ]
+   },
+   "right": {
+    "label": "Utmost",
+    "about": "Curated reading.",
+    "steps": [
+     {
+      "label": "best pieces",
+      "about": "Interviews, profiles, essays.",
+      "sources": [
+       "https://www.utmostinterest.com/",
+       "https://news.ycombinator.com/item?id=50846234"
+      ]
+     },
+     {
+      "label": "original links",
+      "about": "To where they ran.",
+      "sources": [
+       "https://www.utmostinterest.com/",
+       "https://news.ycombinator.com/item?id=50846234"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.utmostinterest.com/",
+     "https://news.ycombinator.com/item?id=50846234"
+    ]
+   },
+   "sources": [
+    "https://www.utmostinterest.com/",
+    "https://news.ycombinator.com/item?id=50846234"
+   ],
+   "about": "I built a search engine for the best writing on any subject"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Anyone can paste a link; Utmost reads it, and if it is good, it joins the page of whoever it is about.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "paste link",
+     "about": "A piece you found.",
+     "sym": "link",
+     "on": "paste a link",
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    },
+    {
+     "label": "Utmost reads",
+     "about": "Judges whether it is good.",
+     "sym": "eye",
+     "on": "reads it",
+     "hot": true,
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    },
+    {
+     "label": "their page",
+     "about": "Added under the subject.",
+     "sym": "page",
+     "on": "page",
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.utmostinterest.com/",
+    "https://news.ycombinator.com/item?id=50846234"
+   ],
+   "about": "I built a search engine for the best writing on any subject"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It keeps interviews, profiles, analysis and essays, and leaves out S E O content farms, though it is still a work in progress.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Kept",
+     "about": "Linked to where they ran.",
+     "items": [
+      {
+       "label": "long reads",
+       "about": "Interviews, profiles, essays.",
+       "sym": "book",
+       "sources": [
+        "https://www.utmostinterest.com/",
+        "https://news.ycombinator.com/item?id=50846234"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Left out",
+     "about": "Also has limits on use for now.",
+     "items": [
+      {
+       "label": "content farms",
+       "about": "Pages written to rank.",
+       "sym": "filter",
+       "hot": true,
+       "sources": [
+        "https://www.utmostinterest.com/",
+        "https://news.ycombinator.com/item?id=50846234"
+       ]
+      }
+     ],
+     "sources": [
+      "https://www.utmostinterest.com/",
+      "https://news.ycombinator.com/item?id=50846234"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.utmostinterest.com/",
+    "https://news.ycombinator.com/item?id=50846234"
+   ],
+   "about": "I built a search engine for the best writing on any subject"
+  }
+ ],
+ "audio": "50846234.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.599,
+    "text": "Searching for a singer or a show today brings A I summaries and a lot of nonsense, when you only want something good to read.",
+    "cues": {
+     "searching": 0,
+     "a i summaries": 2.517
+    }
+   },
+   {
+    "start": 8.899,
+    "end": 17.155,
+    "text": "Utmost Interest gives, for any person or thing, interviews, profiles, analysis and essays, linked to where they ran."
+   },
+   {
+    "start": 17.455,
+    "end": 24.729,
+    "text": "Anyone can paste a link; Utmost reads it, and if it is good, it joins the page of whoever it is about.",
+    "cues": {
+     "paste a link": 1.056,
+     "reads it": 2.289,
+     "page": 4.794
+    }
+   },
+   {
+    "start": 25.029,
+    "end": 34.416,
+    "text": "It keeps interviews, profiles, analysis and essays, and leaves out S E O content farms, though it is still a work in progress."
+   }
+  ]
+ },
+ "title": "I built a search engine for the best writing on any subject",
+ "land": false
+}

@@ -1,0 +1,259 @@
+{
+ "v": 3,
+ "id": "50842069",
+ "kicker": "Show HN · Anypush",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "An A I agent wants to deploy or delete something, and you are away from the terminal when it asks.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "agent",
+     "sym": "agent",
+     "on": "agent",
+     "about": "Claude Code, Codex or Cursor.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    },
+    {
+     "label": "risky action",
+     "sym": "warning",
+     "on": "deploy or delete",
+     "hot": true,
+     "about": "A deploy, merge or delete.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    },
+    {
+     "label": "you away",
+     "sym": "person",
+     "on": "away",
+     "about": "Not at your desk.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    }
+   ],
+   "sources": [
+    "https://anypush.app/ai-agent-approvals",
+    "https://news.ycombinator.com/item?id=50842069"
+   ],
+   "about": "Anypush – Approve AI agent actions via push notifications"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Anypush lets the agent ask first, and it waits for your tap on a phone before it acts.",
+   "form": "compare",
+   "left": {
+    "label": "Unasked",
+    "about": "It just acts.",
+    "steps": [
+     {
+      "label": "agent decides",
+      "about": "On its own.",
+      "sources": [
+       "https://anypush.app/ai-agent-approvals",
+       "https://news.ycombinator.com/item?id=50842069"
+      ]
+     },
+     {
+      "label": "change made",
+      "about": "Before you know.",
+      "sources": [
+       "https://anypush.app/ai-agent-approvals",
+       "https://news.ycombinator.com/item?id=50842069"
+      ]
+     }
+    ],
+    "sources": [
+     "https://anypush.app/ai-agent-approvals",
+     "https://news.ycombinator.com/item?id=50842069"
+    ]
+   },
+   "right": {
+    "label": "Asks first",
+    "about": "Anypush.",
+    "steps": [
+     {
+      "label": "push to phone",
+      "about": "With the question.",
+      "sources": [
+       "https://anypush.app/ai-agent-approvals",
+       "https://news.ycombinator.com/item?id=50842069"
+      ]
+     },
+     {
+      "label": "your tap",
+      "about": "Deploy or hold.",
+      "sources": [
+       "https://anypush.app/ai-agent-approvals",
+       "https://news.ycombinator.com/item?id=50842069"
+      ]
+     }
+    ],
+    "sources": [
+     "https://anypush.app/ai-agent-approvals",
+     "https://news.ycombinator.com/item?id=50842069"
+    ]
+   },
+   "sources": [
+    "https://anypush.app/ai-agent-approvals",
+    "https://news.ycombinator.com/item?id=50842069"
+   ],
+   "about": "Anypush – Approve AI agent actions via push notifications"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The agent sends its question to your phone and waits up to fifteen minutes. You tap an answer and it carries on.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "question",
+     "sym": "chat",
+     "on": "question",
+     "about": "Sent by the agent.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    },
+    {
+     "label": "your phone",
+     "sym": "phone",
+     "on": "phone",
+     "about": "Push notification.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    },
+    {
+     "label": "your tap",
+     "sym": "check",
+     "on": "tap an answer",
+     "hot": true,
+     "about": "Answer returns.",
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    }
+   ],
+   "via": [
+    "push",
+    "answer"
+   ],
+   "sources": [
+    "https://anypush.app/ai-agent-approvals",
+    "https://news.ycombinator.com/item?id=50842069"
+   ],
+   "about": "Anypush – Approve AI agent actions via push notifications"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It connects over a remote MCP server, or with one curl header from a script.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "m",
+     "label": "MCP clients",
+     "about": "Remote server.",
+     "items": [
+      {
+       "label": "MCP",
+       "sym": "plug",
+       "about": "Claude Code, Cursor.",
+       "sources": [
+        "https://anypush.app/ai-agent-approvals",
+        "https://news.ycombinator.com/item?id=50842069"
+       ]
+      }
+     ],
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    },
+    {
+     "id": "s",
+     "label": "Scripts",
+     "about": "No client needed.",
+     "items": [
+      {
+       "label": "curl header",
+       "sym": "terminal",
+       "about": "One command.",
+       "sources": [
+        "https://anypush.app/ai-agent-approvals",
+        "https://news.ycombinator.com/item?id=50842069"
+       ]
+      }
+     ],
+     "sources": [
+      "https://anypush.app/ai-agent-approvals",
+      "https://news.ycombinator.com/item?id=50842069"
+     ]
+    }
+   ],
+   "sources": [
+    "https://anypush.app/ai-agent-approvals",
+    "https://news.ycombinator.com/item?id=50842069"
+   ],
+   "about": "Anypush – Approve AI agent actions via push notifications"
+  }
+ ],
+ "title": "Anypush – Approve AI agent actions via push notifications",
+ "land": false,
+ "audio": "50842069.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.465,
+    "text": "An A I agent wants to deploy or delete something, and you are away from the terminal when it asks.",
+    "cues": {
+     "agent": 0.792,
+     "deploy or delete": 1.571,
+     "away": 3.895
+    }
+   },
+   {
+    "start": 6.765,
+    "end": 12.483,
+    "text": "Anypush lets the agent ask first, and it waits for your tap on a phone before it acts."
+   },
+   {
+    "start": 12.783,
+    "end": 20.1,
+    "text": "The agent sends its question to your phone and waits up to fifteen minutes. You tap an answer and it carries on.",
+    "cues": {
+     "question": 1.286,
+     "phone": 1.956,
+     "tap an answer": 4.888
+    }
+   },
+   {
+    "start": 20.4,
+    "end": 25.819,
+    "text": "It connects over a remote MCP server, or with one curl header from a script."
+   }
+  ]
+ }
+}

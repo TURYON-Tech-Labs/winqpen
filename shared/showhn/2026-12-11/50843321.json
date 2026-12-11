@@ -1,0 +1,271 @@
+{
+ "v": 3,
+ "id": "50843321",
+ "kicker": "Show HN · PerryCode",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want the real VS Code editor on an iPhone or iPad, not a trimmed down notes app.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Away from a laptop.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    },
+    {
+     "label": "iPhone",
+     "sym": "phone",
+     "on": "iPhone or iPad",
+     "about": "Or an iPad.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    },
+    {
+     "label": "VS Code",
+     "sym": "editor",
+     "on": "real VS Code editor",
+     "hot": true,
+     "about": "The real workbench.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/perryTS/code",
+    "https://news.ycombinator.com/item?id=50843321"
+   ],
+   "about": "VS Code in Apple App Store"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "PerryCode is a trimmed, extension free build of VS Code, compiled to native code by Perry for iPhone and iPad.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "VS Code",
+     "sym": "editor",
+     "on": "VS Code",
+     "about": "Code OSS, trimmed.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    },
+    {
+     "label": "Perry",
+     "sym": "gear",
+     "on": "Perry",
+     "hot": true,
+     "about": "Compiles it to native.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    },
+    {
+     "label": "iOS app",
+     "sym": "phone",
+     "on": "PerryCode",
+     "about": "Runs on iPhone and iPad.",
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/perryTS/code",
+    "https://news.ycombinator.com/item?id=50843321"
+   ],
+   "about": "VS Code in Apple App Store"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It keeps the VS Code workbench and Monaco editor, and drops the extension host, Node in the renderer, WebAssembly and web workers.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "k",
+     "label": "Kept",
+     "about": "Still the real workbench.",
+     "items": [
+      {
+       "label": "workbench",
+       "sym": "window",
+       "about": "Explorer, terminal, search.",
+       "sources": [
+        "https://github.com/perryTS/code",
+        "https://news.ycombinator.com/item?id=50843321"
+       ]
+      },
+      {
+       "label": "Monaco",
+       "sym": "editor",
+       "about": "The editing engine.",
+       "sources": [
+        "https://github.com/perryTS/code",
+        "https://news.ycombinator.com/item?id=50843321"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Dropped",
+     "about": "So it compiles.",
+     "items": [
+      {
+       "label": "extension host",
+       "sym": "plug",
+       "about": "No extensions.",
+       "sources": [
+        "https://github.com/perryTS/code",
+        "https://news.ycombinator.com/item?id=50843321"
+       ]
+      },
+      {
+       "label": "WebAssembly",
+       "sym": "binary",
+       "about": "And web workers.",
+       "sources": [
+        "https://github.com/perryTS/code",
+        "https://news.ycombinator.com/item?id=50843321"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/perryTS/code",
+      "https://news.ycombinator.com/item?id=50843321"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/perryTS/code",
+    "https://news.ycombinator.com/item?id=50843321"
+   ],
+   "about": "VS Code in Apple App Store"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A run in stock Electron is the reference behaviour, and the native build is checked against it.",
+   "form": "compare",
+   "left": {
+    "label": "Electron run",
+    "about": "The reference.",
+    "steps": [
+     {
+      "label": "Runs the bundle",
+      "about": "Same version Feather uses.",
+      "sources": [
+       "https://github.com/perryTS/code",
+       "https://news.ycombinator.com/item?id=50843321"
+      ]
+     },
+     {
+      "label": "Sets behaviour",
+      "about": "What correct looks like.",
+      "sources": [
+       "https://github.com/perryTS/code",
+       "https://news.ycombinator.com/item?id=50843321"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/perryTS/code",
+     "https://news.ycombinator.com/item?id=50843321"
+    ]
+   },
+   "right": {
+    "label": "Native build",
+    "about": "Made by Perry.",
+    "steps": [
+     {
+      "label": "Compiled",
+      "about": "One renderer bundle.",
+      "sources": [
+       "https://github.com/perryTS/code",
+       "https://news.ycombinator.com/item?id=50843321"
+      ]
+     },
+     {
+      "label": "Matched",
+      "about": "Against the reference.",
+      "sources": [
+       "https://github.com/perryTS/code",
+       "https://news.ycombinator.com/item?id=50843321"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/perryTS/code",
+     "https://news.ycombinator.com/item?id=50843321"
+    ]
+   },
+   "sources": [
+    "https://github.com/perryTS/code",
+    "https://news.ycombinator.com/item?id=50843321"
+   ],
+   "about": "VS Code in Apple App Store"
+  }
+ ],
+ "title": "VS Code in Apple App Store",
+ "land": false,
+ "audio": "50843321.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.828,
+    "text": "You want the real VS Code editor on an iPhone or iPad, not a trimmed down notes app.",
+    "cues": {
+     "iphone or ipad": 2.458,
+     "real vs code editor": 0.944
+    }
+   },
+   {
+    "start": 7.128,
+    "end": 16.088,
+    "text": "PerryCode is a trimmed, extension free build of VS Code, compiled to native code by Perry for iPhone and iPad.",
+    "cues": {
+     "vs code": 3.003,
+     "perry": 0,
+     "perrycode": 0
+    }
+   },
+   {
+    "start": 16.388,
+    "end": 25.753,
+    "text": "It keeps the VS Code workbench and Monaco editor, and drops the extension host, Node in the renderer, WebAssembly and web workers."
+   },
+   {
+    "start": 26.053,
+    "end": 32.112,
+    "text": "A run in stock Electron is the reference behaviour, and the native build is checked against it."
+   }
+  ]
+ }
+}

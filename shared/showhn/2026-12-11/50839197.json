@@ -1,0 +1,118 @@
+{
+ "v": 3,
+ "id": "50839197",
+ "kicker": "Show HN · Stateless worker waves",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "By its title, this paper argues that agent work needs a missing middle: elastic cloud workers that keep no state, sent out in waves.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "agent work",
+     "about": "Many small jobs at once.",
+     "sym": "agent",
+     "on": "agent work",
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    },
+    {
+     "label": "worker waves",
+     "about": "Stateless cloud workers.",
+     "sym": "cloud",
+     "on": "in waves",
+     "hot": true,
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    },
+    {
+     "label": "results",
+     "about": "Gathered back.",
+     "sym": "check",
+     "on": "missing middle",
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+    "https://news.ycombinator.com/item?id=50839197"
+   ],
+   "about": "The Missing Middle of Agentic Compute – Cloud Stateless Worker Waves"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The page says little more. It is a working paper with Python checks that its maker says reproduce in under two seconds.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "paper",
+     "about": "A working systems paper.",
+     "sym": "book",
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    },
+    {
+     "label": "python checks",
+     "about": "Standard library only.",
+     "sym": "code",
+     "hot": true,
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    },
+    {
+     "label": "under two seconds",
+     "about": "As its maker says.",
+     "sym": "clock",
+     "sources": [
+      "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+      "https://news.ycombinator.com/item?id=50839197"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/BlackBadHope/cloud-stateless-worker-waves",
+    "https://news.ycombinator.com/item?id=50839197"
+   ],
+   "about": "The Missing Middle of Agentic Compute – Cloud Stateless Worker Waves"
+  }
+ ],
+ "title": "The Missing Middle of Agentic Compute – Cloud Stateless Worker Waves",
+ "land": false,
+ "audio": "50839197.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 9.665,
+    "text": "By its title, this paper argues that agent work needs a missing middle: elastic cloud workers that keep no state, sent out in waves.",
+    "cues": {
+     "agent work": 2.178,
+     "in waves": 8.282,
+     "missing middle": 3.518
+    }
+   },
+   {
+    "start": 9.965,
+    "end": 17.709,
+    "text": "The page says little more. It is a working paper with Python checks that its maker says reproduce in under two seconds."
+   }
+  ]
+ }
+}

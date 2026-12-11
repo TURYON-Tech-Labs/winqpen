@@ -1,0 +1,253 @@
+{
+ "v": 3,
+ "id": "50838979",
+ "kicker": "Show HN · EdgePane",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Managing a Linux server usually means typing commands into a terminal over SSH, one task after another.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "A person looking after servers.",
+     "sym": "person",
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    },
+    {
+     "label": "terminal",
+     "about": "Commands typed over SSH.",
+     "sym": "terminal",
+     "on": "terminal",
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    },
+    {
+     "label": "Linux server",
+     "about": "New, or running for years.",
+     "sym": "server",
+     "on": "Linux server",
+     "hot": true,
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    }
+   ],
+   "sources": [
+    "https://edgepane.zionstack.com",
+    "https://news.ycombinator.com/item?id=50838979"
+   ],
+   "about": "A desktop for your Linux servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "EdgePane is a free desktop app with a separate app for each job: files, logs, firewall, databases, Docker and Kubernetes.",
+   "form": "zoom",
+   "whole": {
+    "label": "EdgePane",
+    "about": "Windows, macOS and Linux, free and open source.",
+    "parts": [
+     {
+      "label": "Files",
+      "about": "Browse and edit files on the server.",
+      "sources": [
+       "https://edgepane.zionstack.com",
+       "https://news.ycombinator.com/item?id=50838979"
+      ]
+     },
+     {
+      "label": "Firewall",
+      "about": "Rules with lockout protection.",
+      "sources": [
+       "https://edgepane.zionstack.com",
+       "https://news.ycombinator.com/item?id=50838979"
+      ]
+     }
+    ],
+    "sources": [
+     "https://edgepane.zionstack.com",
+     "https://news.ycombinator.com/item?id=50838979"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "Firewall",
+    "about": "One of many apps in the desktop.",
+    "items": [
+     {
+      "label": "rules",
+      "about": "Shows what will change before it changes.",
+      "sources": [
+       "https://edgepane.zionstack.com",
+       "https://news.ycombinator.com/item?id=50838979"
+      ]
+     },
+     {
+      "label": "lockout guard",
+      "about": "Protects you from locking yourself out.",
+      "sources": [
+       "https://edgepane.zionstack.com",
+       "https://news.ycombinator.com/item?id=50838979"
+      ]
+     }
+    ],
+    "sources": [
+     "https://edgepane.zionstack.com",
+     "https://news.ycombinator.com/item?id=50838979"
+    ]
+   },
+   "sources": [
+    "https://edgepane.zionstack.com",
+    "https://news.ycombinator.com/item?id=50838979"
+   ],
+   "about": "A desktop for your Linux servers"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It connects over SSH and installs no agent or control panel on the server, so nothing new runs there.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "you",
+     "label": "Your computer",
+     "about": "Where the app lives.",
+     "items": [
+      {
+       "label": "EdgePane",
+       "about": "The desktop app.",
+       "sym": "laptop",
+       "sources": [
+        "https://edgepane.zionstack.com",
+        "https://news.ycombinator.com/item?id=50838979"
+       ]
+      }
+     ],
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    },
+    {
+     "id": "srv",
+     "label": "The server",
+     "about": "Reached only over SSH.",
+     "items": [
+      {
+       "label": "nothing new",
+       "about": "No agent, no control panel.",
+       "sym": "server",
+       "hot": true,
+       "sources": [
+        "https://edgepane.zionstack.com",
+        "https://news.ycombinator.com/item?id=50838979"
+       ]
+      }
+     ],
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    }
+   ],
+   "sources": [
+    "https://edgepane.zionstack.com",
+    "https://news.ycombinator.com/item?id=50838979"
+   ],
+   "about": "A desktop for your Linux servers"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Without root or a sudo password, the apps open read only, so you can look around without changing anything.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "sign in",
+     "about": "By password, key or agent.",
+     "sym": "key",
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    },
+    {
+     "label": "no root",
+     "about": "No sudo password given.",
+     "sym": "lock",
+     "on": "Without root",
+     "hot": true,
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    },
+    {
+     "label": "read only",
+     "about": "The apps only show.",
+     "sym": "eye",
+     "on": "read only",
+     "sources": [
+      "https://edgepane.zionstack.com",
+      "https://news.ycombinator.com/item?id=50838979"
+     ]
+    }
+   ],
+   "sources": [
+    "https://edgepane.zionstack.com",
+    "https://news.ycombinator.com/item?id=50838979"
+   ],
+   "about": "A desktop for your Linux servers"
+  }
+ ],
+ "title": "A desktop for your Linux servers",
+ "land": false,
+ "audio": "50838979.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 8.215,
+    "text": "Managing a Linux server usually means typing commands into a terminal over SSH, one task after another.",
+    "cues": {
+     "terminal": 4.082,
+     "linux server": 1.046
+    }
+   },
+   {
+    "start": 8.515,
+    "end": 18.328,
+    "text": "EdgePane is a free desktop app with a separate app for each job: files, logs, firewall, databases, Docker and Kubernetes."
+   },
+   {
+    "start": 18.628,
+    "end": 26.5,
+    "text": "It connects over SSH and installs no agent or control panel on the server, so nothing new runs there."
+   },
+   {
+    "start": 26.8,
+    "end": 34.352,
+    "text": "Without root or a sudo password, the apps open read only, so you can look around without changing anything.",
+    "cues": {
+     "without root": 0,
+     "read only": 3.065
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "v": 3,
+ "id": "50839235",
+ "kicker": "Show HN · Isochrone.dk",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to know how far public transport can take you from one place in Denmark within a set time.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "Someone starting from one point.",
+     "sym": "person",
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    },
+    {
+     "label": "start point",
+     "about": "Any point in Denmark.",
+     "sym": "map",
+     "on": "one place",
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    },
+    {
+     "label": "travel time",
+     "about": "From half an hour up to three hours.",
+     "sym": "clock",
+     "on": "set time",
+     "hot": true,
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.isochrone.dk/",
+    "https://news.ycombinator.com/item?id=50839235"
+   ],
+   "about": "Danish public transport isochrones computed in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Isochrone dot dk colors every area reachable from a start point within a chosen travel time.",
+   "form": "compare",
+   "left": {
+    "label": "Route search",
+    "about": "The usual question.",
+    "steps": [
+     {
+      "label": "place to place",
+      "about": "A single trip.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     },
+     {
+      "label": "one answer",
+      "about": "One route.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.isochrone.dk/",
+     "https://news.ycombinator.com/item?id=50839235"
+    ]
+   },
+   "right": {
+    "label": "Isochrone",
+    "about": "The question here.",
+    "steps": [
+     {
+      "label": "one start point",
+      "about": "Anywhere you pick.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     },
+     {
+      "label": "every area",
+      "about": "All places within the time.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.isochrone.dk/",
+     "https://news.ycombinator.com/item?id=50839235"
+    ]
+   },
+   "sources": [
+    "https://www.isochrone.dk/",
+    "https://news.ycombinator.com/item?id=50839235"
+   ],
+   "about": "Danish public transport isochrones computed in the browser"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "The browser gets a compact day of timetable data and runs the Raptor routing algorithm locally, so no server is asked each time.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "colored map",
+     "about": "Drawn from the results, with options like transfers.",
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    },
+    {
+     "label": "Raptor algorithm",
+     "about": "A transit routing method, run in your browser.",
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    },
+    {
+     "label": "one day timetable",
+     "about": "Shipped in a compact form.",
+     "sources": [
+      "https://www.isochrone.dk/",
+      "https://news.ycombinator.com/item?id=50839235"
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.isochrone.dk/",
+    "https://news.ycombinator.com/item?id=50839235"
+   ],
+   "about": "Danish public transport isochrones computed in the browser"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A diff mode compares the best access to each area on two dates, using the same settings.",
+   "form": "compare",
+   "left": {
+    "label": "Active date",
+    "about": "The day you are viewing.",
+    "steps": [
+     {
+      "label": "same settings",
+      "about": "Same limits and modes.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     },
+     {
+      "label": "best access",
+      "about": "Per area.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.isochrone.dk/",
+     "https://news.ycombinator.com/item?id=50839235"
+    ]
+   },
+   "right": {
+    "label": "Compare date",
+    "about": "The day you compare to.",
+    "steps": [
+     {
+      "label": "same settings",
+      "about": "Nothing else changes.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     },
+     {
+      "label": "what differs",
+      "about": "Marked as experimental.",
+      "sources": [
+       "https://www.isochrone.dk/",
+       "https://news.ycombinator.com/item?id=50839235"
+      ]
+     }
+    ],
+    "sources": [
+     "https://www.isochrone.dk/",
+     "https://news.ycombinator.com/item?id=50839235"
+    ]
+   },
+   "sources": [
+    "https://www.isochrone.dk/",
+    "https://news.ycombinator.com/item?id=50839235"
+   ],
+   "about": "Danish public transport isochrones computed in the browser"
+  }
+ ],
+ "title": "Danish public transport isochrones computed in the browser",
+ "land": false,
+ "audio": "50839235.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.807,
+    "text": "You want to know how far public transport can take you from one place in Denmark within a set time.",
+    "cues": {
+     "one place": 3.621,
+     "set time": 5.698
+    }
+   },
+   {
+    "start": 7.107,
+    "end": 14.232,
+    "text": "Isochrone dot dk colors every area reachable from a start point within a chosen travel time."
+   },
+   {
+    "start": 14.532,
+    "end": 23.833,
+    "text": "The browser gets a compact day of timetable data and runs the Raptor routing algorithm locally, so no server is asked each time."
+   },
+   {
+    "start": 24.133,
+    "end": 30.021,
+    "text": "A diff mode compares the best access to each area on two dates, using the same settings."
+   }
+  ]
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "id": "50846360",
+ "kicker": "Show HN · Wattlas",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Trackers list data centers by the megawatt, but a stated size and a permit often disagree.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "tracker",
+     "about": "A list of announced projects.",
+     "sym": "chart",
+     "on": "Trackers",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "label": "stated size",
+     "about": "Megawatts on paper.",
+     "sym": "meter",
+     "on": "stated size",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "label": "permit",
+     "about": "The filing that limits what can be built.",
+     "sym": "certificate",
+     "on": "permit",
+     "hot": true,
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    }
+   ],
+   "sources": [
+    "https://wattlas.io/reports/phantom-mw-2026/",
+    "https://news.ycombinator.com/item?id=50846360"
+   ],
+   "about": "Checking 804 US data centers against permits (25 claim 3x+ MW)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Wattlas counts a campus only with a dated public record or company statement. Tracker only rows stay out.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "in",
+     "label": "Counted",
+     "about": "Backed by a record.",
+     "items": [
+      {
+       "label": "public record",
+       "about": "Dated and cited.",
+       "sym": "page",
+       "hot": true,
+       "sources": [
+        "https://wattlas.io/reports/phantom-mw-2026/",
+        "https://news.ycombinator.com/item?id=50846360"
+       ]
+      },
+      {
+       "label": "company word",
+       "about": "A first party statement.",
+       "sym": "building",
+       "sources": [
+        "https://wattlas.io/reports/phantom-mw-2026/",
+        "https://news.ycombinator.com/item?id=50846360"
+       ]
+      }
+     ],
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "id": "out",
+     "label": "Left out",
+     "about": "Kept out of every total.",
+     "items": [
+      {
+       "label": "tracker only",
+       "about": "No filing behind it.",
+       "sym": "table",
+       "sources": [
+        "https://wattlas.io/reports/phantom-mw-2026/",
+        "https://news.ycombinator.com/item?id=50846360"
+       ]
+      }
+     ],
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    }
+   ],
+   "sources": [
+    "https://wattlas.io/reports/phantom-mw-2026/",
+    "https://news.ycombinator.com/item?id=50846360"
+   ],
+   "about": "Checking 804 US data centers against permits (25 claim 3x+ MW)"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "For each campus it compares the stated megawatts with a ceiling from generator permits, building area or site acres.",
+   "form": "flow",
+   "board": true,
+   "sources": [
+    "https://wattlas.io/reports/phantom-mw-2026/",
+    "https://news.ycombinator.com/item?id=50846360"
+   ],
+   "about": "Checking 804 US data centers against permits (25 claim 3x+ MW)",
+   "steps": [
+    {
+     "label": "stated MW",
+     "about": "What the campus claims.",
+     "sym": "meter",
+     "on": "stated megawatts",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "label": "physical ceiling",
+     "about": "What permits and footprint can carry.",
+     "sym": "gate",
+     "hot": true,
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "label": "flag",
+     "about": "Raised at three times or more.",
+     "sym": "flag",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    }
+   ]
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Its maker flagged twenty five campuses: sixteen point nine gigawatts announced against a physical ceiling of two point five.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "announced",
+     "about": "Stated by the campuses.",
+     "hot": true,
+     "value": 16.9,
+     "show": "16.9 GW",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    },
+    {
+     "label": "physical ceiling",
+     "about": "What the records can carry.",
+     "value": 2.5,
+     "show": "2.5 GW",
+     "sources": [
+      "https://wattlas.io/reports/phantom-mw-2026/",
+      "https://news.ycombinator.com/item?id=50846360"
+     ]
+    }
+   ],
+   "label": "flagged capacity",
+   "sources": [
+    "https://wattlas.io/reports/phantom-mw-2026/",
+    "https://news.ycombinator.com/item?id=50846360"
+   ],
+   "about": "Checking 804 US data centers against permits (25 claim 3x+ MW)"
+  }
+ ],
+ "title": "Checking 804 US data centers against permits (25 claim 3x+ MW)",
+ "audio": "50846360.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.572,
+    "text": "Trackers list data centers by the megawatt, but a stated size and a permit often disagree.",
+    "cues": {
+     "trackers": 0,
+     "stated size": 3.02,
+     "permit": 4.45
+    }
+   },
+   {
+    "start": 6.872,
+    "end": 14.531,
+    "text": "Wattlas counts a campus only with a dated public record or company statement. Tracker only rows stay out."
+   },
+   {
+    "start": 14.831,
+    "end": 22.703,
+    "text": "For each campus it compares the stated megawatts with a ceiling from generator permits, building area or site acres.",
+    "cues": {
+     "stated megawatts": 1.895
+    }
+   },
+   {
+    "start": 23.003,
+    "end": 31.6,
+    "text": "Its maker flagged twenty five campuses: sixteen point nine gigawatts announced against a physical ceiling of two point five."
+   }
+  ]
+ },
+ "land": false
+}

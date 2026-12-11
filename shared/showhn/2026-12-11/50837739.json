@@ -1,0 +1,223 @@
+{
+ "v": 3,
+ "id": "50837739",
+ "kicker": "Show HN · Muscle.fyi",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Your shoulder aches, and you do not know which muscle sits there or what it is meant to do.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "sym": "person",
+     "about": "Someone with an ache.",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    },
+    {
+     "label": "sore spot",
+     "sym": "warning",
+     "on": "aches",
+     "about": "Which muscle is it?",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    },
+    {
+     "label": "unknown",
+     "sym": "search",
+     "hot": true,
+     "about": "Hard to name or train.",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    }
+   ],
+   "sources": [
+    "https://muscle.fyi/",
+    "https://news.ycombinator.com/item?id=50837739"
+   ],
+   "about": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Muscle atlas is a three D body model: click any muscle and read what it does and how to train or stretch it.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "body model",
+     "sym": "people",
+     "on": "three D body model",
+     "about": "A full-body figure in three D.",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    },
+    {
+     "label": "click",
+     "sym": "tool",
+     "about": "Pick any muscle.",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    },
+    {
+     "label": "explanation",
+     "sym": "book",
+     "hot": true,
+     "about": "What it does and why it matters.",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    }
+   ],
+   "sources": [
+    "https://muscle.fyi/",
+    "https://news.ycombinator.com/item?id=50837739"
+   ],
+   "about": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Exercises play on the figure itself, coloured by the work each muscle does.",
+   "form": "zoom",
+   "whole": {
+    "label": "The figure",
+    "about": "The three D body.",
+    "parts": [
+     {
+      "label": "muscles",
+      "about": "One hundred ninety one of them.",
+      "sources": [
+       "https://muscle.fyi/",
+       "https://news.ycombinator.com/item?id=50837739"
+      ]
+     },
+     {
+      "label": "exercises",
+      "about": "Played on the model.",
+      "sources": [
+       "https://muscle.fyi/",
+       "https://news.ycombinator.com/item?id=50837739"
+      ]
+     }
+    ],
+    "sources": [
+     "https://muscle.fyi/",
+     "https://news.ycombinator.com/item?id=50837739"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "An exercise",
+    "about": "For example a back squat.",
+    "items": [
+     {
+      "label": "colours",
+      "hot": true,
+      "about": "Show the work each muscle does.",
+      "sources": [
+       "https://muscle.fyi/",
+       "https://news.ycombinator.com/item?id=50837739"
+      ]
+     }
+    ],
+    "sources": [
+     "https://muscle.fyi/",
+     "https://news.ycombinator.com/item?id=50837739"
+    ]
+   },
+   "sources": [
+    "https://muscle.fyi/",
+    "https://news.ycombinator.com/item?id=50837739"
+   ],
+   "about": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It holds one hundred ninety one muscles and one hundred thirty two exercises.",
+   "form": "quantity",
+   "items": [
+    {
+     "label": "muscles",
+     "hot": true,
+     "about": "Each explained.",
+     "value": 191,
+     "show": "191",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    },
+    {
+     "label": "exercises",
+     "about": "Each played on the figure.",
+     "value": 132,
+     "show": "132",
+     "sources": [
+      "https://muscle.fyi/",
+      "https://news.ycombinator.com/item?id=50837739"
+     ]
+    }
+   ],
+   "label": "entries",
+   "sources": [
+    "https://muscle.fyi/",
+    "https://news.ycombinator.com/item?id=50837739"
+   ],
+   "about": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them"
+  }
+ ],
+ "title": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
+ "land": false,
+ "audio": "50837739.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 5.847,
+    "text": "Your shoulder aches, and you do not know which muscle sits there or what it is meant to do.",
+    "cues": {
+     "aches": 0.861
+    }
+   },
+   {
+    "start": 6.147,
+    "end": 13.699,
+    "text": "Muscle atlas is a three D body model: click any muscle and read what it does and how to train or stretch it.",
+    "cues": {
+     "three d body model": 1.479
+    }
+   },
+   {
+    "start": 13.999,
+    "end": 19.097,
+    "text": "Exercises play on the figure itself, coloured by the work each muscle does."
+   },
+   {
+    "start": 19.397,
+    "end": 24.581,
+    "text": "It holds one hundred ninety one muscles and one hundred thirty two exercises."
+   }
+  ]
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "v": 3,
+ "id": "50846278",
+ "kicker": "Show HN · Color Schemer",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Websites of five color combos show a few swatches, but a product needs a whole system of colors.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "swatches",
+     "sym": "image",
+     "on": "five color combos",
+     "about": "A handful of colors.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "product",
+     "sym": "window",
+     "about": "Needs many shades.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "gap",
+     "sym": "warning",
+     "hot": true,
+     "about": "Between the two.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    }
+   ],
+   "sources": [
+    "https://colorschemer.com/app",
+    "https://news.ycombinator.com/item?id=50846278"
+   ],
+   "about": "I built a desktop app for creating and exporting color systems"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Color Schemer is a desktop app that turns one brand color into a system of even shades named by purpose.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "brand color",
+     "sym": "star",
+     "on": "one brand color",
+     "about": "Your starting point.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "shades",
+     "sym": "layers",
+     "on": "even shades",
+     "about": "Even steps, named by purpose.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "contrast check",
+     "sym": "check",
+     "hot": true,
+     "about": "Before export.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    }
+   ],
+   "sources": [
+    "https://colorschemer.com/app",
+    "https://news.ycombinator.com/item?id=50846278"
+   ],
+   "about": "I built a desktop app for creating and exporting color systems"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Once tokens are set up over M C P, trying a color in the app changes it across your whole product.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "your product",
+     "sym": "window",
+     "about": "Every screen.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "design tokens",
+     "sym": "hash",
+     "hot": true,
+     "about": "Wired through M C P.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "label": "Color Schemer",
+     "sym": "editor",
+     "about": "Where you try colors.",
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    }
+   ],
+   "sources": [
+    "https://colorschemer.com/app",
+    "https://news.ycombinator.com/item?id=50846278"
+   ],
+   "about": "I built a desktop app for creating and exporting color systems"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "It exports to Figma, CSS and JSON, and the free public beta runs on Mac and Windows.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "a",
+     "label": "Exports to",
+     "about": "Where the system goes.",
+     "items": [
+      {
+       "label": "Figma",
+       "sym": "editor",
+       "about": "Design files.",
+       "sources": [
+        "https://colorschemer.com/app",
+        "https://news.ycombinator.com/item?id=50846278"
+       ]
+      },
+      {
+       "label": "CSS",
+       "sym": "code",
+       "about": "Code.",
+       "sources": [
+        "https://colorschemer.com/app",
+        "https://news.ycombinator.com/item?id=50846278"
+       ]
+      }
+     ],
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Beta runs on",
+     "about": "Free for now.",
+     "items": [
+      {
+       "label": "Mac",
+       "sym": "laptop",
+       "about": "A laptop.",
+       "sources": [
+        "https://colorschemer.com/app",
+        "https://news.ycombinator.com/item?id=50846278"
+       ]
+      },
+      {
+       "label": "Windows",
+       "sym": "window",
+       "about": "A PC.",
+       "sources": [
+        "https://colorschemer.com/app",
+        "https://news.ycombinator.com/item?id=50846278"
+       ]
+      }
+     ],
+     "sources": [
+      "https://colorschemer.com/app",
+      "https://news.ycombinator.com/item?id=50846278"
+     ]
+    }
+   ],
+   "sources": [
+    "https://colorschemer.com/app",
+    "https://news.ycombinator.com/item?id=50846278"
+   ],
+   "about": "I built a desktop app for creating and exporting color systems"
+  }
+ ],
+ "title": "I built a desktop app for creating and exporting color systems",
+ "land": false,
+ "audio": "50846278.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.935,
+    "text": "Websites of five color combos show a few swatches, but a product needs a whole system of colors.",
+    "cues": {
+     "five color combos": 0.933
+    }
+   },
+   {
+    "start": 7.235,
+    "end": 14.808,
+    "text": "Color Schemer is a desktop app that turns one brand color into a system of even shades named by purpose.",
+    "cues": {
+     "one brand color": 2.486,
+     "even shades": 4.873
+    }
+   },
+   {
+    "start": 15.108,
+    "end": 22.191,
+    "text": "Once tokens are set up over M C P, trying a color in the app changes it across your whole product."
+   },
+   {
+    "start": 22.491,
+    "end": 29.488,
+    "text": "It exports to Figma, CSS and JSON, and the free public beta runs on Mac and Windows."
+   }
+  ]
+ }
+}

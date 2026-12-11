@@ -1,0 +1,269 @@
+{
+ "v": 3,
+ "id": "50836529",
+ "kicker": "Show HN · blaZer",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want to play a classic text adventure the way it felt on a home computer in nineteen eighty five.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "you",
+     "about": "A fan of old text games.",
+     "sym": "person",
+     "sources": [
+      "https://getblazer.neocities.org/",
+      "https://news.ycombinator.com/item?id=50836529"
+     ]
+    },
+    {
+     "label": "story file",
+     "about": "A Z code adventure, such as an Infocom game.",
+     "sym": "file",
+     "on": "text adventure",
+     "sources": [
+      "https://getblazer.neocities.org/",
+      "https://news.ycombinator.com/item?id=50836529"
+     ]
+    },
+    {
+     "label": "1985 computer",
+     "about": "A Commodore 64 or Apple II style machine.",
+     "sym": "laptop",
+     "on": "home computer",
+     "hot": true,
+     "sources": [
+      "https://getblazer.neocities.org/",
+      "https://news.ycombinator.com/item?id=50836529"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getblazer.neocities.org/",
+    "https://news.ycombinator.com/item?id=50836529"
+   ],
+   "about": "BlaZer, a player for z-machine text games with \"vibe\" emulation"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "blaZer plays Z code stories, and a Commodore sixty four profile makes the game think for seconds, then type slowly.",
+   "form": "compare",
+   "left": {
+    "label": "Modern PC",
+    "about": "The reply is instant.",
+    "steps": [
+     {
+      "label": "thinks",
+      "about": "No delay.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     },
+     {
+      "label": "replies",
+      "about": "At once.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getblazer.neocities.org/",
+     "https://news.ycombinator.com/item?id=50836529"
+    ]
+   },
+   "right": {
+    "label": "Commodore 64",
+    "about": "Light blue on blue, forty columns.",
+    "steps": [
+     {
+      "label": "thinks",
+      "about": "For a few seconds.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     },
+     {
+      "label": "types slowly",
+      "about": "About one hundred fifty characters a second.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getblazer.neocities.org/",
+     "https://news.ycombinator.com/item?id=50836529"
+    ]
+   },
+   "sources": [
+    "https://getblazer.neocities.org/",
+    "https://news.ycombinator.com/item?id=50836529"
+   ],
+   "about": "BlaZer, a player for z-machine text games with \"vibe\" emulation"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Each of fourteen machine profiles sets a think delay, typing speed, colors, screen width and its own drawn pixel font.",
+   "form": "zoom",
+   "whole": {
+    "label": "blaZer",
+    "about": "Has its own Z machine, written in Free Pascal.",
+    "parts": [
+     {
+      "label": "Z machine",
+      "about": "Runs the story file.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     },
+     {
+      "label": "machine profile",
+      "about": "Makes it look like one old computer.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getblazer.neocities.org/",
+     "https://news.ycombinator.com/item?id=50836529"
+    ]
+   },
+   "focus": 1,
+   "inside": {
+    "label": "a profile",
+    "about": "The settings of one machine.",
+    "items": [
+     {
+      "label": "think and type",
+      "about": "A delay before the reply and a speed for writing it.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     },
+     {
+      "label": "pixel font",
+      "about": "Drawn in that computer's text screen style.",
+      "sources": [
+       "https://getblazer.neocities.org/",
+       "https://news.ycombinator.com/item?id=50836529"
+      ]
+     }
+    ],
+    "sources": [
+     "https://getblazer.neocities.org/",
+     "https://news.ycombinator.com/item?id=50836529"
+    ]
+   },
+   "sources": [
+    "https://getblazer.neocities.org/",
+    "https://news.ycombinator.com/item?id=50836529"
+   ],
+   "about": "BlaZer, a player for z-machine text games with \"vibe\" emulation"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Old games have no undo command of their own, so blaZer adds fifty turns of undo to every game.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "old",
+     "label": "Old games",
+     "about": "They had no UNDO command of their own.",
+     "items": [
+      {
+       "label": "Infocom games",
+       "about": "Text only adventures.",
+       "sym": "book",
+       "sources": [
+        "https://getblazer.neocities.org/",
+        "https://news.ycombinator.com/item?id=50836529"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getblazer.neocities.org/",
+      "https://news.ycombinator.com/item?id=50836529"
+     ]
+    },
+    {
+     "id": "added",
+     "label": "blaZer adds",
+     "about": "Works in every game it plays.",
+     "items": [
+      {
+       "label": "fifty undos",
+       "about": "Fifty turns back.",
+       "sym": "loop",
+       "hot": true,
+       "sources": [
+        "https://getblazer.neocities.org/",
+        "https://news.ycombinator.com/item?id=50836529"
+       ]
+      }
+     ],
+     "sources": [
+      "https://getblazer.neocities.org/",
+      "https://news.ycombinator.com/item?id=50836529"
+     ]
+    }
+   ],
+   "sources": [
+    "https://getblazer.neocities.org/",
+    "https://news.ycombinator.com/item?id=50836529"
+   ],
+   "about": "BlaZer, a player for z-machine text games with \"vibe\" emulation"
+  }
+ ],
+ "title": "BlaZer, a player for z-machine text games with \"vibe\" emulation",
+ "land": false,
+ "audio": "50836529.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.807,
+    "text": "You want to play a classic text adventure the way it felt on a home computer in nineteen eighty five.",
+    "cues": {
+     "text adventure": 1.328,
+     "home computer": 3.872
+    }
+   },
+   {
+    "start": 7.107,
+    "end": 15.299,
+    "text": "blaZer plays Z code stories, and a Commodore sixty four profile makes the game think for seconds, then type slowly."
+   },
+   {
+    "start": 15.599,
+    "end": 24.388,
+    "text": "Each of fourteen machine profiles sets a think delay, typing speed, colors, screen width and its own drawn pixel font."
+   },
+   {
+    "start": 24.688,
+    "end": 31.856,
+    "text": "Old games have no undo command of their own, so blaZer adds fifty turns of undo to every game."
+   }
+  ]
+ }
+}

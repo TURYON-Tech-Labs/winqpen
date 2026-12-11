@@ -1,0 +1,257 @@
+{
+ "v": 3,
+ "id": "50832931",
+ "kicker": "Show HN · HimitsuObfuscator",
+ "beats": [
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You ship a program, and anyone with a disassembler can read its logic. Hardening it often breaks the build.",
+   "form": "flow",
+   "board": true,
+   "steps": [
+    {
+     "label": "your program",
+     "about": "C or C++ code you ship.",
+     "sym": "code",
+     "on": "a program",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    },
+    {
+     "label": "disassembler",
+     "about": "A tool that reads the binary.",
+     "sym": "terminal",
+     "on": "disassembler",
+     "hot": true,
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    },
+    {
+     "label": "its logic",
+     "about": "Laid bare to the reader.",
+     "sym": "eye",
+     "on": "its logic",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuObfuscator",
+    "https://news.ycombinator.com/item?id=50832931"
+   ],
+   "about": "HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "HimitsuObfuscator is a plugin for LLVM seventeen that scrambles C and C plus plus programs while they compile, to hinder reverse engineering.",
+   "form": "compare",
+   "left": {
+    "label": "Plain",
+    "about": "What the compiler normally emits.",
+    "steps": [
+     {
+      "label": "straight code",
+      "about": "Easy to follow.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     },
+     {
+      "label": "clear flow",
+      "about": "One block after another.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuObfuscator",
+     "https://news.ycombinator.com/item?id=50832931"
+    ]
+   },
+   "right": {
+    "label": "Obfuscated",
+    "about": "After its passes.",
+    "steps": [
+     {
+      "label": "flattened",
+      "about": "Control flow flattened.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     },
+     {
+      "label": "bogus paths",
+      "about": "Fake branches added.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuObfuscator",
+     "https://news.ycombinator.com/item?id=50832931"
+    ]
+   },
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuObfuscator",
+    "https://news.ycombinator.com/item?id=50832931"
+   ],
+   "about": "HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Every pass uses a whitelist. Only instructions known to be safe get obfuscated, which keeps builds and programs stable.",
+   "form": "stack",
+   "board": true,
+   "layers": [
+    {
+     "label": "your source",
+     "about": "Compiled with its clang.",
+     "sym": "file",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    },
+    {
+     "label": "whitelist",
+     "about": "Only known safe instructions pass.",
+     "sym": "filter",
+     "hot": true,
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    },
+    {
+     "label": "hardened binary",
+     "about": "Same behaviour, harder to read.",
+     "sym": "shield",
+     "sources": [
+      "https://github.com/HimitsuShell/HimitsuObfuscator",
+      "https://news.ycombinator.com/item?id=50832931"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuObfuscator",
+    "https://news.ycombinator.com/item?id=50832931"
+   ],
+   "about": "HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Bogus control flow makes the build slow and the binary larger. Its default chance of adding a fake branch is thirty percent.",
+   "form": "compare",
+   "left": {
+    "label": "Flattening",
+    "about": "Option fla.",
+    "steps": [
+     {
+      "label": "fla",
+      "about": "Control flow flattening.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     },
+     {
+      "label": "light",
+      "about": "No stated cost.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuObfuscator",
+     "https://news.ycombinator.com/item?id=50832931"
+    ]
+   },
+   "right": {
+    "label": "Bogus flow",
+    "about": "Option bcf.",
+    "steps": [
+     {
+      "label": "bcf",
+      "about": "Fake branches.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     },
+     {
+      "label": "heavy",
+      "about": "Slow build, larger binary.",
+      "sources": [
+       "https://github.com/HimitsuShell/HimitsuObfuscator",
+       "https://news.ycombinator.com/item?id=50832931"
+      ]
+     }
+    ],
+    "sources": [
+     "https://github.com/HimitsuShell/HimitsuObfuscator",
+     "https://news.ycombinator.com/item?id=50832931"
+    ]
+   },
+   "sources": [
+    "https://github.com/HimitsuShell/HimitsuObfuscator",
+    "https://news.ycombinator.com/item?id=50832931"
+   ],
+   "about": "HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17"
+  }
+ ],
+ "title": "HimitsuObfuscator – a stable C/C++ obfuscator built on LLVM 17",
+ "land": false,
+ "audio": "50832931.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 7.553,
+    "text": "You ship a program, and anyone with a disassembler can read its logic. Hardening it often breaks the build.",
+    "cues": {
+     "a program": 0.692,
+     "disassembler": 2.434,
+     "its logic": 3.855
+    }
+   },
+   {
+    "start": 7.853,
+    "end": 18.648,
+    "text": "HimitsuObfuscator is a plugin for LLVM seventeen that scrambles C and C plus plus programs while they compile, to hinder reverse engineering."
+   },
+   {
+    "start": 18.948,
+    "end": 27.439,
+    "text": "Every pass uses a whitelist. Only instructions known to be safe get obfuscated, which keeps builds and programs stable."
+   },
+   {
+    "start": 27.739,
+    "end": 36.485,
+    "text": "Bogus control flow makes the build slow and the binary larger. Its default chance of adding a fake branch is thirty percent."
+   }
+  ]
+ }
+}

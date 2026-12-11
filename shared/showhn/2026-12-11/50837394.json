@@ -1,0 +1,267 @@
+{
+ "v": 3,
+ "id": "50837394",
+ "kicker": "Show HN · zipper",
+ "beats": [
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "You want a web app written in Rust, with pages that arrive ready made yet still react to clicks.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Rust code",
+     "sym": "code",
+     "on": "written in Rust",
+     "about": "Your pages, written in Rust.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "ready page",
+     "sym": "page",
+     "on": "pages that arrive ready made",
+     "about": "Arrives already drawn.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "reacts",
+     "sym": "loop",
+     "on": "react to clicks",
+     "hot": true,
+     "about": "Updates when you click.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harishdeivanayagam/zipper",
+    "https://news.ycombinator.com/item?id=50837394"
+   ],
+   "about": "Zipper – Rust full-stack framework, Svelte-style views"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "Zipper is a Rust full stack framework. Pages render on the server, then hydrate in the browser, with Svelte style views.",
+   "form": "flow",
+   "steps": [
+    {
+     "label": "Rust page",
+     "sym": "code",
+     "on": "Rust",
+     "about": "Marked with the page attribute.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "server render",
+     "sym": "server",
+     "on": "render on the server",
+     "about": "Sent as finished markup.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "hydrate",
+     "sym": "browser",
+     "on": "hydrate in the browser",
+     "hot": true,
+     "about": "The browser makes it live.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harishdeivanayagam/zipper",
+    "https://news.ycombinator.com/item?id=50837394"
+   ],
+   "about": "Zipper – Rust full-stack framework, Svelte-style views"
+  },
+  {
+   "board": true,
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "A view compiler turns your views into plain JavaScript. The browser gets only a tiny hydrator, no WebAssembly and no big framework.",
+   "form": "stack",
+   "layers": [
+    {
+     "label": "Tiny hydrator",
+     "on": "tiny hydrator",
+     "hot": true,
+     "about": "All the browser receives besides your code.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "Vanilla JS",
+     "on": "plain JavaScript",
+     "about": "What the view compiler emits.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "label": "Rust views",
+     "on": "your views",
+     "about": "What you write.",
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harishdeivanayagam/zipper",
+    "https://news.ycombinator.com/item?id=50837394"
+   ],
+   "about": "Zipper – Rust full-stack framework, Svelte-style views"
+  },
+  {
+   "h": 300,
+   "size": "full",
+   "grow": true,
+   "say": "State is reactive, with global stores like zustand. Server actions run on the server, wired in through axum.",
+   "form": "territory",
+   "regions": [
+    {
+     "id": "b",
+     "label": "In the browser",
+     "about": "Reactive pieces.",
+     "items": [
+      {
+       "label": "state",
+       "sym": "loop",
+       "on": "State is reactive",
+       "about": "A signal that re-runs effects.",
+       "sources": [
+        "https://github.com/harishdeivanayagam/zipper",
+        "https://news.ycombinator.com/item?id=50837394"
+       ]
+      },
+      {
+       "label": "global store",
+       "sym": "db",
+       "on": "global stores",
+       "about": "Shared between pages.",
+       "sources": [
+        "https://github.com/harishdeivanayagam/zipper",
+        "https://news.ycombinator.com/item?id=50837394"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    },
+    {
+     "id": "s",
+     "label": "On the server",
+     "about": "Where actions run.",
+     "items": [
+      {
+       "label": "axum",
+       "sym": "server",
+       "on": "axum",
+       "hot": true,
+       "about": "The web server it plugs into.",
+       "sources": [
+        "https://github.com/harishdeivanayagam/zipper",
+        "https://news.ycombinator.com/item?id=50837394"
+       ]
+      },
+      {
+       "label": "action",
+       "sym": "api",
+       "on": "Server actions",
+       "about": "A server function called from a view.",
+       "sources": [
+        "https://github.com/harishdeivanayagam/zipper",
+        "https://news.ycombinator.com/item?id=50837394"
+       ]
+      }
+     ],
+     "sources": [
+      "https://github.com/harishdeivanayagam/zipper",
+      "https://news.ycombinator.com/item?id=50837394"
+     ]
+    }
+   ],
+   "sources": [
+    "https://github.com/harishdeivanayagam/zipper",
+    "https://news.ycombinator.com/item?id=50837394"
+   ],
+   "about": "Zipper – Rust full-stack framework, Svelte-style views"
+  }
+ ],
+ "title": "Zipper – Rust full-stack framework, Svelte-style views",
+ "land": false,
+ "audio": "50837394.m4a",
+ "voice": {
+  "engine": "kokoro-am_michael-0.95",
+  "lines": [
+   {
+    "start": 0.3,
+    "end": 6.636,
+    "text": "You want a web app written in Rust, with pages that arrive ready made yet still react to clicks.",
+    "cues": {
+     "written in rust": 1.188,
+     "pages that arrive ready made": 2.37,
+     "react to clicks": 5.063
+    }
+   },
+   {
+    "start": 6.936,
+    "end": 15.597,
+    "text": "Zipper is a Rust full stack framework. Pages render on the server, then hydrate in the browser, with Svelte style views.",
+    "cues": {
+     "rust": 1.104,
+     "render on the server": 3.239,
+     "hydrate in the browser": 4.717
+    }
+   },
+   {
+    "start": 15.897,
+    "end": 25.625,
+    "text": "A view compiler turns your views into plain JavaScript. The browser gets only a tiny hydrator, no WebAssembly and no big framework.",
+    "cues": {
+     "tiny hydrator": 5.45,
+     "plain javascript": 2.263,
+     "your views": 1.55
+    }
+   },
+   {
+    "start": 25.925,
+    "end": 34.245,
+    "text": "State is reactive, with global stores like zustand. Server actions run on the server, wired in through axum.",
+    "cues": {
+     "state is reactive": 0,
+     "global stores": 1.373,
+     "axum": 7.443,
+     "server actions": 3.641
+    }
+   }
+  ]
+ }
+}
