@@ -8,6 +8,19 @@ While the version is 0.x: a **minor** bump (0.1 → 0.2) may change what an exis
 clickable, or the API; a **patch** bump (0.1.0 → 0.1.1) changes none of those. A host pins the version it was
 tested with (see README, "Versions").
 
+## 0.18.0 (2026-12-15)
+
+A scene of neighbouring symbols can opt into `"spacing": "auto"`. Names share a size,
+arrow labels fit the gaps and later returns leave the opening drawing intact.
+The JavaScript and Rust strategies use the same Kalam Bold widths. Existing stories keep their layout.
+
+## 0.17.0 (2026-12-15)
+
+A `scene` can continue across spoken beats. Add a curved link below the original route or draw a
+symbol inside an existing symbol. Frame one symbol or a pair by name with `focus`.
+Existing marks stay in place. The new layout uses
+existing pen commands. Freeze it for players that predate this strategy.
+
 ## 0.16.0 (2026-12-09)
 
 An arc that goes over the top (a `graph` edge back or across, a `scene` link over what is between) now ends as an

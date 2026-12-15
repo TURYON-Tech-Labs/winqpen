@@ -15,7 +15,7 @@
 'use strict';
 const WINQPen = root.WINQPen = root.WINQPen || {};
 // The library's version (this whole file). Any change to it bumps the version; see CHANGELOG.md.
-const VERSION = '0.16.0';
+const VERSION = '0.18.0';
 // The story format this library draws (FORMAT.md). A story says the format it needs in `v`; the format's number moves
 // only when a story can say something an older player could not draw. 1: the nine pen commands. 2: `at`, and beats.
 // 3: `view` (the camera), and boards: a story that goes on to fresh areas of a larger sheet.
@@ -305,6 +305,21 @@ const LEFT = 50, RIGHT = 1290, TOP = 84, BOTTOM = 764, GAP = 34, W = RIGHT - LEF
 // ponytail: text widths are estimated (Kalam Bold is about half an em a letter) so layout runs in Node with no font;
 // the compiled story's `overflow` is the real measurement, and the bench shows it
 const EM = .54;
+// Kalam-Bold.ttf hmtx advances, ASCII 32..126 in thousandths of an em.
+// Layout also runs without a canvas. Sum integers before scaling on both hosts.
+const KALAM = [
+  385, 478, 484, 780, 592, 991, 786, 220, 478, 530, 375, 600, 262, 531, 237, 282,
+  513, 302, 583, 547, 545, 506, 542, 472, 590, 506, 246, 306, 475, 672, 616, 608,
+  1078, 630, 624, 617, 666, 551, 542, 597, 651, 309, 486, 602, 546, 756, 631, 619,
+  549, 659, 601, 552, 544, 595, 532, 785, 585, 561, 646, 463, 600, 521, 422, 619,
+  258, 510, 567, 489, 539, 488, 435, 481, 563, 260, 260, 493, 266, 819, 554, 456,
+  538, 519, 362, 467, 451, 486, 422, 710, 474, 520, 480, 462, 456, 626, 586
+];
+function labelEm(s) {
+  let units = 0;
+  for (const ch of s) units += KALAM[ch.charCodeAt(0) - 32] || (ch === '–' ? 624 : 1000);
+  return units / 1000;
+}
 const WIDTH = { full: W, half: (W - GAP) / 2, third: (W - 2 * GAP) / 3, twothirds: W - (W - 2 * GAP) / 3 - GAP };
 const SIZE = { flow: 'full', change: 'full', quantity: 'half', timeline: 'full', territory: 'full', compare: 'full', zoom: 'full', fail: 'half', loop: 'half', stack: 'half', scene: 'full', multiples: 'full', note: 'full', graph: 'full', hero: 'full' };
 const HEIGHT = { flow: 120, change: 190, quantity: null, timeline: 130, territory: 210, compare: 250, zoom: 220, fail: 120, loop: 250, stack: null, scene: 160, multiples: 130, note: 44, graph: 250, hero: 360 };
@@ -315,7 +330,7 @@ const FORMS = Object.keys(SIZE);
 const EVERY = ['say', 'form', 'size', 'h', 'hold', 'on', 'id', 'c', 'board', 'grow', 'heading', 'count', 'tag', 'about', 'more', 'sources'];
 const FIELDS = { flow: ['steps', 'via', 'hotEdges'], change: ['before', 'after', 'op', 'unit'], quantity: ['items', 'label', 'scale', 'unit', 'base'], timeline: ['events', 'unit', 'scale'], territory: ['regions', 'cross'],
   compare: ['left', 'right', 'join', 'rows'], zoom: ['whole', 'focus', 'inside'], fail: ['at', 'steps', 'broken', 'label', 'side'], loop: ['steps', 'label'], stack: ['layers', 'top', 'bottom'],
-  scene: ['things', 'links'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'], graph: ['nodes', 'edges'], hero: ['thing', 'callouts'] };
+  scene: ['things', 'links', 'continue', 'spacing'], multiples: ['n', 'odd', 'oddLabel', 'labels', 'shape', 'label'], note: ['text'], graph: ['nodes', 'edges'], hero: ['thing', 'callouts'] };
 const THING = ['id', 'label', 'sym', 'hot', 'on', 'c', 'value', 'show', 'at', 'when', 'about', 'more', 'sources', 'is'];
 // what a thing carries that is not drawn: silent until someone points at it (thing())
 const KNOWS = { about: 'a sentence or two', more: 'a story id or a path to one', sources: 'a list of where its claims come from' };
@@ -499,6 +514,45 @@ function layout(story) {
     return keep(t.id || label, { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh });
   }
 
+  function caption(s, cx, cy, size, c) {
+    if (s) cmds.push(['text', r1(cx - labelEm(s) * size / 2), r1(cy + size * .35), s, Object.assign({ size: r1(size) }, o(c))]);
+  }
+
+  // Reserve the middle 32% between centres for future returns. Never look at later beats.
+  let routeSize = 0;      // final field pixels, shared by outgoing and return labels
+  function spacedScene(b, R, ts, k) {
+    if (b.links !== undefined && !Array.isArray(b.links)) throw new Error('scene.spacing: expected a list of links');
+    const cell = R.w / ts.length, links = b.links || [], names = ts.map((t) => words(t.id || t.label));
+    if (b.spacing !== 'auto') throw new Error('scene.spacing: expected "auto"');
+    if (ts.some((t, i) => !known(t.sym) || !names[i] || names.indexOf(names[i]) !== i))
+      throw new Error('scene.spacing: use distinct names and known symbols');
+    if (links.some((l) => !l || typeof l !== 'object')) throw new Error('scene.spacing: expected a link');
+    const widest = (items) => items.reduce((w, t) => Math.max(w, labelEm(words(t.label))), 1);
+    const name = Math.min(27, 56 / k, cell * .68 / widest(ts), R.h / 6);
+    const side = Math.min(110, R.h - name * 2, cell - Math.max(52, 68 / k));
+    const route = Math.min(21, 44 / k, name * .8, (cell - side - 32) / widest(links));
+    if (side * k < 60 || name * k < 18 || route * k < 14) throw new Error('scene.spacing: shorten labels or give the row more room');
+    routeSize = r1(r1(route) * k);
+    const top = R.y + (R.h - side - name * 1.6) / 2;
+    ts.forEach((t, i) => {
+      cue(t);
+      const cx = R.x + cell * (i + .5), c = t.hot ? 'hot' : (t.c || (t.is ? 'dim' : b.c));
+      const x = cx - side / 2;
+      symbol(t.sym, x, top, side, side, c);
+      caption(words(t.label), cx, top + side + name, name, c);
+      keep(names[i], { x, y: top, w: side, h: side });
+    });
+    const used = [];
+    links.forEach((l) => {
+      cue(l);
+      const i = names.indexOf(l.from), j = names.indexOf(l.to), gap = Math.min(i, j);
+      if (gap < 0 || Math.abs(i - j) !== 1 || used[gap]) throw new Error('scene.spacing: use one link per neighbouring pair');
+      used[gap] = true;
+      link(things[l.from], things[l.to], l.hot ? 'hot' : 'dim');
+      caption(words(l.label), R.x + cell * (gap + 1), top + side / 2 - route * 1.15, route, l.hot ? 'hot' : 'meta');
+    });
+  }
+
   // ---- the strategies: each draws one beat in its region R = { x, y, w, h }
   const S = {
     flow(b, R) {      // how does it get from A to B: steps in reading order, joined by arrows
@@ -669,8 +723,9 @@ function layout(story) {
       layers.forEach((l, i) => { cue(l); const ly = R.y + i * (lh + g); box(lx, ly, lw, lh, l.hot ? 'hot' : 'dim', l.hot ? 6 : 3); say(l.label, lx + lw / 2, ly + lh / 2, 26, l.hot ? 'hot' : 'ink', lw - 30); keep(l.id || l.label, { x: lx, y: ly, w: lw, h: lh }); });
       if (ends) { const ax = lx + lw + 26; arrow([ax, R.y + n * (lh + g) - g], [ax, R.y], 'dim', 0); sayLeft(b.top, ax + 14, R.y + 12, 20, 'dim', 150); sayLeft(b.bottom, ax + 14, R.y + n * (lh + g) - g - 12, 20, 'dim', 150); }
     },
-    scene(b, R) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
+    scene(b, R, k) {      // what is it, at a glance: known shapes, not boxes, and what passes between them
       const ts = list(b.things, 'scene.things').map(item), n = ts.length, cw = R.w / n, s = Math.min(110, R.h - 40, cw - 60);
+      if (b.spacing !== undefined) return spacedScene(b, R, ts, k || 1);
       ts.forEach((t, i) => thing(t, R.x + cw * (i + .5), R.y + (R.h - 30) / 2 + 4, known(t.sym) ? s + 30 : Math.min(200, cw - 70), known(t.sym) ? s + 30 : 70, b.c));
       const at = ts.map((t) => words(t.id || t.label));      // a link between things that are not neighbours arcs over the ones between
       (b.links || []).forEach((l) => { cue(l); const a = things[l.from], z = things[l.to]; if (!a || !z) throw new Error(`scene.links: no thing "${a ? l.to : l.from}"`);
@@ -782,7 +837,7 @@ function layout(story) {
   function grown(b, R) {
     if (b.grow === undefined || b.grow === false) { S[b.form](b, R); return; }
     const k = Math.max(1, Math.min(3, b.grow === true ? R.h / natural(b) : num(b.grow, 'grow'))), c0 = cmds.length, t0 = kept.length;
-    S[b.form](b, { x: R.x, y: R.y, w: R.w / k, h: R.h / k });
+    S[b.form](b, { x: R.x, y: R.y, w: R.w / k, h: R.h / k }, k);
     if (k === 1) return;
     const P = (p) => [r1(R.x + (p[0] - R.x) * k), r1(R.y + (p[1] - R.y) * k)], L = (v) => r1(v * k);
     cmds.slice(c0).forEach((c) => {
@@ -806,6 +861,73 @@ function layout(story) {
     sayLeft(b.tag, R.x, R.y + 14, 26, 'meta', R.w * .8);
     return { x: R.x, y: R.y + 44, w: R.w, h: R.h - 44 };
   }
+  // A continuation adds ink to the preceding scene. Resolve names after grow has scaled
+  // its rectangles. Each symbol has one centre and each gap has one lower lane.
+  let scene = null;
+  function continueScene(b) {
+    const fail = (reason) => { throw new Error(`beat ${beatNo} (scene.continue): ${reason}`); };
+    if (!scene) fail('needs a preceding scene on this board');
+    const extra = ['things', 'links', 'spacing', 'size', 'h', 'grow', 'board', 'heading', 'count', 'tag', 'c'].find((k) => b[k] !== undefined);
+    if (extra) fail(`put "${extra}" on the opening scene`);
+    const resolve = (name) => {
+      const i = scene.names.indexOf(name);
+      if (typeof name !== 'string' || !name || i < 0 || i !== scene.names.lastIndexOf(name)) fail(`expected one scene symbol named "${name}"`);
+      const t = things[name];
+      if (!known(scene.items[i].sym) || !t || t.w < 60) fail(`"${name}" needs a symbol at least 60 px wide`);
+      return i;
+    };
+    list(b.continue, 'scene.continue').forEach((a) => {
+      if (!a || typeof a !== 'object' || Array.isArray(a)) fail('expected a mark, link or focus');
+      const mark = a.at !== undefined, keys = a.focus !== undefined ? ['focus', 'on'] : mark ? ['at', 'sym', 'hot', 'on'] : ['from', 'to', 'label', 'hot', 'on'];
+      const bad = Object.keys(a).find((k) => keys.indexOf(k) < 0);
+      if (bad) fail(`unexpected field "${bad}"`);
+      cue(a);
+      const c = a.hot ? 'hot' : 'cool';
+      if (a.focus !== undefined) {
+        if (!boards) fail('focus needs format 3');
+        if (!Array.isArray(a.focus) || a.focus.length > 2) fail('focus takes up to two symbol names');
+        scene.focused = a.focus.length > 0;
+        if (!scene.focused) { cmds.push(['view', bx, by, 1340, 806]); return; }
+        a.focus.forEach(resolve);
+        const u = things[a.focus[0]], v = things[a.focus[a.focus.length - 1]];
+        // Include the labels when following a route. A single symbol gets a tighter detail view.
+        const pair = u !== v, cx = (centre(u)[0] + centre(v)[0]) / 2, cy = centre(u)[1] + (pair ? .13 * u.w : 0);
+        // Keep the edges of a detail shot inside the gaps, away from neighbouring captions.
+        const w = pair ? Math.min(1340, Math.max(Math.abs(u.x - v.x) + u.w + 64, u.w * 2.65)) : u.w + 12;
+        const h = w * 806 / 1340, margin = h < 806 - TOP && u.y >= by + TOP ? TOP - 8 : 0;
+        const left = Math.max(bx, Math.min(bx + 1340 - w, cx - w / 2)), top = Math.max(by + margin, Math.min(by + 806 - h, cy - h / 2));
+        cmds.push(['view', r1(left), r1(top), r1(w), r1(h)]);
+      } else if (mark) {
+        const i = resolve(a.at), t = things[a.at], p = centre(t), s = t.w * .46;
+        if (!known(a.sym)) fail(`unknown mark "${a.sym}"`);
+        if (scene.marks[i]) fail(`already marked "${a.at}"`);
+        scene.marks[i] = true;
+        symbol(a.sym, p[0] - s / 2, p[1] - s / 2, s, s, c);
+      } else {
+        const i = resolve(a.from), j = resolve(a.to), gap = Math.min(i, j);
+        if (Math.abs(i - j) !== 1) fail('link two neighbours');
+        if (scene.lanes[gap]) fail('lower lane already used');
+        scene.lanes[gap] = true;
+        const u = things[a.from], v = things[a.to], dir = j - i, r = u.w;
+        const y = u.y + .72 * r, x1 = centre(u)[0] + dir * (r / 2 + 10), x2 = centre(v)[0] - dir * (r / 2 + 10);
+        const mid = (x1 + x2) / 2, bend = .34 * r, width = Math.abs(x2 - x1);
+        if (width < 48) fail('leave at least 68 px between symbols');
+        curve([x1, y], [mid, y + bend], [x2, y], c, Math.max(4, r / 36));
+        head([x2, y], Math.atan2(-bend, x2 - mid), c);
+        if (a.label) {
+          if (routeSize) {
+            const room = Math.min(width - 12, (width + r + 20) * .32 - 12);
+            const size = Math.min(routeSize, room / Math.max(1, labelEm(words(a.label))));
+            if (typeof a.label !== 'string' || size < 14) fail('use a shorter link label');
+            caption(a.label, mid, y + bend + size * .16, size, c);
+            return;
+          }
+          if (typeof a.label !== 'string' || tw(a.label, 14) > width - 12) fail('use a shorter link label');
+          say(a.label, mid, y + bend, Math.max(14, Math.min(36, r * .18)), c, width - 12);
+        }
+      }
+    });
+  }
   beats.forEach((b, i) => {
     if (!b || FORMS.indexOf(b.form) < 0) throw new Error(`beat ${i + 1}: form must be one of ${FORMS.join(', ')}`);
     const bad = Object.keys(b).find((k) => EVERY.indexOf(k) < 0 && FIELDS[b.form].indexOf(k) < 0);
@@ -814,9 +936,20 @@ function layout(story) {
     cmds.push(['say']); saying = words(b.say); beatNo = i + 1; cued = false;
     const vl = story.voice && story.voice.lines && story.voice.lines[i]; cues = vl && vl.cues || null; lineDur = vl ? vl.end - vl.start : 0;
     if (b.board) { if (!boards) throw new Error(`beat ${i + 1}: a new board needs format 3: say "v": 3`); if (i) { turn(); placed.length = 0; } }
+    const continuing = b.form === 'scene' && b.continue !== undefined;
+    if (!continuing) {
+      if (scene && scene.focused && !b.board) cmds.push(['view', bx, by, 1340, 806]);
+      scene = null; routeSize = 0;
+    }
     if (b.form !== 'fail') cue(b);      // a beat's own `on` holds the whole beat until those words
-    if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, 22, 'dim', W);
-    if (b.form === 'fail' && b.at !== undefined) { heads(b, null); S.fail(b, null); } else { const R = region(b); heads(b, R); grown(b, tagged(b, R)); }
+    if (i === 0 && story.kicker) sayLeft(story.kicker, LEFT, 48, b.form === 'scene' && b.spacing === 'auto' && b.heading === undefined ? 34 : 22, 'dim', W);
+    if (continuing) continueScene(b);
+    else if (b.form === 'fail' && b.at !== undefined) { heads(b, null); S.fail(b, null); } else { const R = region(b); heads(b, R); grown(b, tagged(b, R)); }
+    const next = beats[i + 1];
+    if (b.form === 'scene' && !continuing && next && next.form === 'scene' && next.continue !== undefined) {
+      const items = b.things.map(item);
+      scene = { items, names: items.map((t) => words(t.id || t.label)), marks: [], lanes: [] };
+    }
     if (b.hold && !cued) cmds.push(['pause', num(b.hold, 'hold')]);      // a beat whose parts land on their words already rests after the last one
   });
   // the story lands: as the last line ends, the camera pulls back to the whole sheet
@@ -849,7 +982,7 @@ function things(story) {
   if (!story || !Array.isArray(story.beats)) return out;
   // things are what the lists hold (steps, items, events, layers, parts, things); a beat's own words, an arrow's
   // caption and a group's heading (a label over items) are not
-  const SKIP = ['say', 'on', 'sources', 'text', 'labels', 'via', 'links', 'cross', 'label', 'oddLabel', 'op', 'top', 'bottom', 'unit', 'show', 'when'];
+  const SKIP = ['say', 'on', 'sources', 'text', 'labels', 'via', 'links', 'continue', 'cross', 'label', 'oddLabel', 'op', 'top', 'bottom', 'unit', 'show', 'when'];
   story.beats.forEach(function each(b) { walk(b, false); });
   function walk(v, inList) {
     if (Array.isArray(v)) { v.forEach((x) => (typeof x === 'string' ? note(x) : walk(x, true))); return; }

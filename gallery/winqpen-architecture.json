@@ -2,7 +2,7 @@
  "v": 3,
  "id": "winqpen-architecture",
  "kicker": "how it works · WINQPen itself",
- "from": "winqpen.js 0.16.0",
+ "from": "winqpen.js 0.18.0",
  "why": "the pen draws its own architecture: the a key in the player opens it; npm test holds it to the version",
  "sources": [
   "docs/ASK.md",
@@ -157,7 +157,7 @@
      "id": "strategy",
      "label": "strategies",
      "on": "the strategies",
-     "about": "WINQ Strategy: beats in, pen commands out. Each beat's form picks one layout function, which takes the next free region of the screen. No randomness, and nothing in a beat runs.",
+     "about": "WINQ Strategy: beats in, pen commands out. Each beat picks a layout strategy. A scene can size its labels from Kalam letter widths and leave room for return arrows. It can continue in place, adding links and marks to earlier symbols. No randomness, and nothing in a beat runs.",
      "sources": [
       "winqpen.js: layout()",
       "docs/FORMAT.md section 4"

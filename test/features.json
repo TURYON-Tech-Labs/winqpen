@@ -22,5 +22,13 @@
       "steps": [ { "label": "drone", "sym": "drone" }, { "label": "route", "sym": "globe" }, { "label": "kernel", "sym": "kernel" } ] },
     { "say": "Every new object, once: an owl, a truck, a book, a ship and a bank.", "form": "scene", "board": true,
       "things": [ { "label": "owl", "sym": "owl" }, { "label": "truck", "sym": "truck" }, { "label": "book", "sym": "book" }, { "label": "ship", "sym": "ship" }, { "label": "bank", "sym": "bank" } ] },
-    { "say": "And a galaxy beside a bag of money, drawn larger.", "form": "scene", "grow": true, "h": 300, "things": [ { "label": "galaxy", "sym": "galaxy" }, { "label": "money", "sym": "money" } ] }
+    { "say": "And a galaxy beside a bag of money, drawn larger.", "form": "scene", "grow": true, "h": 300, "things": [ { "label": "galaxy", "sym": "galaxy" }, { "label": "money", "sym": "money" } ] },
+    { "say": "The phone checks the chip before contacting the server.", "form": "scene", "board": true, "grow": 2.1, "spacing": "auto", "h": 390,
+      "things": [ { "id": "handset", "label": "handset", "sym": "phone" }, { "id": "store", "label": "local copy", "sym": "chip" }, { "label": "origin", "sym": "server" } ],
+      "links": [ { "from": "handset", "to": "store", "label": "1–5" }, { "from": "store", "to": "origin" } ] },
+    { "say": "The reply leaves a photo on the chip.", "form": "scene",
+      "continue": [ { "from": "origin", "to": "store", "label": "reply" }, { "focus": ["store"] }, { "at": "store", "sym": "image", "hot": true, "on": "photo" } ] },
+    { "say": "The chip answers the phone directly.", "form": "scene",
+      "continue": [ { "focus": ["store", "handset"] }, { "from": "store", "to": "handset", "label": "hit", "on": "answers", "hot": true }, { "at": "handset", "sym": "check" } ] },
+    { "say": "The camera returns to the board.", "form": "note", "text": "Ready" }
   ] }

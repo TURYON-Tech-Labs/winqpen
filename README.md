@@ -280,6 +280,12 @@ node tools/play.mjs made/my-digest.json --boards      # voice it, and look at ev
 Each item's main thing carries a card with its discussion first: a click opens it, so a viewer can watch the
 digest, then go and answer back on the threads.
 
+**Keep a diagram in place.** Draw a phone, cache and server once. Later spoken beats can draw a
+return arrow, put a photo in the open `drawer` and show the same photo on the `phone`,
+or move the camera between them.
+In 0.18, add `"spacing": "auto"` to the opening scene to size names together and keep room
+for return labels between neighbouring symbols. [Continue a scene](docs/FORMAT.md#continue-a-scene-winqpen-017) shows the JSON.
+
 Every form and field is in **[FORMAT.md](docs/FORMAT.md)**. To play a story you wrote by hand:
 `npm run play -- made/my-story.json`.
 

@@ -124,6 +124,62 @@ assert.equal(at((onB2.x + 5) * .5, (onB2.y + 5) * .5, L.dur).s, 'a3', 'a click i
 assert.equal(WINQPen.camera(r, 5), WINQPen.camera(r, 0), 'a story with no view has a camera that moves')
 }
 
+// Continuing a grown scene changes neither existing ink nor the next free region.
+{
+  const [open, reply, hit] = JSON.parse(fs.readFileSync(here + 'test/features.json')).beats.slice(-4)
+  const draw = (...beats) => WINQPen.layout({ v: 3, beats })
+  const initial = draw(open), full = draw(open, reply, hit)
+  assert.deepEqual(full.slice(0, initial.length), initial)
+  assert.equal(full.filter(c => c[0] === 'say').length, 3)
+  assert.equal(full.filter(c => c[0] === 'at').length, 2)
+  const after = { form: 'note', text: 'next' }
+  assert.deepEqual(draw(open, reply, hit, after).at(-1), draw(open, after).at(-1))
+  const [mark] = draw(open, { form: 'scene', continue: [{ at: 'store', sym: 'image' }] }).slice(initial.length + 1)
+  assert.equal(mark[0], 'line')
+  assert.ok(Math.abs((mark[1][0][0] + mark[1][1][0]) / 2 - 670) < .1, 'mark is centred on the grown chip')
+  const action = a => ({ form: 'scene', continue: [a] })
+  // Auto spacing measures each letter and reserves a return lane before any reply exists.
+  const labels = (...beats) => draw(...beats).filter(c => c[0] === 'text')
+  const [phone, cache, server, ask, back] = labels(open, reply)
+  assert.ok(phone[4].size > 46 && phone[4].size === cache[4].size && cache[4].size === server[4].size)
+  assert.ok(ask[4].size < phone[4].size && back[4].size === ask[4].size)
+  const narrow = { form: 'scene', spacing: 'auto', things: [{ sym: 'phone', label: 'iii' }, { sym: 'server', label: 'WWW' }] }
+  const [thin, wide] = labels(narrow)
+  assert.ok(Math.abs(thin[1] + 3 * .260 * thin[4].size / 2 - 360) < .1)
+  assert.ok(Math.abs(wide[1] + 3 * .785 * wide[4].size / 2 - 980) < .1)
+  const classic = { ...open }
+  delete classic.spacing
+  assert.equal(labels(classic)[0][4].size, 46.2)
+  assert.deepEqual(draw(classic, reply).slice(0, draw(classic).length), draw(classic))
+  assert.throws(() => draw({ ...open, spacing: true }), /expected "auto"/)
+  assert.throws(() => draw(open, { ...reply, spacing: 'auto' }), /opening scene/)
+  assert.throws(() => draw({ ...open, links: [open.links[0], open.links[0]] }), /neighbouring pair/)
+  assert.throws(() => draw({ ...open, links: [{ from: 'handset', to: 'origin' }] }), /neighbouring pair/)
+  assert.throws(() => draw({ ...open, things: ['box'] }), /known symbols/)
+  assert.throws(() => draw({ ...open, things: [open.things[0], open.things[0]] }), /distinct names/)
+  assert.throws(() => draw({ ...open, things: [{ label: 'W'.repeat(120), sym: 'chip' }] }), /shorten labels/)
+  assert.throws(() => draw({ ...open, links: {} }), /list of links/)
+  const views = draw(open, reply, hit, after).filter(c => c[0] === 'view')
+  assert.equal(views.length, 3)
+  assert.ok(views[0][3] < views[1][3] && views[1][3] < 1340)
+  assert.equal(JSON.stringify(views[2]), '["view",0,0,1340,806]')
+  assert.throws(() => WINQPen.layout({ v: 2, beats: [{ ...open, board: false }, reply] }), /focus needs format 3/)
+  assert.throws(() => draw(open, action({ focus: ['store', 'origin', 'handset'] })), /two symbol names/)
+  assert.throws(() => draw(open, action({ from: 'store', to: 'handset', label: 'too long to fit the gap between symbols' })), /shorter link label/)
+  const reset = draw(open, action({ focus: ['store'] }), action({ focus: [] }), after)
+  assert.equal(reset.filter(c => c[0] === 'view').length, 2, 'a manual reset needs no automatic return')
+  assert.throws(() => draw(reply), /preceding scene/)
+  assert.throws(() => draw(open, after, reply), /preceding scene/)
+  assert.throws(() => draw(open, { ...reply, board: true }), /opening scene/)
+  assert.throws(() => draw(open, action({ from: 'origin', to: 'handset' })), /neighbours/)
+  assert.throws(() => draw(open, action({ at: 'unknown', sym: 'image' })), /one scene symbol/)
+  assert.throws(() => draw(open, action({ at: 'store', sym: 'missing' })), /unknown mark/)
+  assert.throws(() => draw(open, reply, action({ at: 'store', sym: 'image' })), /already marked/)
+  assert.throws(() => draw(open, hit, hit), /lane already used/)
+  assert.throws(() => draw(open, action({ at: 'store', sym: 'image', colour: 'red' })), /unexpected field/)
+  assert.throws(() => draw(open, { form: 'scene', continue: [] }), /needs a list/)
+}
+
 // 12b. what 0.15 added (test/features.json uses all of it; the Rust port lays it out the same): it lays out clean,
 // `base` shows a small difference, and a beat's heading opens the beat's card
 {

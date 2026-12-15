@@ -10,6 +10,22 @@ const W: f64 = RIGHT - LEFT;
 // ponytail: text widths are estimated (Kalam Bold is about half an em a letter), as in winqpen.js; the compiled
 // drawing's `overflow` is the real measurement
 const EM: f64 = 0.54;
+// Kalam Bold advances, ASCII 32..126 in thousandths of an em, as in winqpen.js.
+const KALAM: [u16; 95] = [
+  385, 478, 484, 780, 592, 991, 786, 220, 478, 530, 375, 600, 262, 531, 237, 282,
+  513, 302, 583, 547, 545, 506, 542, 472, 590, 506, 246, 306, 475, 672, 616, 608,
+  1078, 630, 624, 617, 666, 551, 542, 597, 651, 309, 486, 602, 546, 756, 631, 619,
+  549, 659, 601, 552, 544, 595, 532, 785, 585, 561, 646, 463, 600, 521, 422, 619,
+  258, 510, 567, 489, 539, 488, 435, 481, 563, 260, 260, 493, 266, 819, 554, 456,
+  538, 519, 362, 467, 451, 486, 422, 710, 474, 520, 480, 462, 456, 626, 586
+];
+fn label_em(s: &str) -> f64 {
+    s.chars().map(|ch| match ch {
+        ' '..='~' => KALAM[ch as usize - 32] as f64,
+        '–' => 624.0,
+        _ => 1000.0,
+    }).sum::<f64>() / 1000.0
+}
 pub const FORMS: [&str; 15] = ["flow", "change", "quantity", "timeline", "territory", "compare", "zoom", "fail", "loop", "stack", "scene", "multiples", "note", "graph", "hero"];
 const EVERY: [&str; 16] = ["say", "form", "size", "h", "hold", "on", "id", "c", "board", "grow", "heading", "count", "tag", "about", "more", "sources"];
 const THING: [&str; 14] = ["id", "label", "sym", "hot", "on", "c", "value", "show", "at", "when", "about", "more", "sources", "is"];
@@ -104,7 +120,7 @@ fn fields(form: &str) -> &'static [&'static str] {
     match form {
         "flow" => &["steps", "via", "hotEdges"], "change" => &["before", "after", "op", "unit"], "quantity" => &["items", "label", "scale", "unit", "base"], "timeline" => &["events", "unit", "scale"],
         "territory" => &["regions", "cross"], "compare" => &["left", "right", "join", "rows"], "zoom" => &["whole", "focus", "inside"], "fail" => &["at", "steps", "broken", "label", "side"],
-        "loop" => &["steps", "label"], "stack" => &["layers", "top", "bottom"], "scene" => &["things", "links"], "multiples" => &["n", "odd", "oddLabel", "labels", "shape", "label"],
+        "loop" => &["steps", "label"], "stack" => &["layers", "top", "bottom"], "scene" => &["things", "links", "continue", "spacing"], "multiples" => &["n", "odd", "oddLabel", "labels", "shape", "label"],
         "note" => &["text"], "graph" => &["nodes", "edges"], "hero" => &["thing", "callouts"], _ => &[],
     }
 }
@@ -130,12 +146,21 @@ fn tmpl(v: Option<&Value>) -> String { match v { None => "undefined".into(), Som
 fn either(a: Option<&Value>, b: Option<&Value>) -> String { if truthy(a) { tmpl(a) } else { tmpl(b) } }
 fn ink_or(v: Option<&Value>, dflt: &str) -> String { if truthy(v) { words(v) } else { dflt.into() } }
 
+// A scene owns the centres and gaps available to its next spoken beats.
+struct Scene<'a> {
+    items: &'a [Value],
+    marks: Vec<bool>,
+    lanes: Vec<bool>,
+    focused: bool,
+}
+
 struct L<'s> {
     story: &'s Value,
     cmds: Vec<Value>, things: Vec<(String, Rect)>,
     x: f64, y: f64, row_h: f64, boards: bool, board: i64, bx: f64, by: f64,
     saying: String, beat_no: usize, cues: Option<&'s Map<String, Value>>, line_dur: f64, cued: bool,
     placed: Vec<String>, bad: bool,
+    route_size: f64,      // final field pixels, shared by outgoing and return labels
     kept: Vec<String>,      // every name a beat registers, in order: a grown beat scales its own
 }
 
@@ -534,8 +559,154 @@ impl<'s> L<'s> {
         }
         Ok(())
     }
-    fn scene(&mut self, b: &Value, r: Rect) -> R {
+    fn continue_scene(&mut self, b: &Value, scene: &mut Scene) -> R {
+        let prefix = format!("beat {} (scene.continue)", self.beat_no);
+        for k in ["things", "links", "spacing", "size", "h", "grow", "board", "heading", "count", "tag", "c"] {
+            if b.get(k).is_some() { return Err(format!("{prefix}: put {k} on the opening scene")); }
+        }
+        let items = scene.items;
+        let resolve = |l: &Self, name: Option<&Value>| -> R<(usize, Rect)> {
+            let name = name.and_then(Value::as_str).unwrap_or("");
+            let mut found = items.iter().enumerate().filter(|(_, t)| {
+                if t.is_string() { t.as_str() == Some(name) }
+                else { either(t.get("id"), t.get("label")) == name }
+            });
+            let err = || format!("{prefix}: expected one scene symbol named {name}");
+            let (i, t) = found.next().ok_or_else(err)?;
+            if name.is_empty() || found.next().is_some() { return Err(err()); }
+            let r = l.get(name).ok_or_else(err)?;
+            if !l.known(t.get("sym")) || r.w < 60.0 { return Err(format!("{prefix}: {name} needs a symbol at least 60 px wide")); }
+            Ok((i, r))
+        };
+        for a in self.list(b.get("continue"), "scene.continue")? {
+            let obj = a.as_object().ok_or_else(|| format!("{prefix}: expected a mark, link or focus"))?;
+            let mark = a.get("at").is_some();
+            let keys: &[&str] = if a.get("focus").is_some() { &["focus", "on"] } else if mark { &["at", "sym", "hot", "on"] } else { &["from", "to", "label", "hot", "on"] };
+            if let Some(k) = obj.keys().find(|k| !keys.contains(&k.as_str())) { return Err(format!("{prefix}: unexpected field {k}")); }
+            self.cue(a)?;
+            let c = if truthy(a.get("hot")) { "hot" } else { "cool" };
+            if let Some(focus) = a.get("focus") {
+                if !self.boards { return Err(format!("{prefix}: focus needs format 3")); }
+                let names = focus.as_array().filter(|ns| ns.len() <= 2)
+                    .ok_or_else(|| format!("{prefix}: focus takes up to two symbol names"))?;
+                scene.focused = !names.is_empty();
+                if !scene.focused {
+                    self.cmds.push(json!(["view", self.bx, self.by, 1340, 806]));
+                    continue;
+                }
+                let (i, u) = resolve(self, names.first())?;
+                let (j, v) = resolve(self, names.last())?;
+                let cx = (centre(u)[0] + centre(v)[0]) / 2.0;
+                let cy = centre(u)[1] + if i != j { 0.13 * u.w } else { 0.0 };
+                let w = if i != j { min(1340.0, max((u.x - v.x).abs() + u.w + 64.0, u.w * 2.65)) } else { u.w + 12.0 };
+                let h = w * 806.0 / 1340.0;
+                let left = max(self.bx, min(self.bx + 1340.0 - w, cx - w / 2.0));
+                let margin = if h < 806.0 - TOP && u.y >= self.by + TOP { TOP - 8.0 } else { 0.0 };
+                let top = max(self.by + margin, min(self.by + 806.0 - h, cy - h / 2.0));
+                self.cmds.push(json!(["view", js::r1(left), js::r1(top), js::r1(w), js::r1(h)]));
+            } else if mark {
+                let (i, t) = resolve(self, a.get("at"))?;
+                let p = centre(t);
+                let s = t.w * 0.46;
+                if !self.known(a.get("sym")) { return Err(format!("{prefix}: unknown mark")); }
+                if scene.marks[i] { return Err(format!("{prefix}: already marked")); }
+                scene.marks[i] = true;
+                self.symbol(&words(a.get("sym")), p[0] - s / 2.0, p[1] - s / 2.0, s, s, c)?;
+            } else {
+                let (i, u) = resolve(self, a.get("from"))?;
+                let (j, v) = resolve(self, a.get("to"))?;
+                let gap = i.min(j);
+                if i.abs_diff(j) != 1 { return Err(format!("{prefix}: link two neighbours")); }
+                if scene.lanes[gap] { return Err(format!("{prefix}: lower lane already used")); }
+                scene.lanes[gap] = true;
+                let dir = j as f64 - i as f64;
+                let r = u.w;
+                let y = u.y + 0.72 * r;
+                let x1 = centre(u)[0] + dir * (r / 2.0 + 10.0);
+                let x2 = centre(v)[0] - dir * (r / 2.0 + 10.0);
+                let mid = (x1 + x2) / 2.0;
+                let bend = 0.34 * r;
+                let width = (x2 - x1).abs();
+                if width < 48.0 { return Err(format!("{prefix}: leave at least 68 px between symbols")); }
+                self.curve([x1, y], [mid, y + bend], [x2, y], c, max(4.0, r / 36.0));
+                self.head([x2, y], (-bend).atan2(x2 - mid), c);
+                if truthy(a.get("label")) {
+                    if self.route_size > 0.0 {
+                        let label = a["label"].as_str().ok_or_else(|| format!("{prefix}: use a shorter link label"))?;
+                        let room = min(width - 12.0, (width + r + 20.0) * 0.32 - 12.0);
+                        let size = min(self.route_size, room / max(1.0, label_em(label)));
+                        if size < 14.0 { return Err(format!("{prefix}: use a shorter link label")); }
+                        self.caption(label, mid, y + bend + size * 0.16, size, c);
+                        continue;
+                    }
+                    let label = a["label"].as_str().filter(|s| Self::tw(s, 14.0) <= width - 12.0)
+                        .ok_or_else(|| format!("{prefix}: use a shorter link label"))?;
+                    self.say(label, mid, y + bend, max(14.0, min(36.0, r * 0.18)), c, width - 12.0);
+                }
+            }
+        }
+        Ok(())
+    }
+    fn caption(&mut self, s: &str, cx: f64, cy: f64, size: f64, c: &str) {
+        if !s.is_empty() { self.text(s.into(), cx - label_em(s) * size / 2.0, cy, size, c); }
+    }
+
+    // Keep the middle 32% of the distance between centres free for later captions.
+    fn spaced_scene(&mut self, b: &Value, r: Rect, ts: &[Value], k: f64) -> R {
+        if b["spacing"] != "auto" { return Err("scene.spacing: expected auto".into()); }
+        let cell = r.w / ts.len() as f64;
+        let links = match b.get("links") {
+            None => &[][..],
+            Some(Value::Array(ls)) if ls.iter().all(Value::is_object) => ls.as_slice(),
+            _ => return Err("scene.spacing: expected a list of links".into()),
+        };
+        let names: Vec<_> = ts.iter().map(|t| ink_or(t.get("id"), &words(t.get("label")))).collect();
+        for (i, t) in ts.iter().enumerate() {
+            if !self.known(t.get("sym")) || names[i].is_empty() || names[..i].contains(&names[i]) {
+                return Err("scene.spacing: use distinct names and known symbols".into());
+            }
+        }
+        let widest = |items: &[Value]| items.iter().map(|t| label_em(&words(t.get("label")))).fold(1.0, f64::max);
+        let name = min(min(27.0, 56.0 / k), min(cell * 0.68 / widest(ts), r.h / 6.0));
+        let side = min(110.0, min(r.h - name * 2.0, cell - max(52.0, 68.0 / k)));
+        let route = min(min(21.0, 44.0 / k), min(name * 0.8, (cell - side - 32.0) / widest(links)));
+        if side * k < 60.0 || name * k < 18.0 || route * k < 14.0 {
+            return Err("scene.spacing: shorten labels or give the row more room".into());
+        }
+        let rounded = self.r1(route);
+        self.route_size = self.r1(rounded * k);
+        let top = r.y + (r.h - side - name * 1.6) / 2.0;
+        for (i, t) in ts.iter().enumerate() {
+            self.cue(t)?;
+            let cx = r.x + cell * (i as f64 + 0.5);
+            let c = if truthy(t.get("hot")) { "hot".into() } else {
+                ink_or(t.get("c"), if truthy(t.get("is")) { "dim" } else { b["c"].as_str().unwrap_or("") })
+            };
+            let x = cx - side / 2.0;
+            self.symbol(&words(t.get("sym")), x, top, side, side, &c)?;
+            self.caption(&words(t.get("label")), cx, top + side + name, name, &c);
+            self.keep(&names[i], rect(x, top, side, side));
+        }
+        let mut used = vec![false; ts.len()];
+        for l in links {
+            self.cue(l)?;
+            let index = |key: &str| names.iter().position(|n| l[key] == *n);
+            let err = || "scene.spacing: use one link per neighbouring pair".to_string();
+            let (i, j) = (index("from").ok_or_else(err)?, index("to").ok_or_else(err)?);
+            let gap = i.min(j);
+            if i.abs_diff(j) != 1 || used[gap] { return Err(err()); }
+            used[gap] = true;
+            let hot = truthy(l.get("hot"));
+            self.link(self.get(&names[i]).ok_or_else(err)?, self.get(&names[j]).ok_or_else(err)?,
+                      if hot { "hot" } else { "dim" }, None, "", 0.0);
+            self.caption(&words(l.get("label")), r.x + cell * (gap + 1) as f64,
+                         top + side / 2.0 - route * 1.15, route, if hot { "hot" } else { "meta" });
+        }
+        Ok(())
+    }
+    fn scene(&mut self, b: &Value, r: Rect, k: f64) -> R {
         let ts: Vec<Value> = self.list(g(b, "things"), "scene.things")?.iter().map(|v| self.item(v)).collect::<R<_>>()?; let n = ts.len() as f64;
+        if b.get("spacing").is_some() { return self.spaced_scene(b, r, &ts, k); }
         let cw = r.w / n; let s = min(110.0, min(r.h - 40.0, cw - 60.0)); let c = words(g(b, "c"));
         for (i, t) in ts.iter().enumerate() {
             let sym = self.known(g(t, "sym"));
@@ -696,22 +867,22 @@ impl<'s> L<'s> {
         self.placed.push(format!("beat {n} {form} {size} {} px tall at y {}", num_str(js::round(h)), num_str(js::round(self.y))));
         let r = rect(self.x + self.bx, self.y + self.by, w, h); self.x += w + GAP; self.row_h = max(self.row_h, h); Ok(r)
     }
-    fn draw(&mut self, b: &Value, form: &str, r: Rect) -> R {
+    fn draw(&mut self, b: &Value, form: &str, r: Rect, k: f64) -> R {
         match form {
             "flow" => { let none = vec![]; let steps = self.list(g(b, "steps"), "flow.steps")?.clone(); let via = g(b, "via").and_then(|v| v.as_array()).unwrap_or(&none).clone();
                 self.flow(&steps, &via, g(b, "hotEdges") != Some(&json!(false)), &words(g(b, "c")), r) }
             "change" => self.change(b, r), "quantity" => self.quantity(b, r), "timeline" => self.timeline(b, r), "territory" => self.territory(b, r),
             "compare" => self.compare(b, r), "zoom" => self.zoom(b, r), "fail" => self.fail(b, Some(r)), "loop" => self.lp(b, r), "stack" => self.stack(b, r),
-            "scene" => self.scene(b, r), "multiples" => self.multiples(b, r), "graph" => self.graph(b, r), "hero" => self.hero(b, r), _ => self.note(b, r),
+            "scene" => self.scene(b, r, k), "multiples" => self.multiples(b, r), "graph" => self.graph(b, r), "hero" => self.hero(b, r), _ => self.note(b, r),
         }
     }
     /// `grow`: the beat is drawn at its natural size in a smaller region, then all it drew is scaled up to fill its own
     fn grown(&mut self, b: &Value, form: &str, r: Rect) -> R {
         let gv = g(b, "grow");
-        if gv.is_none() || gv == Some(&json!(false)) { return self.draw(b, form, r); }
+        if gv.is_none() || gv == Some(&json!(false)) { return self.draw(b, form, r, 1.0); }
         let k = max(1.0, min(3.0, if gv == Some(&json!(true)) { r.h / self.natural(b, form)? } else { self.num(gv, "grow")? }));
         let (c0, t0) = (self.cmds.len(), self.kept.len());
-        self.draw(b, form, rect(r.x, r.y, r.w / k, r.h / k))?;
+        self.draw(b, form, rect(r.x, r.y, r.w / k, r.h / k), k)?;
         if k == 1.0 { return Ok(()); }
         let mut cmds = std::mem::take(&mut self.cmds);
         {
@@ -772,8 +943,9 @@ fn centre(t: Rect) -> [f64; 2] { [t.x + t.w / 2.0, t.y + t.h / 2.0] }
 pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
     let beats = match story.get("beats") { Some(Value::Array(b)) if !b.is_empty() => b, _ => return Err("a beat story needs beats: [...]".into()) };
     let mut l = L { story, cmds: vec![], things: vec![], x: LEFT, y: TOP, row_h: 0.0, boards: js::num(story.get("v")) >= 3.0, board: 0, bx: 0.0, by: 0.0,
-        saying: String::new(), beat_no: 0, cues: None, line_dur: 0.0, cued: false, placed: vec![], bad: false, kept: vec![] };
+        saying: String::new(), beat_no: 0, cues: None, line_dur: 0.0, cued: false, placed: vec![], bad: false, route_size: 0.0, kept: vec![] };
     if story.get("objects").map_or(false, |o| !o.is_object()) { return Err("objects: { name: { d, o, dim, hot } }".into()); }
+    let mut scene: Option<Scene> = None;
     for (i, b) in beats.iter().enumerate() {
         let form = b.get("form").and_then(|f| f.as_str()).filter(|f| FORMS.contains(f)).ok_or_else(|| format!("beat {}: form must be one of {}", i + 1, FORMS.join(", ")))?;
         if let Some(bad) = b.as_object().unwrap().keys().find(|k| !EVERY.contains(&k.as_str()) && !fields(form).contains(&k.as_str())) {
@@ -785,10 +957,24 @@ pub fn layout(story: &Value) -> Result<Vec<Value>, String> {
         l.cues = vl.and_then(|v| v.get("cues")).and_then(|c| c.as_object()).filter(|_| true);
         l.line_dur = vl.map_or(0.0, |v| js::num(v.get("end")) - js::num(v.get("start")));
         if truthy(b.get("board")) { if !l.boards { return Err(format!("beat {}: a new board needs format 3: say \"v\": 3", i + 1)); } if i > 0 { l.turn(); l.placed.clear(); } }
+        let continuing = form == "scene" && b.get("continue").is_some();
+        if !continuing { l.route_size = 0.0; }
+        if !continuing && scene.as_ref().map_or(false, |s| s.focused) && !truthy(b.get("board")) {
+            l.cmds.push(json!(["view", l.bx, l.by, 1340, 806]));
+        }
         if form != "fail" { l.cue(b)?; }
-        if i == 0 && truthy(story.get("kicker")) { l.say_left(&words(story.get("kicker")), LEFT, 48.0, 22.0, "dim", W); }
-        if form == "fail" && b.get("at").is_some() { l.heads(b, None); l.fail(b, None)?; }
+        if i == 0 && truthy(story.get("kicker")) { l.say_left(&words(story.get("kicker")), LEFT, 48.0, if form == "scene" && b["spacing"] == "auto" && b.get("heading").is_none() { 34.0 } else { 22.0 }, "dim", W); }
+        if continuing {
+            let active = scene.as_mut().ok_or_else(|| format!("beat {} (scene.continue): needs a preceding scene on this board", i + 1))?;
+            l.continue_scene(b, active)?;
+        } else if form == "fail" && b.get("at").is_some() { l.heads(b, None); l.fail(b, None)?; }
         else { let r = l.region(b, form)?; l.heads(b, Some(r)); let r = l.tagged(b, r); l.grown(b, form, r)?; }
+        if !continuing {
+            scene = if form == "scene" && beats.get(i + 1).map_or(false, |n| n["form"] == "scene" && n.get("continue").is_some()) {
+                let items = l.list(b.get("things"), "scene.things")?;
+                Some(Scene { items, focused: false, marks: vec![false; items.len()], lanes: vec![false; items.len()] })
+            } else { None };
+        }
         if truthy(b.get("hold")) && !l.cued { let h = l.num(b.get("hold"), "hold")?; l.cmds.push(json!(["pause", h])); }
         if l.bad { return Err("a beat gave a number that is not one".into()); }
     }

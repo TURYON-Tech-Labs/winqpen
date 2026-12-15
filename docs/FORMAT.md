@@ -133,7 +133,7 @@ The forms, by the question the line answers:
 | `fail` | where exactly it breaks | `at` (the name of a thing an earlier beat drew: the mark goes on it, and the beat takes no region), or `steps` and `broken` (which step, from 0); `label`; `side` (`"above"`, otherwise below) |
 | `loop` | what keeps it going | `steps`, `label` (in the middle) |
 | `stack` | which layer | `layers` (top first), `top`, `bottom` (a word at each end) |
-| `scene` | what it is, at a glance | `things`, `links`: `[{ from, to, label, hot, on }]` |
+| `scene` | what is there and what passes between things | `things` with optional `spacing: "auto"` and `links` of the form `[{ from, to, label, hot, on }]`, or `continue` to add to the preceding scene |
 | `multiples` | which one among many alike | `n` (1 to 40), `odd` (which ones, from 0), `oddLabel`, `labels` (one for each: inside a box, under a symbol; a label may be a thing, with a card), `shape` (a symbol), `label` (under the row) |
 | `graph` | what can happen next: branches, loops | `nodes` (things, in reading order), `edges`: `[{ from, to, label, hot, on }]`. An edge to a node listed earlier goes back and arcs over the top (a retry, a loop). |
 | `hero` | what it is, drawn large | `thing` (one thing, best with a `sym`), `callouts` (up to six things with `at`: `[x, y]` on the thing, 0 to 100; each goes on the side of its point, with a line to it) |
@@ -149,7 +149,7 @@ The forms, by the question the line answers:
   `loop` `patch` `people` `layers` `network` `image` `camera` `gate` `table` `gear` `link` `mail` `scales` `flask`
   `flag` `map` `attacker` `tv` `bridge` `queue` `switch` `antenna` `wifi` `star` `disk` `diff` `car` `mic` `sound`
   `container` `vm` `filter` `hash` `firewall` `pipe` `folder` `rocket` `house` `gamepad` `building` `eye` `cat`
-  `calendar` `hook` `video` `token`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
+  `calendar` `hook` `video` `token` `drawer`; or one the story brings (`objects`). A name no object has is drawn as a box with its label, and `lint` says so.
 - `hot` draws it in the `hot` ink: the point of the beat.
 - `about`, `more` and `sources` are what a thing knows, and are never drawn: `about` is a sentence or two on what it
   means here, `more` the id of a story in the same gallery (or a path to a story file) that goes deeper, `sources` a
@@ -162,7 +162,71 @@ The forms, by the question the line answers:
   `cross.from`, `links.to`). `multiples` names its copies `<id>1`, `<id>2`…, counting from 1, so `odd: [3]` is `<id>4`. `graph` names each edge
   `<from>><to>` (`check>tool`), so a `fail` can mark the loop itself.
 
-**The screen.** Each beat takes the next free region, left to right, then down, between y = 84 and y = 764. Most
+### Automatic spacing (WINQPen 0.18)
+
+Put `"spacing": "auto"` on the opening `scene` for a row of named symbols. Give each a
+distinct `id` or label and a known `sym`. Use at most one opening link per neighbouring pair.
+For boxes or links that skip a neighbour, omit `spacing` to keep the original layout.
+
+The row uses a common name size and smaller arrow labels. The pen reserves space between names
+for later return labels, so adding a beat never moves the opening drawing. A long return label
+can shrink to fit. If the row cannot fit, shorten labels, increase `h` or use fewer symbols.
+The first scene also enlarges the kicker when there is no heading.
+Both engines use Kalam Bold character widths for printable ASCII and the en dash. Other
+characters get one em each. Check the result with the actual font, especially for other scripts.
+
+### Continue a scene (WINQPen 0.17)
+
+Use a single map when later sentences describe changes to the same objects. Start with a
+`scene` and follow it immediately with one or more `scene` beats carrying a nonempty
+`continue` list. Each gets its own spoken line and adds ink in place. A different beat or a
+new opening scene ends the sequence. Only the opener sets the board, size, growth and headings.
+
+```json
+{
+  "v": 3, "id": "photo-trip",
+  "beats": [
+    { "form": "scene", "spacing": "auto", "h": 390, "grow": 2,
+      "say": "The phone asks the cache for a photo.",
+      "things": [
+        { "id": "phone", "label": "Phone", "sym": "phone" },
+        { "id": "store", "label": "Cache", "sym": "drawer", "c": "cool" }
+      ],
+      "links": [{ "from": "phone", "to": "store", "label": "ask" }] },
+    { "form": "scene", "say": "The cache already holds a copy.",
+      "continue": [{ "focus": ["store"] }, { "at": "store", "sym": "image", "hot": true }] },
+    { "form": "scene", "say": "It sends the photo straight back to the phone.",
+      "continue": [
+        { "focus": ["phone", "store"] },
+        { "from": "store", "to": "phone", "label": "hit", "hot": true },
+        { "at": "phone", "sym": "image", "hot": true, "on": "the phone" },
+        { "focus": [] }
+      ] }
+  ]
+}
+```
+
+Actions run in list order. Each may use `on` (section 5). Name each target by its unique
+`id` or, if omitted, its label. Use known symbols at least 60 field pixels wide after scaling.
+
+- `{ "at": "store", "sym": "image" }` draws one mark in the centre, 46% of the symbol's width.
+  Pick a symbol with a clear centre, such as `phone`, `drawer` or `chip`. Existing strokes remain visible.
+  Use `drawer` to show what gets stored. The shelves in `cache` would run through the mark.
+- `{ "from": "store", "to": "phone", "label": "hit" }` adds a curved arrow below the original
+  connection. Use neighbours with at least 68 pixels between symbols. Each gap holds one such
+  arrow and an optional short label. Marks and arrows default to `cool`. Set `hot: true` for emphasis.
+- `focus` requires format 3. One name frames the centre in detail, two frame the route
+  between them, and an empty list restores the board. The view persists across continuations.
+  The next ordinary beat returns to the board automatically. Use an explicit return to end
+  the last line on the full board.
+
+The existing pen commands can carry these drawings to an older player. Freeze the story with
+`node tools/play.mjs made/photo-trip.json --freeze` before sharing with a version earlier than 0.18 for automatic spacing,
+or earlier than 0.17 for continuations alone.
+
+### Space and boards
+
+**The screen.** Each beat that needs a region takes the next free region, left to right, then down, between y = 84 and y = 764. Most
 forms are `full` wide by default; `quantity`, `loop`, `stack` and a `fail` with steps are `half`. A story that does
 not fit one screen is refused, naming the beat that did not fit and what the beats before it took.
 
