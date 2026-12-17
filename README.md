@@ -289,6 +289,17 @@ for return labels between neighbouring symbols. [Continue a scene](docs/FORMAT.m
 Every form and field is in **[FORMAT.md](docs/FORMAT.md)**. To play a story you wrote by hand:
 `npm run play -- made/my-story.json`.
 
+### As one SVG file
+
+`node tools/qsvg.mjs made/my-story.json` writes `made/my-story.svg`. It is a single file, in the style of
+[Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)'s video scenes, that any browser opens and plays with no player: each
+stroke is a path drawn by CSS keyframes at the time it was drawn, the camera moves the sheet, and the spoken lines
+show as subtitles. When the story has a voice beside it (`audio`, read with `ffmpeg`), the voice is in the file too:
+standard AAC in MP4 (mono, 32 kbit/s, about 4 KB a second), as base64, which the browser decodes itself. A click plays
+it, and the drawing follows the voice's clock. Open the file as a page; an `<img>` runs no script and draws silently.
+The Kalam font is embedded, so a one-minute story is about 1 MB. Left out: the pen tip and the answers, and each stroke
+is drawn at an even speed.
+
 ## The voice
 
 WINQPen plays any voice track: your own recording, or any text-to-speech you like. The story only needs to say when

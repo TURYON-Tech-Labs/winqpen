@@ -369,3 +369,16 @@ for (const id of index.map((x) => x.id)) {
 
 // the skill's security promises (test/security.mjs): what it may make an agent install or run
 await import('./security.mjs')
+
+// the Qwen-SVG export (tools/qsvg.mjs): every stroke becomes one path and every word one text, timed as they were drawn
+{
+  const { toSvg } = await import('../tools/qsvg.mjs')
+  // with a voice, the file carries it and the player that keeps the drawing on its clock; without one, neither
+  const voiced = toSvg(WINQPen, hello, null, { data: 'AA==', type: 'audio/mp4' })
+  assert.ok(voiced.includes('<metadata id="voice"') && voiced.includes('decodeAudioData'), 'tools/qsvg.mjs: the voice or its player is missing')
+  assert.ok(!toSvg(WINQPen, hello, null).includes('<script'), 'tools/qsvg.mjs: a silent SVG carries a player')
+  const svg = toSvg(WINQPen, hello, null), words = hello.cmds.filter((c) => c[0] === 'text').length
+  assert.equal((svg.match(/<path /g) || []).length - 2, r.tracks.length - words, 'tools/qsvg.mjs: a stroke is missing from the SVG')
+  assert.equal((svg.match(/<text /g) || []).length, words + hello.voice.lines.length, 'tools/qsvg.mjs: a word or a subtitle is missing')
+  assert.ok(svg.includes(`data-duration="${+r.dur.toFixed(3)}s"`), 'tools/qsvg.mjs: the SVG does not last as long as the story')
+}

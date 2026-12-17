@@ -202,6 +202,9 @@ inside it.
   times would replace that measurement and nothing else.
 - **Reach.** A layout that fits a phone and a TV, moving between drawn things with a remote, captions, a transcript.
 - **Sharing.** A single-file link, an embeddable tag, export to video and stills.
+- **Qwen-SVG's own audio.** `tools/qsvg.mjs` carries the voice as standard AAC, decoded by the browser. To play in
+  Qwen's player as well, also write Qwen's `<metadata id="av-export-audio">` (profile `mdct-r16000-h512-q9-legacybg`):
+  read their tech report for the codec first, and check it in their player.
 - **Richer pictures.** Real charts, trees (graphs with branches and loops arrived in 0.14.0 as `graph`), code, one thing visibly turning into another, two things in one
   box (the hash-collision story could not show that).
 
